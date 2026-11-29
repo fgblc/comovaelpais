@@ -1,0 +1,372 @@
+#!/usr/bin/env python3
+"""Frontera de evidencia: consistencia, inmutabilidad y publicación segura.
+
+Dos modos:
+  python3 scripts/validate.py            consistencia interna (gate de commit/build)
+  python3 scripts/validate.py --readiness  además exige que exista evidencia operativa
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+from pathlib import Path
+
+try:
+    import yaml
+    from jsonschema import Draft202012Validator, FormatChecker
+    from referencing import Registry, Resource
+except ImportError:
+    sys.exit("Faltan dependencias: python3 -m pip install -r requirements.txt")
+
+ROOT = Path(__file__).resolve().parent.parent
+SCHEMAS = ROOT / "schema"
+LEDGER = ROOT / "ledger"
+CORPUS = ROOT / "corpus"
+REPORTS = ROOT / "reports"
+PUBLIC_DATA = ROOT / "site" / "src" / "data"
+
+SCHEMA_BY_KIND = {
+    "claim": "claim.schema.json",
+    "event": "event.schema.json",
+    "update": "update.schema.json",
+    "baseline": "baseline.schema.json",
+    "commitment": "commitment.schema.json",
+    "indicator": "indicator.schema.json",
+}
+
+errors: list[str] = []
+warnings: list[str] = []
+counts: dict[str, int] = {}
+evidence_index: list[dict] = []
+verified_urls: set[str] = set()
+
+
+def rel(path: Path) -> str:
+    try:
+        return str(path.relative_to(ROOT))
+    except ValueError:
+        return str(path)
+
+
+def load_yaml(path: Path):
+    try:
+        with path.open(encoding="utf-8") as fh:
+            return yaml.safe_load(fh)
+    except Exception as exc:
+        errors.append(f"{rel(path)}: YAML inválido ({exc})")
+        return None
+
+
+def build_registry() -> Registry:
+    resources = []
+    for path in SCHEMAS.glob("*.json"):
+        with path.open(encoding="utf-8") as fh:
+            content = json.load(fh)
+        if "$id" in content:
+            resources.append((content["$id"], Resource.from_contents(content)))
+    return Registry().with_resources(resources)
+
+
+REGISTRY = build_registry()
+FORMATS = FormatChecker()
+
+
+def validator_for(name: str) -> Draft202012Validator:
+    with (SCHEMAS / name).open(encoding="utf-8") as fh:
+        schema = json.load(fh)
+    return Draft202012Validator(schema, registry=REGISTRY, format_checker=FORMATS)
+
+
+def validate_schema(data: dict, path: Path) -> None:
+    kind = data.get("kind")
+    name = SCHEMA_BY_KIND.get(kind)
+    if not name:
+        errors.append(f"{rel(path)}: campo 'kind' ausente o desconocido ({kind!r})")
+        return
+    for err in sorted(validator_for(name).iter_errors(data), key=lambda e: list(e.path)):
+        loc = ".".join(str(p) for p in err.path) or "raíz"
+        errors.append(f"{rel(path)}: {loc}: {err.message}")
+
+
+def registered_sources() -> dict:
+    data = load_yaml(ROOT / "config" / "sources.yaml") or {}
+    return {s.get("id"): s for s in (data.get("sources") or []) if isinstance(s, dict)}
+
+
+SOURCES = registered_sources()
+
+
+def meta_path_for(source: dict, label: str) -> Path | None:
+    ref = source.get("snapshot", "")
+    if not isinstance(ref, str) or not ref.startswith("corpus/") or ".." in Path(ref).parts:
+        errors.append(f"{label}: snapshot debe ser una ruta relativa dentro de corpus/ ({ref!r})")
+        return None
+    if not ref.endswith(".meta.yaml"):
+        errors.append(f"{label}: snapshot debe apuntar al .meta.yaml de la instantánea")
+        return None
+    path = ROOT / ref
+    if not path.is_file():
+        errors.append(f"{label}: no existe la instantánea {ref}")
+        return None
+    return path
+
+
+def read_snapshot(meta_path: Path, source: dict, label: str) -> tuple[dict, str] | None:
+    meta = load_yaml(meta_path)
+    if not isinstance(meta, dict):
+        return None
+    for err in validator_for("snapshot.schema.json").iter_errors(meta):
+        loc = ".".join(str(p) for p in err.path) or "raíz"
+        errors.append(f"{rel(meta_path)}: {loc}: {err.message}")
+
+    content = Path(str(meta.get("content_file", "")))
+    if content.is_absolute() or ".." in content.parts:
+        errors.append(f"{rel(meta_path)}: content_file debe estar dentro de corpus/")
+        return None
+    content_path = meta_path.parent / content
+    if not content_path.is_file() or not str(content_path.resolve()).startswith(str(CORPUS.resolve())):
+        errors.append(f"{rel(meta_path)}: content_file no existe o sale de corpus/")
+        return None
+
+    actual = hashlib.sha256(content_path.read_bytes()).hexdigest()
+    if actual != meta.get("sha256"):
+        errors.append(f"{rel(meta_path)}: hash recalculado {actual} != hash declarado {meta.get('sha256')}")
+    if actual != source.get("sha256"):
+        errors.append(f"{label}: source.sha256 {source.get('sha256')} != hash real {actual}")
+
+    for field in ("url", "publisher", "tier"):
+        if source.get(field) != meta.get(field):
+            errors.append(f"{label}: source.{field} no coincide con la instantánea")
+
+    source_id = meta.get("source_id")
+    registered = SOURCES.get(source_id)
+    if not registered:
+        errors.append(f"{label}: source_id '{source_id}' no está en config/sources.yaml")
+    elif registered.get("status") != "verified":
+        errors.append(f"{label}: fuente '{source_id}' no está verificada")
+    elif registered.get("tier") != source.get("tier"):
+        errors.append(f"{label}: tier declarado no coincide con el registro de fuentes")
+
+    return meta, content_path.read_text(encoding="utf-8", errors="replace")
+
+
+def check_evidence(source: dict, highlight: dict, verification, label: str, is_verified: bool) -> None:
+    meta_path = meta_path_for(source, label)
+    if meta_path is None:
+        return
+    snap = read_snapshot(meta_path, source, label)
+    if snap is None:
+        return
+    _meta, text = snap
+    quote = highlight.get("quote", "")
+    if quote and quote not in text:
+        errors.append(f"{label}: highlight.quote no aparece literalmente en {rel(meta_path)}")
+    start, end = highlight.get("start_char"), highlight.get("end_char")
+    if start is not None and end is not None and text[start:end] != quote:
+        errors.append(f"{label}: start_char/end_char no coinciden con highlight.quote")
+    bbox = highlight.get("bbox")
+    if bbox is not None and len(bbox) != 4:
+        errors.append(f"{label}: bbox debe tener 4 números")
+
+    if is_verified:
+        if not isinstance(verification, dict):
+            errors.append(f"{label}: hecho verificado sin bloque verification")
+        else:
+            required = ("method", "checked_at", "reviewer", "attempted_refutation", "entailment")
+            for field in required:
+                if not verification.get(field):
+                    errors.append(f"{label}: verification.{field} ausente")
+            if verification.get("attempted_refutation") is not True:
+                errors.append(f"{label}: verification.attempted_refutation debe ser true")
+            if verification.get("entailment") != "supported":
+                errors.append(f"{label}: verified requiere verification.entailment=supported "
+                              "(la cita debe implicar la afirmación)")
+
+    if source.get("tier") == "secondary":
+        corroborations = (verification or {}).get("corroborated_by") or []
+        if not corroborations:
+            errors.append(f"{label}: fuente secundaria sin corroboración primaria")
+        for url in corroborations:
+            if url == source.get("url"):
+                errors.append(f"{label}: corroboración circular (misma URL)")
+                continue
+            matches = [
+                e for e in evidence_index
+                if e["source"].get("url") == url
+                and e["source"].get("tier") == "primary"
+                and e["highlight"].get("evidence_role") == "corrobora"
+            ]
+            if not matches:
+                errors.append(f"{label}: corroboración {url} no existe como evidencia primaria con rol 'corrobora'")
+            elif not any(Path(e["source"].get("snapshot", "")).is_file() for e in matches):
+                errors.append(f"{label}: corroboración {url} sin instantánea")
+
+
+def walk_evidence(node, doc: dict, label: str, do_check: bool) -> None:
+    if isinstance(node, dict):
+        if isinstance(node.get("source"), dict) and isinstance(node.get("highlight"), dict):
+            src, hl = node["source"], node["highlight"]
+            evidence_index.append({"source": src, "highlight": hl, "label": label})
+            if doc.get("status") == "verified" or node.get("status") == "verified":
+                verified_urls.add(src.get("url", ""))
+            if do_check:
+                check_evidence(src, hl, node.get("verification"), label,
+                               doc.get("status") == "verified" or node.get("status") == "verified")
+        for key, value in node.items():
+            walk_evidence(value, doc, f"{label}.{key}", do_check)
+    elif isinstance(node, list):
+        for i, value in enumerate(node):
+            walk_evidence(value, doc, f"{label}[{i}]", do_check)
+
+
+def check_ledger() -> None:
+    if not LEDGER.exists():
+        return
+    documents = []
+    for path in sorted(LEDGER.rglob("*.yaml")):
+        data = load_yaml(path)
+        if not isinstance(data, dict):
+            continue
+        documents.append((path, data))
+        kind = data.get("kind", "sin_kind")
+        counts[kind] = counts.get(kind, 0) + 1
+        validate_schema(data, path)
+
+    # Primera pasada: indexar toda la evidencia (necesario para corroboraciones).
+    for path, data in documents:
+        walk_evidence(data, data, rel(path), do_check=False)
+    # Segunda pasada: comprobar cada pieza de evidencia.
+    for path, data in documents:
+        walk_evidence(data, data, rel(path), do_check=True)
+
+    seen: set[str] = set()
+    for path, data in documents:
+        doc_id = data.get("id")
+        if doc_id:
+            if doc_id in seen:
+                errors.append(f"{rel(path)}: id duplicado ({doc_id})")
+            seen.add(doc_id)
+
+
+def check_corpus_meta() -> None:
+    if not CORPUS.exists():
+        return
+    v = validator_for("snapshot.schema.json")
+    for meta in CORPUS.rglob("*.meta.yaml"):
+        data = load_yaml(meta)
+        if not isinstance(data, dict):
+            continue
+        for err in v.iter_errors(data):
+            loc = ".".join(str(p) for p in err.path) or "raíz"
+            errors.append(f"{rel(meta)}: {loc}: {err.message}")
+        content = Path(str(data.get("content_file", "")))
+        if content.is_absolute() or ".." in content.parts:
+            errors.append(f"{rel(meta)}: content_file debe ser relativo y estar en corpus/")
+            continue
+        p = meta.parent / content
+        if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() != data.get("sha256"):
+            errors.append(f"{rel(meta)}: hash del contenido no coincide con metadata")
+
+
+def check_t0() -> None:
+    gov = load_yaml(ROOT / "config" / "government.yaml") or {}
+    government = gov.get("government") or {}
+    for key in ("toma_de_posesion", "investidura"):
+        anchor = government.get(key) or {}
+        if not anchor.get("date"):
+            continue
+        label = f"config/government.yaml:{key}"
+        if not anchor.get("source") or not anchor.get("highlight"):
+            errors.append(f"{label}: fecha sin source/highlight")
+            continue
+        check_evidence(anchor["source"], anchor["highlight"], anchor.get("verification"), label, True)
+
+
+def check_reports() -> None:
+    if not REPORTS.exists():
+        return
+    marker = re.compile(r"\b(TODO|PENDIENTE|TBD|FIXME)\b")
+    url_re = re.compile(r"https?://[^\s)\]>]+")
+    for report in REPORTS.rglob("*.md"):
+        for lineno, line in enumerate(report.read_text(encoding="utf-8").splitlines(), 1):
+            if marker.search(line):
+                errors.append(f"{rel(report)}:{lineno}: marcador sin resolver")
+            for url in url_re.findall(line):
+                if url not in verified_urls:
+                    errors.append(f"{rel(report)}:{lineno}: URL no respaldada por un hecho verificado ({url})")
+
+
+def check_public_data() -> None:
+    if not PUBLIC_DATA.exists():
+        return
+    for path in PUBLIC_DATA.glob("*.json"):
+        if path.name == "summary.json":
+            continue
+        try:
+            records = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"{rel(path)}: JSON inválido ({exc})")
+            continue
+        for i, record in enumerate(records):
+            if isinstance(record, dict) and record.get("status") != "verified":
+                errors.append(f"{rel(path)}[{i}]: estado público no verificado ({record.get('status')})")
+
+
+def check_readiness() -> None:
+    def verified(kind: str) -> int:
+        total = 0
+        if LEDGER.exists():
+            for path in (LEDGER / kind).glob("*.yaml"):
+                data = load_yaml(path) or {}
+                if data.get("status") == "verified":
+                    total += 1
+        return total
+
+    gov = (load_yaml(ROOT / "config" / "government.yaml") or {}).get("government") or {}
+    if not (gov.get("toma_de_posesion") or {}).get("date"):
+        errors.append("READINESS: T0 sin fecha verificada")
+    if sum(1 for s in SOURCES.values() if s.get("status") == "verified") == 0:
+        errors.append("READINESS: ninguna fuente verificada")
+    if verified("baseline") == 0:
+        errors.append("READINESS: ningún baseline verificado")
+    if verified("claim") + verified("event") == 0:
+        errors.append("READINESS: ningún hecho verificado")
+    if verified("commitment") == 0:
+        errors.append("READINESS: ningún compromiso con regla ejecutable verificado")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--readiness", action="store_true")
+    args = ap.parse_args()
+
+    check_ledger()
+    check_corpus_meta()
+    check_t0()
+    check_reports()
+    check_public_data()
+    if args.readiness:
+        check_readiness()
+
+    print("=== Validación de evidencia ===")
+    for kind, n in sorted(counts.items()):
+        print(f"  {kind}: {n}")
+    print(f"  instantáneas: {len(list(CORPUS.rglob('*.meta.yaml'))) if CORPUS.exists() else 0}")
+    print(f"  evidencia recorrida: {len(evidence_index)} (verificada: {len(verified_urls)})")
+    for w in warnings:
+        print(f"AVISO: {w}")
+    for e in errors:
+        print(f"ERROR: {e}", file=sys.stderr)
+    if errors:
+        print(f"\nFALLO: {len(errors)} error(es). El build NO puede continuar.", file=sys.stderr)
+        return 1
+    mode = "consistencia + preparación" if args.readiness else "consistencia"
+    print(f"\nOK ({mode}): regla de evidencia cumplida.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

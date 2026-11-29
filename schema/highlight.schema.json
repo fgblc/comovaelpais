@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://espana2030.local/schema/highlight.schema.json",
+  "title": "Highlight",
+  "type": "object",
+  "required": ["quote", "locator"],
+  "properties": {
+    "quote": { "type": "string", "minLength": 3 },
+    "locator": { "type": "string", "minLength": 1 },
+    "anchor": { "type": "string" },
+    "page": { "type": "integer", "minimum": 1 },
+    "bbox": {
+      "type": "array",
+      "items": { "type": "number" },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "start_char": { "type": "integer", "minimum": 0 },
+    "end_char": { "type": "integer", "minimum": 1 },
+    "translation": { "type": "string" }
+  },
+  "additionalProperties": true
+}

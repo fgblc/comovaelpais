@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://espana2030.local/schema/baseline.schema.json",
+  "title": "Baseline T0",
+  "type": "object",
+  "required": ["id", "kind", "status", "indicator_id", "nombre", "unidad", "periodo", "valor", "release_date", "created_at", "source", "highlight"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+    "kind": { "const": "baseline" },
+    "status": { "enum": ["candidate", "verified", "rejected"] },
+    "indicator_id": { "type": "string", "minLength": 1 },
+    "nombre": { "type": "string", "minLength": 1 },
+    "unidad": { "type": "string", "minLength": 1 },
+    "periodo": { "type": "string", "minLength": 1 },
+    "valor": {},
+    "release_date": { "type": "string", "format": "date" },
+    "vintage_recuperable": { "type": "boolean" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "caveats": { "type": "string" },
+    "source": { "$ref": "common.schema.json#/$defs/source" },
+    "highlight": { "$ref": "common.schema.json#/$defs/highlight" },
+    "verification": { "$ref": "common.schema.json#/$defs/verification" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "verified" } } },
+      "then": { "required": ["verification"] }
+    }
+  ],
+  "additionalProperties": true
+}

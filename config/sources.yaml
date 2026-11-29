@@ -1,0 +1,157 @@
+# Registro de fuentes. status: candidate => NO USAR hasta verificar el endpoint.
+# Un agente comprueba cada endpoint y cambia a verified con fecha de comprobación.
+
+sources:
+  - id: boe
+    name: Boletín Oficial del Estado
+    scope: national
+    tier: primary
+    url: https://www.boe.es/
+    endpoint: null             # confirmar: RSS / datos abiertos
+    adapter: rss
+    cadence: "1h"
+    status: candidate
+    verified_at: null
+
+  - id: borme
+    name: Boletín Oficial del Registro Mercantil
+    scope: national
+    tier: primary
+    url: https://www.boe.es/borme/
+    endpoint: null
+    adapter: html
+    cadence: "1d"
+    status: candidate
+    verified_at: null
+
+  - id: congreso
+    name: Congreso de los Diputados
+    scope: national
+    tier: primary
+    url: https://www.congreso.es/
+    endpoint: null
+    adapter: html
+    cadence: "6h"
+    status: candidate
+    verified_at: null
+
+  - id: moncloa
+    name: La Moncloa
+    scope: national
+    tier: primary
+    url: https://www.lamoncloa.gob.es/
+    endpoint: null
+    adapter: rss
+    cadence: "1h"
+    status: candidate
+    verified_at: null
+
+  - id: ine
+    name: Instituto Nacional de Estadística
+    scope: national
+    tier: primary
+    url: https://www.ine.es/
+    endpoint: null             # confirmar: API de servicios.ine.es
+    adapter: api
+    cadence: "1d"
+    status: candidate
+    verified_at: null
+
+  - id: bde
+    name: Banco de España
+    scope: national
+    tier: primary
+    url: https://www.bde.es/
+    endpoint: null
+    adapter: html
+    cadence: "1d"
+    status: candidate
+    verified_at: null
+
+  - id: eurlex
+    name: EUR-Lex
+    scope: eu
+    tier: primary
+    url: https://eur-lex.europa.eu/
+    endpoint: null
+    adapter: api
+    cadence: "6h"
+    status: candidate
+    verified_at: null
+
+  - id: doce
+    name: Diario Oficial de la Unión Europea
+    scope: eu
+    tier: primary
+    url: https://eur-lex.europa.eu/oj/direct-access.html
+    endpoint: null
+    adapter: html
+    cadence: "1d"
+    status: candidate
+    verified_at: null
+
+  - id: comision-eu
+    name: Comisión Europea
+    scope: eu
+    tier: primary
+    url: https://commission.europa.eu/
+    endpoint: null
+    adapter: rss
+    cadence: "6h"
+    status: candidate
+    verified_at: null
+
+  - id: eurostat
+    name: Eurostat
+    scope: eu
+    tier: primary
+    url: https://ec.europa.eu/eurostat/
+    endpoint: null             # confirmar: API de diseminación
+    adapter: api
+    cadence: "1d"
+    status: candidate
+    verified_at: null
+
+  - id: google-news-es
+    name: Google News España (descubrimiento)
+    scope: national
+    tier: secondary
+    url: https://news.google.com/rss/search?q=España
+    endpoint: https://news.google.com/rss/search?q=España
+    adapter: rss
+    cadence: "1h"
+    status: candidate
+    verified_at: null
+
+  - id: elpais
+    name: El País
+    scope: national
+    tier: secondary
+    url: https://elpais.com/
+    endpoint: null
+    adapter: rss
+    cadence: "6h"
+    status: candidate
+    verified_at: null
+
+  - id: expansion
+    name: Expansión
+    scope: national
+    tier: secondary
+    url: https://www.expansion.com/
+    endpoint: null
+    adapter: rss
+    cadence: "6h"
+    status: candidate
+    verified_at: null
+
+  - id: rtve
+    name: RTVE
+    scope: national
+    tier: secondary
+    url: https://www.rtve.es/
+    endpoint: null
+    adapter: rss
+    cadence: "6h"
+    status: candidate
+    verified_at: null

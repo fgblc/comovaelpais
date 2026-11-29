@@ -1,0 +1,38 @@
+# Definiciones de KPI. Un indicador NO es un dato: es una regla para obtenerlo.
+# Toda observación debe guardar fuente primaria, cita, release_date y vintage.
+indicators:
+  - id: pib_crecimiento
+    nombre: Crecimiento del PIB
+    unidad: "% interanual"
+    frecuencia: trimestral
+    fuente_id: ine
+    definition: "Tasa de variación interanual del PIB, volumen encadenado."
+    status: pending_definition
+    baseline_value: null
+
+  - id: ipc_general
+    nombre: Índice de Precios de Consumo
+    unidad: "% interanual"
+    frecuencia: mensual
+    fuente_id: ine
+    definition: "Variación interanual del IPC general."
+    status: pending_definition
+    baseline_value: null
+
+  - id: tasa_paro
+    nombre: Tasa de paro
+    unidad: "%"
+    frecuencia: trimestral
+    fuente_id: ine
+    definition: "EPA: personas desempleadas / población activa."
+    status: pending_definition
+    baseline_value: null
+
+  - id: precio_electricidad
+    nombre: Precio medio de la electricidad
+    unidad: "€/MWh"
+    frecuencia: mensual
+    fuente_id: null              # pendiente de asignar fuente primaria
+    definition: "Pendiente de definir con fuente primaria verificada."
+    status: pending_definition
+    baseline_value: null

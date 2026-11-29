@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://espana2030.local/schema/snapshot.schema.json",
+  "title": "Snapshot",
+  "type": "object",
+  "required": ["id", "url", "publisher", "tier", "fetched_at", "sha256", "content_file", "content_type"],
+  "properties": {
+    "id": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "format": "uri", "minLength": 1 },
+    "title": { "type": "string" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "tier": { "enum": ["primary", "secondary"] },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "content_file": { "type": "string", "minLength": 1 },
+    "content_type": { "type": "string", "minLength": 1 },
+    "source_id": { "type": "string" },
+    "run_id": { "type": "string" },
+    "bead_id": { "type": "string" },
+    "release_date": { "type": "string", "format": "date" },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

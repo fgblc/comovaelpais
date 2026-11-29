@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://espana2030.local/schema/event.schema.json",
+  "title": "Event",
+  "type": "object",
+  "required": ["id", "kind", "status", "claim", "topic", "created_at", "source", "highlight"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+    "kind": { "const": "event" },
+    "status": { "enum": ["candidate", "verified", "rejected"] },
+    "claim": { "type": "string", "minLength": 5 },
+    "topic": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "published_at": { "type": "string", "format": "date-time" },
+    "date_of_fact": { "type": "string", "format": "date" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "supersedes": { "type": "string" },
+    "caveats": { "type": "string" },
+    "source": { "$ref": "common.schema.json#/$defs/source" },
+    "highlight": { "$ref": "common.schema.json#/$defs/highlight" },
+    "verification": { "$ref": "common.schema.json#/$defs/verification" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "verified" } } },
+      "then": { "required": ["verification"] }
+    }
+  ],
+  "additionalProperties": true
+}

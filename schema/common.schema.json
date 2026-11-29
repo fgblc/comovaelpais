@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://espana2030.local/schema/common.schema.json",
+  "title": "Definiciones comunes de evidencia",
+  "$defs": {
+    "source": {
+      "type": "object",
+      "required": ["url", "publisher", "tier", "fetched_at", "sha256", "snapshot"],
+      "properties": {
+        "url": { "type": "string", "format": "uri", "minLength": 1 },
+        "title": { "type": "string" },
+        "publisher": { "type": "string", "minLength": 1 },
+        "tier": { "enum": ["primary", "secondary"] },
+        "fetched_at": { "type": "string", "format": "date-time" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "snapshot": { "type": "string", "pattern": "^corpus/[^\\0]+$", "minLength": 1 },
+        "release_date": { "type": "string", "format": "date" }
+      },
+      "additionalProperties": true
+    },
+    "highlight": {
+      "type": "object",
+      "required": ["quote", "locator", "evidence_role"],
+      "properties": {
+        "quote": { "type": "string", "minLength": 3 },
+        "locator": { "type": "string", "minLength": 1 },
+        "evidence_role": {
+          "enum": ["documenta", "anuncia", "promete", "mide", "certifica_ejecucion", "corrobora"]
+        },
+        "anchor": { "type": "string" },
+        "page": { "type": "integer", "minimum": 1 },
+        "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+        "start_char": { "type": "integer", "minimum": 0 },
+        "end_char": { "type": "integer", "minimum": 1 },
+        "translation": { "type": "string" }
+      },
+      "anyOf": [
+        { "required": ["start_char", "end_char"] },
+        { "required": ["page", "bbox"] }
+      ],
+      "additionalProperties": true
+    },
+    "verification": {
+      "type": "object",
+      "required": ["method", "checked_at", "reviewer", "attempted_refutation", "entailment"],
+      "properties": {
+        "method": { "type": "string", "minLength": 3 },
+        "checked_at": { "type": "string", "format": "date-time" },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "attempted_refutation": { "type": "boolean", "const": true },
+        "entailment": { "enum": ["supported", "partial", "unsupported"] },
+        "corroborated_by": { "type": "array", "items": { "type": "string", "format": "uri" } },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "commitmentRule": {
+      "type": "object",
+      "required": ["version", "indicator_id", "operator", "threshold", "direction", "periodo", "deadline", "revision_policy"],
+      "properties": {
+        "version": { "type": "string", "minLength": 1 },
+        "indicator_id": { "type": "string", "minLength": 1 },
+        "operator": { "enum": ["<=", ">=", "==", "documentado", "no_documentado"] },
+        "threshold": {},
+        "direction": { "enum": ["minimizar", "maximizar", "categoria"] },
+        "periodo": { "type": "string", "minLength": 1 },
+        "deadline": { "type": "string", "format": "date" },
+        "revision_policy": { "type": "string", "minLength": 1 },
+        "missing_data_policy": { "type": "string", "default": "sin_datos" }
+      },
+      "additionalProperties": true
+    },
+    "estadoCompromiso": {
+      "enum": ["sin_datos", "no_iniciado", "en_curso", "parcial", "cumplido",
+               "cumplido_fuera_de_plazo", "incumplido", "retirado", "no_evaluable", "dato_obsoleto"]
+    },
+    "attribution": {
+      "type": "object",
+      "required": ["partido", "organo", "responsable_ejecucion", "competencia"],
+      "properties": {
+        "partido": { "type": "string", "minLength": 1 },
+        "coalicion": { "type": "string" },
+        "organo": { "type": "string", "minLength": 1 },
+        "responsable_ejecucion": { "type": "string", "minLength": 1 },
+        "competencia": { "enum": ["estatal", "autonomica", "local", "ue"] },
+        "legislatura": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  }
+}

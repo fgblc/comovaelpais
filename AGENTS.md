@@ -58,3 +58,21 @@ npm --prefix site run build
 ```
 
 Si `validate.py` falla, el build no continúa.
+
+## Seguimiento del trabajo (beads)
+
+Este proyecto usa `bd` (beads) como grafo de trabajo versionado. Leer [docs/git-policy.md](docs/git-policy.md).
+
+- Ejecutar `bd prime` al empezar para recuperar contexto y memoria durable.
+- Elegir trabajo con `bd ready`; reclamarlo con `bd update <id> --claim`.
+- Dejar el bead en `in_progress` al terminar. **Nunca cerrarlo el ejecutor**: el cierre lo hace `/close` solo después de PR fusionado y revisión independiente. No usar listas TODO en Markdown para seguimiento.
+- Todo commit debe llevar el trailer `Bead-Id: <id>`.
+- Usar `bd remember "<hecho durable>"` para decisiones de proyecto, no preferencias personales.
+
+## Política de git
+
+- `main` es la verdad publicada: **protegida**, solo se actualiza mediante PR que pase `validate.py` + build.
+- Los agentes escriben en `data/auto` y abren PR a `main`; nunca empujan directamente a `main`.
+- Un artefacto, un commit: un documento en `corpus/`, un hecho en `ledger/`, una actualización de estado.
+- `corpus/` y los hechos `verified` son **inmutables**. Las correcciones son archivos nuevos con `supersedes`.
+- Formato de commits y trailers: ver `scripts/commit.sh` y `docs/git-policy.md`.
