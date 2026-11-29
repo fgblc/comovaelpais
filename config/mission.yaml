@@ -1,0 +1,83 @@
+# Contenido canónico de /mision/. Cada afirmación lleva un respaldo interno verificable.
+# Regla: no se afirma imparcialidad, seguridad, corrección ni auditabilidad absoluta.
+schema_version: 1
+
+pagina:
+  titulo: "Misión y límites"
+  resumen: "Qué hace este proyecto, con qué reglas y qué no puede garantizar."
+
+sugerencias:
+  habilitado: false
+  motivo: "No hay canal público configurado y verificado; el bloque no se publica."
+
+bloques:
+  - id: proposito
+    titulo: "Propósito y alcance"
+    texto: "Seguimos con evidencia la acción del Gobierno de España y de la Unión Europea: compromisos, indicadores, anuncios, inversiones y proyectos."
+    respaldo:
+      path: AGENTS.md
+      quote: "Este repositorio es un sistema de seguimiento **basado en evidencia** de la acción del Gobierno de España y de la Unión Europea"
+      sha256: b84fbd18f50313651a3cdbbeb6dd13cdac420881bd6bbb526e5d9cd3635adc04
+      commit: c347bc4
+
+  - id: regla_evidencia
+    titulo: "Regla de evidencia"
+    texto: "Ninguna afirmación factual se publica sin fuente, cita literal resaltada e instantánea guardada."
+    respaldo:
+      path: AGENTS.md
+      quote: "Ninguna afirmación factual se publica sin tres cosas:"
+      sha256: b84fbd18f50313651a3cdbbeb6dd13cdac420881bd6bbb526e5d9cd3635adc04
+      commit: c347bc4
+
+  - id: neutralidad
+    titulo: "Neutralidad procedural y límites"
+    texto: "Describimos qué se prometió, qué dice el dato y qué dice la fuente. Los estados se asignan por una regla declarada, no por opinión del agente. No garantizamos imparcialidad ni exhaustividad."
+    respaldo:
+      path: AGENTS.md
+      quote: "El sitio **muestra evidencia, no emite juicios**."
+      sha256: b84fbd18f50313651a3cdbbeb6dd13cdac420881bd6bbb526e5d9cd3635adc04
+      commit: c347bc4
+
+  - id: uso_ia
+    titulo: "Uso de IA"
+    texto: "Los agentes recogen y proponen; no escriben conclusiones ni publican por sí mismos. El editor solo lee hechos verificados."
+    respaldo:
+      path: AGENTS.md
+      quote: "Los collectors escriben **solo** `corpus/` y el estado de ejecución. Nunca escriben conclusiones."
+      sha256: b84fbd18f50313651a3cdbbeb6dd13cdac420881bd6bbb526e5d9cd3635adc04
+      commit: c347bc4
+
+  - id: auditoria
+    titulo: "Auditoría y reproducción"
+    texto: "Cada artefacto es un commit atómico con identificador de fuente, hash y tarea; el historial permite reconstruir qué se supo y cuándo."
+    respaldo:
+      path: docs/git-policy.md
+      quote: "Un artefacto = un commit. Nunca mezclar recolección de varias fuentes ni varios hechos en un mismo commit."
+      sha256: dd6bb99d43f8abc251dcaeb1949003e7942bc37b953796365a5abfceffba7822
+      commit: c347bc4
+
+  - id: limitaciones
+    titulo: "Limitaciones y correcciones"
+    texto: "Las pruebas formales abarcan solo el modelo Bend. No sustituyen a la validación de Python, ni prueban fuentes, citas o veracidad."
+    respaldo:
+      path: docs/architecture-v1.md
+      quote: "Las pruebas se limitan a la semántica del modelo Bend."
+      sha256: bfa4b9ac87d26b6b294bb16259d5468e68a91d268089eb2038efb99216b40fbc
+      commit: c347bc4
+
+  - id: participacion
+    titulo: "Participación"
+    texto: "En v1 no hay peticiones públicas con votos ni prioridades derivadas de apoyos."
+    respaldo:
+      path: docs/architecture-v1.md
+      quote: "En v1 no existen peticiones publicadas por usuarios, votos, contadores de apoyos ni prioridades editoriales derivadas de participación."
+      sha256: bfa4b9ac87d26b6b294bb16259d5468e68a91d268089eb2038efb99216b40fbc
+      commit: c347bc4
+
+  - id: estado_actual
+    titulo: "Estado actual"
+    texto: "Los contadores y el resultado de readiness se generan en cada build; una ejecución vacía no certifica preparación."
+    dinamico: true
+    comandos:
+      - "python3 scripts/validate.py"
+      - "python3 scripts/validate.py --readiness"

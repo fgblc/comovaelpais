@@ -295,6 +295,34 @@ def check_ledger() -> None:
         check_references(data, rel(path), seen, known_indicators)
 
 
+def check_mission() -> None:
+    mission = load_yaml(ROOT / "config" / "mission.yaml")
+    if not isinstance(mission, dict):
+        return
+    for err in validator_for("mission.schema.json").iter_errors(mission):
+        loc = ".".join(str(p) for p in err.path) or "raíz"
+        errors.append(f"config/mission.yaml: {loc}: {err.message}")
+    sugerencias = mission.get("sugerencias") or {}
+    if sugerencias.get("habilitado") and not sugerencias.get("url"):
+        errors.append("config/mission.yaml: sugerencias habilitadas sin URL verificada")
+    for block in mission.get("bloques") or []:
+        if not isinstance(block, dict):
+            continue
+        ref = block.get("respaldo")
+        if not isinstance(ref, dict):
+            continue
+        path = Path(str(ref.get("path", "")))
+        target = ROOT / path
+        if path.is_absolute() or ".." in path.parts or not target.is_file():
+            errors.append(f"config/mission.yaml: respaldo de '{block.get('id')}' con path inválido")
+            continue
+        content = target.read_text(encoding="utf-8")
+        if hashlib.sha256(content.encode("utf-8")).hexdigest() != ref.get("sha256"):
+            errors.append(f"config/mission.yaml: sha256 de '{block.get('id')}' no coincide con {ref.get('path')}")
+        if ref.get("quote") not in content:
+            errors.append(f"config/mission.yaml: cita de '{block.get('id')}' no aparece en {ref.get('path')}")
+
+
 def check_corpus_meta() -> None:
     if not CORPUS.exists():
         return
@@ -357,12 +385,14 @@ def check_public_data() -> None:
             if isinstance(record, dict) and record.get("evidencia") is not False:
                 errors.append(f"site/src/data/media.json[{i}]: backlog marcado como evidencia")
     for path in PUBLIC_DATA.glob("*.json"):
-        if path.name in ("summary.json", "media.json"):
+        if path.name in ("summary.json", "media.json", "mission.json"):
             continue
         try:
             records = json.loads(path.read_text(encoding="utf-8"))
         except json.JSONDecodeError as exc:
             errors.append(f"{rel(path)}: JSON inválido ({exc})")
+            continue
+        if not isinstance(records, list):
             continue
         for i, record in enumerate(records):
             if isinstance(record, dict) and record.get("status") != "verified":
@@ -406,6 +436,7 @@ def main() -> int:
     args = ap.parse_args()
 
     check_ledger()
+    check_mission()
     check_corpus_meta()
     check_t0()
     check_reports()

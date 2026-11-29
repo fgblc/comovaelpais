@@ -104,9 +104,11 @@ Consultas obligatorias: actuaciones por emisor/ejecutor/territorio/jurisdicción
 
 ## 11. Publicación
 
-Conjunto cerrado de rutas: `/`, `/actuaciones/`, `/actuaciones/[id]/`, `/compromisos/`, `/compromisos/[id]/`, `/indicadores/`, `/indicadores/[id]/`, `/financiacion/`, `/territorios/[id]/`, `/fuentes/`, `/media/`, `/metodologia/`. `/anuncios/` se sustituye por `/actuaciones/` con redirección.
+Conjunto cerrado de rutas: `/`, `/actuaciones/`, `/actuaciones/[id]/`, `/compromisos/`, `/compromisos/[id]/`, `/indicadores/`, `/indicadores/[id]/`, `/financiacion/`, `/territorios/[id]/`, `/fuentes/`, `/media/`, `/metodologia/`, `/mision/`. `/anuncios/` se sustituye por `/actuaciones/` con redirección.
 
-No construir: mapas interactivos, rankings o semáforos, puntuaciones agregadas, comparadores partidistas, grafos, búsqueda semántica, respuestas generadas, atribución causal, alertas, cuentas, API pública, enlaces automáticos titular→hecho, ni lógica duplicada para Estado/autonomías/UE.
+La página `/mision/` es estática y se rige por la sección 14. En v1 la participación se limita a un canal externo de sugerencias configurado y verificado. No hay lista pública de peticiones, upvotes, identidad de votantes ni backend de participación.
+
+No construir: mapas interactivos, rankings o semáforos, puntuaciones agregadas, comparadores partidistas, grafos, búsqueda semántica, respuestas generadas, atribución causal, alertas, cuentas, API pública, enlaces automáticos titular→hecho, lógica duplicada para Estado/autonomías/UE, listas públicas de peticiones con votación, sistemas de identidad seudónima de votantes ni backends de participación.
 
 ## 12. Gobernanza
 
@@ -117,19 +119,64 @@ No construir: mapas interactivos, rankings o semáforos, puntuaciones agregadas,
 
 ## 13. Secuencia de arranque
 
-1. Congelar este documento.
+1. Congelar la enmienda recortada: misión y Bend auxiliar en v1; peticiones con upvotes expresamente diferidas a v2.
 2. Corregir esquemas y crear registros canónicos.
-3. Resolver el universo oficial (36 entradas, hosts, método; las cinco URLs nulas se resuelven o pasan a `manual_official`).
-4. Implementar descubridores reales con pruebas de paginación, duplicados y ventana parcial.
-5. Implantar almacenamiento content-addressed, manifiestos, cursores y cobertura.
-6. Construir SQLite y la CLI de consulta.
-7. Rehacer el exportador como salida del índice.
-8. Aplicar el conjunto cerrado de páginas.
-9. Reforzar validador y CI con las pruebas adversariales listadas en la revisión.
-10. Recorridos verticales manuales: BOE, un boletín autonómico, una fuente UE, una serie con revisión y backlog mediático.
-11. Cerrar T0 y baseline con regla ejecutable.
-12. Probar idempotencia, concurrencia, reconstrucción del índice y restauración.
-13. Configurar publicación real.
-14. Ensayo sin programación y, solo entonces, primera automatización: ingesta e índice; nunca escritura directa en `main`.
+3. Crear `config/mission.yaml`, su esquema y el validador de referencias internas, citas y hashes.
+4. Resolver el universo oficial: hosts, métodos y endpoints.
+5. Implementar descubridores reales con pruebas de paginación, duplicados y ventanas parciales.
+6. Implantar almacenamiento content-addressed, manifiestos, cursores y cobertura.
+7. Construir SQLite y la CLI de consulta.
+8. Rehacer el exportador como salida del índice.
+9. Aplicar el conjunto cerrado de páginas, incluida `/mision/` estática con estado generado.
+10. Reforzar `validate.py` y CI con todas las pruebas adversariales, incluidas las de afirmaciones internas y estado obsoleto.
+11. Recorridos verticales manuales: BOE, boletín autonómico, fuente UE, serie revisada y backlog mediático.
+12. Cerrar T0 y baseline con regla ejecutable.
+13. Probar idempotencia, concurrencia, reconstrucción del índice y restauración.
+14. Redactar la matriz contrato → ley → prueba → test y revisar humanamente `LAWS.bend`.
+15. Implementar únicamente el modelo puro y `PROOF.bend`; fijar Bend 2.0.40, probar fallos y activar `--verdict` en CI sin sustituir otros gates.
+16. Configurar y comprobar el canal externo de sugerencias; si no existe, retirar ese bloque de la misión.
+17. Configurar la publicación real y verificar los enlaces públicos de auditoría.
+18. Ensayo sin programación, comprobando que ningún job escribe en `main`, misión o `LAWS.bend`.
+19. Primera automatización: solo ingesta e índice. Ninguna petición, voto, API pública o escritura editorial autónoma.
+20. Abrir v2 únicamente cuando se decida activar participación con upvotes; antes deben aprobarse backend, modelo de abuso, privacidad, retención, moderación y auditoría.
+
+## 14. Misión y afirmaciones sobre el propio proyecto
+
+La ruta `/mision/` es estática. Su contenido canónico reside en `config/mission.yaml` y su salida se genera; no se edita manualmente en `site/src/data/`.
+
+Las afirmaciones sobre hechos del Gobierno, instituciones o indicadores siguen rigiéndose exclusivamente por la sección 7. Las afirmaciones normativas o auto-descriptivas del proyecto no entran en `ledger/`: usan una referencia interna con ruta, cita literal, SHA-256 del archivo y commit de publicación. El validador comprueba que la cita y el hash corresponden al archivo referenciado. Los datos de estado se generan desde comprobaciones ejecutadas y conservan comando, commit, ejecución y hash del artefacto.
+
+Una norma escrita no se presenta como ejecución realizada. Una ejecución consistente no se presenta como prueba de verdad, completitud, ausencia de sesgo o seguridad.
+
+La página contiene únicamente estos bloques, en este orden:
+
+1. **Propósito y alcance**: qué se sigue y qué no hace el sistema.
+2. **Regla de evidencia**: fuente, cita, instantánea y verificación; ejemplo real o estado vacío, nunca un ejemplo presentado como hecho verificado.
+3. **Neutralidad procedural y límites**: reglas de atribución y estados; ausencia de garantía de imparcialidad o exhaustividad.
+4. **Uso de IA**: funciones permitidas de los agentes, fronteras deterministas y permisos de escritura.
+5. **Auditoría y reproducción**: referencias, comandos, hashes, correcciones y límites de lo comprobable.
+6. **Estado actual**: T0, fuentes verificadas, instantáneas, hechos, cobertura y resultado de readiness, generados en cada build.
+7. **Limitaciones y correcciones**: procedencia frente a verdad, anuncio frente a ejecución, huecos de cobertura y versionado mediante `supersedes`.
+8. **Sugerencias y participación**: canal configurado, tratamiento de sugerencias y ausencia de votos en v1.
+
+No se publican afirmaciones absolutas de imparcialidad, independencia, seguridad, cumplimiento normativo, corrección o auditabilidad total. Cada afirmación enlaza su referencia interna o su evidencia ordinaria junto al texto, sin lemas promocionales ni adjetivos valorativos.
+
+### Sugerencias en v1
+
+Las sugerencias se reciben únicamente mediante el canal público declarado en la configuración del proyecto. No se inventa su URL: si no hay canal configurado y comprobado, el bloque de participación no se publica.
+
+Una sugerencia no es evidencia, no entra en `ledger/` por sí misma y no obliga a incorporar una fuente, un hecho o un compromiso. Cualquier documento propuesto debe pasar por el registro de fuentes, recolección, instantánea y verificación ordinarios.
+
+En v1 no existen peticiones publicadas por usuarios, votos, contadores de apoyos ni prioridades editoriales derivadas de participación.
+
+## 15. Pruebas formales auxiliares
+
+`LAWS.bend` contiene especificaciones formales de un subconjunto de invariantes sobre un modelo puro de los datos. Es de propiedad humana: los agentes no pueden añadir, borrar ni reformular leyes. `PROOF.bend` contiene sus pruebas y puede ser generado por agentes.
+
+Cada ley debe estar vinculada a una regla del contrato y a una prueba adversarial de la implementación. La ausencia de una ley no implica que la regla haya sido verificada formalmente.
+
+CI fija la versión y el hash de Bend y ejecuta `bend PROOF.bend --verdict`. Un fallo bloquea el build. El resultado se informa por separado de `validate.py` y nunca se denomina «contrato verificado», «sistema probado» o «evidencia verificada».
+
+Las pruebas se limitan a la semántica del modelo Bend. No prueban Python, Astro, parsers, archivos reales, hashes reales, fuentes, citas, veracidad, neutralidad, cobertura, seguridad ni cumplimiento normativo. Bend complementa `validate.py` y las pruebas Python; no los sustituye.
 
 **No se arranca con el código actual y se va ajustando.** Con este contrato congelado, añadir fuentes y datos es acumulación, no rediseño.

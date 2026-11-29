@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://espana2030.local/schema/mission.schema.json",
+  "title": "Mission v1",
+  "type": "object",
+  "required": ["schema_version", "pagina", "bloques"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "pagina": {
+      "type": "object",
+      "required": ["titulo", "resumen"],
+      "properties": {
+        "titulo": { "type": "string", "minLength": 1 },
+        "resumen": { "type": "string", "minLength": 1 }
+      }
+    },
+    "sugerencias": {
+      "type": "object",
+      "properties": {
+        "habilitado": { "type": "boolean" },
+        "motivo": { "type": "string" },
+        "url": { "type": "string", "format": "uri" }
+      }
+    },
+    "bloques": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "titulo", "texto"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z0-9_-]+$" },
+          "titulo": { "type": "string", "minLength": 1 },
+          "texto": { "type": "string", "minLength": 1 },
+          "dinamico": { "const": true },
+          "comandos": { "type": "array", "items": { "type": "string" } },
+          "respaldo": {
+            "type": "object",
+            "required": ["path", "quote", "sha256", "commit"],
+            "properties": {
+              "path": { "type": "string", "minLength": 1 },
+              "quote": { "type": "string", "minLength": 3 },
+              "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+              "commit": { "type": "string", "minLength": 4 }
+            }
+          }
+        },
+        "anyOf": [
+          { "required": ["respaldo"] },
+          { "required": ["dinamico"] }
+        ]
+      }
+    }
+  },
+  "additionalProperties": true
+}

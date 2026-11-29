@@ -35,6 +35,20 @@ class GateTest(unittest.TestCase):
             yaml.safe_dump({"government": {"toma_de_posesion": {"date": None}}}, allow_unicode=True),
             encoding="utf-8",
         )
+        note = "Regla de evidencia: fuente, cita e instantánea."
+        (self.tmp / "NOTAS.md").write_text(note, encoding="utf-8")
+        (self.tmp / "config" / "mission.yaml").write_text(
+            yaml.safe_dump({
+                "schema_version": 1,
+                "pagina": {"titulo": "Misión", "resumen": "Qué hacemos."},
+                "sugerencias": {"habilitado": False},
+                "bloques": [{
+                    "id": "regla", "titulo": "Regla", "texto": "Fuente, cita e instantánea.",
+                    "respaldo": {"path": "NOTAS.md", "quote": "Regla de evidencia",
+                                 "sha256": hashlib.sha256(note.encode()).hexdigest(), "commit": "abc1234"},
+                }],
+            }, allow_unicode=True), encoding="utf-8"
+        )
         (self.tmp / "config" / "actors.yaml").write_text(
             yaml.safe_dump({"schema_version": 1, "actors": [
                 {"id": "gobierno-central"}, {"id": "miteco"}, {"id": "ine"},
@@ -263,6 +277,20 @@ class GateTest(unittest.TestCase):
         self.write(indicator, "ledger/indicators/ipc.yaml")
         r = self.run_gate()
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_mision_con_cita_falsa_falla(self) -> None:
+        path = self.tmp / "config/mission.yaml"
+        mission = yaml.safe_load(path.read_text(encoding="utf-8"))
+        mission["bloques"][0]["respaldo"]["quote"] = "texto que no existe"
+        path.write_text(yaml.safe_dump(mission, allow_unicode=True), encoding="utf-8")
+        self.assertNotEqual(self.run_gate().returncode, 0)
+
+    def test_mision_con_hash_obsoleto_falla(self) -> None:
+        path = self.tmp / "config/mission.yaml"
+        mission = yaml.safe_load(path.read_text(encoding="utf-8"))
+        mission["bloques"][0]["respaldo"]["sha256"] = "0" * 64
+        path.write_text(yaml.safe_dump(mission, allow_unicode=True), encoding="utf-8")
+        self.assertNotEqual(self.run_gate().returncode, 0)
 
     def test_actor_desconocido_falla(self) -> None:
         event = self.copy(self.claim)
