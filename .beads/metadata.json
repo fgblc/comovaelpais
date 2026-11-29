@@ -1,0 +1,7 @@
+{
+  "database": "dolt",
+  "backend": "dolt",
+  "dolt_mode": "embedded",
+  "dolt_database": "espana2030",
+  "project_id": "94657d25-f7c1-492e-8991-a74ce9984f98"
+}

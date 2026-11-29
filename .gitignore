@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.site/
+site/dist/
+site/src/data/
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
