@@ -35,6 +35,7 @@ SCHEMA_BY_KIND = {
     "baseline": "baseline.schema.json",
     "commitment": "commitment.schema.json",
     "indicator": "indicator.schema.json",
+    "observation": "observation.schema.json",
 }
 
 errors: list[str] = []
@@ -187,28 +188,27 @@ def check_evidence(source: dict, highlight: dict, verification, label: str, is_v
                 errors.append(f"{label}: verified requiere verification.entailment=supported "
                               "(la cita debe implicar la afirmación)")
 
-    if source.get("tier") == "secondary":
-        corroborations = (verification or {}).get("corroborated_by") or []
-        if not corroborations:
-            errors.append(f"{label}: fuente secundaria sin corroboración primaria")
-        for url in corroborations:
-            if url == source.get("url"):
-                errors.append(f"{label}: corroboración circular (misma URL)")
-                continue
-            matches = [
-                e for e in evidence_index
-                if e["source"].get("url") == url
-                and e["source"].get("tier") == "primary"
-                and e["highlight"].get("evidence_role") == "corrobora"
-            ]
-            if not matches:
-                errors.append(f"{label}: corroboración {url} no existe como evidencia primaria con rol 'corrobora'")
-            elif not any(Path(e["source"].get("snapshot", "")).is_file() for e in matches):
-                errors.append(f"{label}: corroboración {url} sin instantánea")
+    if source.get("tier") != "primary":
+        errors.append(f"{label}: fuente no oficial (tier != primary) en el ledger")
+
+
+def check_financing(item: dict, label: str) -> None:
+    status = item.get("amount_status")
+    importe = item.get("importe")
+    if status == "documented":
+        if not importe or not item.get("moneda"):
+            errors.append(f"{label}: financiación documentada sin importe o moneda")
+    elif status == "not_documented":
+        if importe is not None:
+            errors.append(f"{label}: importe presente con amount_status=not_documented (usar ausencia, no cero)")
+    if item.get("origen") == "mixto":
+        errors.append(f"{label}: origen 'mixto' prohibido; usar varias aportaciones atómicas")
 
 
 def walk_evidence(node, doc: dict, label: str, do_check: bool) -> None:
     if isinstance(node, dict):
+        if "phase" in node and "origen" in node and do_check:
+            check_financing(node, label)
         if isinstance(node.get("source"), dict) and isinstance(node.get("highlight"), dict):
             src, hl = node["source"], node["highlight"]
             evidence_index.append({"source": src, "highlight": hl, "label": label})

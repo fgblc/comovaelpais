@@ -106,6 +106,7 @@ def main() -> int:
                 raw.write_bytes(body)
                 fetched_at = datetime.now(timezone.utc).isoformat()
                 meta = {
+                    "schema_version": 1,
                     "id": f"{src['id']}-{sha[:12]}",
                     "url": endpoint,
                     "title": src.get("name"),

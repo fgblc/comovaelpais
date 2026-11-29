@@ -1,14 +1,16 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://espana2030.local/schema/update.schema.json",
-  "title": "Commitment status update",
+  "title": "Status update v1",
   "type": "object",
-  "required": ["id", "kind", "status", "promise_id", "date", "status_from", "status_to", "rule_version", "created_at", "source", "highlight"],
+  "required": ["id", "schema_version", "kind", "status", "promise_id", "date", "status_from", "status_to", "rule_version", "created_at", "source", "highlight"],
   "properties": {
     "id": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
     "kind": { "const": "update" },
     "status": { "enum": ["candidate", "verified", "rejected"] },
     "promise_id": { "type": "string", "minLength": 1 },
+    "observation_id": { "type": "string" },
     "date": { "type": "string", "format": "date" },
     "status_from": { "$ref": "common.schema.json#/$defs/estadoCompromiso" },
     "status_to": { "$ref": "common.schema.json#/$defs/estadoCompromiso" },

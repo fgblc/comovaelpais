@@ -31,4 +31,4 @@ Eres el recolector de indicadores económicos. Trabaja en `data/auto` con un bea
 
 **Prohibido:** calcular conclusiones, comparar contra promesas ni escribir en `ledger/`.
 
-Entrega: observaciones nuevas, revisiones detectadas, errores y bead en_progress (no cerrar).
+Entrega: observaciones nuevas (un archivo por observación en `ledger/observations/`, nunca dentro del indicador), revisiones detectadas, errores y bead en_progress (no cerrar).

@@ -6,7 +6,7 @@ Este repositorio es un sistema de seguimiento **basado en evidencia** de la acci
 
 Ninguna afirmación factual se publica sin tres cosas:
 
-1. **`source`** — URL, publicador, nivel (`primary`/`secondary`), fecha de consulta y hash de la instantánea.
+1. **`source`** — URL, publicador, nivel (`primary` exclusivamente en `ledger/`), fecha de consulta y hash de la instantánea.
 2. **`highlight`** — cita **literal** del texto de origen, con localizador y posición en la instantánea, para poder mostrarla resaltada.
 3. **Instantánea guardada** en `corpus/` que contenga exactamente esa cita.
 

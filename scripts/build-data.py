@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "ledger"
 OUT = ROOT / "site" / "src" / "data"
 
-KINDS = ["baseline", "commitments", "indicators", "events", "updates", "claims"]
+KINDS = ["baseline", "commitments", "indicators", "observations", "events", "updates", "claims"]
 
 
 def read_snapshot(source: dict) -> dict | None:

@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
-"""Pruebas de evasión del gate de evidencia.
+"""Pruebas de evasión del gate v1: cada caso intenta romper el contrato congelado.
 
-Cada caso intenta publicar evidencia falsa o engañosa y exige que validate.py falle.
 Ejecutar: python3 -m unittest discover -s tests -v
 """
 from __future__ import annotations
@@ -26,7 +25,8 @@ class GateTest(unittest.TestCase):
     def setUp(self) -> None:
         self.tmp = Path(tempfile.mkdtemp())
         for d in ("schema", "scripts", "config", "corpus/2026-01-01", "ledger/claims",
-                  "ledger/events", "ledger/updates", "ledger/baseline", "site/src/data"):
+                  "ledger/events", "ledger/updates", "ledger/baseline", "ledger/indicators",
+                  "ledger/observations", "site/src/data"):
             (self.tmp / d).mkdir(parents=True, exist_ok=True)
         for schema in (REPO / "schema").glob("*.json"):
             shutil.copy(schema, self.tmp / "schema" / schema.name)
@@ -46,7 +46,7 @@ class GateTest(unittest.TestCase):
         raw = self.tmp / "corpus" / "2026-01-01" / "boe-abc.raw"
         raw.write_text(RAW_TEXT, encoding="utf-8")
         meta = {
-            "id": "boe-abc", "url": URL, "title": "Nota BOE", "publisher": "BOE",
+            "schema_version": 1, "id": "boe-abc", "url": URL, "publisher": "BOE",
             "tier": "primary", "fetched_at": "2026-01-01T00:00:00Z", "sha256": sha,
             "content_file": raw.name, "content_type": "text/plain", "source_id": "boe",
         }
@@ -59,94 +59,85 @@ class GateTest(unittest.TestCase):
             "url": URL, "publisher": "BOE", "tier": "primary",
             "fetched_at": "2026-01-01T00:00:00Z", "sha256": sha, "snapshot": self.snapshot,
         }
+        start = RAW_TEXT.index("una dotación de 4.000 millones de euros")
         self.highlight = {
             "quote": "una dotación de 4.000 millones de euros",
             "locator": "párrafo 1", "evidence_role": "documenta",
-            "start_char": RAW_TEXT.index("una dotación de 4.000 millones de euros"),
-            "end_char": RAW_TEXT.index("una dotación de 4.000 millones de euros") + len("una dotación de 4.000 millones de euros"),
+            "start_char": start, "end_char": start + len("una dotación de 4.000 millones de euros"),
         }
         self.verification = {
             "method": "lectura directa", "checked_at": "2026-01-02T00:00:00Z",
             "reviewer": "auditor", "attempted_refutation": True, "entailment": "supported",
         }
+        self.attribution = {
+            "issued_by_actor_id": "gobierno-central",
+            "executed_by_actor_id": "miteco",
+            "territory_ids": ["ES"],
+        }
         self.claim = {
-            "id": "2026-01-01-es-001", "kind": "claim", "status": "verified",
-            "claim": "El BOE publicó una dotación para almacenamiento.",
+            "id": "2026-01-01-es-001", "schema_version": 1, "kind": "claim",
+            "status": "verified", "claim": "El BOE publicó una dotación para almacenamiento.",
             "topic": ["energia"], "created_at": "2026-01-01T00:00:00Z",
             "source": self.source, "highlight": self.highlight, "verification": self.verification,
         }
-        self.write_claim()
+        self.write(self.claim, "ledger/claims/valid.yaml")
 
     def tearDown(self) -> None:
         shutil.rmtree(self.tmp, ignore_errors=True)
 
-    def write_claim(self, data: dict | None = None) -> None:
-        (self.tmp / "ledger/claims/valid.yaml").write_text(
-            yaml.safe_dump(data if data is not None else self.claim, allow_unicode=True),
-            encoding="utf-8",
-        )
+    def write(self, data: dict, relative: str) -> None:
+        (self.tmp / relative).write_text(yaml.safe_dump(data, allow_unicode=True), encoding="utf-8")
 
-    def run_gate(self) -> subprocess.CompletedProcess:
-        return subprocess.run(
-            [sys.executable, "scripts/validate.py"], cwd=self.tmp,
-            capture_output=True, text=True,
-        )
+    def copy(self, data: dict) -> dict:
+        return json.loads(json.dumps(data))
+
+    def run_gate(self, readiness: bool = False) -> subprocess.CompletedProcess:
+        args = ["scripts/validate.py"] + (["--readiness"] if readiness else [])
+        return subprocess.run([sys.executable, *args], cwd=self.tmp, capture_output=True, text=True)
 
     def test_fixture_valida_pasa(self) -> None:
-        result = self.run_gate()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        r = self.run_gate()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_sin_schema_version_falla(self) -> None:
+        claim = self.copy(self.claim)
+        claim.pop("schema_version")
+        self.write(claim, "ledger/claims/valid.yaml")
+        self.assertNotEqual(self.run_gate().returncode, 0)
 
     def test_contenido_modificado_con_hash_antiguo_falla(self) -> None:
-        raw = self.tmp / "corpus/2026-01-01/boe-abc.raw"
-        raw.write_text(RAW_TEXT + " TEXTO INYECTADO.", encoding="utf-8")
+        (self.tmp / "corpus/2026-01-01/boe-abc.raw").write_text(RAW_TEXT + " INYECTADO.", encoding="utf-8")
         self.assertNotEqual(self.run_gate().returncode, 0)
 
     def test_url_no_registrada_falla(self) -> None:
-        claim = json.loads(json.dumps(self.claim))
+        claim = self.copy(self.claim)
         claim["source"]["url"] = "https://evil.example/note"
-        self.write_claim(claim)
+        self.write(claim, "ledger/claims/valid.yaml")
         self.assertNotEqual(self.run_gate().returncode, 0)
 
-    def test_corroboracion_inventada_falla(self) -> None:
-        claim = json.loads(json.dumps(self.claim))
+    def test_fuente_secundaria_en_ledger_falla(self) -> None:
+        claim = self.copy(self.claim)
         claim["source"]["tier"] = "secondary"
-        claim["verification"]["corroborated_by"] = ["https://example.com"]
-        self.write_claim(claim)
+        self.write(claim, "ledger/claims/valid.yaml")
         self.assertNotEqual(self.run_gate().returncode, 0)
 
     def test_entailment_no_soportado_falla(self) -> None:
-        claim = json.loads(json.dumps(self.claim))
+        claim = self.copy(self.claim)
         claim["verification"]["entailment"] = "partial"
-        self.write_claim(claim)
+        self.write(claim, "ledger/claims/valid.yaml")
         self.assertNotEqual(self.run_gate().returncode, 0)
 
     def test_fuente_no_elegible_como_evidencia_falla(self) -> None:
-        cfg_path = self.tmp / "config" / "sources.yaml"
-        cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+        cfg = yaml.safe_load((self.tmp / "config/sources.yaml").read_text(encoding="utf-8"))
         cfg["sources"][0]["evidence_eligible"] = False
         cfg["sources"][0]["purpose"] = "media_backlog"
-        cfg_path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+        (self.tmp / "config/sources.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
         self.assertNotEqual(self.run_gate().returncode, 0)
 
-    def test_readiness_no_cuenta_fuente_mediatica(self) -> None:
-        cfg_path = self.tmp / "config" / "sources.yaml"
-        cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
-        src = cfg["sources"][0]
-        src["tier"] = "secondary"
-        src["purpose"] = "media_backlog"
-        src["evidence_eligible"] = False
-        cfg_path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
-        result = subprocess.run(
-            [sys.executable, "scripts/validate.py", "--readiness"], cwd=self.tmp,
-            capture_output=True, text=True,
-        )
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("ninguna fuente OFICIAL", result.stdout + result.stderr)
-
     def test_ruta_absoluta_falla(self) -> None:
-        claim = json.loads(json.dumps(self.claim))
+        claim = self.copy(self.claim)
         claim["source"]["snapshot"] = str(self.tmp / self.snapshot)
-        self.write_claim(claim)
+        self.write(claim, "ledger/claims/valid.yaml")
         self.assertNotEqual(self.run_gate().returncode, 0)
 
     def test_backlog_marcado_como_evidencia_falla(self) -> None:
@@ -161,52 +152,93 @@ class GateTest(unittest.TestCase):
         )
         self.assertNotEqual(self.run_gate().returncode, 0)
 
-    def test_observacion_sin_snapshot_falla(self) -> None:
-        indicator = {
-            "id": "ipc", "kind": "indicator", "status": "verified", "nombre": "IPC",
-            "unidad": "%", "definicion": "Variación interanual del índice general de precios.",
-            "fuente_id": "ine", "created_at": "2026-01-01T00:00:00Z",
-            "observaciones": [{
-                "periodo": "2025-12", "valor": 2.8, "release_date": "2026-01-13",
-                "source": {"url": URL, "publisher": "BOE", "tier": "primary",
-                           "fetched_at": "2026-01-01T00:00:00Z", "sha256": self.sha},
-                "highlight": self.highlight, "verification": self.verification,
-            }],
-        }
-        (self.tmp / "ledger/ipc.yaml").write_text(yaml.safe_dump(indicator, allow_unicode=True), encoding="utf-8")
+    def test_financiacion_mixta_falla(self) -> None:
+        claim = self.copy(self.claim)
+        claim["financiacion"] = [{
+            "origen": "mixto", "phase": "concedido", "funded_by_actor_id": "gobierno-central",
+            "instrumento": "subvencion", "amount_status": "documented", "importe": "1000.00",
+            "moneda": "EUR", "source": self.source, "highlight": self.highlight,
+        }]
+        self.write(claim, "ledger/claims/valid.yaml")
         self.assertNotEqual(self.run_gate().returncode, 0)
 
+    def test_importe_con_ausencia_documentada_falla(self) -> None:
+        claim = self.copy(self.claim)
+        claim["financiacion"] = [{
+            "origen": "estatal", "phase": "concedido", "funded_by_actor_id": "gobierno-central",
+            "instrumento": "subvencion", "amount_status": "not_documented", "importe": "0",
+            "source": self.source, "highlight": self.highlight,
+        }]
+        self.write(claim, "ledger/claims/valid.yaml")
+        self.assertNotEqual(self.run_gate().returncode, 0)
+
+    def test_observacion_sin_snapshot_falla(self) -> None:
+        observation = self.copy(self.claim)
+        observation.update({
+            "id": "obs-001", "kind": "observation", "indicator_id": "ipc",
+            "periodo": "2025-12", "valor": 2.8, "release_date": "2026-01-13", "vintage": "2026-01",
+        })
+        observation["source"].pop("snapshot")
+        self.write(observation, "ledger/observations/obs.yaml")
+        self.assertNotEqual(self.run_gate().returncode, 0)
+
+    def test_observacion_valida_pasa(self) -> None:
+        observation = self.copy(self.claim)
+        observation.update({
+            "id": "obs-001", "kind": "observation", "indicator_id": "ipc",
+            "periodo": "2025-12", "valor": 2.8, "release_date": "2026-01-13", "vintage": "2026-01",
+        })
+        self.write(observation, "ledger/observations/obs.yaml")
+        indicator = {
+            "id": "ipc", "schema_version": 1, "kind": "indicator", "status": "verified",
+            "nombre": "IPC", "unidad": "%", "definicion": "Variación interanual del índice general.",
+            "fuente_id": "ine", "created_at": "2026-01-01T00:00:00Z",
+            "baseline_observation_id": "obs-001",
+        }
+        self.write(indicator, "ledger/indicators/ipc.yaml")
+        r = self.run_gate()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
     def test_estado_cumplido_con_evidencia_vacia_falla(self) -> None:
-        commitment = {
-            "id": "cmp-001", "kind": "commitment", "status": "verified",
-            "promise": "Reducir el precio de la electricidad.", "date": "2026-01-01",
-            "created_at": "2026-01-01T00:00:00Z",
-            "attribution": {"partido": "PP", "organo": "Gobierno", "responsable_ejecucion": "MITECO", "competencia": "estatal"},
-            "source": self.source, "highlight": self.highlight, "verification": self.verification,
+        commitment = self.copy(self.claim)
+        commitment.update({
+            "id": "cmp-001", "kind": "commitment", "promise": "Reducir el precio de la electricidad.",
+            "date": "2026-01-01", "attribution": self.attribution,
             "target": {"value": 100, "by": "2027-12-31", "source": self.source, "highlight": self.highlight},
             "rule": {"version": "1", "indicator_id": "precio", "operator": "<=", "threshold": 100,
                      "direction": "minimizar", "periodo": "2027", "deadline": "2027-12-31",
-                     "revision_policy": "sin datos"},
-            "status_detail": {"current": "cumplido", "source": {}, "highlight": {}, "verification": {}},
-        }
-        (self.tmp / "ledger/cmp.yaml").write_text(yaml.safe_dump(commitment, allow_unicode=True), encoding="utf-8")
+                     "revision_policy": "sin_datos"},
+            "status_detail": {"current": "cumplido", "observation_id": "obs-001",
+                              "source": {}, "highlight": {}, "verification": {}},
+        })
+        self.write(commitment, "ledger/cmp.yaml")
         self.assertNotEqual(self.run_gate().returncode, 0)
 
     def test_event_update_baseline_validos_pasan(self) -> None:
-        common = {"source": self.source, "highlight": self.highlight, "verification": self.verification}
-        def base(doc_id: str) -> dict:
-            return {"id": doc_id, "status": "verified", "created_at": "2026-01-01T00:00:00Z", **common}
-        event = {**base("evt-001"), "kind": "event", "claim": "Se publicó una dotación.", "topic": ["energia"]}
-        update = {**base("upd-001"), "kind": "update", "promise_id": "cmp-001", "date": "2026-01-02",
-                  "status_from": "sin_datos", "status_to": "en_curso", "rule_version": "1"}
-        baseline = {**base("base-001"), "kind": "baseline", "indicator_id": "ipc", "nombre": "IPC",
-                    "unidad": "%", "periodo": "2025-12", "valor": 2.8, "release_date": "2026-01-13"}
+        common = {"schema_version": 1, "status": "verified", "created_at": "2026-01-01T00:00:00Z",
+                  "source": self.source, "highlight": self.highlight, "verification": self.verification}
+        event = {**common, "id": "evt-001", "kind": "event", "claim": "Se publicó una dotación.",
+                 "topic": ["energia"], "attribution": self.attribution}
+        update = {**common, "id": "upd-001", "kind": "update", "promise_id": "cmp-001",
+                  "date": "2026-01-02", "status_from": "sin_datos", "status_to": "en_curso",
+                  "rule_version": "1", "observation_id": "obs-001"}
+        baseline = {**common, "id": "base-001", "kind": "baseline", "indicator_id": "ipc",
+                    "observation_id": "obs-001"}
         for name, data in (("event", event), ("update", update), ("baseline", baseline)):
-            (self.tmp / "ledger" / f"{name}.yaml").write_text(
-                yaml.safe_dump(data, allow_unicode=True), encoding="utf-8"
-            )
-        result = self.run_gate()
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.write(data, f"ledger/{name}.yaml")
+        r = self.run_gate()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_readiness_no_cuenta_fuente_mediatica(self) -> None:
+        cfg = yaml.safe_load((self.tmp / "config/sources.yaml").read_text(encoding="utf-8"))
+        src = cfg["sources"][0]
+        src["tier"] = "secondary"
+        src["purpose"] = "media_backlog"
+        src["evidence_eligible"] = False
+        (self.tmp / "config/sources.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+        r = self.run_gate(readiness=True)
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ninguna fuente OFICIAL", r.stdout + r.stderr)
 
 
 if __name__ == "__main__":

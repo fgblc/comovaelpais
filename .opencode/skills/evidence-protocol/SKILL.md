@@ -1,11 +1,13 @@
 ---
-name: Protocolo de evidencia
-description: Regla obligatoria para crear, verificar y publicar cualquier hecho en españa2030; usar siempre que se escriba una afirmación, cita, compromiso o indicador
+name: Protocolo de evidencia v1
+description: Contrato congelado para crear, verificar y publicar cualquier hecho en españa2030; usar siempre que se escriba una afirmación, cita, compromiso u observación
 ---
 
-# Protocolo de evidencia
+# Protocolo de evidencia v1
 
-Ninguna afirmación factual existe sin这三 elementos. Si falta uno, la afirmación no se escribe.
+Ninguna afirmación factual existe sin tres elementos. Si falta uno, la afirmación no se escribe. El contrato está congelado en `docs/architecture-v1.md`; este skill es su resumen operativo.
+
+Todo artefacto lleva `schema_version: 1`. Cambiar la semántica exige v2 y migración.
 
 ## 1. `source` (obligatorio)
 
@@ -13,19 +15,17 @@ Ninguna afirmación factual existe sin这三 elementos. Si falta uno, la afirmac
 source:
   url: https://...            # URL exacta consultada
   title: "Título del documento"
-  publisher: "BOE"            # publicador
-  tier: primary               # primary | secondary
-  fetched_at: 2026-11-29T22:31:00Z
-  sha256: <64 hex>            # hash del contenido guardado
-  snapshot: corpus/2026-11-29/boe-abc123.meta.yaml  # RUTA RELATIVA AL .meta.yaml
-  release_date: 2026-01-24    # solo indicadores: fecha de publicación del dato
+  publisher: "BOE"
+  tier: primary               # SOLO primary en ledger
+  fetched_at: 2026-11-30T22:31:00Z
+  sha256: <64 hex>
+  snapshot: corpus/2026-11-30/boe-abc123.meta.yaml
+  release_date: 2026-01-24    # observaciones: fecha de publicación del dato
 ```
 
-`source.snapshot` debe ser una ruta relativa que empiece por `corpus/` y apunte al `.meta.yaml`; el validador recalcula el SHA-256 del contenido, comprueba que URL, publicador, nivel y fuente registrada coinciden, y exige que la fuente esté `verified` en `config/sources.yaml`.
-
-- `primary`: boletines oficiales, leyes, decisiones, bases de datos oficiales, ruedas de prensa oficiales.
-- `secondary`: medios y agencias. **Siempre** necesita corroboración que exista como evidencia primaria real con rol `corrobora` y su propia instantánea; una URL en `corroborated_by` no basta.
-- Una fuente primaria prueba **procedencia**, no verdad: distingue si documenta, anuncia, promete, mide o certifica ejecución mediante `evidence_role`. Nunca inventar URLs ni hashes.
+- `tier` solo admite `primary`. **Ningún medio entra en `ledger/`**, ni acompañado de una primaria. La vía "secundaria corroborada" ha sido eliminada.
+- El validador recalcula SHA-256, comprueba URL/publicador/tier contra el registro y exige fuente `verified`, oficial y elegible.
+- Una fuente primaria prueba **procedencia**, no verdad: usa `evidence_role` para declarar si documenta, anuncia, promete, mide o certifica ejecución.
 
 ## 2. `highlight` (obligatorio)
 
@@ -34,57 +34,103 @@ highlight:
   quote: "Texto literal, sin paráfrasis ni traducción."
   locator: "Art. 5, apartado 2, pág. 3"
   evidence_role: documenta   # documenta|anuncia|promete|mide|certifica_ejecucion|corrobora
-  anchor: "#contenido > p:nth-of-type(4)"   # CSS/XPath si aplica
-  page: 3                                    # PDFs
-  bbox: [x0, y0, x1, y1]                     # PDFs: rectángulo para resaltado visual
-  start_char: 1420                           # obligatorio con end_char...
-  end_char: 1503                             # ...o page + bbox
+  start_char: 1420            # con end_char...
+  end_char: 1503              # ...o page + bbox para PDFs
 ```
 
-- La cita debe aparecer **literalmente** en el contenido de `source.snapshot`. `scripts/validate.py` lo comprueba.
-- Si la cita está en inglés, se conserva en inglés; la traducción va en un campo aparte y nunca sustituye al original.
-- Los offsets/bbox son los que permiten el **resaltado visual** en el sitio: sin ellos no hay visual markup.
+La cita debe aparecer literalmente en el texto canónico de la instantánea. Los offsets se calculan sobre ese texto inmutable con `parser_version` declarado.
 
-## 3. Instantánea en `corpus/`
+## 3. `verification` (obligatorio si `status: verified`)
 
-Inmutable. Un archivo de contenido + un `.meta.yaml`. Si el publicador revisa el dato, se guarda una instantánea nueva; la anterior no se toca.
+```yaml
+verification:
+  method: cross_checked
+  checked_at: 2026-11-30T23:00:00Z
+  reviewer: auditor
+  attempted_refutation: true
+  entailment: supported       # SOLO supported: la cita implica la afirmación
+```
+
+No existe `corroborated_by`: la corroboración de medios no es un mecanismo de evidencia.
+
+## 4. Atribución y territorio
+
+Emisor, ejecutor y financiador son **`actor_id`**, no texto:
+
+```yaml
+attribution:
+  issued_by_actor_id: gobierno-central
+  executed_by_actor_id: miteco   # null = desconocido, nunca "central" por defecto
+  territory_ids: [ES-AN]
+  party_actor_id: pp             # atribución política, separada de la institucional
+```
+
+La jurisdicción se deriva del actor. Territorio ≠ jurisdicción: una actuación estatal puede aplicar a Andalucía sin ser autonómica.
+
+## 5. Financiación (atómica)
+
+```yaml
+financiacion:
+  - origen: estatal            # estatal|autonomica|ue|privado  (NUNCA "mixto")
+    phase: concedido           # anunciado|aprobado|concedido|adjudicado|comprometido|obligado|pagado
+    funded_by_actor_id: gobierno-central
+    instrumento: subvencion
+    amount_status: documented  # o not_documented: sin importe, NUNCA cero
+    importe: "4000000.00"
+    moneda: EUR
+    source: {...}
+    highlight: {...}
+```
+
+"Mixto" es un agregado derivado de varias aportaciones. `funding_status` y `execution_status` son independientes: una concesión o un pago no prueban ejecución.
+
+## 6. Observaciones
+
+**Una observación por archivo**, nunca dentro del indicador:
+
+```yaml
+id: obs-2026-001
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: ipc_general
+periodo: 2025-12
+valor: 2.8
+release_date: 2026-01-13
+vintage: "2026-01"
+source: {...}
+highlight: {...}
+verification: {...}
+```
+
+El `baseline` referencia una observación concreta. Una revisión crea otra observación con `supersedes`; nunca reescribe la anterior.
 
 ## Forma del hecho
 
 ```yaml
-id: 2026-11-29-es-004
-kind: claim                    # claim | commitment | indicator | event | update
-status: candidate              # candidate | verified | rejected
+id: 2026-11-30-es-004
+schema_version: 1
+kind: claim                    # claim|event|commitment|indicator|observation|update|baseline
+status: candidate
 claim: "Afirmación breve y neutral."
 topic: [energia]
-created_at: 2026-11-29T22:31:00Z
+created_at: 2026-11-30T22:31:00Z
 source: {...}
 highlight: {...}
-verification:
-  method: cross_checked
-  checked_at: 2026-11-29T23:00:00Z
-  reviewer: auditor           # distinto de quien extrajo
-  attempted_refutation: true
-  entailment: supported       # supported | partial | unsupported
-  corroborated_by: [https://...]
+verification: {...}            # solo cuando verified
 caveats: "Es dotación prevista, no ejecutada."
 ```
 
-Todo hecho `verified` exige ese bloque. `entailment: supported` significa que la cita implica la afirmación; una cita que solo menciona el tema no la respalda.
+## Estilo
 
-## Reglas de estilo
+Español para lo publicado; cita verbatim en su idioma original. Tono descriptivo, nunca valorativo. Promesa ≠ anuncio ≠ financiación ≠ ejecución. Ante duda: `candidate` + `caveats`.
 
-- Español para todo lo publicado; cita verbatim en su idioma original.
-- Tono descriptivo: "El BOE publicó…", "El indicador registra…". Nunca "el Gobierno fracasó".
-- Promesa ≠ anuncio ≠ ejecución. Etiqueta cuál es.
-- Ante duda: `status: candidate` + `caveats`, nunca `verified`.
-
-## Verificación final
+## Verificación
 
 ```sh
-python3 scripts/validate.py           # consistencia; bloquea commit y build
-python3 scripts/validate.py --readiness  # además exige evidencia operativa
-python3 -m unittest discover -s tests -v  # pruebas de evasión
+python3 scripts/validate.py             # bloquea commit y build
+python3 scripts/validate.py --readiness  # exige fuentes oficiales y cobertura
+python3 -m unittest discover -s tests -v  # 17 pruebas de evasión v1
 ```
 
-Solo los registros `verified` llegan a `site/src/data/`. El bead se deja `in_progress`; lo cierra `/close` tras PR fusionado y revisión. Ver `docs/git-policy.md`.
+Solo `verified` llega al sitio. El bead se deja `in_progress`; lo cierra `/close` tras PR fusionado y revisión.

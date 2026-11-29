@@ -1,8 +1,11 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://espana2030.local/schema/common.schema.json",
-  "title": "Definiciones comunes de evidencia",
+  "title": "Definiciones comunes v1",
   "$defs": {
+    "schemaVersion": { "const": 1 },
+    "actorId": { "type": "string", "pattern": "^[a-z0-9-]+$", "minLength": 2 },
+    "territoryId": { "type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]{2,4})?$" },
     "source": {
       "type": "object",
       "required": ["url", "publisher", "tier", "fetched_at", "sha256", "snapshot"],
@@ -10,10 +13,10 @@
         "url": { "type": "string", "format": "uri", "minLength": 1 },
         "title": { "type": "string" },
         "publisher": { "type": "string", "minLength": 1 },
-        "tier": { "enum": ["primary", "secondary"] },
+        "tier": { "const": "primary" },
         "fetched_at": { "type": "string", "format": "date-time" },
         "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
-        "snapshot": { "type": "string", "pattern": "^corpus/[^\\0]+$", "minLength": 1 },
+        "snapshot": { "type": "string", "pattern": "^corpus/", "minLength": 1 },
         "release_date": { "type": "string", "format": "date" }
       },
       "additionalProperties": true
@@ -47,10 +50,43 @@
         "method": { "type": "string", "minLength": 3 },
         "checked_at": { "type": "string", "format": "date-time" },
         "reviewer": { "type": "string", "minLength": 1 },
-        "attempted_refutation": { "type": "boolean", "const": true },
-        "entailment": { "enum": ["supported", "partial", "unsupported"] },
-        "corroborated_by": { "type": "array", "items": { "type": "string", "format": "uri" } },
+        "attempted_refutation": { "const": true },
+        "entailment": { "const": "supported" },
         "notes": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "attribution": {
+      "type": "object",
+      "required": ["issued_by_actor_id", "executed_by_actor_id", "territory_ids"],
+      "properties": {
+        "issued_by_actor_id": { "$ref": "#/$defs/actorId" },
+        "executed_by_actor_id": {
+          "anyOf": [{ "$ref": "#/$defs/actorId" }, { "type": "null" }]
+        },
+        "territory_ids": { "type": "array", "items": { "$ref": "#/$defs/territoryId" }, "minItems": 1 },
+        "party_actor_id": { "$ref": "#/$defs/actorId" },
+        "legislatura": { "type": "string" }
+      },
+      "additionalProperties": true
+    },
+    "financiacionItem": {
+      "type": "object",
+      "required": ["origen", "phase", "funded_by_actor_id", "instrumento", "amount_status", "source", "highlight"],
+      "properties": {
+        "origen": { "enum": ["estatal", "autonomica", "ue", "privado"] },
+        "phase": { "enum": ["anunciado", "aprobado", "concedido", "adjudicado", "comprometido", "obligado", "pagado"] },
+        "funded_by_actor_id": { "$ref": "#/$defs/actorId" },
+        "instrumento": { "type": "string", "minLength": 2 },
+        "amount_status": { "enum": ["documented", "not_documented"] },
+        "importe": { "type": "string", "pattern": "^-?[0-9]+(\\.[0-9]+)?$" },
+        "moneda": { "type": "string", "pattern": "^[A-Z]{3}$" },
+        "fecha": { "type": "string", "format": "date" },
+        "organo_actor_id": { "$ref": "#/$defs/actorId" },
+        "expediente": { "type": "string" },
+        "territory_ids": { "type": "array", "items": { "$ref": "#/$defs/territoryId" } },
+        "source": { "$ref": "#/$defs/source" },
+        "highlight": { "$ref": "#/$defs/highlight" }
       },
       "additionalProperties": true
     },
@@ -66,45 +102,13 @@
         "periodo": { "type": "string", "minLength": 1 },
         "deadline": { "type": "string", "format": "date" },
         "revision_policy": { "type": "string", "minLength": 1 },
-        "missing_data_policy": { "type": "string", "default": "sin_datos" }
-      },
-      "additionalProperties": true
-    },
-    "jurisdiccion": {
-      "enum": ["estatal", "autonomica", "local", "ue"]
-    },
-    "financiacionItem": {
-      "type": "object",
-      "required": ["origen", "instrumento", "source", "highlight"],
-      "properties": {
-        "origen": { "enum": ["estatal", "autonomica", "ue", "mixto", "privado"] },
-        "instrumento": { "type": "string", "minLength": 2 },
-        "importe": {},
-        "moneda": { "type": "string" },
-        "organo": { "type": "string" },
-        "expediente": { "type": "string" },
-        "comunidad": { "type": "string" },
-        "source": { "$ref": "#/$defs/source" },
-        "highlight": { "$ref": "#/$defs/highlight" }
+        "missing_data_policy": { "type": "string" }
       },
       "additionalProperties": true
     },
     "estadoCompromiso": {
       "enum": ["sin_datos", "no_iniciado", "en_curso", "parcial", "cumplido",
                "cumplido_fuera_de_plazo", "incumplido", "retirado", "no_evaluable", "dato_obsoleto"]
-    },
-    "attribution": {
-      "type": "object",
-      "required": ["partido", "organo", "responsable_ejecucion", "competencia"],
-      "properties": {
-        "partido": { "type": "string", "minLength": 1 },
-        "coalicion": { "type": "string" },
-        "organo": { "type": "string", "minLength": 1 },
-        "responsable_ejecucion": { "type": "string", "minLength": 1 },
-        "competencia": { "enum": ["estatal", "autonomica", "local", "ue"] },
-        "legislatura": { "type": "string" }
-      },
-      "additionalProperties": true
     }
   }
 }
