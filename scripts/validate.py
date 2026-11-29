@@ -100,6 +100,18 @@ def registered_sources() -> dict:
 SOURCES = registered_sources()
 
 
+def registry_ids(filename: str, key: str) -> set[str]:
+    data = load_yaml(ROOT / "config" / filename) or {}
+    return {item.get("id") for item in (data.get(key) or []) if isinstance(item, dict) and item.get("id")}
+
+
+ACTORS = registry_ids("actors.yaml", "actors")
+TERRITORIES = registry_ids("territories.yaml", "territories")
+ACTOR_FIELDS = ("issued_by_actor_id", "executed_by_actor_id", "funded_by_actor_id",
+                "party_actor_id", "organo_actor_id")
+DOC_REF_FIELDS = ("observation_id", "promise_id", "supersedes", "baseline_observation_id")
+
+
 def meta_path_for(source: dict, label: str) -> Path | None:
     ref = source.get("snapshot", "")
     if not isinstance(ref, str) or not ref.startswith("corpus/") or ".." in Path(ref).parts:
@@ -212,16 +224,42 @@ def walk_evidence(node, doc: dict, label: str, do_check: bool) -> None:
         if isinstance(node.get("source"), dict) and isinstance(node.get("highlight"), dict):
             src, hl = node["source"], node["highlight"]
             evidence_index.append({"source": src, "highlight": hl, "label": label})
-            if doc.get("status") == "verified" or node.get("status") == "verified":
+            # La verificación pertenece a la AFIRMACIÓN (el documento), no a cada
+            # enlace de evidencia anidado (target, financiación, historial...).
+            es_afirmacion = node is doc
+            verificado = es_afirmacion and doc.get("status") == "verified"
+            if verificado or node.get("status") == "verified":
                 verified_urls.add(src.get("url", ""))
             if do_check:
-                check_evidence(src, hl, node.get("verification"), label,
-                               doc.get("status") == "verified" or node.get("status") == "verified")
+                check_evidence(src, hl, node.get("verification"), label, verificado)
         for key, value in node.items():
             walk_evidence(value, doc, f"{label}.{key}", do_check)
     elif isinstance(node, list):
         for i, value in enumerate(node):
             walk_evidence(value, doc, f"{label}[{i}]", do_check)
+
+
+def check_references(node, label: str, known_ids: set[str], known_indicators: set[str]) -> None:
+    if isinstance(node, dict):
+        for field in ACTOR_FIELDS:
+            value = node.get(field)
+            if value is not None and value not in ACTORS:
+                errors.append(f"{label}: {field} '{value}' no existe en config/actors.yaml")
+        for territory in node.get("territory_ids") or []:
+            if territory not in TERRITORIES:
+                errors.append(f"{label}: territorio '{territory}' no existe en config/territories.yaml")
+        for field in DOC_REF_FIELDS:
+            value = node.get(field)
+            if value and value not in known_ids:
+                errors.append(f"{label}: {field} '{value}' no existe en el ledger")
+        rule = node.get("rule")
+        if isinstance(rule, dict) and rule.get("indicator_id") not in known_indicators:
+            errors.append(f"{label}: rule.indicator_id '{rule.get('indicator_id')}' no existe")
+        for value in node.values():
+            check_references(value, label, known_ids, known_indicators)
+    elif isinstance(node, list):
+        for value in node:
+            check_references(value, label, known_ids, known_indicators)
 
 
 def check_ledger() -> None:
@@ -251,6 +289,10 @@ def check_ledger() -> None:
             if doc_id in seen:
                 errors.append(f"{rel(path)}: id duplicado ({doc_id})")
             seen.add(doc_id)
+
+    known_indicators = {d.get("id") for _, d in documents if d.get("kind") == "indicator"}
+    for path, data in documents:
+        check_references(data, rel(path), seen, known_indicators)
 
 
 def check_corpus_meta() -> None:

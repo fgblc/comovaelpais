@@ -26,7 +26,7 @@ class GateTest(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         for d in ("schema", "scripts", "config", "corpus/2026-01-01", "ledger/claims",
                   "ledger/events", "ledger/updates", "ledger/baseline", "ledger/indicators",
-                  "ledger/observations", "site/src/data"):
+                  "ledger/observations", "ledger/commitments", "site/src/data"):
             (self.tmp / d).mkdir(parents=True, exist_ok=True)
         for schema in (REPO / "schema").glob("*.json"):
             shutil.copy(schema, self.tmp / "schema" / schema.name)
@@ -34,6 +34,16 @@ class GateTest(unittest.TestCase):
         (self.tmp / "config" / "government.yaml").write_text(
             yaml.safe_dump({"government": {"toma_de_posesion": {"date": None}}}, allow_unicode=True),
             encoding="utf-8",
+        )
+        (self.tmp / "config" / "actors.yaml").write_text(
+            yaml.safe_dump({"schema_version": 1, "actors": [
+                {"id": "gobierno-central"}, {"id": "miteco"}, {"id": "ine"},
+            ]}, allow_unicode=True), encoding="utf-8"
+        )
+        (self.tmp / "config" / "territories.yaml").write_text(
+            yaml.safe_dump({"schema_version": 1, "territories": [
+                {"id": "ES"}, {"id": "ES-AN"},
+            ]}, allow_unicode=True), encoding="utf-8"
         )
         (self.tmp / "config" / "sources.yaml").write_text(
             yaml.safe_dump({"sources": [{
@@ -224,10 +234,57 @@ class GateTest(unittest.TestCase):
                   "rule_version": "1", "observation_id": "obs-001"}
         baseline = {**common, "id": "base-001", "kind": "baseline", "indicator_id": "ipc",
                     "observation_id": "obs-001"}
-        for name, data in (("event", event), ("update", update), ("baseline", baseline)):
+        observation = self.copy(self.claim)
+        observation.update({
+            "id": "obs-001", "kind": "observation", "indicator_id": "ipc",
+            "periodo": "2025-12", "valor": 2.8, "release_date": "2026-01-13", "vintage": "2026-01",
+        })
+        commitment = self.copy(self.claim)
+        commitment.update({
+            "id": "cmp-001", "kind": "commitment", "promise": "Reducir el precio de la electricidad.",
+            "date": "2026-01-01", "attribution": self.attribution,
+            "target": {"value": 100, "by": "2027-12-31", "source": self.source, "highlight": self.highlight},
+            "rule": {"version": "1", "indicator_id": "ipc", "operator": "<=", "threshold": 100,
+                     "direction": "minimizar", "periodo": "2027", "deadline": "2027-12-31",
+                     "revision_policy": "sin_datos"},
+            "status_detail": {"current": "en_curso", "observation_id": "obs-001",
+                              "source": self.source, "highlight": self.highlight,
+                              "verification": self.verification},
+        })
+        for name, data in (("event", event), ("update", update), ("baseline", baseline),
+                           ("observation", observation)):
             self.write(data, f"ledger/{name}.yaml")
+        self.write(commitment, "ledger/commitments/cmp.yaml")
+        indicator = {
+            "id": "ipc", "schema_version": 1, "kind": "indicator", "status": "verified",
+            "nombre": "IPC", "unidad": "%", "definicion": "Variación interanual del índice general.",
+            "fuente_id": "ine", "created_at": "2026-01-01T00:00:00Z",
+        }
+        self.write(indicator, "ledger/indicators/ipc.yaml")
         r = self.run_gate()
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_actor_desconocido_falla(self) -> None:
+        event = self.copy(self.claim)
+        event.update({
+            "id": "evt-001", "kind": "event", "claim": "Se publicó una dotación.",
+            "topic": ["energia"], "attribution": {
+                "issued_by_actor_id": "actor-inventado", "executed_by_actor_id": None,
+                "territory_ids": ["ES"],
+            },
+        })
+        self.write(event, "ledger/actor.yaml")
+        self.assertNotEqual(self.run_gate().returncode, 0)
+
+    def test_territorio_desconocido_falla(self) -> None:
+        event = self.copy(self.claim)
+        event.update({
+            "id": "evt-002", "kind": "event", "claim": "Actuación en territorio inventado.",
+            "topic": ["energia"], "attribution": self.attribution,
+            "territory_ids": ["ES-XX"],
+        })
+        self.write(event, "ledger/territorio.yaml")
+        self.assertNotEqual(self.run_gate().returncode, 0)
 
     def test_readiness_no_cuenta_fuente_mediatica(self) -> None:
         cfg = yaml.safe_load((self.tmp / "config/sources.yaml").read_text(encoding="utf-8"))
