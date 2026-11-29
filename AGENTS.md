@@ -22,6 +22,8 @@ Todo el contenido publicado es **español**. Las citas se conservan verbatim en 
 
 ## Arquitectura
 
+**Contrato normativo:** [docs/architecture-v1.md](docs/architecture-v1.md). Congelado antes de cualquier automatización. Los cambios de semántica exigen v2 y migración; añadir fuentes, actores, territorios u observaciones es aditivo.
+
 - `corpus/` — instantáneas **inmutables** de fuentes oficiales: contenido, URL, hash, fecha. Nunca se editan.
 - `media/` — backlog mediático: solo titulares y metadatos. Nunca se usa como prueba ni entra en `ledger/`.
 - `ledger/` — la única fuente de verdad. Un hecho por archivo.

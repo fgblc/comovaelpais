@@ -12,6 +12,8 @@
     "unidad": { "type": "string", "minLength": 1 },
     "definicion": { "type": "string", "minLength": 10 },
     "fuente_id": { "type": "string", "minLength": 1 },
+    "jurisdiccion": { "$ref": "common.schema.json#/$defs/jurisdiccion" },
+    "comunidad": { "type": "string" },
     "created_at": { "type": "string", "format": "date-time" },
     "caveats": { "type": "string" },
     "baseline": {

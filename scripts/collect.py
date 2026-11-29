@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Recolector: descarga fuentes verificadas, guarda instantánea + metadata + watermark.
 
-Reglas: nunca recolecta fuentes `candidate` salvo `--all`; sin endpoint explícito no sustituye
-por la portada; estado atómico con bloqueo; logs append-only; código de salida distingue fallos.
+Reglas: solo fuentes oficiales verificadas y elegibles; sin endpoint explícito no descarga;
+estado atómico con bloqueo; logs append-only; códigos de salida 0/1/2. Sin bypass de candidatas.
 """
 from __future__ import annotations
 
@@ -62,8 +62,7 @@ def fetch(url: str) -> tuple[bytes, str]:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--all", action="store_true", help="incluir fuentes candidate (solo bajo supervisión)")
-    ap.add_argument("--source", help="limitar a un id")
+    ap.add_argument("--source", help="limitar a un id (solo fuentes oficiales verificadas)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -78,14 +77,16 @@ def main() -> int:
     for src in load_sources():
         if args.source and src.get("id") != args.source:
             continue
-        if src.get("status") != "verified" and not args.all:
+        # Plano oficial únicamente: nunca se recogen fuentes de backlog mediático.
+        if (
+            src.get("status") != "verified"
+            or src.get("tier") != "primary"
+            or src.get("evidence_eligible", True) is not True
+            or src.get("purpose") == "media_backlog"
+            or not src.get("endpoint")
+        ):
             continue
         endpoint = src.get("endpoint")
-        if not endpoint:
-            errors += 1
-            log.append({"run_id": run_id, "source_id": src.get("id"), "url": None,
-                        "status": "error", "error": "endpoint no verificado"})
-            continue
         attempted += 1
         entry = {"run_id": run_id, "source_id": src.get("id"), "url": endpoint,
                  "status": "ok", "new": False}

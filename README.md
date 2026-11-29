@@ -6,6 +6,8 @@ Seguimiento **basado en evidencia** de la acción del Gobierno de España y de l
 
 **Regla rectora:** ninguna afirmación sin `source` + `highlight` (cita literal resaltada) + instantánea guardada. Ver [AGENTS.md](AGENTS.md).
 
+**No-GO para automatizar** hasta completar el contrato [architecture-v1.md](docs/architecture-v1.md) y su checklist. Segunda revisión de Kimi K3.1 Pro: [docs/review-kimi-design-2026-11-29.md](docs/review-kimi-design-2026-11-29.md).
+
 ## Estado actual
 
 El repositorio es una **base andamiaje**; todavía no hay hechos verificados:

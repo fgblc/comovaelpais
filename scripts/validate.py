@@ -304,8 +304,18 @@ def check_reports() -> None:
 def check_public_data() -> None:
     if not PUBLIC_DATA.exists():
         return
+    media = PUBLIC_DATA / "media.json"
+    if media.is_file():
+        try:
+            records = json.loads(media.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"site/src/data/media.json: JSON inválido ({exc})")
+            records = []
+        for i, record in enumerate(records):
+            if isinstance(record, dict) and record.get("evidencia") is not False:
+                errors.append(f"site/src/data/media.json[{i}]: backlog marcado como evidencia")
     for path in PUBLIC_DATA.glob("*.json"):
-        if path.name == "summary.json":
+        if path.name in ("summary.json", "media.json"):
             continue
         try:
             records = json.loads(path.read_text(encoding="utf-8"))
@@ -330,8 +340,16 @@ def check_readiness() -> None:
     gov = (load_yaml(ROOT / "config" / "government.yaml") or {}).get("government") or {}
     if not (gov.get("toma_de_posesion") or {}).get("date"):
         errors.append("READINESS: T0 sin fecha verificada")
-    if sum(1 for s in SOURCES.values() if s.get("status") == "verified") == 0:
-        errors.append("READINESS: ninguna fuente verificada")
+    official = [
+        s for s in SOURCES.values()
+        if s.get("tier") == "primary"
+        and s.get("evidence_eligible", True) is True
+        and s.get("purpose") != "media_backlog"
+        and s.get("status") == "verified"
+        and s.get("endpoint")
+    ]
+    if not official:
+        errors.append("READINESS: ninguna fuente OFICIAL verificada con endpoint")
     if verified("baseline") == 0:
         errors.append("READINESS: ningún baseline verificado")
     if verified("claim") + verified("event") == 0:

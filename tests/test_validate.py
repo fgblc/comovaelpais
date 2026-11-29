@@ -128,10 +128,31 @@ class GateTest(unittest.TestCase):
         cfg_path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
         self.assertNotEqual(self.run_gate().returncode, 0)
 
+    def test_readiness_no_cuenta_fuente_mediatica(self) -> None:
+        cfg_path = self.tmp / "config" / "sources.yaml"
+        cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+        src = cfg["sources"][0]
+        src["tier"] = "secondary"
+        src["purpose"] = "media_backlog"
+        src["evidence_eligible"] = False
+        cfg_path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+        result = subprocess.run(
+            [sys.executable, "scripts/validate.py", "--readiness"], cwd=self.tmp,
+            capture_output=True, text=True,
+        )
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("ninguna fuente OFICIAL", result.stdout + result.stderr)
+
     def test_ruta_absoluta_falla(self) -> None:
         claim = json.loads(json.dumps(self.claim))
         claim["source"]["snapshot"] = str(self.tmp / self.snapshot)
         self.write_claim(claim)
+        self.assertNotEqual(self.run_gate().returncode, 0)
+
+    def test_backlog_marcado_como_evidencia_falla(self) -> None:
+        (self.tmp / "site/src/data/media.json").write_text(
+            json.dumps([{"id": "m1", "evidencia": True}]), encoding="utf-8"
+        )
         self.assertNotEqual(self.run_gate().returncode, 0)
 
     def test_candidato_en_dato_publico_falla(self) -> None:

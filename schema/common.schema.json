@@ -70,6 +70,25 @@
       },
       "additionalProperties": true
     },
+    "jurisdiccion": {
+      "enum": ["estatal", "autonomica", "local", "ue"]
+    },
+    "financiacionItem": {
+      "type": "object",
+      "required": ["origen", "instrumento", "source", "highlight"],
+      "properties": {
+        "origen": { "enum": ["estatal", "autonomica", "ue", "mixto", "privado"] },
+        "instrumento": { "type": "string", "minLength": 2 },
+        "importe": {},
+        "moneda": { "type": "string" },
+        "organo": { "type": "string" },
+        "expediente": { "type": "string" },
+        "comunidad": { "type": "string" },
+        "source": { "$ref": "#/$defs/source" },
+        "highlight": { "$ref": "#/$defs/highlight" }
+      },
+      "additionalProperties": true
+    },
     "estadoCompromiso": {
       "enum": ["sin_datos", "no_iniciado", "en_curso", "parcial", "cumplido",
                "cumplido_fuera_de_plazo", "incumplido", "retirado", "no_evaluable", "dato_obsoleto"]

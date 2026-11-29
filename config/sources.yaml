@@ -193,6 +193,29 @@ sources:
     status: candidate
     verified_at: null
 
+  # --- Comunidades Autónomas: boletines oficiales ---
+  # URL orientativa; ENDPOINT SIEMPRE null hasta verificación. No se asume que existe.
+  # Forma compacta: todos los campos presentes. endpoint null => no usable todavía.
+  - { id: boja, scope: autonomica, comunidad: "Andalucía", tier: primary, name: "Boletín Oficial de la Junta de Andalucía", url: "https://juntadeandalucia.es/boja/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: boa, scope: autonomica, comunidad: "Aragón", tier: primary, name: "Boletín Oficial de Aragón", url: "https://boa.aragon.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: bopa, scope: autonomica, comunidad: "Asturias", tier: primary, name: "Boletín Oficial del Principado de Asturias", url: "https://sede.asturias.es/bopa/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: boib, scope: autonomica, comunidad: "Illes Balears", tier: primary, name: "Butlletí Oficial de les Illes Balears", url: "https://boib.caib.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: boc-can, scope: autonomica, comunidad: "Canarias", tier: primary, name: "Boletín Oficial de Canarias", url: "https://www.gobiernodecanarias.org/boc/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: boc-cant, scope: autonomica, comunidad: "Cantabria", tier: primary, name: "Boletín Oficial de Cantabria", url: "https://boc.cantabria.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: docm, scope: autonomica, comunidad: "Castilla-La Mancha", tier: primary, name: "Diario Oficial de Castilla-La Mancha", url: "https://docm.jccm.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: bocyl, scope: autonomica, comunidad: "Castilla y León", tier: primary, name: "Boletín Oficial de Castilla y León", url: "https://bocyl.jcyl.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: dogc, scope: autonomica, comunidad: "Cataluña", tier: primary, name: "Diari Oficial de la Generalitat de Catalunya", url: "https://dogc.gencat.cat/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: dogv, scope: autonomica, comunidad: "Comunitat Valenciana", tier: primary, name: "Diari Oficial de la Generalitat Valenciana", url: "https://dogv.gva.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: doe, scope: autonomica, comunidad: "Extremadura", tier: primary, name: "Diario Oficial de Extremadura", url: "https://doe.juntaex.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: dog, scope: autonomica, comunidad: "Galicia", tier: primary, name: "Diario Oficial de Galicia", url: "https://www.xunta.gal/dog/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: bor, scope: autonomica, comunidad: "La Rioja", tier: primary, name: "Boletín Oficial de La Rioja", url: null, endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: bocm, scope: autonomica, comunidad: "Comunidad de Madrid", tier: primary, name: "Boletín Oficial de la Comunidad de Madrid", url: null, endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: borm-mu, scope: autonomica, comunidad: "Región de Murcia", tier: primary, name: "Boletín Oficial de la Región de Murcia", url: "https://borm.arm.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: bon, scope: autonomica, comunidad: "Navarra", tier: primary, name: "Boletín Oficial de Navarra", url: "https://bon.navarra.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: bopv, scope: autonomica, comunidad: "País Vasco", tier: primary, name: "Boletín Oficial del País Vasco", url: null, endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: bocce, scope: autonomica, comunidad: "Ceuta", tier: primary, name: "Boletín Oficial de Ceuta", url: null, endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  - { id: bome, scope: autonomica, comunidad: "Melilla", tier: primary, name: "Boletín Oficial de Melilla", url: null, endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+
   # --- Backlog mediático: SOLO registro de cobertura, NUNCA evidencia ---
   # evidence_eligible: false => el validador prohíbe usar estas fuentes en ledger/.
   - id: google-news-es

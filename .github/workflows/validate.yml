@@ -41,7 +41,8 @@ jobs:
           git fetch origin main --depth=1 || true
           base=$(git rev-parse origin/main 2>/dev/null || echo "")
           if [ -n "$base" ]; then
-            changed=$(git diff --name-only "$base"...HEAD -- corpus ledger)
+            # Las altas son legítimas; prohibir modificaciones y borrados de inmutables.
+            changed=$(git diff --diff-filter=MD --name-only "$base"...HEAD -- corpus ledger)
             if [ -n "$changed" ]; then
               echo "Cambios en almacenamiento inmutable: $changed" >&2
               exit 1
