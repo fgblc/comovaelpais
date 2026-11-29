@@ -1,0 +1,43 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Seguimiento basado en evidencia de España y la UE.' } = Astro.props;
+const nav = [
+  ['/', 'Inicio'],
+  ['/compromisos/', 'Compromisos'],
+  ['/indicadores/', 'Indicadores'],
+  ['/noticias/', 'Noticias'],
+  ['/fuentes/', 'Fuentes'],
+  ['/metodologia/', 'Metodología'],
+];
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} · España 2030</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">España 2030</a>
+      <nav aria-label="Navegación principal">
+        {nav.map(([href, label]) => (
+          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+        ))}
+      </nav>
+    </header>
+    <main>
+      <h1>{title}</h1>
+      <slot />
+    </main>
+    <footer>
+      <p>Toda afirmación lleva fuente, cita literal e instantánea guardada. Sin evidencia, no se publica.</p>
+    </footer>
+  </body>
+</html>

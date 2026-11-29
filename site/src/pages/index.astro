@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmptyState from '../components/EmptyState.astro';
+import { readData } from '../lib/data';
+
+interface Summary {
+  total: number;
+  por_tipo: Record<string, number>;
+  por_estado: Record<string, number>;
+}
+const summary = readData<Summary>('summary', { total: 0, por_tipo: {}, por_estado: {} });
+---
+<BaseLayout title="Estado actual">
+  <p>Este sitio muestra solo hechos con fuente primaria, cita literal e instantánea guardada.</p>
+
+  <div class="grid">
+    <div class="card"><strong>{summary.total}</strong><br /><span class="muted">hechos en el ledger</span></div>
+    <div class="card"><strong>{summary.por_tipo.compromisos ?? 0}</strong><br /><span class="muted">compromisos</span></div>
+    <div class="card"><strong>{summary.por_tipo.indicadores ?? 0}</strong><br /><span class="muted">indicadores</span></div>
+    <div class="card"><strong>{summary.por_estado.verified ?? 0}</strong><br /><span class="muted">verificados</span></div>
+  </div>
+
+  {summary.total === 0 && (
+    <EmptyState
+      title="Aún no hay hechos verificados"
+      text="La línea base T0 y las fuentes están pendientes de verificación. El sitio se alimenta del ledger; no se han inventado datos."
+    />
+  )}
+
+  <h2>Qué puedes consultar</h2>
+  <ul>
+    <li><a href="/compromisos/">Compromisos</a>: qué se prometió, con qué indicador se mide y qué evidencia respalda cada cambio de estado.</li>
+    <li><a href="/indicadores/">Indicadores</a>: definiciones, observaciones, versiones de publicación y valores congelados en T0.</li>
+    <li><a href="/noticias/">Noticias</a>: eventos y anuncios, siempre como fuente secundaria hasta su corroboración.</li>
+    <li><a href="/metodologia/">Metodología</a>: la regla de evidencia y el flujo de verificación.</li>
+  </ul>
+</BaseLayout>

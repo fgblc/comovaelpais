@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Metodología">
+  <h2>La regla de evidencia</h2>
+  <p>Ninguna afirmación se publica sin tres elementos:</p>
+  <ol>
+    <li><strong>Fuente</strong>: URL exacta, publicador, nivel, fecha de consulta y hash de la instantánea.</li>
+    <li><strong>Highlight</strong>: cita literal del texto, con localizador y posición, mostrada resaltada.</li>
+    <li><strong>Instantánea</strong>: copia inmutable guardada en <code>corpus/</code>, que debe contener la cita.</li>
+  </ol>
+
+  <h2>Flujo</h2>
+  <p>Recolección → extracción de candidatos → verificación adversarial → seguimiento de compromisos → redacción → validación → publicación.</p>
+  <p>El verificador intenta refutar cada candidato, exige fuente primaria y registras los matices. El editor solo lee hechos verificados y escribe en español con tono descriptivo.</p>
+
+  <h2>Promesas y resultados</h2>
+  <p>Una promesa, un anuncio y una ejecución son cosas distintas y se etiquetan por separado. El estado de un compromiso se calcula con una regla declarada contra un indicador, nunca por juicio del agente. Si no hay dato, el estado es <code>sin datos</code>.</p>
+
+  <h2>Congelación T0</h2>
+  <p>Los indicadores se congelan en la fecha de toma de posesión, con el vintage de publicación vigente entonces. Si el publicador revisa un dato después, se guarda como nueva observación; la línea base no se reescribe.</p>
+
+  <h2>Trazabilidad</h2>
+  <p>Cada artefacto es un commit atómico con identificador de fuente, hash y tarea asociada. Las ramas de agentes se integran en <code>main</code> solo si pasan el validador de evidencia y la compilación del sitio.</p>
+</BaseLayout>

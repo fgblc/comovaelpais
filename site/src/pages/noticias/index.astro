@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import QuoteHighlight from '../../components/QuoteHighlight.astro';
+import { readData, type EvidenceRecord } from '../../lib/data';
+
+const items = readData<EvidenceRecord[]>('events', []).filter((item) => item.status === 'verified');
+---
+<BaseLayout title="Noticias">
+  <p>Noticias y anuncios. Un medio es fuente secundaria: hasta que una fuente primaria corrobora el hecho, no se presenta como verificado.</p>
+
+  {items.length === 0 && (
+    <EmptyState
+      title="Sin eventos verificados"
+      text="Los recolectores guardan material en el corpus; solo los hechos verificados llegan a esta página."
+    />
+  )}
+
+  {items.map((item) => (
+    <article class="card">
+      <span class="badge">{item.status ?? 'candidate'}</span>
+      <h2>{item.claim ?? item.id}</h2>
+      {item.highlight?.quote && (
+        <QuoteHighlight snapshot={item._snapshot} />
+      )}
+    </article>
+  ))}
+</BaseLayout>

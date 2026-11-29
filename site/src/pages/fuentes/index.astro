@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readData } from '../../lib/data';
+
+interface Summary { por_tipo: Record<string, number> }
+const summary = readData<Summary>('summary', { por_tipo: {} });
+---
+<BaseLayout title="Fuentes">
+  <p>El registro completo vive en <code>config/sources.yaml</code> y se versiona en git. Aquí se resume cómo se clasifica la evidencia.</p>
+
+  <h2>Niveles</h2>
+  <div class="card">
+    <p><strong>Primaria</strong>: boletines oficiales, leyes, decisiones, bases de datos oficiales y ruedas de prensa institucionales. Puede sostener un hecho verificado por sí sola.</p>
+    <p><strong>Secundaria</strong>: medios y agencias. Sirve para descubrir, nunca como prueba única; exige corroboración primaria.</p>
+  </div>
+
+  <h2>Registro</h2>
+  <p>Una fuente solo se usa cuando su endpoint ha sido comprobado y su estado es <code>verified</code>. Las fuentes <code>candidate</code> no producen hechos.</p>
+  <p class="muted">Hechos publicados hasta ahora: {summary.por_tipo?.claims ?? 0} afirmaciones, {summary.por_tipo?.events ?? 0} eventos.</p>
+</BaseLayout>

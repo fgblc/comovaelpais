@@ -1,0 +1,27 @@
+:root {
+  color-scheme: light dark;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --line: #ddd;
+  --accent: #b03a2e;
+  --mark: #ffe08a;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+body { margin: 0; color: var(--fg); max-width: 72rem; margin-inline: auto; padding: 0 1.5rem; }
+.site-header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--fg); }
+nav { display: flex; flex-wrap: wrap; gap: 1rem; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a[aria-current="page"] { color: var(--accent); font-weight: 600; }
+main { padding: 2rem 0 4rem; min-height: 60vh; }
+h1 { font-size: 2rem; margin-bottom: 1.5rem; }
+h2 { margin-top: 2.5rem; font-size: 1.3rem; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.muted { color: var(--muted); }
+mark { background: var(--mark); padding: 0 .15em; }
+blockquote { border-left: 3px solid var(--accent); margin: .75rem 0; padding-left: 1rem; }
+.snapshot { white-space: pre-wrap; max-height: 14rem; overflow: auto; font-size: .82rem; background: rgba(127,127,127,.08); padding: .75rem; border-radius: 6px; }
+footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--muted); font-size: .9rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1rem; }
+.badge { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: .1rem .6rem; font-size: .8rem; }

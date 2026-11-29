@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import type { EvidenceRecord } from '../../lib/data';
+import { readData } from '../../lib/data';
+
+const items = readData<EvidenceRecord[]>('indicators', []).filter((item) => item.status === 'verified');
+---
+<BaseLayout title="Indicadores">
+  <p>Los indicadores son reglas de obtención de datos, no cifras sueltas. Cada observación conserva su fecha de publicación y su fuente primaria.</p>
+
+  {items.length === 0 && (
+    <EmptyState
+      title="Sin observaciones publicadas"
+      text="Los indicadores y sus valores T0 se congelarán tras verificar la fecha de toma de posesión."
+    />
+  )}
+
+  {items.map((item) => (
+    <article class="card">
+      <span class="badge">{item.status ?? 'candidate'}</span>
+      <h2>{item.nombre ?? item.id}</h2>
+    </article>
+  ))}
+</BaseLayout>

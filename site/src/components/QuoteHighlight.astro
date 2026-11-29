@@ -1,0 +1,47 @@
+---
+interface Snapshot {
+  texto?: string;
+  cita?: string;
+  localizador?: string;
+  inicio?: number;
+  fin?: number;
+  url?: string;
+  publicador?: string;
+  sha256?: string;
+  instantanea?: string;
+  rol?: string;
+}
+interface Props {
+  snapshot?: Snapshot;
+}
+const { snapshot } = Astro.props;
+
+let antes = '';
+let resaltado = '';
+let despues = '';
+if (snapshot?.texto && snapshot.cita) {
+  let inicio = snapshot.inicio;
+  if (typeof inicio !== 'number' || snapshot.texto.slice(inicio, inicio + snapshot.cita.length) !== snapshot.cita) {
+    inicio = snapshot.texto.indexOf(snapshot.cita);
+  }
+  if (inicio >= 0) {
+    antes = snapshot.texto.slice(0, inicio);
+    resaltado = snapshot.texto.slice(inicio, inicio + snapshot.cita.length);
+    despues = snapshot.texto.slice(inicio + snapshot.cita.length);
+  }
+}
+---
+<figure class="card">
+  {resaltado ? (
+    <pre class="snapshot"><code>{antes}<mark>{resaltado}</mark>{despues}</code></pre>
+  ) : (
+    <blockquote><mark>{snapshot?.cita ?? ''}</mark></blockquote>
+  )}
+  <figcaption class="muted">
+    {snapshot?.rol ? <span class="badge">{snapshot.rol}</span> : null}
+    {snapshot?.publicador}{snapshot?.localizador ? ` · ${snapshot.localizador}` : ''}
+    {snapshot?.url ? <> · <a href={snapshot.url} rel="noopener noreferrer">Fuente original</a></> : ''}
+    {snapshot?.instantanea ? <> · <code>{snapshot.instantanea}</code></> : ''}
+    {snapshot?.sha256 ? <> · SHA-256 <code>{snapshot.sha256.slice(0, 12)}…</code></> : ''}
+  </figcaption>
+</figure>

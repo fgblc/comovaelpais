@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import QuoteHighlight from '../../components/QuoteHighlight.astro';
+import { readData, type EvidenceRecord } from '../../lib/data';
+
+const items = readData<EvidenceRecord[]>('commitments', []).filter((item) => item.status === 'verified');
+---
+<BaseLayout title="Compromisos">
+  <p>Cada compromiso se muestra con la cita que lo origina. Los cambios de estado se registran como eventos separados y acumulan evidencia; nunca se reescriben.</p>
+
+  {items.length === 0 && (
+    <EmptyState
+      title="Sin compromisos registrados"
+      text="El primer compromiso se creará después de verificar la fecha de toma de posesión y citar una promesa en fuente primaria."
+    />
+  )}
+
+  {items.map((item) => (
+    <article class="card">
+      <span class="badge">{item.status ?? 'candidate'}</span>
+      <h2>{item.promise ?? item.id}</h2>
+      {item.highlight?.quote && (
+        <QuoteHighlight snapshot={item._snapshot} />
+      )}
+    </article>
+  ))}
+</BaseLayout>
