@@ -149,6 +149,8 @@ def read_snapshot(meta_path: Path, source: dict, label: str) -> tuple[dict, str]
         errors.append(f"{label}: fuente '{source_id}' no está verificada")
     elif registered.get("tier") != source.get("tier"):
         errors.append(f"{label}: tier declarado no coincide con el registro de fuentes")
+    elif registered.get("evidence_eligible", True) is False:
+        errors.append(f"{label}: fuente '{source_id}' NO es elegible como evidencia (backlog mediático)")
 
     return meta, content_path.read_text(encoding="utf-8", errors="replace")
 

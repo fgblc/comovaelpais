@@ -1,6 +1,6 @@
 # España 2030 — reglas del proyecto
 
-Este repositorio es un sistema de seguimiento **basado en evidencia** de la acción del Gobierno de España y de la Unión Europea: compromisos, indicadores económicos, noticias, inversiones y proyectos.
+Este repositorio es un sistema de seguimiento **basado en evidencia** de la acción del Gobierno de España y de la Unión Europea: compromisos, indicadores económicos, anuncios oficiales, inversiones y proyectos. El backlog mediático se conserva aparte y **nunca es evidencia**.
 
 ## Principio rector
 
@@ -22,7 +22,8 @@ Todo el contenido publicado es **español**. Las citas se conservan verbatim en 
 
 ## Arquitectura
 
-- `corpus/` — instantáneas **inmutables**: contenido, URL, hash, fecha. Nunca se editan.
+- `corpus/` — instantáneas **inmutables** de fuentes oficiales: contenido, URL, hash, fecha. Nunca se editan.
+- `media/` — backlog mediático: solo titulares y metadatos. Nunca se usa como prueba ni entra en `ledger/`.
 - `ledger/` — la única fuente de verdad. Un hecho por archivo.
 - `site/` — aplicación Astro generada desde `ledger/`. **Nunca editar `site/src/data/` a mano.**
 - `config/` — registro de fuentes, definición de indicadores, taxonomía, ancla temporal.

@@ -1,14 +1,16 @@
-# Registro de fuentes. status: candidate => NO USAR hasta verificar el endpoint.
-# Un agente comprueba cada endpoint y cambia a verified con fecha de comprobación.
+# Universo de fuentes: SOLO fuentes oficiales.
+# Regla: ninguna fuente se usa hasta verificar su endpoint y marcar status: verified.
+# Los endpoints son null a propósito: se comprueban uno a uno antes de usarlos.
 
 sources:
+  # --- España: boletines y poder legislativo ---
   - id: boe
     name: Boletín Oficial del Estado
     scope: national
     tier: primary
     url: https://www.boe.es/
-    endpoint: null             # confirmar: RSS / datos abiertos
-    adapter: rss
+    endpoint: null
+    adapter: html
     cadence: "1h"
     status: candidate
     verified_at: null
@@ -35,23 +37,35 @@ sources:
     status: candidate
     verified_at: null
 
+  - id: senado
+    name: Senado
+    scope: national
+    tier: primary
+    url: https://www.senado.es/
+    endpoint: null
+    adapter: html
+    cadence: "6h"
+    status: candidate
+    verified_at: null
+
   - id: moncloa
     name: La Moncloa
     scope: national
     tier: primary
     url: https://www.lamoncloa.gob.es/
     endpoint: null
-    adapter: rss
+    adapter: html
     cadence: "1h"
     status: candidate
     verified_at: null
 
+  # --- España: datos económicos y regulatorios ---
   - id: ine
     name: Instituto Nacional de Estadística
     scope: national
     tier: primary
     url: https://www.ine.es/
-    endpoint: null             # confirmar: API de servicios.ine.es
+    endpoint: null
     adapter: api
     cadence: "1d"
     status: candidate
@@ -68,6 +82,40 @@ sources:
     status: candidate
     verified_at: null
 
+  - id: cnmv
+    name: Comisión Nacional del Mercado de Valores
+    scope: national
+    tier: primary
+    url: https://www.cnmv.es/
+    endpoint: null
+    adapter: html
+    cadence: "1d"
+    status: candidate
+    verified_at: null
+
+  - id: hacienda
+    name: Ministerio de Hacienda
+    scope: national
+    tier: primary
+    url: https://www.hacienda.gob.es/
+    endpoint: null
+    adapter: html
+    cadence: "6h"
+    status: candidate
+    verified_at: null
+
+  - id: miteco
+    name: Ministerio para la Transición Ecológica y el Reto Demográfico
+    scope: national
+    tier: primary
+    url: https://www.miteco.gob.es/
+    endpoint: null
+    adapter: html
+    cadence: "6h"
+    status: candidate
+    verified_at: null
+
+  # --- Unión Europea ---
   - id: eurlex
     name: EUR-Lex
     scope: eu
@@ -96,7 +144,29 @@ sources:
     tier: primary
     url: https://commission.europa.eu/
     endpoint: null
-    adapter: rss
+    adapter: html
+    cadence: "6h"
+    status: candidate
+    verified_at: null
+
+  - id: consejo-eu
+    name: Consejo de la Unión Europea
+    scope: eu
+    tier: primary
+    url: https://www.consilium.europa.eu/
+    endpoint: null
+    adapter: html
+    cadence: "6h"
+    status: candidate
+    verified_at: null
+
+  - id: parlamento-eu
+    name: Parlamento Europeo
+    scope: eu
+    tier: primary
+    url: https://www.europarl.europa.eu/
+    endpoint: null
+    adapter: html
     cadence: "6h"
     status: candidate
     verified_at: null
@@ -106,28 +176,45 @@ sources:
     scope: eu
     tier: primary
     url: https://ec.europa.eu/eurostat/
-    endpoint: null             # confirmar: API de diseminación
+    endpoint: null
     adapter: api
     cadence: "1d"
     status: candidate
     verified_at: null
 
+  - id: bce
+    name: Banco Central Europeo
+    scope: eu
+    tier: primary
+    url: https://www.ecb.europa.eu/
+    endpoint: null
+    adapter: html
+    cadence: "1d"
+    status: candidate
+    verified_at: null
+
+  # --- Backlog mediático: SOLO registro de cobertura, NUNCA evidencia ---
+  # evidence_eligible: false => el validador prohíbe usar estas fuentes en ledger/.
   - id: google-news-es
-    name: Google News España (descubrimiento)
+    name: Google News España (backlog de titulares)
     scope: national
     tier: secondary
+    evidence_eligible: false
+    purpose: media_backlog
     url: https://news.google.com/
     endpoint: https://news.google.com/rss/search?q=Espa%C3%B1a&hl=es-419&gl=ES&ceid=ES:es
     adapter: rss
     cadence: "1h"
     status: verified
     verified_at: 2026-11-29
-    notas: "Feed verificado el 2026-11-29. Solo para detectar pistas: no citar ni republicar texto de artículos."
+    notas: "Solo metadatos. No citar como fuente de un hecho; no republicar texto."
 
   - id: google-news-economia
-    name: Google News España economía (descubrimiento)
+    name: Google News economía (backlog de titulares)
     scope: national
     tier: secondary
+    evidence_eligible: false
+    purpose: media_backlog
     url: https://news.google.com/
     endpoint: https://news.google.com/rss/search?q=Espa%C3%B1a+econom%C3%ADa+inversiones&hl=es-419&gl=ES&ceid=ES:es
     adapter: rss
@@ -136,44 +223,13 @@ sources:
     verified_at: null
 
   - id: google-news-ue
-    name: Google News UE España (descubrimiento)
+    name: Google News UE (backlog de titulares)
     scope: eu
     tier: secondary
+    evidence_eligible: false
+    purpose: media_backlog
     url: https://news.google.com/
     endpoint: https://news.google.com/rss/search?q=Uni%C3%B3n+Europea+Espa%C3%B1a&hl=es-419&gl=ES&ceid=ES:es
-    adapter: rss
-    cadence: "6h"
-    status: candidate
-    verified_at: null
-
-  - id: elpais
-    name: El País
-    scope: national
-    tier: secondary
-    url: https://elpais.com/
-    endpoint: null
-    adapter: rss
-    cadence: "6h"
-    status: candidate
-    verified_at: null
-
-  - id: expansion
-    name: Expansión
-    scope: national
-    tier: secondary
-    url: https://www.expansion.com/
-    endpoint: null
-    adapter: rss
-    cadence: "6h"
-    status: candidate
-    verified_at: null
-
-  - id: rtve
-    name: RTVE
-    scope: national
-    tier: secondary
-    url: https://www.rtve.es/
-    endpoint: null
     adapter: rss
     cadence: "6h"
     status: candidate

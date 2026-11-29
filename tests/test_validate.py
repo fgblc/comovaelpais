@@ -120,6 +120,14 @@ class GateTest(unittest.TestCase):
         self.write_claim(claim)
         self.assertNotEqual(self.run_gate().returncode, 0)
 
+    def test_fuente_no_elegible_como_evidencia_falla(self) -> None:
+        cfg_path = self.tmp / "config" / "sources.yaml"
+        cfg = yaml.safe_load(cfg_path.read_text(encoding="utf-8"))
+        cfg["sources"][0]["evidence_eligible"] = False
+        cfg["sources"][0]["purpose"] = "media_backlog"
+        cfg_path.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+        self.assertNotEqual(self.run_gate().returncode, 0)
+
     def test_ruta_absoluta_falla(self) -> None:
         claim = json.loads(json.dumps(self.claim))
         claim["source"]["snapshot"] = str(self.tmp / self.snapshot)

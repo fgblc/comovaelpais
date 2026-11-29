@@ -1,39 +1,41 @@
-# Universo de fuentes
+# Universo de fuentes: dos planos
 
-El universo es `config/sources.yaml`, versionado en git. **No es una lista plana de URLs**: cada entrada declara qué es, cómo se lee y si puede producir evidencia.
+El universo es `config/sources.yaml`, versionado en git. Tiene **dos planos que nunca se mezclan**.
 
-## Dos capas
+## Plano 1 — Evidencia (solo fuentes oficiales)
 
-| Capa | Fuentes | Qué producen |
-| --- | --- | --- |
-| **Primaria** (evidencia) | BOE, BORME, Congreso, Moncloa, ministerios, INE, Banco de España, EUR-Lex, DOUE, Comisión, Eurostat | Documentos → instantáneas inmutables → hechos verificados con cita literal. |
-| **Descubrimiento** (pistas) | Google News RSS y, previa verificación, feeds de medios | Solo metadatos: titular, publicador, enlace, fecha, hash. Una pista **nunca** es un hecho: debe corroborarse en una fuente primaria. |
+| Fuente | Uso |
+| --- | --- |
+| BOE, BORME, Congreso, Senado, La Moncloa | Disposiciones, iniciativas, comparecencias, anuncios oficiales |
+| INE, Banco de España, CNMV | Datos económicos y estadísticos |
+| Ministerios (Hacienda, MITECO…) | Programas, inversiones, ejecución |
+| EUR-Lex, DOUE, Comisión, Consejo, Parlamento, Eurostat, BCE | Derecho, fondos y estadísticas de la UE |
 
-Una URL no entra en el universo hasta que un agente comprueba su endpoint y cambia `status: candidate` a `verified` con `verified_at`. `scripts/collect.py` y `scripts/discover.py` ignoran las fuentes `candidate`.
+Son las **únicas** fuentes que pueden sostener un hecho. Cada entrada tiene `tier: primary`. Un documento se descarga, se guarda como instantánea inmutable con SHA-256 y solo entonces puede citarse.
+
+## Plano 2 — Backlog mediático (registro, no prueba)
+
+Fuentes con `purpose: media_backlog` y `evidence_eligible: false` (Google News RSS, y en el futuro feeds de medios verificados).
+
+- Guardan **solo metadatos**: titular, publicador, enlace, fecha y hash, en `media/YYYY-MM-DD.jsonl`.
+- Responden a "qué se decía y cuándo", no a "qué es verdad".
+- **Nunca** entran en `ledger/`. El validador rechaza cualquier hecho cuya fuente tenga `evidence_eligible: false`.
+- No se descarga ni se republica el cuerpo del artículo: hay restricciones de minería de datos.
 
 ## Campos de cada fuente
 
-`id` · `name` · `scope` (`national`/`eu`) · `tier` (`primary`/`secondary`) · `adapter` (`rss`/`api`/`html`/`pdf`) · `endpoint` · `cadence` · `status` · `verified_at`.
+`id` · `name` · `scope` (`national`/`eu`) · `tier` · `purpose` · `evidence_eligible` · `adapter` · `endpoint` · `cadence` · `status` · `verified_at`.
 
-El `tier` no es una etiqueta decorativa: el validador exige que toda fuente secundaria verificada tenga corroboración primaria real con su propia instantánea.
+`status: candidate` significa que el endpoint no está comprobado: los scripts lo ignoran. Solo `verified` produce datos.
 
 ## Qué significa "vigilar"
 
-1. Sondeo por cadencia (por ejemplo, BOE cada hora, INE diario).
-2. Dedupe por hash del documento y por `lead_id` en RSS; watermarks atómicos por fuente.
-3. Log append-only por ejecución en `corpus/_runs/` y `corpus/_feeds/`.
-4. Cada documento nuevo se guarda una sola vez como instantánea inmutable con metadata y SHA-256.
-5. Fallos parciales y totales se distinguen con códigos de salida; una ejecución fallida no se considera éxito.
-
-Esto es monitorización de fuentes conocidas, **no búsqueda libre**. Las fuentes aún no implementan adaptadores reales para RSS/API/PDF (bead `espana2030-e7t.3`).
-
-## Qué NO cubre el universo por sí solo
-
-- Hechos que aún no están en ninguna fuente registrada → los detecta el descubrimiento RSS, nunca el sondeo de URLs conocidas.
-- Cambios de formato o selectores → requieren alertas de fuente obsoleta (pendiente).
-- Contenido de pago → solo se guarda el metadato de la pista; nunca el texto del artículo.
-- Vintage histórico de un indicador → si el publicador no ofrece releases, se registra "no recuperable", no se sustituye por el dato actual.
+1. Sondeo por cadencia.
+2. Dedupe por hash de documento y por `id` de titular; watermarks atómicos.
+3. Logs append-only por ejecución en `corpus/_runs/` y `media/`.
+4. Una instantánea inmutable por documento nuevo con metadata y SHA-256.
+5. Fallos parciales y totales distinguibles; una ejecución fallida no es éxito.
 
 ## Estado actual
 
-Solo hay una fuente verificada (`google-news-es`), y es de descubrimiento. **Ninguna fuente primaria está verificada todavía** y no hay ningún documento oficial en `corpus/`. Ese es el bloqueante `espana2030-e7t.1` / `espana2030-e7t.2`, y la razón por la que ningún bead está cerrado.
+**Ninguna fuente oficial está verificada todavía** y no hay ningún documento oficial en `corpus/`. Solo está verificada una fuente de backlog mediático. Ese es el bloqueante `espana2030-e7t.1` / `espana2030-e7t.2`, y la razón por la que ningún bead está cerrado.

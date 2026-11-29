@@ -2,7 +2,7 @@
 
 # españa2030
 
-Seguimiento **basado en evidencia** de la acción del Gobierno de España y de la UE: compromisos, indicadores económicos, noticias, inversiones y proyectos.
+Seguimiento **basado en evidencia** de la acción del Gobierno de España y de la UE: compromisos, indicadores económicos, anuncios oficiales, inversiones y proyectos. Con un backlog mediático separado que **nunca** se usa como prueba.
 
 **Regla rectora:** ninguna afirmación sin `source` + `highlight` (cita literal resaltada) + instantánea guardada. Ver [AGENTS.md](AGENTS.md).
 
@@ -11,24 +11,27 @@ Seguimiento **basado en evidencia** de la acción del Gobierno de España y de l
 El repositorio es una **base andamiaje**; todavía no hay hechos verificados:
 
 - El ancla T0 (toma de posesión) está sin verificar en `config/government.yaml`.
-- Las fuentes de `config/sources.yaml` están en `status: candidate` hasta comprobar sus endpoints.
+- Ninguna fuente oficial de `config/sources.yaml` está verificada todavía; solo una fuente de backlog mediático.
 - El sitio muestra estados vacíos, no datos inventados.
 - **Ningún bead está cerrado**. La revisión independiente de Kimi K3.1 Pro encontró bloqueantes; sus correcciones están aplicadas (ver [docs/review-kimi-2026-11-29.md](docs/review-kimi-2026-11-29.md)), pero hace falta el recorrido vertical antes de cerrar nada.
 
 ## Estructura
 
 ```
-config/     fuentes, indicadores, taxonomía y ancla T0
+config/     universo de fuentes, indicadores, taxonomía y ancla T0
 schema/     esquemas: source, highlight y snapshot obligatorios
-corpus/     instantáneas inmutablemente guardadas (contenido + hash + fecha)
+corpus/     instantáneas inmutables de fuentes oficiales (contenido + hash + fecha)
 ledger/     fuente de verdad: baseline, compromisos, indicadores, eventos, actualizaciones
-site/       Astro estático generado desde ledger/
-scripts/    collect.py, validate.py, build-data.py, commit.sh
+media/      backlog mediático: solo titulares y metadatos, nunca evidencia
+site/       Astro estático generado desde ledger/ y media/
+scripts/    collect.py, media_backlog.py, validate.py, build-data.py, commit.sh
 .opencode/  agentes, skills y comandos
-docs/       política de git y trazabilidad
+docs/       política de git, universo de fuentes y acceso web
 reports/    resúmenes en español generados
 .beads/     grafo de trabajo (bd), exportado a issues.jsonl
 ```
+
+Detalle del universo de fuentes en [docs/source-universe.md](docs/source-universe.md) y de acceso web en [docs/web-access.md](docs/web-access.md).
 
 ## Puesta en marcha
 
@@ -48,7 +51,7 @@ python3 scripts/validate.py --readiness        # gate de preparación, no solo c
 python3 -m unittest discover -s tests -v        # 10 pruebas de evasión del gate
 ```
 
-Solo los registros `verified` se exportan al sitio; el sitio vuelve a filtrar y CI comprueba los JSON públicos. El validador recalcula hashes, vincula fuente↔instantánea↔registro, exige `evidence_role`, `entailment` y verificación independiente, y rechaza corroboraciones inventadas.
+Solo los registros `verified` se exportan al sitio; el sitio vuelve a filtrar y CI comprueba los JSON públicos. El validador recalcula hashes, vincula fuente↔instantánea↔registro, exige `evidence_role`, `entailment` y verificación independiente, rechaza corroboraciones inventadas y **prohíbe usar fuentes con `evidence_eligible: false`** (backlog mediático) como evidencia.
 
 ## Grafo de trabajo y git
 
@@ -66,6 +69,7 @@ El hook `pre-commit` ejecuta el validador de evidencia.
 | `/brief` | Genera un resumen en español desde hechos verificados. |
 | `/audit` | Ejecuta validación y lista carencias. |
 | `/build` | Valida, genera datos y compila el sitio. |
+| `/close` | Cierra un bead solo tras PR fusionado y revisión. |
 
 ## Flujo de datos
 

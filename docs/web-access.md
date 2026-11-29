@@ -24,18 +24,17 @@ Los permisos del proyecto permiten `webfetch` y `websearch` sin prompt (`opencod
 
 ## Decisión
 
-**No conectar proveedor de pago ni de clave ahora.** El recorrido vertical se hace con RSS + HTTP directo, que son gratuitos y no requieren cuenta.
+**No conectar proveedor de pago ni de clave ahora.** El recorrido vertical se hace con HTTP directo a fuentes oficiales, gratuito y sin cuenta.
 
-- Fuentes primarias: se descargan directamente desde sus URLs oficiales. Esto es lo que produce evidencia.
-- Descubrimiento: RSS de Google News (y después feeds de medios verificados uno a uno). Produce **pistas**, no hechos.
-- TinyFish/Tavily quedan como opción futura si hace falta búsqueda de texto libre; no son un bloqueante.
+- Evidencia: solo fuentes oficiales, descargadas directamente desde sus URLs. Esto es lo único que produce hechos.
+- Backlog mediático: RSS de Google News registra titulares en `media/`, nunca en `ledger/`. El validador impide usar esas fuentes como evidencia (`evidence_eligible: false`).
+- TinyFish/Tavily no son necesarios: no hay búsqueda libre en el diseño y el backlog cubre la evolución de la cobertura.
 
 ## Límites legales y editoriales
 
-- El feed de Google News declara uso exclusivo en lectores personales y no comercial; úsalo para detectar qué buscar, nunca como fuente citada.
-- Expansión reserva expresamente la minería de texto y datos. Otros diarios tienen condiciones similares.
-- Por tanto `scripts/discover.py` guarda **solo metadatos**: titular, publicador, enlace, fecha y hash. No almacena ni republica el cuerpo del artículo.
-- Una pista solo se convierte en hecho cuando una **fuente primaria** (BOE, Moncloa, ministerio, INE, UE…) respalda la afirmación con cita literal e instantánea.
+- El feed de Google News declara uso exclusivo en lectores personales y no comercial; úsalo solo para el backlog de titulares, nunca como fuente citada.
+- Los diarios reservan la minería de texto y datos. Por tanto `scripts/media_backlog.py` guarda **solo metadatos**: titular, publicador, enlace, fecha y hash. No almacena ni republica el cuerpo del artículo.
+- Un titular del backlog **nunca** se convierte en hecho. Solo una fuente oficial (BOE, Moncloa, ministerio, INE, UE…) puede respaldar una afirmación con cita literal e instantánea.
 
 ## Verificación de feeds
 

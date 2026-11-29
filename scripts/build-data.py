@@ -98,10 +98,27 @@ def main() -> int:
             json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8"
         )
 
+    # Backlog mediático: metadatos separados, nunca se mezclan con el ledger.
+    media_records = []
+    media_dir = ROOT / "media"
+    if media_dir.exists():
+        for path in sorted(media_dir.glob("*.jsonl")):
+            for line in path.read_text(encoding="utf-8").splitlines():
+                try:
+                    item = json.loads(line)
+                except json.JSONDecodeError:
+                    continue
+                item["dia"] = path.stem
+                media_records.append(item)
+    (OUT / "media.json").write_text(
+        json.dumps(media_records, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    summary["backlog_mediatico"] = len(media_records)
+
     (OUT / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"Generados {summary['total']} registros verificados en {OUT.relative_to(ROOT)}")
+    print(f"Generados {summary['total']} registros verificados y {len(media_records)} titulares de backlog en {OUT.relative_to(ROOT)}")
     return 0
 
 

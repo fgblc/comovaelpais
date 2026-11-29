@@ -1,0 +1,59 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import { readData } from '../../lib/data';
+
+interface MediaItem {
+  id: string;
+  dia: string;
+  titular: string;
+  publicador: string;
+  enlace: string;
+  fecha: string;
+  evidencia: boolean;
+}
+const items = readData<MediaItem[]>('media', []);
+
+const porDia = new Map<string, number>();
+const porPublicador = new Map<string, number>();
+for (const item of items) {
+  porDia.set(item.dia, (porDia.get(item.dia) ?? 0) + 1);
+  porPublicador.set(item.publicador, (porPublicador.get(item.publicador) ?? 0) + 1);
+}
+const dias = [...porDia.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 30);
+const publicadores = [...porPublicador.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15);
+---
+<BaseLayout title="Cobertura mediática">
+  <p class="muted"><strong>Este registro no es evidencia.</strong> Es un archivo de titulares a lo largo del tiempo: responde a qué se estaba diciendo y cuándo, no a si algo es cierto. Los hechos del sitio solo se basan en fuentes oficiales.</p>
+
+  {items.length === 0 && (
+    <EmptyState title="Sin titulares registrados" text="El backlog mediático aún no se ha ejecutado." />
+  )}
+
+  {dias.length > 0 && (
+    <section>
+      <h2>Titulares por día</h2>
+      <div class="grid">
+        {dias.map(([dia, n]) => <div class="card"><strong>{n}</strong><br /><span class="muted">{dia}</span></div>)}
+      </div>
+    </section>
+  )}
+
+  {publicadores.length > 0 && (
+    <section>
+      <h2>Publicadores</h2>
+      <ul>{publicadores.map(([nombre, n]) => <li>{nombre}: <strong>{n}</strong></li>)}</ul>
+    </section>
+  )}
+
+  {items.length > 0 && (
+    <section>
+      <h2>Últimos titulares</h2>
+      <ul>
+        {items.slice(-40).reverse().map((item) => (
+          <li><a href={item.enlace} rel="noopener noreferrer">{item.titular}</a> <span class="muted">· {item.publicador} · {item.dia}</span></li>
+        ))}
+      </ul>
+    </section>
+  )}
+</BaseLayout>

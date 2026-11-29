@@ -6,13 +6,13 @@ import { readData, type EvidenceRecord } from '../../lib/data';
 
 const items = readData<EvidenceRecord[]>('events', []).filter((item) => item.status === 'verified');
 ---
-<BaseLayout title="Noticias">
-  <p>Noticias y anuncios. Un medio es fuente secundaria: hasta que una fuente primaria corrobora el hecho, no se presenta como verificado.</p>
+<BaseLayout title="Anuncios oficiales">
+  <p>Actos, anuncios y disposiciones de fuentes oficiales. Solo se muestran hechos verificados con cita literal e instantánea guardada.</p>
 
   {items.length === 0 && (
     <EmptyState
-      title="Sin eventos verificados"
-      text="Los recolectores guardan material en el corpus; solo los hechos verificados llegan a esta página."
+      title="Sin anuncios verificados"
+      text="Todavía no hay ningún documento oficial en el corpus. Esta página se llenará cuando el recorrido vertical esté completo."
     />
   )}
 
@@ -20,9 +20,7 @@ const items = readData<EvidenceRecord[]>('events', []).filter((item) => item.sta
     <article class="card">
       <span class="badge">{item.status ?? 'candidate'}</span>
       <h2>{item.claim ?? item.id}</h2>
-      {item.highlight?.quote && (
-        <QuoteHighlight snapshot={item._snapshot} />
-      )}
+      {item._snapshot && <QuoteHighlight snapshot={item._snapshot} />}
     </article>
   ))}
 </BaseLayout>

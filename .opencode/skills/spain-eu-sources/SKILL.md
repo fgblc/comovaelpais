@@ -11,7 +11,7 @@ La lista autorizada vive en `config/sources.yaml`. **No usar ninguna fuente que 
 
 1. `status: candidate` significa que el endpoint aún no está comprobado. Un agente debe verificarlo antes de usarlo y cambiarlo a `verified` con fecha de comprobación. Nunca citar una fuente `candidate`.
 2. Nunca inventar una URL. Si falta una fuente necesaria, se añade al registro con su URL real y se verifica.
-3. Priorizar siempre fuente primaria; el medio es solo pista de entrada y debe corroborarse.
+3. **Dos planos separados**: las fuentes oficiales (`tier: primary`) producen evidencia; el backlog mediático (`purpose: media_backlog`, `evidence_eligible: false`) solo registra titulares y jamás se usa como prueba. El validador rechaza hechos con fuentes no elegibles.
 4. Guardar la instantánea antes de citar. El hash de la instantánea es la prueba de qué se leyó.
 
 ## Niveles
@@ -19,7 +19,7 @@ La lista autorizada vive en `config/sources.yaml`. **No usar ninguna fuente que 
 | Nivel | Fuentes típicas | Uso |
 | --- | --- | --- |
 | `primary` | BOE, BORME, Congreso, La Moncloa, ministerios, INE, Banco de España, EUR-Lex, DOUE, Comisión, Eurostat | Prueba de procedencia; con `evidence_role` y `verification` puede sostener un `verified`, pero no prueba causalidad ni ejecución por sí sola |
-| `secondary` | El País, El Mundo, Expansión, La Vanguardia, RTVE, agencias, Google News RSS | Solo pista; requiere corroboración primaria |
+| `secondary` + `purpose: media_backlog` | Google News RSS y feeds de medios registrados | **Nunca evidencia**: solo metadatos en `media/`, para estudiar la cobertura a lo largo del tiempo |
 
 ## Fuentes a registrar (verificar endpoint antes de usar)
 
@@ -37,9 +37,9 @@ La lista autorizada vive en `config/sources.yaml`. **No usar ninguna fuente que 
 - Comisión Europea — `https://commission.europa.eu/` — noticias y comunicados.
 - Eurostat — `https://ec.europa.eu/eurostat/` — datos estadísticos; API de diseminación a confirmar.
 
-**Secundarias / descubrimiento**
-- Google News RSS — `https://news.google.com/rss/search?q=...` — descubrimiento, nunca prueba.
-- Medios registrados en `config/sources.yaml`.
+**Backlog mediático (nunca evidencia)**
+- Google News RSS — `https://news.google.com/rss/search?q=...` — solo titulares, publicador, enlace y fecha en `media/`.
+- Solo metadatos: no descargar ni republicar el cuerpo de los artículos (restricciones de minería de datos de los diarios).
 
 ## Adaptadores
 

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Descubrimiento de noticias vía RSS. Produce PISTAS, nunca hechos.
+"""Backlog mediático: registra titulares a lo largo del tiempo. NUNCA produce evidencia.
 
-Guarda solo metadatos (titular, publicador, enlace, fecha, hash). No descarga ni
-republica el texto del artículo: el contenido probatorio debe venir de fuente primaria.
-Los términos de Google News limitan el feed a lectores personales: úsalo para detectar
-qué buscar, no como fuente citada en el sitio público.
+Guarda únicamente metadatos (titular, publicador, enlace, fecha, hash) en
+media/YYYY-MM-DD.jsonl. Las fuentes deben tener purpose: media_backlog y
+evidence_eligible: false en config/sources.yaml. El validador prohíbe usarlas
+como `source` de cualquier hecho en ledger/.
 """
 from __future__ import annotations
 
@@ -25,19 +25,22 @@ except ImportError:
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "config" / "sources.yaml"
-OUT = ROOT / "corpus" / "_feeds"
+OUT = ROOT / "media"
 
 
 def load_feeds() -> list[dict]:
     data = yaml.safe_load(SOURCES.read_text(encoding="utf-8")) or {}
     return [s for s in (data.get("sources") or [])
-            if s.get("adapter") == "rss" and s.get("tier") == "secondary"
-            and s.get("status") == "verified" and s.get("endpoint")]
+            if s.get("purpose") == "media_backlog"
+            and s.get("evidence_eligible") is False
+            and s.get("tier") == "secondary"
+            and s.get("status") == "verified"
+            and s.get("endpoint")]
 
 
 def parse_feed(xml_bytes: bytes, feed_id: str) -> list[dict]:
     root = ET.fromstring(xml_bytes)
-    leads = []
+    items = []
     for item in root.findall(".//item"):
         title = (item.findtext("title") or "").strip()
         link = (item.findtext("link") or "").strip()
@@ -47,18 +50,18 @@ def parse_feed(xml_bytes: bytes, feed_id: str) -> list[dict]:
         publisher = (source_el.text or "").strip() if source_el is not None else feed_id
         if not title or not link:
             continue
-        lead_id = hashlib.sha256(f"{guid}|{title}|{link}|{published}".encode()).hexdigest()[:16]
-        leads.append({
-            "lead_id": lead_id,
+        item_id = hashlib.sha256(f"{guid}|{title}|{link}|{published}".encode()).hexdigest()[:16]
+        items.append({
+            "id": item_id,
             "feed_id": feed_id,
             "titular": title,
             "publicador": publisher,
             "enlace": link,
-            "publicado": published,
-            "estado": "pista",
-            "nota": "Metadatos de RSS; requiere correlacionar con fuente primaria.",
+            "fecha": published,
+            "tipo": "backlog_mediatico",
+            "evidencia": False,
         })
-    return leads
+    return items
 
 
 def main() -> int:
@@ -67,7 +70,7 @@ def main() -> int:
     args = ap.parse_args()
     feeds = load_feeds()
     if not feeds:
-        print("No hay feeds RSS verificados en config/sources.yaml")
+        print("No hay feeds de backlog verificados en config/sources.yaml")
         return 1
 
     run_id = uuid.uuid4().hex[:12]
@@ -78,7 +81,7 @@ def main() -> int:
     if path.is_file():
         for line in path.read_text(encoding="utf-8").splitlines():
             try:
-                seen.add(json.loads(line)["lead_id"])
+                seen.add(json.loads(line)["id"])
             except (json.JSONDecodeError, KeyError):
                 continue
 
@@ -92,20 +95,21 @@ def main() -> int:
             print(f"{feed['id']}: error {str(exc)[:120]}", file=sys.stderr)
             continue
         try:
-            leads = parse_feed(body, feed["id"])
+            items = parse_feed(body, feed["id"])
         except ET.ParseError as exc:
             print(f"{feed['id']}: RSS inválido ({exc})", file=sys.stderr)
             continue
-        new = [lead for lead in leads if lead["lead_id"] not in seen]
+        new = [item for item in items if item["id"] not in seen]
         if not args.dry_run:
             with path.open("a", encoding="utf-8") as fh:
-                for lead in new:
-                    lead["run_id"] = run_id
-                    fh.write(json.dumps(lead, ensure_ascii=False) + "\n")
-                    seen.add(lead["lead_id"])
+                for item in new:
+                    item["run_id"] = run_id
+                    fh.write(json.dumps(item, ensure_ascii=False) + "\n")
+                    seen.add(item["id"])
         total_new += len(new)
-        print(f"{feed['id']}: {len(leads)} items, {len(new)} nuevos")
-    print(f"run {run_id}: {total_new} pista(s) nueva(s) en {path.relative_to(ROOT) if not args.dry_run else '(dry-run)'}")
+        print(f"{feed['id']}: {len(items)} items, {len(new)} nuevos")
+    dest = "(dry-run)" if args.dry_run else str(path.relative_to(ROOT))
+    print(f"run {run_id}: {total_new} titular(es) nuevo(s) en {dest}")
     return 0
 
 
