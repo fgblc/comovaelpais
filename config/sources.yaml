@@ -116,10 +116,33 @@ sources:
     name: Google News España (descubrimiento)
     scope: national
     tier: secondary
-    url: https://news.google.com/rss/search?q=España
-    endpoint: https://news.google.com/rss/search?q=España
+    url: https://news.google.com/
+    endpoint: https://news.google.com/rss/search?q=Espa%C3%B1a&hl=es-419&gl=ES&ceid=ES:es
     adapter: rss
     cadence: "1h"
+    status: verified
+    verified_at: 2026-11-29
+    notas: "Feed verificado el 2026-11-29. Solo para detectar pistas: no citar ni republicar texto de artículos."
+
+  - id: google-news-economia
+    name: Google News España economía (descubrimiento)
+    scope: national
+    tier: secondary
+    url: https://news.google.com/
+    endpoint: https://news.google.com/rss/search?q=Espa%C3%B1a+econom%C3%ADa+inversiones&hl=es-419&gl=ES&ceid=ES:es
+    adapter: rss
+    cadence: "1h"
+    status: candidate
+    verified_at: null
+
+  - id: google-news-ue
+    name: Google News UE España (descubrimiento)
+    scope: eu
+    tier: secondary
+    url: https://news.google.com/
+    endpoint: https://news.google.com/rss/search?q=Uni%C3%B3n+Europea+Espa%C3%B1a&hl=es-419&gl=ES&ceid=ES:es
+    adapter: rss
+    cadence: "6h"
     status: candidate
     verified_at: null
 
