@@ -24,12 +24,12 @@ const secondary = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <title>{title} · España 2030</title>
+    <title>{title} · ¿Cómo va el país?</title>
   </head>
   <body>
     <header class="masthead">
       <div class="masthead-inner">
-        <a class="brand" href="/"><img class="brand-mark" src="/mark.svg" alt="" aria-hidden="true" width="24" height="24" /><span>España 2030<small>Promesas y actuaciones, con fuente, cita y fecha.</small></span></a>
+        <a class="brand" href="/"><img class="brand-mark" src="/mark.svg" alt="" aria-hidden="true" width="24" height="24" /><span>¿Cómo va el país?<small>Promesas, actuaciones y datos, con fuente, cita y fecha.</small><small>No es un canal del Gobierno ni de la UE.</small></span></a>
         <nav class="primary-nav" aria-label="Navegación principal">
           {primary.map(([href, label]) => (
             <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>

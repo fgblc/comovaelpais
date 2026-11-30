@@ -1,33 +1,91 @@
 {
   "schemaVersion": 2,
   "generatedAt": "2026-11-30T14:25:00Z",
-  "title": "Design System: España 2030",
+  "title": "Design System: ¿Cómo va el país?",
   "extensions": {
     "colorMeta": {
-      "paper": { "role": "neutral", "displayName": "Cool Paper", "canonical": "#f3f2ed" },
-      "plate": { "role": "neutral", "displayName": "Reading Plate", "canonical": "#fffefb" },
-      "ink": { "role": "neutral", "displayName": "Filing Ink", "canonical": "#18212b" },
-      "muted": { "role": "neutral", "displayName": "Quiet Note", "canonical": "#59616b" },
-      "rule": { "role": "neutral", "displayName": "Hairline Rule", "canonical": "#c8c5ba" },
-      "rule-strong": { "role": "neutral", "displayName": "Strong Rule", "canonical": "#8f8c82" },
-      "active": { "role": "primary", "displayName": "Ink Blue Rule", "canonical": "#1b4f72" },
-      "mark": { "role": "neutral", "displayName": "Highlight", "canonical": "#f2dfa6" }
+      "paper": {
+        "role": "neutral",
+        "displayName": "Cool Paper",
+        "canonical": "#f3f2ed"
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Reading Plate",
+        "canonical": "#fffefb"
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Filing Ink",
+        "canonical": "#18212b"
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Quiet Note",
+        "canonical": "#59616b"
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "#c8c5ba"
+      },
+      "rule-strong": {
+        "role": "neutral",
+        "displayName": "Strong Rule",
+        "canonical": "#8f8c82"
+      },
+      "active": {
+        "role": "primary",
+        "displayName": "Ink Blue Rule",
+        "canonical": "#1b4f72"
+      },
+      "mark": {
+        "role": "neutral",
+        "displayName": "Highlight",
+        "canonical": "#f2dfa6"
+      }
     },
     "typographyMeta": {
-      "headline": { "displayName": "Headline", "purpose": "Page title under the masthead rule." },
-      "title": { "displayName": "Statement Title", "purpose": "First line of a ruled statement row." },
-      "body": { "displayName": "Reading Prose", "purpose": "Leads and explanatory text at a 62-70ch measure." },
-      "label": { "displayName": "Field Label", "purpose": "Field names and small notes." },
-      "mono": { "displayName": "Reference", "purpose": "Hashes, paths, URLs and dates in evidence plates." }
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page title under the masthead rule."
+      },
+      "title": {
+        "displayName": "Statement Title",
+        "purpose": "First line of a ruled statement row."
+      },
+      "body": {
+        "displayName": "Reading Prose",
+        "purpose": "Leads and explanatory text at a 62-70ch measure."
+      },
+      "label": {
+        "displayName": "Field Label",
+        "purpose": "Field names and small notes."
+      },
+      "mono": {
+        "displayName": "Reference",
+        "purpose": "Hashes, paths, URLs and dates in evidence plates."
+      }
     },
     "shadows": [
-      { "name": "ambient plate", "value": "0 3px 12px rgba(24,33,43,.05)", "purpose": "Opened evidence plate only." }
+      {
+        "name": "ambient plate",
+        "value": "0 3px 12px rgba(24,33,43,.05)",
+        "purpose": "Opened evidence plate only."
+      }
     ],
     "motion": [
-      { "name": "plate-in", "value": "clip-path inset 100% to 0, 240ms ease-out", "purpose": "Single authored moment when evidence opens." }
+      {
+        "name": "plate-in",
+        "value": "clip-path inset 100% to 0, 240ms ease-out",
+        "purpose": "Single authored moment when evidence opens."
+      }
     ],
     "breakpoints": [
-      { "name": "compact", "value": "760px" }
+      {
+        "name": "compact",
+        "value": "760px"
+      }
     ]
   },
   "components": [
@@ -82,9 +140,21 @@
       "Self-hosted Archivo for labels and statements; Source Serif 4 for reading prose."
     ],
     "rules": [
-      { "name": "The Single Accent Rule", "body": "Ink blue marks position and action only. It is never used to signal good, bad, complete or failed.", "section": "colors" },
-      { "name": "The Reading Column Rule", "body": "The world owns the frame; the column stays a normal document. No decorative type enters body prose.", "section": "typography" },
-      { "name": "The Flat-By-Default Rule", "body": "Surfaces are flat at rest. No offset block shadows, no glow, no glass.", "section": "elevation" }
+      {
+        "name": "The Single Accent Rule",
+        "body": "Ink blue marks position and action only. It is never used to signal good, bad, complete or failed.",
+        "section": "colors"
+      },
+      {
+        "name": "The Reading Column Rule",
+        "body": "The world owns the frame; the column stays a normal document. No decorative type enters body prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Surfaces are flat at rest. No offset block shadows, no glow, no glass.",
+        "section": "elevation"
+      }
     ],
     "dos": [
       "Do use ruled rows and a fixed field order for every claim.",

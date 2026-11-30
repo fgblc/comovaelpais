@@ -39,7 +39,7 @@ This is an evidence ledger with a public interface, not a news site or a politic
 
 ## Brand Commitments
 
-Name: España 2030. Voice: descriptive, restrained, sourced. The tagline in current use is "Evidencia, no opinión". No party colours are used as status or decoration.
+Name: "¿Cómo va el país?". Voice: descriptive, restrained, sourced. The masthead subtitle is "Promesas, actuaciones y datos, con fuente, cita y fecha." The short notice is "No es un canal del Gobierno ni de la UE." "Evidencia, no opinión" remains an internal editorial shorthand, not a masthead slogan. No party colours are used as status or decoration.
 
 ## Evidence on Hand
 

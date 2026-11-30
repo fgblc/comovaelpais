@@ -13,11 +13,11 @@ sugerencias:
 bloques:
   - id: proposito
     titulo: "Propósito y alcance"
-    texto: "Seguimos con evidencia la acción del Gobierno de España y de la Unión Europea: compromisos, indicadores, anuncios, inversiones y proyectos."
+    texto: "¿Cómo va el país? sigue con evidencia la acción del Gobierno de España y de la Unión Europea: compromisos, indicadores, anuncios, inversiones y proyectos. Es un archivo documental basado en fuentes oficiales; no es un canal oficial del Gobierno de España ni de la Unión Europea. No realiza encuestas ni campañas electorales."
     respaldo:
       path: AGENTS.md
-      quote: "Este repositorio es un sistema de seguimiento **basado en evidencia** de la acción del Gobierno de España y de la Unión Europea"
-      sha256: b84fbd18f50313651a3cdbbeb6dd13cdac420881bd6bbb526e5d9cd3635adc04
+      quote: "¿Cómo va el país? sigue con evidencia la acción del Gobierno de España y de la Unión Europea: compromisos, indicadores, anuncios, inversiones y proyectos. Es un archivo documental basado en fuentes oficiales; no es un canal oficial del Gobierno de España ni de la Unión Europea. No realiza encuestas ni campañas electorales."
+      sha256: 9216c5f08e1eee9d931b194f793bdd05d930bbb5a0660042961315a6984f1090
       commit: c347bc4
 
   - id: regla_evidencia
@@ -26,7 +26,7 @@ bloques:
     respaldo:
       path: AGENTS.md
       quote: "Ninguna afirmación factual se publica sin tres cosas:"
-      sha256: b84fbd18f50313651a3cdbbeb6dd13cdac420881bd6bbb526e5d9cd3635adc04
+      sha256: 9216c5f08e1eee9d931b194f793bdd05d930bbb5a0660042961315a6984f1090
       commit: c347bc4
 
   - id: neutralidad
@@ -35,7 +35,7 @@ bloques:
     respaldo:
       path: AGENTS.md
       quote: "El sitio **muestra evidencia, no emite juicios**."
-      sha256: b84fbd18f50313651a3cdbbeb6dd13cdac420881bd6bbb526e5d9cd3635adc04
+      sha256: 9216c5f08e1eee9d931b194f793bdd05d930bbb5a0660042961315a6984f1090
       commit: c347bc4
 
   - id: uso_ia
@@ -44,7 +44,7 @@ bloques:
     respaldo:
       path: AGENTS.md
       quote: "Los collectors escriben **solo** `corpus/` y el estado de ejecución. Nunca escriben conclusiones."
-      sha256: b84fbd18f50313651a3cdbbeb6dd13cdac420881bd6bbb526e5d9cd3635adc04
+      sha256: 9216c5f08e1eee9d931b194f793bdd05d930bbb5a0660042961315a6984f1090
       commit: c347bc4
 
   - id: auditoria
@@ -62,7 +62,7 @@ bloques:
     respaldo:
       path: docs/architecture-v1.md
       quote: "Las comprobaciones se limitan a la semántica del modelo TLA+ y a las constantes finitas declaradas en `LAWS.cfg`."
-      sha256: 0d574df678fb780e59968dcdde9ff368160028678c764f5e0120edf5bc901c54
+      sha256: 0f9752174b402f8b92d88108e5791ffe2d36686213dd9a97820ed329827374f3
       commit: c347bc4
 
   - id: participacion
@@ -71,7 +71,7 @@ bloques:
     respaldo:
       path: docs/architecture-v1.md
       quote: "En v1 no existen peticiones publicadas por usuarios, votos, contadores de apoyos ni prioridades editoriales derivadas de participación."
-      sha256: 0d574df678fb780e59968dcdde9ff368160028678c764f5e0120edf5bc901c54
+      sha256: 0f9752174b402f8b92d88108e5791ffe2d36686213dd9a97820ed329827374f3
       commit: c347bc4
 
   - id: estado_actual

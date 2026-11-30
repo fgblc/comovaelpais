@@ -1,6 +1,6 @@
 ---
-name: España 2030
-description: Evidencia, no opinión — a filed public statement of promises and reality
+name: "¿Cómo va el país?"
+description: "Promesas, actuaciones y datos, con fuente, cita y fecha — a filed public statement"
 colors:
   paper: "#f3f2ed"
   plate: "#fffefb"
@@ -65,7 +65,7 @@ components:
     padding: "6px 3px"
 ---
 
-# Design System: España 2030
+# Design System: ¿Cómo va el país?
 
 ## Overview
 

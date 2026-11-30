@@ -5,7 +5,7 @@ Documento normativo. Aprobado tras la revisión de diseño de Kimi K3.1 Pro del 
 
 ## 1. Naturaleza del sistema
 
-España 2030 es un **archivo documental inmutable con hechos versionados y tiempo dual**, más un índice SQLite completamente regenerable. No es un conjunto de scrapers de portadas, ni un grafo, ni un buscador semántico.
+¿Cómo va el país? es un **archivo documental inmutable con hechos versionados y tiempo dual**, más un índice SQLite completamente regenerable. No es un conjunto de scrapers de portadas, ni un grafo, ni un buscador semántico.
 
 - La evidencia procede **solo de fuentes oficiales**.
 - El backlog mediático es un registro separado de avistamientos; nunca es evidencia.
@@ -116,6 +116,8 @@ Una actuación solo puede presentarse junto a un compromiso cuando exista una re
 
 La disposición visual no podrá introducir rankings, semáforos, puntuaciones, rellenos de progreso, códigos cromáticos de estado o partido, iconos de éxito o fracaso, ni lenguaje promocional o electoral.
 
+La identidad pública del sitio es «¿Cómo va el país?». La cabecera muestra un subtítulo descriptivo y el descargo de canal no oficial. El nombre no se acompaña de llamadas a participar en encuestas, votar, valorar al Gobierno ni lenguaje promocional o electoral.
+
 La página `/mision/` es estática y se rige por la sección 14. En v1 la participación se limita a un canal externo de sugerencias configurado y verificado. No hay lista pública de peticiones, upvotes, identidad de votantes ni backend de participación.
 
 No construir: mapas interactivos, rankings o semáforos, puntuaciones agregadas, comparadores partidistas —salvo la yuxtaposición documental limitada descrita en esta sección—, grafos, búsqueda semántica, respuestas generadas, atribución causal, alertas, cuentas, API pública, enlaces automáticos titular→hecho, lógica duplicada para Estado/autonomías/UE, listas públicas de peticiones con votación, sistemas de identidad seudónima de votantes ni backends de participación.
@@ -157,6 +159,7 @@ Los estados ordinarios de compromisos se muestran como texto neutro acompañado 
 14. Añadir los campos opcionales de alcance programático e historial y reforzar `validate.py` con los invariantes de publicación, incorporación expresa, retirada expresa, `supersedes`, atribución y cronología.
 15. Extender el índice y el exportador para generar el DTO del explicador, incluida evidencia independiente para promesa, meta, plazo, estado y cada cambio. No editar `site/src/data/` manualmente ni exportar afirmaciones `candidate`, `rejected` o superadas.
 16. Implementar las tarjetas temáticas y la yuxtaposición documental PP/Vox con campos simétricos, estados textuales neutros, ausencia calificada y citas expandibles. No crear una ruta autónoma de comparador partidista.
+17. Actualizar la identidad pública a «¿Cómo va el país?» en la cabecera, metadatos y documentos de producto vigentes; incorporar el subtítulo descriptivo, el descargo de canal no oficial y la marca «regla de corte». Mantener estables rutas, esquemas, IDs, nombres de artefactos, prefijos de beads, corpus, ledger e historial; recalcular las referencias internas y añadir pruebas de nombre, descargo, SVG y regla de cabecera.
 18. Añadir pruebas adversariales de ranking, puntuación, semáforo, ganador, diferencias no homologables, mezcla de convocatorias, cobertura incompleta, ausencia inferida, paráfrasis sin evidencia, atribución partidista de ejecución, retirada por omisión y publicación de registros no verificados.
 19. Reforzar `validate.py` y CI con todas las pruebas adversariales, incluidas las de afirmaciones internas y estado obsoleto.
 20. Recorridos verticales manuales: BOE, boletín autonómico, fuente UE, serie revisada y backlog mediático.
@@ -179,7 +182,7 @@ Una norma escrita no se presenta como ejecución realizada. Una ejecución consi
 
 La página contiene únicamente estos bloques, en este orden:
 
-1. **Propósito y alcance**: qué se sigue y qué no hace el sistema.
+1. **Propósito y alcance**: qué se sigue y qué no hace el sistema; que no es un canal oficial del Gobierno de España ni de la Unión Europea y que no realiza encuestas ni campañas electorales. El descargo se respalda mediante referencia interna, sin formularse como garantía absoluta de independencia, imparcialidad o exhaustividad.
 2. **Regla de evidencia**: fuente, cita, instantánea y verificación; ejemplo real o estado vacío, nunca un ejemplo presentado como hecho verificado.
 3. **Neutralidad procedural y límites**: reglas de atribución y estados; ausencia de garantía de imparcialidad o exhaustividad.
 4. **Uso de IA**: funciones permitidas de los agentes, fronteras deterministas y permisos de escritura.

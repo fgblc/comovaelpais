@@ -1,4 +1,6 @@
-# España 2030 — reglas del proyecto
+# ¿Cómo va el país? — reglas del proyecto
+
+¿Cómo va el país? sigue con evidencia la acción del Gobierno de España y de la Unión Europea: compromisos, indicadores, anuncios, inversiones y proyectos. Es un archivo documental basado en fuentes oficiales; no es un canal oficial del Gobierno de España ni de la Unión Europea. No realiza encuestas ni campañas electorales.
 
 Este repositorio es un sistema de seguimiento **basado en evidencia** de la acción del Gobierno de España y de la Unión Europea: compromisos, indicadores económicos, anuncios oficiales, inversiones y proyectos. El backlog mediático se conserva aparte y **nunca es evidencia**.
 

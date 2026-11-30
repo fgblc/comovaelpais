@@ -5,7 +5,7 @@ primary_target: "site"
 related_targets: []
 ---
 
-# Surface: España 2030 — whole public site
+# Surface: ¿Cómo va el país? — whole public site
 
 **Visitor mode:** Read. The visitor comes to understand, not to operate a tool or be persuaded by a campaign.
 
@@ -47,7 +47,7 @@ Web / Astro static; evidence DTOs generated from the SQLite index; light-only un
 
 **STORY:** The visitor starts at a topic they recognise, sees one promise in plain words with its situation and date, understands that a proposal is not an act of government, opens the evidence, and leaves knowing both what is known and what is not.
 
-**FIRST VIEWPORT:** Masthead "España 2030 / Evidencia, no opinión"; the question "¿Qué prometieron y qué ha pasado?"; topic rail on the left with five plain entries; one full-width statement row as the featured fact with its status in text; a right-hand margin note "Cómo leer esto" with propuesta / actuación / resultado. Primary action: "Ver respaldo" on the row.
+**FIRST VIEWPORT:** Masthead "¿Cómo va el país? / Promesas, actuaciones y datos, con fuente, cita y fecha."; the question "¿Qué prometieron y qué ha pasado?"; topic rail on the left with five plain entries; one full-width statement row as the featured fact with its status in text; a right-hand margin note "Cómo leer esto" with propuesta / actuación / resultado. Primary action: "Ver respaldo" on the row.
 
 **FORM:** Itemised public statement, candidate 4 of seven grounded directions; seed:06d582f7de9ff6b0. Raises: emission-line rail (state as line form), cutting bench (set-aside history), Tanaka plane portrait (masthead grid authority).
 
