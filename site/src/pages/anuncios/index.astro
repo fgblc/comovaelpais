@@ -30,6 +30,7 @@ const categories = [...new Set(items.flatMap((x) => x.topic ?? []))].sort();
             statusLabel="Hecho verificado"
             caveats={item.caveats}
             snapshot={item._snapshot}
+            audit={item._audit}
             category={(item.topic ?? [])[0] ?? ''}
           />
         ))}

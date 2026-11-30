@@ -66,6 +66,7 @@ function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
                 statusForm={form(c.status_detail?.current)}
                 caveats={c.caveats}
                 snapshot={c._snapshot}
+                audit={c._audit}
                 evidenceLabel="Ver la promesa original"
               />
             ))}
@@ -78,6 +79,7 @@ function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
                 ]}
                 statusLabel="Hecho verificado"
                 snapshot={c._snapshot}
+                audit={c._audit}
               />
             ))}
           </>
@@ -93,6 +95,7 @@ function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
               statusLabel="Cambio documentado"
               statusForm="half"
               snapshot={u._snapshot}
+                audit={u._audit}
               evidenceLabel="Ver documento de este cambio"
             />
           ))}

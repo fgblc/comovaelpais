@@ -208,4 +208,41 @@ CI fija la versión de Java y de TLA+ Tools, así como el SHA-256 de `tla2tools.
 
 Las comprobaciones se limitan a la semántica del modelo TLA+ y a las constantes finitas declaradas en `LAWS.cfg`. No prueban Python, Astro, parsers, archivos reales, hashes reales, fuentes reales, citas reales, veracidad, neutralidad, cobertura, seguridad, RGPD ni otro cumplimiento normativo. TLA+ complementa `validate.py` y las pruebas Python; no los sustituye.
 
+## 16. Auditoría pública, procedencia y correcciones
+
+Esta sección precisa la presentación de las reglas existentes en las secciones 1, 7, 9, 11, 12 y 14. No añade rutas, mecanismos de participación ni afirmaciones editoriales nuevas.
+
+Cada afirmación publicada ofrece un bloque desplegable denominado «Procedencia». Su vista resumida contiene la fuente oficial, el publicador, la fecha de consulta y la cita literal. La vista técnica contiene, cuando consten en los artefactos: ruta de la instantánea, SHA-256 de los bytes originales, SHA-256 del texto canónico, localizador, offsets, papel de la evidencia, versión del parser, identificador y ruta del registro, hash del registro, fechas de creación y verificación, revisor, agente, bead, run, commit de incorporación y commit de publicación.
+
+La procedencia se deriva de los artefactos versionados y de los metadatos de git. No se completa por inferencia. Un dato no registrado se muestra como «No registrado»; nunca se inventa un agente, run, commit, fecha, hash o revisor. Los nombres de agentes y revisores describen ejecuciones registradas y no constituyen por sí mismos una garantía de independencia, veracidad o revisión humana.
+
+Cada bloque incluye una receta de reproducción fijada al commit publicado. La receta permite recuperar el registro, recalcular sus hashes y ejecutar las comprobaciones existentes. Un comando publicado como instrucción no se presenta como comando ejecutado ni como resultado satisfactorio a menos que exista un artefacto de ejecución que lo acredite.
+
+Las correcciones utilizan archivos nuevos con `supersedes`. El artefacto anterior, su cita, su instantánea, sus metadatos y sus commits se conservan. La vista ordinaria muestra solamente la versión verificada no superada; las versiones anteriores son accesibles desde su historial y quedan etiquetadas como «Versión anterior», nunca como versión vigente. La existencia de un candidato que declare `supersedes` no retira la versión verificada actual.
+
+Una nueva versión no borra ni modifica el artefacto anterior. Las cadenas de versiones son acíclicas, conservan el `kind`, tienen un único sucesor verificado vigente y mantienen cronología de creación. Una revisión de una serie estadística se representa como una nueva observación con su `release_date` y `vintage`; no se denomina corrección por el solo hecho de ser más reciente.
+
+El historial y las correcciones se muestran dentro del conjunto cerrado de rutas de v1. `/metodologia/` explica el procedimiento y `/mision/` puede incluir el estado y las correcciones generadas. No se crean `/auditoria/`, `/desafios/` ni rutas equivalentes en v1.
+
+El registro público de auditoría se genera desde los artefactos aceptados y sus commits. No reproduce indiscriminadamente mensajes de commit, texto externo, datos personales, candidatos ni comentarios. Cada entrada enlaza el artefacto anterior, el artefacto sustituto y los commits correspondientes. Git aporta historial e integridad del repositorio; no demuestra por sí solo la veracidad material de una afirmación.
+
+### Lista de publicación
+
+- [ ] La vista vigente excluye registros superados por una versión `verified`.
+- [ ] Toda corrección añade un artefacto y conserva intacto el anterior.
+- [ ] Las referencias `supersedes` son válidas, del mismo `kind` y sin ciclos.
+- [ ] Existe como máximo un sucesor verificado vigente por registro.
+- [ ] La cita, los offsets y los hashes se comprueban sobre la instantánea declarada.
+- [ ] El texto canónico tiene `parser_version` registrada.
+- [ ] La URL pertenece a los hosts y al allowlist oficiales de la fuente.
+- [ ] El hash del registro y los commits mostrados corresponden al artefacto publicado.
+- [ ] Agente, bead, run y revisor proceden de metadatos reales o figuran como «No registrado».
+- [ ] Autor y verificador pertenecen a ejecuciones distintas.
+- [ ] Un candidato o desafío pendiente no retira ni altera la versión vigente.
+- [ ] Ninguna sugerencia externa se publica como afirmación factual.
+- [ ] Los comandos se fijan a un commit y no a una rama mutable.
+- [ ] La interfaz distingue corrección, nueva observación y cambio ordinario de estado.
+- [ ] La validación, el índice, la exportación y el build se ejecutan sobre el mismo árbol.
+- [ ] Ninguna etiqueta afirma auditabilidad total, verdad demostrada o revisión humana inexistente.
+
 **No se arranca con el código actual y se va ajustando.** Con este contrato congelado, añadir fuentes y datos es acumulación, no rediseño.

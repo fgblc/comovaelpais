@@ -1,5 +1,6 @@
 ---
 import EvidencePlate from './EvidencePlate.astro';
+import Provenance from './Provenance.astro';
 
 interface Snapshot {
   texto?: string; cita?: string; localizador?: string; inicio?: number; fin?: number;
@@ -16,10 +17,11 @@ interface Props {
   snapshot?: Snapshot;
   evidenceLabel?: string;
   category?: string;
+  audit?: Record<string, unknown>;
 }
 const {
   title, fields = [], statusLabel, statusForm = 'solid', caveats,
-  snapshot, evidenceLabel = 'Ver respaldo', category = '',
+  snapshot, evidenceLabel = 'Ver respaldo', category = '', audit,
 } = Astro.props;
 const search = [title, ...fields.map((f) => f.value), caveats ?? ''].join(' ').toLowerCase();
 ---
@@ -43,4 +45,5 @@ const search = [title, ...fields.map((f) => f.value), caveats ?? ''].join(' ').t
     <summary>{evidenceLabel}</summary>
     <EvidencePlate snapshot={snapshot} />
   </details>
+  {audit && <Provenance audit={audit} commit={audit.commit_publicacion || audit.commit_artefacto} />}
 </article>

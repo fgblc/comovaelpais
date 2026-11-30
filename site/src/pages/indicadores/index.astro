@@ -30,6 +30,7 @@ const categories = [...new Set(items.map((x) => x.unidad ?? 'sin unidad'))].sort
             statusLabel="Definición verificada"
             caveats={item.caveats}
             snapshot={item._snapshot}
+            audit={item._audit}
             category={item.unidad ?? ''}
             evidenceLabel="Ver definición y fuente"
           />

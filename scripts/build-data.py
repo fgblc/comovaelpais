@@ -6,7 +6,9 @@ guardada para que el sitio pueda mostrar la cita resaltada sobre el texto captur
 """
 from __future__ import annotations
 
+import hashlib
 import json
+import subprocess
 import sys
 from pathlib import Path
 
@@ -48,6 +50,48 @@ def read_snapshot(source: dict) -> dict | None:
     }
 
 
+def git_commit_for(path: Path) -> str:
+    try:
+        r = subprocess.run(["git", "log", "-1", "--format=%H", "--", str(path.relative_to(ROOT))],
+                           cwd=ROOT, capture_output=True, text=True)
+        return r.stdout.strip()
+    except Exception:
+        return ""
+
+
+def attach_provenance(record: dict, path: Path) -> dict:
+    data = Path(record.get("_file", ""))
+    raw = (ROOT / data).read_bytes() if data.is_file() else b""
+    meta = (record.get("_snapshot") or {})
+    record["_audit"] = {
+        "registro": str(path.relative_to(ROOT)),
+        "registro_sha256": hashlib.sha256(raw).hexdigest() if raw else "No registrado",
+        "instantanea_sha256": meta.get("sha256") or "No registrado",
+        "texto_sha256": "No registrado",
+        "parser_version": "No registrado",
+        "commit_artefacto": git_commit_for(path),
+        "commit_publicacion": git_commit_for(ROOT / "site/src/data"),
+        "supersedes": record.get("supersedes"),
+        "sucedido_por": record.get("_superseded_by"),
+        "agente": "No registrado",
+        "bead": "No registrado",
+        "run": "No registrado",
+        "revisor": (record.get("verification") or {}).get("reviewer") or "No registrado",
+        "verificado": (record.get("verification") or {}).get("checked_at") or "No registrado",
+        "creado": record.get("created_at") or "No registrado",
+    }
+    # text_sha256 y parser_version viven en el meta.yaml de la instantánea.
+    ref = (record.get("source") or {}).get("snapshot")
+    if ref and (ROOT / ref).is_file():
+        try:
+            m = yaml.safe_load((ROOT / ref).read_text(encoding="utf-8")) or {}
+            record["_audit"]["texto_sha256"] = m.get("text_sha256") or "No registrado"
+            record["_audit"]["parser_version"] = m.get("parser_version") or "No registrado"
+        except Exception:
+            pass
+    return record
+
+
 def attach_snapshot(record: dict) -> dict:
     if record.get("_snapshot"):
         return record
@@ -62,6 +106,23 @@ def attach_snapshot(record: dict) -> dict:
         snap["rol"] = highlight.get("evidence_role")
         record["_snapshot"] = snap
     return record
+
+
+def active_ids() -> set[str]:
+    """IDs de registros verificados que tienen un sucesor también verificado."""
+    superseded = set()
+    if LEDGER.exists():
+        for path in LEDGER.rglob("*.yaml"):
+            try:
+                d = yaml.safe_load(path.read_text(encoding="utf-8"))
+            except Exception:
+                continue
+            if isinstance(d, dict) and d.get("supersedes") and d.get("status") == "verified":
+                superseded.add(d["supersedes"])
+    return superseded
+
+
+SUPERSEDED = active_ids()
 
 
 def main() -> int:
@@ -88,10 +149,10 @@ def main() -> int:
                     continue
                 status = str(data.get("status", "desconocido"))
                 summary["por_estado"][status] = summary["por_estado"].get(status, 0) + 1
-                if status != "verified":
+                if status != "verified" or data.get("id") in SUPERSEDED:
                     continue
                 data["_file"] = str(path.relative_to(ROOT))
-                records.append(attach_snapshot(data))
+                records.append(attach_provenance(attach_snapshot(data), path))
         summary["por_tipo"][kind] = len(records)
         summary["total"] += len(records)
         (OUT / f"{kind}.json").write_text(

@@ -277,6 +277,54 @@ def check_references(node, label: str, known_ids: set[str], known_indicators: se
             check_references(value, label, known_ids, known_indicators)
 
 
+def check_supersedes(documents: list[tuple[Path, dict]]) -> None:
+    by_id = {d.get("id"): (p, d) for p, d in documents if d.get("id")}
+    successors: dict[str, list[str]] = {}
+    for path, d in documents:
+        target = d.get("supersedes")
+        if not target:
+            continue
+        label = rel(path)
+        if target == d.get("id"):
+            errors.append(f"{label}: supersedes autorreferencial")
+            continue
+        if target not in by_id:
+            errors.append(f"{label}: supersedes '{target}' no existe")
+            continue
+        old_path, old = by_id[target]
+        if old.get("kind") != d.get("kind"):
+            errors.append(f"{label}: supersedes cambia de kind {old.get('kind')} → {d.get('kind')}")
+        if d.get("status") == "verified":
+            successors.setdefault(target, []).append(d["id"])
+        old_created = str(old.get("created_at") or "")
+        new_created = str(d.get("created_at") or "")
+        if old_created and new_created and new_created < old_created:
+            errors.append(f"{label}: created_at del sucesor anterior al del predecesor")
+        # ciclo acotado por el número de documentos
+        seen, cur = {d.get("id")}, target
+        for _ in range(len(by_id) + 1):
+            node = by_id.get(cur)
+            if node is None:
+                break
+            nxt = node[1].get("supersedes")
+            if not nxt:
+                break
+            if nxt in seen:
+                errors.append(f"{label}: ciclo en supersedes")
+                break
+            seen.add(nxt)
+            cur = nxt
+    for target, succ in successors.items():
+        if len(succ) > 1:
+            errors.append(f"supersedes: múltiples sucesores verificados para {target}: {succ}")
+    # un candidato con supersedes no retira la versión vigente: solo se comprueba
+    # que el predecesor siga siendo verified y no superado por otro verified.
+    for target, succ in successors.items():
+        old = by_id[target][1]
+        if old.get("status") != "verified":
+            errors.append(f"supersedes: predecesor {target} no estaba verificado")
+
+
 def check_ledger() -> None:
     if not LEDGER.exists():
         return
@@ -308,6 +356,7 @@ def check_ledger() -> None:
     known_indicators = {d.get("id") for _, d in documents if d.get("kind") == "indicator"}
     for path, data in documents:
         check_references(data, rel(path), seen, known_indicators)
+    check_supersedes(documents)
 
 
 def check_mission() -> None:

@@ -56,6 +56,13 @@ export interface EvidenceRecord {
   source?: { url?: string; publisher?: string; tier?: string };
   highlight?: { quote?: string; locator?: string; evidence_role?: string };
   _file?: string;
+  _audit?: {
+    registro?: string; registro_sha256?: string; instantanea_sha256?: string;
+    texto_sha256?: string; parser_version?: string; commit_artefacto?: string;
+    commit_publicacion?: string; supersedes?: string | null; sucedido_por?: string | null;
+    agente?: string; bead?: string; run?: string; revisor?: string;
+    verificado?: string; creado?: string;
+  };
   _snapshot?: {
     texto?: string;
     cita?: string;

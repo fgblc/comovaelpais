@@ -34,6 +34,7 @@ const categories = [...new Set(items.map((x) => x.status_detail?.current ?? 'sin
             statusForm={statusForm(item.status_detail?.current)}
             caveats={item.caveats}
             snapshot={item._snapshot}
+            audit={item._audit}
             category={item.status_detail?.current ?? ''}
             evidenceLabel="Ver la promesa original"
           />
