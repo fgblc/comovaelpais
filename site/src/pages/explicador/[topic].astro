@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import FactCard from '../../components/FactCard.astro';
+import EvidencePanel from '../../components/EvidencePanel.astro';
+import { readData, type EvidenceRecord } from '../../lib/data';
+
+interface Tema { id: string; titulo: string; descripcion: string; topics: string[] }
+interface Explainer {
+  temas: Tema[];
+  programas: { habilitado: boolean; motivo?: string; notas?: string };
+  etiquetas_estado: Record<string, string>;
+  notas: Record<string, string>;
+}
+const cfg = readData<Explainer>('explainer', {
+  temas: [], programas: { habilitado: false }, etiquetas_estado: {}, notas: {},
+});
+export function getStaticPaths() {
+  const cfg = readData<Explainer>('explainer', { temas: [], programas: { habilitado: false }, etiquetas_estado: {}, notas: {} });
+  return cfg.temas.map((t) => ({ params: { topic: t.id } }));
+}
+
+const { topic } = Astro.params;
+const tema = cfg.temas.find((t) => t.id === topic);
+
+const commitments = readData<EvidenceRecord[]>('commitments', []).filter((x) =>
+  x.status === 'verified' && (x.topic ?? []).some((t) => tema?.topics.includes(t)));
+const updates = readData<EvidenceRecord[]>('updates', []).filter((x) => x.status === 'verified');
+const claims = readData<EvidenceRecord[]>('claims', []).filter((x) =>
+  x.status === 'verified' && (x.topic ?? []).some((t) => tema?.topics.includes(t)));
+
+function statusLabel(value?: string): string {
+  return (value && cfg.etiquetas_estado[value]) || cfg.etiquetas_estado.sin_datos || 'Todavía no hay datos suficientes';
+}
+---
+<BaseLayout title={tema?.titulo ?? 'Tema'}>
+  {!tema ? (
+    <EmptyState title="Tema no encontrado" text="Este tema no está en el registro del explicador." />
+  ) : (
+    <>
+      <p class="lead">{tema.descripcion} La cobertura disponible se indica al final.</p>
+
+      <section class="section">
+        <h2>Objetivos y compromisos</h2>
+        {commitments.length === 0 && claims.length === 0 ? (
+          <EmptyState title="Sin objetivos verificados para este tema" text="Cuando haya una fuente oficial verificada aparecerá aquí con su cita." />
+        ) : (
+          <>
+            {commitments.map((c) => (
+              <FactCard
+                title={c.promise ?? c.id}
+                meta={[
+                  `Situación: ${statusLabel(c.status_detail?.current)}`,
+                  c.target?.by ? `Plazo indicado: ${c.target.by}` : '',
+                ].filter(Boolean)}
+                status={c.status}
+                caveats={c.caveats}
+                snapshot={c._snapshot}
+                evidenceLabel="Ver la promesa original"
+              />
+            ))}
+            {claims.map((c) => (
+              <FactCard
+                title={c.claim ?? c.id}
+                meta={[c._snapshot?.publicador ?? '', String(c.date_of_fact ?? c.published_at ?? '')].filter(Boolean)}
+                status={c.status}
+                caveats={c.caveats}
+                snapshot={c._snapshot}
+              />
+            ))}
+          </>
+        )}
+      </section>
+
+      {updates.length > 0 && (
+        <section class="section">
+          <h2>Cambios comunicados</h2>
+          <div class="card small">
+            {updates.map((u) => (
+              <div style="margin-bottom:.7rem">
+                <strong>{u.date}</strong> · {u.status_from} → {statusLabel(u.status_to)}
+                <EvidencePanel snapshot={u._snapshot} label="Ver documento de este cambio" />
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section class="section">
+        <h2>Objetivos programáticos verificados: PP y Vox</h2>
+        {cfg.programas.habilitado ? (
+          <p class="muted">{cfg.programas.notas ?? cfg.notas.aviso_programas}</p>
+        ) : (
+          <div class="card small">
+            <p class="muted">{cfg.programas.motivo}</p>
+            <p class="muted">{cfg.notas.sin_identificar}</p>
+          </div>
+        )}
+      </section>
+
+      <section class="section">
+        <h2>Qué no sabemos</h2>
+        <div class="card small">
+          <p class="muted">Los matices, datos ausentes, fechas de revisión y huecos de cobertura se muestran aquí. Ninguna ausencia se interpreta como que un partido no propuso algo.</p>
+        </div>
+      </section>
+    </>
+  )}
+</BaseLayout>

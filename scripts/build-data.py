@@ -115,6 +115,13 @@ def main() -> int:
     )
     summary["backlog_mediatico"] = len(media_records)
 
+    explainer_path = ROOT / "config" / "explainer.yaml"
+    if explainer_path.is_file():
+        explainer = yaml.safe_load(explainer_path.read_text(encoding="utf-8")) or {}
+        (OUT / "explainer.json").write_text(
+            json.dumps(explainer, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
     mission_path = ROOT / "config" / "mission.yaml"
     if mission_path.is_file():
         mission = yaml.safe_load(mission_path.read_text(encoding="utf-8")) or {}

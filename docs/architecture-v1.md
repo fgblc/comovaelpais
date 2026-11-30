@@ -104,11 +104,21 @@ Consultas obligatorias: actuaciones por emisor/ejecutor/territorio/jurisdicción
 
 ## 11. Publicación
 
-Conjunto cerrado de rutas: `/`, `/actuaciones/`, `/actuaciones/[id]/`, `/compromisos/`, `/compromisos/[id]/`, `/indicadores/`, `/indicadores/[id]/`, `/financiacion/`, `/territorios/[id]/`, `/fuentes/`, `/media/`, `/metodologia/`, `/mision/`. `/anuncios/` se sustituye por `/actuaciones/` con redirección.
+Conjunto cerrado de rutas: `/`, `/actuaciones/`, `/actuaciones/[id]/`, `/compromisos/`, `/compromisos/[id]/`, `/indicadores/`, `/indicadores/[id]/`, `/financiacion/`, `/territorios/[id]/`, `/explicador/`, `/explicador/[topic]/`, `/fuentes/`, `/media/`, `/metodologia/`, `/mision/`. `/anuncios/` se sustituye por `/actuaciones/` con redirección. La comparación documental PP/Vox no tiene ruta autónoma: solo aparece como bloque temático dentro de `/explicador/[topic]/`.
 
 La página `/mision/` es estática y se rige por la sección 14. En v1 la participación se limita a un canal externo de sugerencias configurado y verificado. No hay lista pública de peticiones, upvotes, identidad de votantes ni backend de participación.
 
-No construir: mapas interactivos, rankings o semáforos, puntuaciones agregadas, comparadores partidistas, grafos, búsqueda semántica, respuestas generadas, atribución causal, alertas, cuentas, API pública, enlaces automáticos titular→hecho, lógica duplicada para Estado/autonomías/UE, listas públicas de peticiones con votación, sistemas de identidad seudónima de votantes ni backends de participación.
+No construir: mapas interactivos, rankings o semáforos, puntuaciones agregadas, comparadores partidistas —salvo la yuxtaposición documental limitada descrita en esta sección—, grafos, búsqueda semántica, respuestas generadas, atribución causal, alertas, cuentas, API pública, enlaces automáticos titular→hecho, lógica duplicada para Estado/autonomías/UE, listas públicas de peticiones con votación, sistemas de identidad seudónima de votantes ni backends de participación.
+
+Como excepción documental, `/explicador/[topic]/` puede presentar lado a lado objetivos de programas electorales de PP y Vox, limitados a compromisos `verified`, no superados y representables en el esquema vigente sin inventar meta, plazo, indicador ni cobertura. Ambos documentos deben pertenecer a la misma convocatoria electoral, tener versión y hash identificados y tener cobertura de extracción y revisión `complete` para el tema mostrado. El bloque se titula «Objetivos programáticos verificados: PP y Vox» y debe declarar que no es una comparación exhaustiva de los programas ni incluye a todos los partidos.
+
+La yuxtaposición mostrará para ambas partes los mismos campos, en el mismo orden y con la misma jerarquía visual: autor político, objetivo en lenguaje claro verificado, fecha y versión del documento, meta, unidad, plazo, territorio y citas literales. No calculará ni mostrará porcentajes de cumplimiento, puntuaciones, totales de promesas, diferencias, índices, rankings, ganadores, perdedores, valoraciones, recomendaciones, conclusiones generadas ni atribuciones de ejecución. El orden de las columnas será alfabético y no podrá depender del contenido o de los resultados.
+
+Solo se alinearán en una misma fila objetivos homologables por tema, indicador o concepto oficial, unidad y ámbito territorial. La homologación será una relación declarada y revisada, nunca una coincidencia automática por similitud textual. Los objetivos no homologables se mostrarán por separado, sin calcular diferencias. Cuando no se identifique un objetivo homologable se mostrará únicamente «No identificado en la versión revisada», junto a la cobertura de revisión; nunca «no propone», «no tiene propuesta» ni una afirmación general de ausencia.
+
+Un programa publicado por un partido solo es fuente primaria de las propuestas de ese partido, con `evidence_role: promete`. No prueba ejecución, financiación, resultados, viabilidad ni propuestas de terceros. Los objetivos programáticos se presentan separados de los compromisos y actuaciones del Gobierno y no reciben un estado de cumplimiento gubernamental.
+
+Los estados ordinarios de compromisos se muestran como texto neutro acompañado de regla, dato y fecha. No se representan mediante semáforos, colores verde/ámbar/rojo, medallas, iconos de aprobado o suspenso ni otra codificación valorativa.
 
 ## 12. Gobernanza
 
@@ -127,18 +137,24 @@ No construir: mapas interactivos, rankings o semáforos, puntuaciones agregadas,
 6. Implantar almacenamiento content-addressed, manifiestos, cursores y cobertura.
 7. Construir SQLite y la CLI de consulta.
 8. Rehacer el exportador como salida del índice.
-9. Aplicar el conjunto cerrado de páginas, incluida `/mision/` estática con estado generado.
-10. Reforzar `validate.py` y CI con todas las pruebas adversariales, incluidas las de afirmaciones internas y estado obsoleto.
-11. Recorridos verticales manuales: BOE, boletín autonómico, fuente UE, serie revisada y backlog mediático.
-12. Cerrar T0 y baseline con regla ejecutable.
-13. Probar idempotencia, concurrencia, reconstrucción del índice y restauración.
-14. Redactar la matriz contrato → propiedad TLA+ → configuración TLC → prueba adversarial y revisar humanamente `LAWS.tla` y `LAWS.cfg`.
-15. Implementar únicamente el modelo puro `LAWS.tla` y su configuración finita `LAWS.cfg`; fijar TLA+ Tools 1.8.0, Java y hashes, probar fallos y activar TLC en CI sin sustituir otros gates.
-16. Configurar y comprobar el canal externo de sugerencias; si no existe, retirar ese bloque de la misión.
-17. Configurar la publicación real y verificar los enlaces públicos de auditoría.
-18. Ensayo sin programación, comprobando que ningún job escribe en `main`, misión, `LAWS.tla` o `LAWS.cfg`.
-19. Primera automatización: solo ingesta e índice. Ninguna petición, voto, API pública o escritura editorial autónoma.
-20. Abrir v2 únicamente cuando se decida activar participación con upvotes; antes deben aprobarse backend, modelo de abuso, privacidad, retención, moderación y auditoría.
+9. Aplicar el conjunto cerrado de páginas, incluida `/mision/` estática con estado generado y las rutas `/explicador/` y `/explicador/[topic]/`. El explicador consume únicamente DTO generados desde el índice y no incorpora redacción factual propia.
+10. Declarar en configuración los temas del explicador, su correspondencia con la taxonomía canónica y el alcance documental PP/Vox: partidos, convocatoria, versiones y orden alfabético.
+11. Registrar y verificar las fuentes programáticas publicadas por PP y Vox, conservar las instantáneas completas y documentar cobertura de extracción y revisión por tema. Estas fuentes solo acreditan las propuestas del partido emisor con `evidence_role: promete`.
+12. Añadir los campos opcionales de alcance programático e historial y reforzar `validate.py` con los invariantes de publicación, incorporación expresa, retirada expresa, `supersedes`, atribución y cronología.
+13. Extender el índice y el exportador para generar el DTO del explicador, incluida evidencia independiente para promesa, meta, plazo, estado y cada cambio. No editar `site/src/data/` manualmente ni exportar afirmaciones `candidate`, `rejected` o superadas.
+14. Implementar las tarjetas temáticas y la yuxtaposición documental PP/Vox con campos simétricos, estados textuales neutros, ausencia calificada y citas expandibles. No crear una ruta autónoma de comparador partidista.
+15. Añadir pruebas adversariales de ranking, puntuación, semáforo, ganador, diferencias no homologables, mezcla de convocatorias, cobertura incompleta, ausencia inferida, paráfrasis sin evidencia, atribución partidista de ejecución, retirada por omisión y publicación de registros no verificados.
+16. Reforzar `validate.py` y CI con todas las pruebas adversariales, incluidas las de afirmaciones internas y estado obsoleto.
+17. Recorridos verticales manuales: BOE, boletín autonómico, fuente UE, serie revisada y backlog mediático.
+18. Cerrar T0 y baseline con regla ejecutable.
+19. Probar idempotencia, concurrencia, reconstrucción del índice y restauración.
+20. Redactar la matriz contrato → propiedad TLA+ → configuración TLC → prueba adversarial y revisar humanamente `LAWS.tla` y `LAWS.cfg`.
+21. Implementar únicamente el modelo puro `LAWS.tla` y su configuración finita `LAWS.cfg`; fijar TLA+ Tools 1.8.0, Java y hashes, probar fallos y activar TLC en CI sin sustituir otros gates.
+22. Configurar y comprobar el canal externo de sugerencias; si no existe, retirar ese bloque de la misión.
+23. Configurar la publicación real y verificar los enlaces públicos de auditoría.
+24. Ensayo sin programación, comprobando que ningún job escribe en `main`, misión, `LAWS.tla` o `LAWS.cfg`.
+25. Primera automatización: solo ingesta e índice. Ninguna petición, voto, API pública o escritura editorial autónoma.
+26. Abrir v2 cuando se decida activar participación con upvotes o una comparación programática que incluya propuestas no representables en v1. Para upvotes deben aprobarse backend, modelo de abuso, privacidad, retención, moderación y auditoría. Para la ampliación programática deben aprobarse la migración de esquemas, la representación de propuestas sin meta o plazo, la cobertura, el historial y las pruebas adversariales.
 
 ## 14. Misión y afirmaciones sobre el propio proyecto
 

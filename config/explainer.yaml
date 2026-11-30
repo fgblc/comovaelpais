@@ -1,0 +1,57 @@
+schema_version: 1
+temas:
+- id: trabajo
+  titulo: Mi trabajo
+  descripcion: Empleo, salarios y condiciones de trabajo.
+  topics:
+  - empleo
+- id: alquiler
+  titulo: Mi alquiler
+  descripcion: Alquiler de vivienda; no toda la política de vivienda.
+  topics:
+  - vivienda
+  - alquiler
+- id: luz
+  titulo: Mi luz
+  descripcion: Precio de la electricidad; no cualquier compromiso genérico de energía.
+  topics:
+  - energia
+- id: impuestos
+  titulo: Mis impuestos
+  descripcion: Impuestos y contribuciones.
+  topics:
+  - impuestos
+- id: sanidad
+  titulo: Mi sanidad
+  descripcion: Sanidad y salud pública.
+  topics:
+  - sanidad
+programas:
+  habilitado: false
+  motivo: Sin cobertura completa de extracción y revisión para PP y Vox en ningún
+    tema.
+  convocatoria: null
+  orden:
+  - PP
+  - Vox
+  documentos: []
+etiquetas_estado:
+  sin_datos: Todavía no hay datos suficientes
+  no_iniciado: No consta inicio según la regla
+  en_curso: En curso
+  parcial: Avance parcial según la regla
+  cumplido: Objetivo cumplido según la regla
+  cumplido_fuera_de_plazo: Objetivo cumplido después del plazo
+  incumplido: Objetivo no cumplido en el plazo según la regla
+  retirado: Retirado por el emisor, según el documento citado
+  no_evaluable: No se puede medir con la regla disponible
+  dato_obsoleto: El dato disponible está desactualizado
+notas:
+  propuesta: Lo que alguien dijo que haría.
+  actuacion: Lo que una institución hizo o anunció.
+  resultado: Lo que muestra un dato. No demuestra por sí solo quién lo causó.
+  programa: Propuesta de programa. No es una actuación del Gobierno.
+  sin_identificar: No identificado en la versión revisada
+  aviso_programas: Son propuestas publicadas por cada partido. No son actuaciones
+    del Gobierno ni resultados. Esta vista no compara los programas completos ni incluye
+    a todos los partidos.

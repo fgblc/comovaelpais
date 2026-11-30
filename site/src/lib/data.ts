@@ -16,6 +16,8 @@ export interface EvidenceRecord {
   definicion?: string;
   unidad?: string;
   status_detail?: { current?: string };
+  status_from?: string;
+  status_to?: string;
   target?: { value?: unknown; by?: string };
   date_of_fact?: string;
   published_at?: string;

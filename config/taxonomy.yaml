@@ -1,34 +1,34 @@
 temas:
-  - economia
-  - empleo
-  - energia
-  - vivienda
-  - industria
-  - infraestructuras
-  - digitalizacion
-  - ciencia
-  - sanidad
-  - educacion
-  - medio_ambiente
-  - UE
-
+- economia
+- empleo
+- impuestos
+- vivienda
+- alquiler
+- energia
+- sanidad
+- regulacion
+- industria
+- infraestructuras
+- digitalizacion
+- ciencia
+- educacion
+- medio_ambiente
+- UE
 estados_compromiso:
-  - sin_datos
-  - no_iniciado
-  - en_curso
-  - parcial
-  - cumplido
-  - cumplido_fuera_de_plazo
-  - incumplido
-  - retirado
-  - no_evaluable
-  - dato_obsoleto
-
+- sin_datos
+- no_iniciado
+- en_curso
+- parcial
+- cumplido
+- cumplido_fuera_de_plazo
+- incumplido
+- retirado
+- no_evaluable
+- dato_obsoleto
 reglas_estado:
-  - "sin_datos no significa duda interpretativa: esa es 'no_evaluable'."
-  - "cumplido/incumplido solo con target y regla ejecutable con version."
-  - "Los compromisos de outcome se etiquetan como observados, nunca como causalidad atribuida."
-
+- 'sin_datos no significa duda interpretativa: esa es ''no_evaluable''.'
+- cumplido/incumplido solo con target y regla ejecutable con version.
+- Los compromisos de outcome se etiquetan como observados, nunca como causalidad atribuida.
 niveles_fuente:
-  - primary
-  - secondary
+- primary
+- secondary

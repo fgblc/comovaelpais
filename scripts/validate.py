@@ -375,6 +375,39 @@ def check_sources() -> None:
                 errors.append(f"{label}: fuente no oficial debe ser backlog mediático")
 
 
+def check_explainer() -> None:
+    path = ROOT / "config" / "explainer.yaml"
+    if not path.is_file():
+        return
+    cfg = load_yaml(path)
+    if not isinstance(cfg, dict):
+        return
+    for err in validator_for("explainer.schema.json").iter_errors(cfg):
+        loc = ".".join(str(p) for p in err.path) or "raíz"
+        errors.append(f"config/explainer.yaml: {loc}: {err.message}")
+    tax = load_yaml(ROOT / "config" / "taxonomy.yaml") or {}
+    canonical = set(tax.get("temas") or [])
+    ids = set()
+    for tema in cfg.get("temas") or []:
+        if not isinstance(tema, dict):
+            continue
+        tid = tema.get("id")
+        if tid in ids:
+            errors.append(f"config/explainer.yaml: tema duplicado {tid}")
+        ids.add(tid)
+        for topic in tema.get("topics") or []:
+            if topic not in canonical:
+                errors.append(f"config/explainer.yaml: tema {tid} usa '{topic}' fuera de la taxonomía canónica")
+    programas = cfg.get("programas") or {}
+    if programas.get("habilitado") and not programas.get("documentos"):
+        errors.append("config/explainer.yaml: yuxtaposición habilitada sin documentos verificados")
+    if programas.get("habilitado") and programas.get("orden") != sorted(programas.get("orden") or []):
+        errors.append("config/explainer.yaml: el orden de partidos debe ser alfabético")
+    for key in ("cumplido", "incumplido", "sin_datos"):
+        if not (cfg.get("etiquetas_estado") or {}).get(key):
+            errors.append(f"config/explainer.yaml: falta etiqueta neutra para {key}")
+
+
 def check_corpus_meta() -> None:
     if not CORPUS.exists():
         return
@@ -438,7 +471,7 @@ def check_public_data() -> None:
             if isinstance(record, dict) and record.get("evidencia") is not False:
                 errors.append(f"site/src/data/media.json[{i}]: backlog marcado como evidencia")
     for path in PUBLIC_DATA.glob("*.json"):
-        if path.name in ("summary.json", "media.json", "mission.json"):
+        if path.name in ("summary.json", "media.json", "mission.json", "explainer.json"):
             continue
         try:
             records = json.loads(path.read_text(encoding="utf-8"))
@@ -492,6 +525,7 @@ def main() -> int:
     check_ledger()
     check_mission()
     check_sources()
+    check_explainer()
     check_corpus_meta()
     check_t0()
     check_reports()

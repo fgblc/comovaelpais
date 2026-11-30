@@ -62,7 +62,7 @@ bloques:
     respaldo:
       path: docs/architecture-v1.md
       quote: "Las comprobaciones se limitan a la semántica del modelo TLA+ y a las constantes finitas declaradas en `LAWS.cfg`."
-      sha256: 731e300d08b981ff60bfd03d499b3716c708afff98ea77ac1ab74fc302012b70
+      sha256: f958fb3e66cc05dda8d4c650e8410611b4a751001ea807bc36a06e3a6b767930
       commit: c347bc4
 
   - id: participacion
@@ -71,7 +71,7 @@ bloques:
     respaldo:
       path: docs/architecture-v1.md
       quote: "En v1 no existen peticiones publicadas por usuarios, votos, contadores de apoyos ni prioridades editoriales derivadas de participación."
-      sha256: 731e300d08b981ff60bfd03d499b3716c708afff98ea77ac1ab74fc302012b70
+      sha256: f958fb3e66cc05dda8d4c650e8410611b4a751001ea807bc36a06e3a6b767930
       commit: c347bc4
 
   - id: estado_actual
