@@ -1,5 +1,5 @@
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   --fg: #1a1a1a;
   --muted: #666;
   --line: #ddd;
@@ -8,7 +8,7 @@
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.55;
 }
-body { margin: 0; color: var(--fg); max-width: 72rem; margin-inline: auto; padding: 0 1.5rem; }
+body { margin: 0; background: #fff; color: var(--fg); max-width: 72rem; margin-inline: auto; padding: 0 1.5rem; }
 .site-header { display: flex; flex-wrap: wrap; gap: 1rem; align-items: baseline; padding: 1.5rem 0; border-bottom: 1px solid var(--line); }
 .brand { font-weight: 700; font-size: 1.25rem; text-decoration: none; color: var(--fg); }
 nav { display: flex; flex-wrap: wrap; gap: 1rem; }
