@@ -454,13 +454,14 @@ def check_public_data() -> None:
 
 def check_readiness() -> None:
     def verified(kind: str) -> int:
-        total = 0
+        ids = set()
         if LEDGER.exists():
-            for path in (LEDGER / kind).glob("*.yaml"):
+            for path in LEDGER.rglob("*.yaml"):
                 data = load_yaml(path) or {}
-                if data.get("status") == "verified":
-                    total += 1
-        return total
+                if (data.get("kind") == kind and data.get("status") == "verified"
+                        and data.get("id")):
+                    ids.add(data["id"])
+        return len(ids)
 
     gov = (load_yaml(ROOT / "config" / "government.yaml") or {}).get("government") or {}
     if not (gov.get("toma_de_posesion") or {}).get("date"):
