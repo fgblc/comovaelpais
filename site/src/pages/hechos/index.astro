@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import QuoteHighlight from '../../components/QuoteHighlight.astro';
+import { readData, type EvidenceRecord } from '../../lib/data';
+
+const items = readData<EvidenceRecord[]>('claims', []).filter((item) => item.status === 'verified');
+---
+<BaseLayout title="Hechos verificados">
+  <p>Cada hecho muestra la cita literal resaltada sobre el texto canónico de la instantánea guardada, con su hash y ruta. Los estados y matices se explican en la metodología.</p>
+
+  {items.length === 0 && (
+    <EmptyState title="Sin hechos verificados" text="Todavía no hay ningún hecho que haya pasado la verificación." />
+  )}
+
+  {items.map((item) => (
+    <article class="card">
+      <span class="badge">{item.status}</span>
+      <h2>{item.claim ?? item.id}</h2>
+      {item._snapshot && <QuoteHighlight snapshot={item._snapshot} />}
+      {item.caveats && <p class="muted">{item.caveats}</p>}
+    </article>
+  ))}
+</BaseLayout>
