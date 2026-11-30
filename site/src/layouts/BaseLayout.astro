@@ -6,17 +6,20 @@ interface Props {
   description?: string;
 }
 const { title, description = 'Seguimiento basado en evidencia de España y la UE.' } = Astro.props;
-const nav = [
+const primary = [
   ['/', 'Inicio'],
+  ['/hechos/', 'Hechos'],
   ['/compromisos/', 'Compromisos'],
   ['/indicadores/', 'Indicadores'],
-  ['/hechos/', 'Hechos'],
+];
+const secondary = [
   ['/anuncios/', 'Anuncios'],
   ['/media/', 'Cobertura mediática'],
   ['/fuentes/', 'Fuentes'],
   ['/metodologia/', 'Metodología'],
   ['/mision/', 'Misión'],
 ];
+const isHome = Astro.url.pathname === '/';
 ---
 <!doctype html>
 <html lang="es">
@@ -28,19 +31,31 @@ const nav = [
   </head>
   <body>
     <header class="site-header">
-      <a class="brand" href="/">España 2030</a>
-      <nav aria-label="Navegación principal">
-        {nav.map(([href, label]) => (
-          <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
-        ))}
-      </nav>
+      <div class="wrap">
+        <a class="brand" href="/">España 2030<small>Evidencia, no opinión</small></a>
+        <nav class="primary-nav" aria-label="Navegación principal">
+          {primary.map(([href, label]) => (
+            <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
     </header>
-    <main>
+    <main class="wrap">
+      {!isHome && (
+        <nav class="crumbs" aria-label="Ruta de navegación">
+          <a href="/">Inicio</a> / <span>{title}</span>
+        </nav>
+      )}
       <h1>{title}</h1>
       <slot />
     </main>
-    <footer>
-      <p>Toda afirmación lleva fuente, cita literal e instantánea guardada. Sin evidencia, no se publica.</p>
+    <footer class="site-footer">
+      <div class="wrap">
+        <nav class="footer-nav" aria-label="Navegación secundaria">
+          {secondary.map(([href, label]) => <a href={href}>{label}</a>)}
+        </nav>
+        <p>Cada afirmación lleva fuente, cita literal e instantánea guardada. Sin evidencia, no se publica.</p>
+      </div>
     </footer>
   </body>
 </html>

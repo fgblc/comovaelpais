@@ -1,40 +1,55 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import StatCard from '../components/StatCard.astro';
+import FactCard from '../components/FactCard.astro';
 import EmptyState from '../components/EmptyState.astro';
-import { readData } from '../lib/data';
+import { readData, type EvidenceRecord } from '../lib/data';
 
 interface Summary {
   total: number;
   por_tipo: Record<string, number>;
   por_estado: Record<string, number>;
+  backlog_mediatico?: number;
 }
 const summary = readData<Summary>('summary', { total: 0, por_tipo: {}, por_estado: {} });
+const claims = readData<EvidenceRecord[]>('claims', []).filter((x) => x.status === 'verified');
+const featured = claims[0];
 ---
 <BaseLayout title="Estado actual">
-  <p>Este sitio muestra solo hechos con fuente primaria, cita literal e instantánea guardada.</p>
+  <section class="hero">
+    <p class="lead">Seguimos con evidencia lo que hacen el Gobierno de España y la UE. Cada afirmación muestra su fuente, su cita literal y la instantánea guardada. Si no hay prueba, no se publica.</p>
+  </section>
 
-  <div class="grid">
-    <div class="card"><strong>{summary.total}</strong><br /><span class="muted">hechos en el ledger</span></div>
-    <div class="card"><strong>{summary.por_tipo.compromisos ?? 0}</strong><br /><span class="muted">compromisos</span></div>
-    <div class="card"><strong>{summary.por_tipo.indicadores ?? 0}</strong><br /><span class="muted">indicadores</span></div>
-    <div class="card"><strong>{summary.por_estado.verified ?? 0}</strong><br /><span class="muted">verificados</span></div>
-  </div>
+  <section class="section">
+    <div class="stats">
+      <StatCard value={summary.por_estado.verified ?? 0} label="hechos verificados" href="/hechos/" />
+      <StatCard value={summary.por_tipo.commitments ?? 0} label="compromisos" href="/compromisos/" />
+      <StatCard value={summary.por_tipo.indicadores ?? 0} label="indicadores" href="/indicadores/" />
+      <StatCard value={summary.backlog_mediatico ?? 0} label="titulares de contexto" note="no son evidencia" href="/media/" />
+    </div>
+  </section>
 
-  {summary.total === 0 && (
-    <EmptyState
-      title="Aún no hay hechos verificados"
-      text="La línea base T0 y las fuentes están pendientes de verificación. El sitio se alimenta del ledger; no se han inventado datos."
-    />
-  )}
+  <section class="section">
+    <div class="section-head"><h2>Último hecho verificado</h2><a class="small" href="/hechos/">Ver todos</a></div>
+    {featured ? (
+      <FactCard
+        title={featured.claim ?? featured.id}
+        meta={[featured._snapshot?.publicador ?? 'fuente oficial', String(featured.date_of_fact ?? featured.published_at ?? '')].filter(Boolean)}
+        status={featured.status}
+        caveats={featured.caveats}
+        snapshot={featured._snapshot}
+      />
+    ) : (
+      <EmptyState title="Aún no hay hechos verificados" text="Cuando un documento oficial pase la verificación aparecerá aquí con su cita resaltada." />
+    )}
+  </section>
 
-  <h2>Qué puedes consultar</h2>
-  <ul>
-    <li><a href="/compromisos/">Compromisos</a>: qué se prometió, con qué indicador se mide y qué evidencia respalda cada cambio de estado.</li>
-    <li><a href="/indicadores/">Indicadores</a>: definiciones, observaciones, versiones de publicación y valores congelados en T0.</li>
-    <li><a href="/hechos/">Hechos verificados</a>: afirmaciones con la cita resaltada sobre la instantánea guardada.</li>
-    <li><a href="/anuncios/">Anuncios oficiales</a>: actos y disposiciones de fuentes oficiales, verificados.</li>
-    <li><a href="/media/">Cobertura mediática</a>: archivo de titulares a lo largo del tiempo; registro, no evidencia.</li>
-    <li><a href="/metodologia/">Metodología</a>: la regla de evidencia y el flujo de verificación.</li>
-    <li><a href="/mision/">Misión</a>: propósito, reglas, límites y respaldo de cada afirmación.</li>
-  </ul>
+  <section class="section">
+    <h2>Explorar</h2>
+    <div class="entry-grid">
+      <a class="entry" href="/hechos/"><b>Hechos verificados</b><span>Afirmaciones con su respaldo visible.</span></a>
+      <a class="entry" href="/compromisos/"><b>Compromisos</b><span>Qué se prometió y cómo se mide.</span></a>
+      <a class="entry" href="/indicadores/"><b>Indicadores</b><span>Series, fechas de publicación y versiones.</span></a>
+    </div>
+  </section>
 </BaseLayout>

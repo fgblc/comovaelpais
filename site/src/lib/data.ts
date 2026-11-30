@@ -13,6 +13,13 @@ export interface EvidenceRecord {
   claim?: string;
   promise?: string;
   nombre?: string;
+  definicion?: string;
+  unidad?: string;
+  status_detail?: { current?: string };
+  target?: { value?: unknown; by?: string };
+  date_of_fact?: string;
+  published_at?: string;
+  caveats?: string;
   topic?: string[];
   source?: { url?: string; publisher?: string; tier?: string };
   highlight?: { quote?: string; locator?: string; evidence_role?: string };

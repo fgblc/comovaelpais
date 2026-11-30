@@ -1,26 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
-import QuoteHighlight from '../../components/QuoteHighlight.astro';
+import FactCard from '../../components/FactCard.astro';
+import FilterBar from '../../components/FilterBar.astro';
 import { readData, type EvidenceRecord } from '../../lib/data';
 
-const items = readData<EvidenceRecord[]>('events', []).filter((item) => item.status === 'verified');
+const items = readData<EvidenceRecord[]>('events', []).filter((x) => x.status === 'verified');
+const categories = [...new Set(items.flatMap((x) => x.topic ?? []))].sort();
 ---
 <BaseLayout title="Anuncios oficiales">
-  <p>Actos, anuncios y disposiciones de fuentes oficiales. Solo se muestran hechos verificados con cita literal e instantánea guardada.</p>
+  <p class="lead">Actos y disposiciones publicados por fuentes oficiales. Solo aparecen aquí los que han pasado la verificación.</p>
 
-  {items.length === 0 && (
-    <EmptyState
-      title="Sin anuncios verificados"
-      text="Todavía no hay ningún documento oficial en el corpus. Esta página se llenará cuando el recorrido vertical esté completo."
-    />
+  {items.length === 0 ? (
+    <EmptyState title="Sin anuncios verificados" text="Cuando un acto oficial se verifique aparecerá aquí con su cita resaltada." />
+  ) : (
+    <>
+      <FilterBar categories={categories} placeholder="Filtrar anuncios…" />
+      <div>
+        {items.map((item) => (
+          <FactCard
+            title={item.claim ?? item.id}
+            meta={[item._snapshot?.publicador ?? '', String(item.date_of_fact ?? item.published_at ?? '')].filter(Boolean)}
+            status={item.status}
+            caveats={item.caveats}
+            snapshot={item._snapshot}
+            category={(item.topic ?? [])[0] ?? ''}
+          />
+        ))}
+      </div>
+    </>
   )}
-
-  {items.map((item) => (
-    <article class="card">
-      <span class="badge">{item.status ?? 'candidate'}</span>
-      <h2>{item.claim ?? item.id}</h2>
-      {item._snapshot && <QuoteHighlight snapshot={item._snapshot} />}
-    </article>
-  ))}
 </BaseLayout>

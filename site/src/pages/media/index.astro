@@ -4,56 +4,52 @@ import EmptyState from '../../components/EmptyState.astro';
 import { readData } from '../../lib/data';
 
 interface MediaItem {
-  id: string;
-  dia: string;
-  titular: string;
-  publicador: string;
-  enlace: string;
-  fecha: string;
-  evidencia: boolean;
+  id: string; dia: string; titular: string; publicador: string; enlace: string; fecha: string;
 }
 const items = readData<MediaItem[]>('media', []);
-
 const porDia = new Map<string, number>();
 const porPublicador = new Map<string, number>();
 for (const item of items) {
   porDia.set(item.dia, (porDia.get(item.dia) ?? 0) + 1);
   porPublicador.set(item.publicador, (porPublicador.get(item.publicador) ?? 0) + 1);
 }
-const dias = [...porDia.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 30);
-const publicadores = [...porPublicador.entries()].sort((a, b) => b[1] - a[1]).slice(0, 15);
+const dias = [...porDia.entries()].sort((a, b) => b[0].localeCompare(a[0])).slice(0, 7);
+const publicadores = [...porPublicador.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
 ---
 <BaseLayout title="Cobertura mediática">
-  <p class="muted"><strong>Este registro no es evidencia.</strong> Es un archivo de titulares a lo largo del tiempo: responde a qué se estaba diciendo y cuándo, no a si algo es cierto. Los hechos del sitio solo se basan en fuentes oficiales.</p>
+  <p class="lead">Registro de titulares a lo largo del tiempo. Es contexto, <strong>no evidencia</strong>: ningún titular se usa como prueba de un hecho.</p>
 
-  {items.length === 0 && (
-    <EmptyState title="Sin titulares registrados" text="El backlog mediático aún no se ha ejecutado." />
-  )}
+  {items.length === 0 ? (
+    <EmptyState title="Sin titulares registrados" text="El backlog aún no se ha ejecutado." />
+  ) : (
+    <>
+      <section class="section">
+        <div class="stats">
+          <div class="stat"><b>{items.length}</b><span>titulares registrados</span></div>
+          <div class="stat"><b>{publicadores.length}</b><span>publicadores principales</span></div>
+        </div>
+      </section>
 
-  {dias.length > 0 && (
-    <section>
-      <h2>Titulares por día</h2>
-      <div class="grid">
-        {dias.map(([dia, n]) => <div class="card"><strong>{n}</strong><br /><span class="muted">{dia}</span></div>)}
-      </div>
-    </section>
-  )}
+      <section class="section">
+        <h2>Por día y publicador</h2>
+        <div class="card small">
+          {dias.map(([dia, n]) => <p><strong>{n}</strong> · {dia}</p>)}
+          <hr />
+          {publicadores.map(([nombre, n]) => <p>{nombre}: <strong>{n}</strong></p>)}
+        </div>
+      </section>
 
-  {publicadores.length > 0 && (
-    <section>
-      <h2>Publicadores</h2>
-      <ul>{publicadores.map(([nombre, n]) => <li>{nombre}: <strong>{n}</strong></li>)}</ul>
-    </section>
-  )}
-
-  {items.length > 0 && (
-    <section>
-      <h2>Últimos titulares</h2>
-      <ul>
-        {items.slice(-40).reverse().map((item) => (
-          <li><a href={item.enlace} rel="noopener noreferrer">{item.titular}</a> <span class="muted">· {item.publicador} · {item.dia}</span></li>
-        ))}
-      </ul>
-    </section>
+      <section class="section">
+        <div class="section-head"><h2>Últimos titulares</h2><span class="muted small">enlace al original</span></div>
+        <details class="evidence">
+          <summary>Ver {Math.min(items.length, 30)} titulares</summary>
+          <ul class="small">
+            {items.slice(-30).reverse().map((item) => (
+              <li><a href={item.enlace} rel="noopener noreferrer">{item.titular}</a> <span class="muted">· {item.publicador}</span></li>
+            ))}
+          </ul>
+        </details>
+      </section>
+    </>
   )}
 </BaseLayout>

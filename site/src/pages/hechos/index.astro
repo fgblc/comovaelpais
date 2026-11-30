@@ -1,24 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
-import QuoteHighlight from '../../components/QuoteHighlight.astro';
+import FactCard from '../../components/FactCard.astro';
+import FilterBar from '../../components/FilterBar.astro';
 import { readData, type EvidenceRecord } from '../../lib/data';
 
-const items = readData<EvidenceRecord[]>('claims', []).filter((item) => item.status === 'verified');
+const items = readData<EvidenceRecord[]>('claims', []).filter((x) => x.status === 'verified');
+const categories = [...new Set(items.flatMap((x) => x.topic ?? []))].sort();
 ---
 <BaseLayout title="Hechos verificados">
-  <p>Cada hecho muestra la cita literal resaltada sobre el texto canónico de la instantánea guardada, con su hash y ruta. Los estados y matices se explican en la metodología.</p>
+  <p class="lead">Afirmaciones respaldadas por una fuente oficial. Abre «Ver respaldo» para leer la cita sobre el texto guardado.</p>
 
-  {items.length === 0 && (
+  {items.length === 0 ? (
     <EmptyState title="Sin hechos verificados" text="Todavía no hay ningún hecho que haya pasado la verificación." />
+  ) : (
+    <>
+      <FilterBar categories={categories} placeholder="Filtrar hechos…" />
+      <div>
+        {items.map((item) => (
+          <FactCard
+            title={item.claim ?? item.id}
+            meta={[item._snapshot?.publicador ?? '', String(item.date_of_fact ?? item.published_at ?? '')].filter(Boolean)}
+            status={item.status}
+            caveats={item.caveats}
+            snapshot={item._snapshot}
+            category={(item.topic ?? [])[0] ?? ''}
+          />
+        ))}
+      </div>
+    </>
   )}
-
-  {items.map((item) => (
-    <article class="card">
-      <span class="badge">{item.status}</span>
-      <h2>{item.claim ?? item.id}</h2>
-      {item._snapshot && <QuoteHighlight snapshot={item._snapshot} />}
-      {item.caveats && <p class="muted">{item.caveats}</p>}
-    </article>
-  ))}
 </BaseLayout>

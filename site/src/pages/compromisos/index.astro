@@ -1,28 +1,34 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
-import QuoteHighlight from '../../components/QuoteHighlight.astro';
+import FactCard from '../../components/FactCard.astro';
+import FilterBar from '../../components/FilterBar.astro';
 import { readData, type EvidenceRecord } from '../../lib/data';
 
-const items = readData<EvidenceRecord[]>('commitments', []).filter((item) => item.status === 'verified');
+const items = readData<EvidenceRecord[]>('commitments', []).filter((x) => x.status === 'verified');
+const categories = [...new Set(items.map((x) => x.status_detail?.current ?? 'sin dato'))].sort();
 ---
 <BaseLayout title="Compromisos">
-  <p>Cada compromiso se muestra con la cita que lo origina. Los cambios de estado se registran como eventos separados y acumulan evidencia; nunca se reescriben.</p>
+  <p class="lead">Qué se prometió, con qué indicador se mide y qué evidencia respalda cada cambio de estado. Los estados son descriptivos, no valoraciones.</p>
 
-  {items.length === 0 && (
-    <EmptyState
-      title="Sin compromisos registrados"
-      text="El primer compromiso se creará después de verificar la fecha de toma de posesión y citar una promesa en fuente primaria."
-    />
+  {items.length === 0 ? (
+    <EmptyState title="Sin compromisos registrados" text="El primero se creará cuando una promesa pueda vincularse a una fuente oficial y a una regla verificable." />
+  ) : (
+    <>
+      <FilterBar categories={categories} placeholder="Filtrar compromisos…" />
+      <div>
+        {items.map((item) => (
+          <FactCard
+            title={item.promise ?? item.id}
+            meta={[item.status_detail?.current ?? 'sin dato', item.target?.by ? `objetivo: ${item.target.by}` : ''].filter(Boolean)}
+            status={item.status}
+            caveats={item.caveats}
+            snapshot={item._snapshot}
+            category={item.status_detail?.current ?? ''}
+            evidenceLabel="Ver promesa y evidencia"
+          />
+        ))}
+      </div>
+    </>
   )}
-
-  {items.map((item) => (
-    <article class="card">
-      <span class="badge">{item.status ?? 'candidate'}</span>
-      <h2>{item.promise ?? item.id}</h2>
-      {item.highlight?.quote && (
-        <QuoteHighlight snapshot={item._snapshot} />
-      )}
-    </article>
-  ))}
 </BaseLayout>

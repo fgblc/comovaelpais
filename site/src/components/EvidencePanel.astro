@@ -1,0 +1,17 @@
+---
+import QuoteHighlight from './QuoteHighlight.astro';
+
+interface Snapshot {
+  texto?: string; cita?: string; localizador?: string; inicio?: number; fin?: number;
+  url?: string; publicador?: string; sha256?: string; instantanea?: string; rol?: string;
+}
+interface Props {
+  snapshot?: Snapshot;
+  label?: string;
+}
+const { snapshot, label = 'Ver respaldo' } = Astro.props;
+---
+<details class="evidence">
+  <summary>{label}</summary>
+  <QuoteHighlight snapshot={snapshot} />
+</details>

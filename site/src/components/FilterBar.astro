@@ -1,0 +1,44 @@
+---
+interface Props {
+  categories?: string[];
+  placeholder?: string;
+}
+const { categories = [], placeholder = 'Filtrar por texto…' } = Astro.props;
+---
+<div class="filters">
+  <input id="filtro-texto" type="search" placeholder={placeholder} aria-label="Filtrar por texto" />
+  {categories.map((c) => (
+    <button class="chip" type="button" data-cat={c} aria-pressed="false">{c}</button>
+  ))}
+</div>
+<p class="small muted" id="filtro-estado" aria-live="polite"></p>
+
+<script>
+  const input = document.getElementById('filtro-texto') as HTMLInputElement | null;
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const status = document.getElementById('filtro-estado');
+  const items = Array.from(document.querySelectorAll<HTMLElement>('.filter-item'));
+
+  function apply() {
+    const q = (input?.value ?? '').trim().toLowerCase();
+    const active = chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.cat);
+    let shown = 0;
+    for (const el of items) {
+      const text = el.dataset.text ?? '';
+      const cat = el.dataset.categoria ?? '';
+      const ok = (!q || text.includes(q)) && (active.length === 0 || active.includes(cat));
+      el.classList.toggle('hidden', !ok);
+      if (ok) shown++;
+    }
+    if (status) status.textContent = `${shown} de ${items.length} elementos`;
+  }
+
+  input?.addEventListener('input', apply);
+  for (const chip of chips) {
+    chip.addEventListener('click', () => {
+      chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      apply();
+    });
+  }
+  apply();
+</script>
