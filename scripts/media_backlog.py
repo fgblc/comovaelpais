@@ -28,6 +28,11 @@ SOURCES = ROOT / "config" / "sources.yaml"
 OUT = ROOT / "media"
 
 
+def source_endpoint(src: dict):
+    discovery = src.get("discovery") or {}
+    return discovery.get("endpoint") or src.get("endpoint")
+
+
 def load_feeds() -> list[dict]:
     data = yaml.safe_load(SOURCES.read_text(encoding="utf-8")) or {}
     return [s for s in (data.get("sources") or [])
@@ -35,7 +40,7 @@ def load_feeds() -> list[dict]:
             and s.get("evidence_eligible") is False
             and s.get("tier") == "secondary"
             and s.get("status") == "verified"
-            and s.get("endpoint")]
+            and source_endpoint(s)]
 
 
 def parse_feed(xml_bytes: bytes, feed_id: str) -> list[dict]:
@@ -87,7 +92,7 @@ def main() -> int:
 
     total_new = 0
     for feed in feeds:
-        req = urllib.request.Request(feed["endpoint"], headers={"User-Agent": "espana2030-agent/0.1"})
+        req = urllib.request.Request(source_endpoint(feed), headers={"User-Agent": "espana2030-agent/0.1"})
         try:
             with urllib.request.urlopen(req, timeout=30) as resp:
                 body = resp.read(10 * 1024 * 1024)

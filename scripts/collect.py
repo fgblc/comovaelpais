@@ -30,6 +30,11 @@ STATE = ROOT / "scripts" / "_state"
 MAX_BYTES = 20 * 1024 * 1024
 
 
+def source_endpoint(src: dict):
+    discovery = src.get("discovery") or {}
+    return discovery.get("endpoint") or src.get("endpoint")
+
+
 def load_sources() -> list[dict]:
     with SOURCES.open(encoding="utf-8") as fh:
         return (yaml.safe_load(fh) or {}).get("sources", []) or []
@@ -81,12 +86,13 @@ def main() -> int:
         if (
             src.get("status") != "verified"
             or src.get("tier") != "primary"
+            or src.get("official") is not True
             or src.get("evidence_eligible", True) is not True
             or src.get("purpose") == "media_backlog"
-            or not src.get("endpoint")
+            or not source_endpoint(src)
         ):
             continue
-        endpoint = src.get("endpoint")
+        endpoint = source_endpoint(src)
         attempted += 1
         entry = {"run_id": run_id, "source_id": src.get("id"), "url": endpoint,
                  "status": "ok", "new": False}

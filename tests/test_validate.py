@@ -51,7 +51,7 @@ class GateTest(unittest.TestCase):
         )
         (self.tmp / "config" / "actors.yaml").write_text(
             yaml.safe_dump({"schema_version": 1, "actors": [
-                {"id": "gobierno-central"}, {"id": "miteco"}, {"id": "ine"},
+                {"id": "gobierno-central"}, {"id": "miteco"}, {"id": "ine"}, {"id": "boe"},
             ]}, allow_unicode=True), encoding="utf-8"
         )
         (self.tmp / "config" / "territories.yaml").write_text(
@@ -62,7 +62,12 @@ class GateTest(unittest.TestCase):
         (self.tmp / "config" / "sources.yaml").write_text(
             yaml.safe_dump({"sources": [{
                 "id": "boe", "name": "BOE", "scope": "national", "tier": "primary",
-                "url": URL, "endpoint": URL, "adapter": "html", "cadence": "1d",
+                "official": True, "evidence_eligible": True, "publisher_actor_id": "boe",
+                "official_hosts": ["boe.es"], "url": URL, "endpoint": URL,
+                "discovery": {"method": "html_index", "endpoint": URL, "parser": "v1",
+                              "pagination": "por_fecha", "auth": "none", "cost": "free"},
+                "document": {"url_allowlist": [], "content_types": ["text/html"]},
+                "adapter": "html", "cadence": "1d",
                 "status": "verified", "verified_at": "2026-01-01T00:00:00Z",
             }]}, allow_unicode=True), encoding="utf-8"
         )

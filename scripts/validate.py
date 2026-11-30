@@ -100,6 +100,11 @@ def registered_sources() -> dict:
 SOURCES = registered_sources()
 
 
+def source_endpoint(src: dict):
+    discovery = src.get("discovery") or {}
+    return discovery.get("endpoint") or src.get("endpoint")
+
+
 def registry_ids(filename: str, key: str) -> set[str]:
     data = load_yaml(ROOT / "config" / filename) or {}
     return {item.get("id") for item in (data.get(key) or []) if isinstance(item, dict) and item.get("id")}
@@ -323,6 +328,43 @@ def check_mission() -> None:
             errors.append(f"config/mission.yaml: cita de '{block.get('id')}' no aparece en {ref.get('path')}")
 
 
+def check_sources() -> None:
+    required = ("official", "evidence_eligible", "tier", "publisher_actor_id",
+                "official_hosts", "discovery", "document", "status", "verified_at")
+    allowed_methods = {"api", "rss", "sitemap", "html_index", "manual_official"}
+    for src in SOURCES.values():
+        label = f"config/sources.yaml:{src.get('id')}"
+        missing = [k for k in required if k not in src]
+        if missing:
+            errors.append(f"{label}: faltan campos {missing}")
+            continue
+        if src["status"] not in ("candidate", "verified"):
+            errors.append(f"{label}: status inválido")
+        if src["status"] == "verified" and not source_endpoint(src):
+            errors.append(f"{label}: verificada sin discovery.endpoint")
+        if src["status"] == "verified" and not src["verified_at"]:
+            errors.append(f"{label}: verificada sin verified_at")
+        discovery = src["discovery"]
+        if not isinstance(discovery, dict) or discovery.get("method") not in allowed_methods:
+            errors.append(f"{label}: discovery.method inválido")
+        for field in ("parser", "pagination", "auth", "cost"):
+            if field not in discovery:
+                errors.append(f"{label}: discovery.{field} ausente")
+        if not isinstance(src["document"], dict) or "url_allowlist" not in src["document"]:
+            errors.append(f"{label}: document.url_allowlist ausente")
+        if src["official"]:
+            if src["tier"] != "primary" or src["evidence_eligible"] is not True:
+                errors.append(f"{label}: fuente oficial declarada incorrectamente")
+            if not src["official_hosts"]:
+                errors.append(f"{label}: sin official_hosts")
+            if src["publisher_actor_id"] not in ACTORS:
+                errors.append(f"{label}: publisher_actor_id no existe en config/actors.yaml")
+        else:
+            if (src["tier"] != "secondary" or src["evidence_eligible"] is not False
+                    or src.get("purpose") != "media_backlog"):
+                errors.append(f"{label}: fuente no oficial debe ser backlog mediático")
+
+
 def check_corpus_meta() -> None:
     if not CORPUS.exists():
         return
@@ -418,7 +460,7 @@ def check_readiness() -> None:
         and s.get("evidence_eligible", True) is True
         and s.get("purpose") != "media_backlog"
         and s.get("status") == "verified"
-        and s.get("endpoint")
+        and source_endpoint(s)
     ]
     if not official:
         errors.append("READINESS: ninguna fuente OFICIAL verificada con endpoint")
@@ -437,6 +479,7 @@ def main() -> int:
 
     check_ledger()
     check_mission()
+    check_sources()
     check_corpus_meta()
     check_t0()
     check_reports()

@@ -1,259 +1,389 @@
-# Universo de fuentes: SOLO fuentes oficiales.
-# Regla: ninguna fuente se usa hasta verificar su endpoint y marcar status: verified.
-# Los endpoints son null a propósito: se comprueban uno a uno antes de usarlos.
+# Universo de fuentes v1. Una fuente NO es una URL: declara identidad oficial,
+# método de descubrimiento, parser, autenticación, coste y jurisdicción del publicador.
+# `endpoint: null` + `status: candidate` = no verificado; ningún script lo usa.
+schema_version: 1
+
+oficial_base: &oficial
+  official: true
+  evidence_eligible: true
+  tier: primary
+  status: candidate
+  verified_at: null
+  adapter: html
+  cadence: "1d"
+  discovery:
+    method: html_index
+    endpoint: null
+    parser: html_index:v1
+    pagination: por_fecha
+    auth: none
+    cost: free
+  document:
+    url_allowlist: []
+    content_types: [text/html, application/pdf]
+
+gazette_base: &gazette
+  <<: *oficial
+  adapter: html
+  cadence: "1d"
+  discovery: { method: html_index, endpoint: null, parser: gazette_index:v1, pagination: por_fecha, auth: none, cost: free }
+
+api_base: &api
+  <<: *oficial
+  adapter: api
+  cadence: "1d"
+  discovery: { method: api, endpoint: null, parser: official_api:v1, pagination: por_serie, auth: none, cost: free }
+
+rss_base: &rss
+  <<: *oficial
+  adapter: rss
+  cadence: "6h"
+  discovery: { method: rss, endpoint: null, parser: official_rss:v1, pagination: none, auth: none, cost: free }
 
 sources:
   # --- España: boletines y poder legislativo ---
-  - id: boe
-    name: Boletín Oficial del Estado
+  - <<: *gazette
+    id: boe
+    name: "Boletín Oficial del Estado"
     scope: national
-    tier: primary
-    url: https://www.boe.es/
-    endpoint: null
-    adapter: html
-    cadence: "1h"
-    status: candidate
-    verified_at: null
+    url: "https://www.boe.es/"
+    official_hosts: ["boe.es", "www.boe.es"]
+    publisher_actor_id: boe
+    discovery: { method: api, endpoint: null, parser: boe_api:v1, pagination: por_fecha, auth: none, cost: free }
+    document: { url_allowlist: ["https://www.boe.es/boe/dias/", "https://www.boe.es/diario_boe/"], content_types: [text/html, application/pdf] }
 
-  - id: borme
-    name: Boletín Oficial del Registro Mercantil
+  - <<: *gazette
+    id: borme
+    name: "Boletín Oficial del Registro Mercantil"
     scope: national
-    tier: primary
-    url: https://www.boe.es/borme/
-    endpoint: null
-    adapter: html
-    cadence: "1d"
-    status: candidate
-    verified_at: null
+    url: "https://www.boe.es/borme/"
+    official_hosts: ["boe.es", "www.boe.es"]
+    publisher_actor_id: borme
 
-  - id: congreso
-    name: Congreso de los Diputados
+  - <<: *rss
+    id: congreso
+    name: "Congreso de los Diputados"
     scope: national
-    tier: primary
-    url: https://www.congreso.es/
-    endpoint: null
-    adapter: html
-    cadence: "6h"
-    status: candidate
-    verified_at: null
+    url: "https://www.congreso.es/"
+    official_hosts: ["congreso.es", "www.congreso.es"]
+    publisher_actor_id: congreso
 
-  - id: senado
-    name: Senado
+  - <<: *rss
+    id: senado
+    name: "Senado"
     scope: national
-    tier: primary
-    url: https://www.senado.es/
-    endpoint: null
-    adapter: html
-    cadence: "6h"
-    status: candidate
-    verified_at: null
+    url: "https://www.senado.es/"
+    official_hosts: ["senado.es", "www.senado.es"]
+    publisher_actor_id: senado
 
-  - id: moncloa
-    name: La Moncloa
+  - <<: *rss
+    id: moncloa
+    name: "La Moncloa"
     scope: national
-    tier: primary
-    url: https://www.lamoncloa.gob.es/
-    endpoint: null
-    adapter: html
-    cadence: "1h"
-    status: candidate
-    verified_at: null
+    url: "https://www.lamoncloa.gob.es/"
+    official_hosts: ["lamoncloa.gob.es", "www.lamoncloa.gob.es"]
+    publisher_actor_id: moncloa
 
   # --- España: datos económicos y regulatorios ---
-  - id: ine
-    name: Instituto Nacional de Estadística
+  - <<: *api
+    id: ine
+    name: "Instituto Nacional de Estadística"
     scope: national
-    tier: primary
-    url: https://www.ine.es/
-    endpoint: null
-    adapter: api
-    cadence: "1d"
-    status: candidate
-    verified_at: null
+    url: "https://www.ine.es/"
+    official_hosts: ["ine.es", "www.ine.es", "servicios.ine.es"]
+    publisher_actor_id: ine
 
-  - id: bde
-    name: Banco de España
+  - <<: *api
+    id: bde
+    name: "Banco de España"
     scope: national
-    tier: primary
-    url: https://www.bde.es/
-    endpoint: null
-    adapter: html
-    cadence: "1d"
-    status: candidate
-    verified_at: null
+    url: "https://www.bde.es/"
+    official_hosts: ["bde.es", "www.bde.es"]
+    publisher_actor_id: bde
 
-  - id: cnmv
-    name: Comisión Nacional del Mercado de Valores
+  - <<: *rss
+    id: cnmv
+    name: "Comisión Nacional del Mercado de Valores"
     scope: national
-    tier: primary
-    url: https://www.cnmv.es/
-    endpoint: null
-    adapter: html
-    cadence: "1d"
-    status: candidate
-    verified_at: null
+    url: "https://www.cnmv.es/"
+    official_hosts: ["cnmv.es", "www.cnmv.es"]
+    publisher_actor_id: cnmv
 
-  - id: hacienda
-    name: Ministerio de Hacienda
+  - <<: *rss
+    id: hacienda
+    name: "Ministerio de Hacienda"
     scope: national
-    tier: primary
-    url: https://www.hacienda.gob.es/
-    endpoint: null
-    adapter: html
-    cadence: "6h"
-    status: candidate
-    verified_at: null
+    url: "https://www.hacienda.gob.es/"
+    official_hosts: ["hacienda.gob.es", "www.hacienda.gob.es"]
+    publisher_actor_id: hacienda
 
-  - id: miteco
-    name: Ministerio para la Transición Ecológica y el Reto Demográfico
+  - <<: *rss
+    id: miteco
+    name: "Ministerio para la Transición Ecológica y el Reto Demográfico"
     scope: national
-    tier: primary
-    url: https://www.miteco.gob.es/
-    endpoint: null
-    adapter: html
-    cadence: "6h"
-    status: candidate
-    verified_at: null
+    url: "https://www.miteco.gob.es/"
+    official_hosts: ["miteco.gob.es", "www.miteco.gob.es"]
+    publisher_actor_id: miteco
 
   # --- Unión Europea ---
-  - id: eurlex
-    name: EUR-Lex
+  - <<: *api
+    id: eurlex
+    name: "EUR-Lex"
     scope: eu
-    tier: primary
-    url: https://eur-lex.europa.eu/
-    endpoint: null
-    adapter: api
-    cadence: "6h"
-    status: candidate
-    verified_at: null
+    url: "https://eur-lex.europa.eu/"
+    official_hosts: ["eur-lex.europa.eu"]
+    publisher_actor_id: eurlex
 
-  - id: doce
-    name: Diario Oficial de la Unión Europea
+  - <<: *gazette
+    id: doce
+    name: "Diario Oficial de la Unión Europea"
     scope: eu
-    tier: primary
-    url: https://eur-lex.europa.eu/oj/direct-access.html
-    endpoint: null
-    adapter: html
-    cadence: "1d"
-    status: candidate
-    verified_at: null
+    url: "https://eur-lex.europa.eu/oj/direct-access.html"
+    official_hosts: ["eur-lex.europa.eu"]
+    publisher_actor_id: doce
 
-  - id: comision-eu
-    name: Comisión Europea
+  - <<: *rss
+    id: comision-eu
+    name: "Comisión Europea"
     scope: eu
-    tier: primary
-    url: https://commission.europa.eu/
-    endpoint: null
-    adapter: html
-    cadence: "6h"
-    status: candidate
-    verified_at: null
+    url: "https://commission.europa.eu/"
+    official_hosts: ["commission.europa.eu", "ec.europa.eu"]
+    publisher_actor_id: comision-eu
 
-  - id: consejo-eu
-    name: Consejo de la Unión Europea
+  - <<: *rss
+    id: consejo-eu
+    name: "Consejo de la Unión Europea"
     scope: eu
-    tier: primary
-    url: https://www.consilium.europa.eu/
-    endpoint: null
-    adapter: html
-    cadence: "6h"
-    status: candidate
-    verified_at: null
+    url: "https://www.consilium.europa.eu/"
+    official_hosts: ["consilium.europa.eu", "www.consilium.europa.eu"]
+    publisher_actor_id: consejo-eu
 
-  - id: parlamento-eu
-    name: Parlamento Europeo
+  - <<: *rss
+    id: parlamento-eu
+    name: "Parlamento Europeo"
     scope: eu
-    tier: primary
-    url: https://www.europarl.europa.eu/
-    endpoint: null
-    adapter: html
-    cadence: "6h"
-    status: candidate
-    verified_at: null
+    url: "https://www.europarl.europa.eu/"
+    official_hosts: ["europarl.europa.eu", "www.europarl.europa.eu"]
+    publisher_actor_id: parlamento-eu
 
-  - id: eurostat
-    name: Eurostat
+  - <<: *api
+    id: eurostat
+    name: "Eurostat"
     scope: eu
-    tier: primary
-    url: https://ec.europa.eu/eurostat/
-    endpoint: null
-    adapter: api
-    cadence: "1d"
-    status: candidate
-    verified_at: null
+    url: "https://ec.europa.eu/eurostat/"
+    official_hosts: ["ec.europa.eu"]
+    publisher_actor_id: eurostat
 
-  - id: bce
-    name: Banco Central Europeo
+  - <<: *api
+    id: bce
+    name: "Banco Central Europeo"
     scope: eu
-    tier: primary
-    url: https://www.ecb.europa.eu/
-    endpoint: null
-    adapter: html
-    cadence: "1d"
-    status: candidate
-    verified_at: null
+    url: "https://www.ecb.europa.eu/"
+    official_hosts: ["ecb.europa.eu", "www.ecb.europa.eu"]
+    publisher_actor_id: bce
 
-  # --- Comunidades Autónomas: boletines oficiales ---
-  # URL orientativa; ENDPOINT SIEMPRE null hasta verificación. No se asume que existe.
-  # Forma compacta: todos los campos presentes. endpoint null => no usable todavía.
-  - { id: boja, scope: autonomica, comunidad: "Andalucía", tier: primary, name: "Boletín Oficial de la Junta de Andalucía", url: "https://juntadeandalucia.es/boja/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: boa, scope: autonomica, comunidad: "Aragón", tier: primary, name: "Boletín Oficial de Aragón", url: "https://boa.aragon.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: bopa, scope: autonomica, comunidad: "Asturias", tier: primary, name: "Boletín Oficial del Principado de Asturias", url: "https://sede.asturias.es/bopa/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: boib, scope: autonomica, comunidad: "Illes Balears", tier: primary, name: "Butlletí Oficial de les Illes Balears", url: "https://boib.caib.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: boc-can, scope: autonomica, comunidad: "Canarias", tier: primary, name: "Boletín Oficial de Canarias", url: "https://www.gobiernodecanarias.org/boc/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: boc-cant, scope: autonomica, comunidad: "Cantabria", tier: primary, name: "Boletín Oficial de Cantabria", url: "https://boc.cantabria.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: docm, scope: autonomica, comunidad: "Castilla-La Mancha", tier: primary, name: "Diario Oficial de Castilla-La Mancha", url: "https://docm.jccm.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: bocyl, scope: autonomica, comunidad: "Castilla y León", tier: primary, name: "Boletín Oficial de Castilla y León", url: "https://bocyl.jcyl.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: dogc, scope: autonomica, comunidad: "Cataluña", tier: primary, name: "Diari Oficial de la Generalitat de Catalunya", url: "https://dogc.gencat.cat/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: dogv, scope: autonomica, comunidad: "Comunitat Valenciana", tier: primary, name: "Diari Oficial de la Generalitat Valenciana", url: "https://dogv.gva.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: doe, scope: autonomica, comunidad: "Extremadura", tier: primary, name: "Diario Oficial de Extremadura", url: "https://doe.juntaex.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: dog, scope: autonomica, comunidad: "Galicia", tier: primary, name: "Diario Oficial de Galicia", url: "https://www.xunta.gal/dog/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: bor, scope: autonomica, comunidad: "La Rioja", tier: primary, name: "Boletín Oficial de La Rioja", url: null, endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: bocm, scope: autonomica, comunidad: "Comunidad de Madrid", tier: primary, name: "Boletín Oficial de la Comunidad de Madrid", url: null, endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: borm-mu, scope: autonomica, comunidad: "Región de Murcia", tier: primary, name: "Boletín Oficial de la Región de Murcia", url: "https://borm.arm.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: bon, scope: autonomica, comunidad: "Navarra", tier: primary, name: "Boletín Oficial de Navarra", url: "https://bon.navarra.es/", endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: bopv, scope: autonomica, comunidad: "País Vasco", tier: primary, name: "Boletín Oficial del País Vasco", url: null, endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: bocce, scope: autonomica, comunidad: "Ceuta", tier: primary, name: "Boletín Oficial de Ceuta", url: null, endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
-  - { id: bome, scope: autonomica, comunidad: "Melilla", tier: primary, name: "Boletín Oficial de Melilla", url: null, endpoint: null, adapter: html, cadence: "1d", status: candidate, verified_at: null }
+  # --- Comunidades Autónomas y ciudades autónomas ---
+  - <<: *gazette
+    id: boja
+    name: "Boletín Oficial de la Junta de Andalucía"
+    scope: autonomica
+    url: "https://juntadeandalucia.es/boja/"
+    official_hosts: ["juntadeandalucia.es", "www.juntadeandalucia.es"]
+    publisher_actor_id: gov-andalucia
 
-  # --- Backlog mediático: SOLO registro de cobertura, NUNCA evidencia ---
-  # evidence_eligible: false => el validador prohíbe usar estas fuentes en ledger/.
+  - <<: *gazette
+    id: boa
+    name: "Boletín Oficial de Aragón"
+    scope: autonomica
+    url: "https://boa.aragon.es/"
+    official_hosts: ["boa.aragon.es", "aragon.es"]
+    publisher_actor_id: gov-aragon
+
+  - <<: *gazette
+    id: bopa
+    name: "Boletín Oficial del Principado de Asturias"
+    scope: autonomica
+    url: "https://sede.asturias.es/bopa/"
+    official_hosts: ["asturias.es", "sede.asturias.es"]
+    publisher_actor_id: gov-asturias
+
+  - <<: *gazette
+    id: boib
+    name: "Butlletí Oficial de les Illes Balears"
+    scope: autonomica
+    url: "https://boib.caib.es/"
+    official_hosts: ["caib.es", "boib.caib.es"]
+    publisher_actor_id: gov-baleares
+
+  - <<: *gazette
+    id: boc-can
+    name: "Boletín Oficial de Canarias"
+    scope: autonomica
+    url: "https://www.gobiernodecanarias.org/boc/"
+    official_hosts: ["gobiernodecanarias.org", "www.gobiernodecanarias.org"]
+    publisher_actor_id: gov-canarias
+
+  - <<: *gazette
+    id: boc-cant
+    name: "Boletín Oficial de Cantabria"
+    scope: autonomica
+    url: "https://boc.cantabria.es/"
+    official_hosts: ["cantabria.es", "boc.cantabria.es"]
+    publisher_actor_id: gov-cantabria
+
+  - <<: *gazette
+    id: docm
+    name: "Diario Oficial de Castilla-La Mancha"
+    scope: autonomica
+    url: "https://docm.jccm.es/"
+    official_hosts: ["jccm.es", "docm.jccm.es"]
+    publisher_actor_id: gov-castilla-lm
+
+  - <<: *gazette
+    id: bocyl
+    name: "Boletín Oficial de Castilla y León"
+    scope: autonomica
+    url: "https://bocyl.jcyl.es/"
+    official_hosts: ["jcyl.es", "bocyl.jcyl.es"]
+    publisher_actor_id: gov-castilla-yl
+
+  - <<: *gazette
+    id: dogc
+    name: "Diari Oficial de la Generalitat de Catalunya"
+    scope: autonomica
+    url: "https://dogc.gencat.cat/"
+    official_hosts: ["gencat.cat", "dogc.gencat.cat"]
+    publisher_actor_id: gov-cataluna
+
+  - <<: *gazette
+    id: dogv
+    name: "Diari Oficial de la Generalitat Valenciana"
+    scope: autonomica
+    url: "https://dogv.gva.es/"
+    official_hosts: ["gva.es", "dogv.gva.es"]
+    publisher_actor_id: gov-valenciana
+
+  - <<: *gazette
+    id: doe
+    name: "Diario Oficial de Extremadura"
+    scope: autonomica
+    url: "https://doe.juntaex.es/"
+    official_hosts: ["juntaex.es", "doe.juntaex.es"]
+    publisher_actor_id: gov-extremadura
+
+  - <<: *gazette
+    id: dog
+    name: "Diario Oficial de Galicia"
+    scope: autonomica
+    url: "https://www.xunta.gal/dog/"
+    official_hosts: ["xunta.gal", "www.xunta.gal"]
+    publisher_actor_id: gov-galicia
+
+  - <<: *gazette
+    id: bor
+    name: "Boletín Oficial de La Rioja"
+    scope: autonomica
+    url: "https://web.larioja.org/bor-portada"
+    official_hosts: ["larioja.org", "web.larioja.org"]
+    publisher_actor_id: gov-rioja
+
+  - <<: *gazette
+    id: bocm
+    name: "Boletín Oficial de la Comunidad de Madrid"
+    scope: autonomica
+    url: "https://www.bocm.es/"
+    official_hosts: ["bocm.es", "www.bocm.es", "comunidad.madrid"]
+    publisher_actor_id: gov-madrid
+
+  - <<: *gazette
+    id: borm-mu
+    name: "Boletín Oficial de la Región de Murcia"
+    scope: autonomica
+    url: "https://borm.arm.es/"
+    official_hosts: ["arm.es", "borm.arm.es"]
+    publisher_actor_id: gov-murcia
+
+  - <<: *gazette
+    id: bon
+    name: "Boletín Oficial de Navarra"
+    scope: autonomica
+    url: "https://bon.navarra.es/"
+    official_hosts: ["navarra.es", "bon.navarra.es"]
+    publisher_actor_id: gov-navarra
+
+  - <<: *gazette
+    id: bopv
+    name: "Boletín Oficial del País Vasco"
+    scope: autonomica
+    url: "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/Ultimo.shtml"
+    official_hosts: ["euskadi.eus", "www.euskadi.eus"]
+    publisher_actor_id: gov-pais-vasco
+
+  - <<: *gazette
+    id: bocce
+    name: "Boletín Oficial de la Ciudad de Ceuta"
+    scope: autonomica
+    url: "https://www.ceuta.es/ceuta/bocce"
+    official_hosts: ["ceuta.es", "www.ceuta.es", "sede.ceuta.es"]
+    publisher_actor_id: gov-ceuta
+
+  - <<: *gazette
+    id: bome
+    name: "Boletín Oficial de la Ciudad Autónoma de Melilla"
+    scope: autonomica
+    url: "https://bomemelilla.es/"
+    official_hosts: ["bomemelilla.es", "melilla.es", "www.melilla.es"]
+    publisher_actor_id: gov-melilla
+
+  # --- Backlog mediático: nunca evidencia ---
   - id: google-news-es
-    name: Google News España (backlog de titulares)
-    scope: national
-    tier: secondary
+    name: "Google News España (backlog de titulares)"
+    official: false
     evidence_eligible: false
     purpose: media_backlog
-    url: https://news.google.com/
-    endpoint: https://news.google.com/rss/search?q=Espa%C3%B1a&hl=es-419&gl=ES&ceid=ES:es
-    adapter: rss
-    cadence: "1h"
+    tier: secondary
+    scope: national
     status: verified
     verified_at: 2026-11-29
+    adapter: rss
+    cadence: "1h"
+    url: "https://news.google.com/"
+    official_hosts: []
+    publisher_actor_id: null
+    discovery: { method: rss, endpoint: "https://news.google.com/rss/search?q=Espa%C3%B1a&hl=es-419&gl=ES&ceid=ES:es", parser: rss_media:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: [], content_types: [] }
     notas: "Solo metadatos. No citar como fuente de un hecho; no republicar texto."
 
   - id: google-news-economia
-    name: Google News economía (backlog de titulares)
-    scope: national
-    tier: secondary
+    name: "Google News economía (backlog de titulares)"
+    official: false
     evidence_eligible: false
     purpose: media_backlog
-    url: https://news.google.com/
-    endpoint: https://news.google.com/rss/search?q=Espa%C3%B1a+econom%C3%ADa+inversiones&hl=es-419&gl=ES&ceid=ES:es
+    tier: secondary
+    scope: national
+    status: candidate
+    verified_at: null
     adapter: rss
     cadence: "1h"
-    status: candidate
-    verified_at: null
+    url: "https://news.google.com/"
+    official_hosts: []
+    publisher_actor_id: null
+    discovery: { method: rss, endpoint: "https://news.google.com/rss/search?q=Espa%C3%B1a+econom%C3%ADa+inversiones&hl=es-419&gl=ES&ceid=ES:es", parser: rss_media:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: [], content_types: [] }
 
   - id: google-news-ue
-    name: Google News UE (backlog de titulares)
-    scope: eu
-    tier: secondary
+    name: "Google News UE (backlog de titulares)"
+    official: false
     evidence_eligible: false
     purpose: media_backlog
-    url: https://news.google.com/
-    endpoint: https://news.google.com/rss/search?q=Uni%C3%B3n+Europea+Espa%C3%B1a&hl=es-419&gl=ES&ceid=ES:es
-    adapter: rss
-    cadence: "6h"
+    tier: secondary
+    scope: eu
     status: candidate
     verified_at: null
+    adapter: rss
+    cadence: "6h"
+    url: "https://news.google.com/"
+    official_hosts: []
+    publisher_actor_id: null
+    discovery: { method: rss, endpoint: "https://news.google.com/rss/search?q=Uni%C3%B3n+Europea+Espa%C3%B1a&hl=es-419&gl=ES&ceid=ES:es", parser: rss_media:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: [], content_types: [] }
