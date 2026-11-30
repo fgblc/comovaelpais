@@ -22,7 +22,12 @@ if (snapshot?.texto && snapshot.cita) {
 ---
 <div class="plate">
   {resaltado ? (
-    <pre class="snapshot"><code>{antes}<mark>{resaltado}</mark>{despues}</code></pre>
+    <>
+      <p class="plate-label">Cita literal</p>
+      <blockquote class="quote"><mark>{resaltado}</mark></blockquote>
+      <p class="plate-label">Texto guardado, con la cita en su contexto</p>
+      <pre class="snapshot"><code>{antes}<mark>{resaltado}</mark>{despues}</code></pre>
+    </>
   ) : (
     <blockquote><mark>{snapshot?.cita ?? 'Sin cita disponible'}</mark></blockquote>
   )}
@@ -36,3 +41,16 @@ if (snapshot?.texto && snapshot.cita) {
     {snapshot?.sha256 && <><dt>SHA-256</dt><dd>{snapshot.sha256}</dd></>}
   </dl>
 </div>
+
+<script>
+  // Al abrir el respaldo, desplaza el texto guardado hasta la cita resaltada.
+  document.querySelectorAll('details.evidence').forEach((d) => {
+    d.addEventListener('toggle', () => {
+      if (!d.open) return;
+      d.querySelectorAll('.snapshot').forEach((pre) => {
+        const m = pre.querySelector('mark');
+        if (m instanceof HTMLElement) pre.scrollTop = Math.max(0, m.offsetTop - pre.offsetTop - 24);
+      });
+    });
+  });
+</script>
