@@ -22,17 +22,17 @@ class IdentityTest(unittest.TestCase):
 
     def test_svg_sin_marco_ni_simbolos(self) -> None:
         svg = (REPO / "site/public/mark.svg").read_text(encoding="utf-8")
-        self.assertIn('viewBox="0 0 24 24"', svg)
-        self.assertIn('d="M2 6H22"', svg)
-        self.assertIn('d="M2 18H12"', svg)
-        self.assertIn('d="M16 18H22"', svg)
+        self.assertIn('viewBox="0 0 28 28"', svg)
+        self.assertIn('viewBox="0 0 28 28"', svg)
+        self.assertIn('d="M3 17H25"', svg)
+        self.assertIn('stroke-width="3"', svg)
         for token in ("rect", "text", "circle", "flag", "escudo", "linearGradient", "stroke-width:1"):
             self.assertNotIn(token, svg)
 
     def test_sin_borde_en_la_marca(self) -> None:
         css = (REPO / "site/src/styles/global.css").read_text(encoding="utf-8")
-        self.assertIn(".brand-mark{display:block;flex:0 0 24px;border:0}", css)
-        self.assertIn("masthead-inner::after", css)
+        self.assertIn(".brand-mark{display:block;flex:0 0 28px;margin-top:2px;border:0}", css)
+        self.assertIn(".brand-name::after", css)
         self.assertIn("background:var(--active)", css)
         self.assertNotIn("linear-gradient", css)
 
