@@ -1,56 +1,53 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import StatCard from '../components/StatCard.astro';
-import FactCard from '../components/FactCard.astro';
+import StatementRow from '../components/StatementRow.astro';
 import EmptyState from '../components/EmptyState.astro';
 import { readData, type EvidenceRecord } from '../lib/data';
 
-interface Summary {
-  total: number;
-  por_tipo: Record<string, number>;
-  por_estado: Record<string, number>;
-  backlog_mediatico?: number;
-}
-const summary = readData<Summary>('summary', { total: 0, por_tipo: {}, por_estado: {} });
+interface Tema { id: string; titulo: string; descripcion: string }
+interface Explainer { temas: Tema[]; notas: Record<string, string> }
+const cfg = readData<Explainer>('explainer', { temas: [], notas: {} });
 const claims = readData<EvidenceRecord[]>('claims', []).filter((x) => x.status === 'verified');
 const featured = claims[0];
 ---
 <BaseLayout title="Estado actual">
-  <section class="hero">
-    <p class="lead">Seguimos con evidencia lo que hacen el Gobierno de España y la UE. Cada afirmación muestra su fuente, su cita literal y la instantánea guardada. Si no hay prueba, no se publica.</p>
+  <section class="question">
+    <h2>¿Qué prometieron y qué ha pasado?</h2>
+    <p class="lead">Mira un hecho verificado. Debajo puedes abrir la cita exacta y la instantánea guardada. Lo que no está demostrado no se presenta como cierto.</p>
   </section>
 
   <section class="section">
-    <div class="stats">
-      <StatCard value={summary.por_estado.verified ?? 0} label="hechos verificados" href="/hechos/" />
-      <StatCard value={summary.por_tipo.commitments ?? 0} label="compromisos" href="/compromisos/" />
-      <StatCard value={summary.por_tipo.indicadores ?? 0} label="indicadores" href="/indicadores/" />
-      <StatCard value={summary.backlog_mediatico ?? 0} label="titulares de contexto" note="no son evidencia" href="/media/" />
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head"><h2>Último hecho verificado</h2><a class="small" href="/hechos/">Ver todos</a></div>
+    <h2>Último hecho verificado</h2>
     {featured ? (
-      <FactCard
+      <StatementRow
         title={featured.claim ?? featured.id}
-        meta={[featured._snapshot?.publicador ?? 'fuente oficial', String(featured.date_of_fact ?? featured.published_at ?? '')].filter(Boolean)}
-        status={featured.status}
+        fields={[
+          { label: 'Publicador', value: featured._snapshot?.publicador ?? '' },
+          { label: 'Fecha del documento', value: String(featured.date_of_fact ?? featured.published_at ?? '') },
+        ]}
+        statusLabel="Hecho verificado"
+        statusForm="solid"
         caveats={featured.caveats}
         snapshot={featured._snapshot}
       />
     ) : (
-      <EmptyState title="Aún no hay hechos verificados" text="Cuando un documento oficial pase la verificación aparecerá aquí con su cita resaltada." />
+      <EmptyState title="Todavía no hay datos suficientes" text="Cuando un documento oficial pase la verificación aparecerá aquí con su cita." />
     )}
   </section>
 
   <section class="section">
-    <h2>Explorar</h2>
-    <div class="entry-grid">
-      <a class="entry" href="/explicador/"><b>Explicador</b><span>Empieza por lo que te afecta: trabajo, alquiler, luz…</span></a>
-      <a class="entry" href="/hechos/"><b>Hechos verificados</b><span>Afirmaciones con su respaldo visible.</span></a>
-      <a class="entry" href="/compromisos/"><b>Compromisos</b><span>Qué se prometió y cómo se mide.</span></a>
-      <a class="entry" href="/indicadores/"><b>Indicadores</b><span>Series, fechas de publicación y versiones.</span></a>
-    </div>
+    <h2>Empieza por un tema</h2>
+    <ul class="entry-list">
+      {cfg.temas.map((t) => (
+        <li><a href={`/explicador/${t.id}/`}>{t.titulo}</a><span>{t.descripcion}</span></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="reading-note">
+    <h2>Cómo leer esto</h2>
+    <p><strong>Propuesta:</strong> {cfg.notas.propuesta}</p>
+    <p><strong>Actuación:</strong> {cfg.notas.actuacion}</p>
+    <p><strong>Resultado:</strong> {cfg.notas.resultado}</p>
   </section>
 </BaseLayout>

@@ -1,25 +1,46 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import StatementRow from '../components/StatementRow.astro';
+
+const pasos = [
+  { title: 'Regla de evidencia', fields: [
+    { label: 'Fuente', value: 'URL exacta, publicador, nivel y fecha de consulta' },
+    { label: 'Cita', value: 'Texto literal con localizador y posición' },
+    { label: 'Instantánea', value: 'Copia inmutable con hash verificado' },
+  ], status: 'Norma' },
+  { title: 'Flujo', fields: [
+    { label: '1', value: 'Descubrir referencias de fuentes oficiales' },
+    { label: '2', value: 'Guardar la instantánea y el texto canónico' },
+    { label: '3', value: 'Extraer candidatos con cita literal' },
+    { label: '4', value: 'Verificar de forma adversarial' },
+    { label: '5', value: 'Indexar, consultar y publicar' },
+  ], status: 'Norma' },
+  { title: 'Promesas y resultados', fields: [
+    { label: 'Propuesta', value: 'Lo que un partido dijo que haría' },
+    { label: 'Actuación', value: 'Lo que una institución hizo o anunció' },
+    { label: 'Resultado', value: 'Lo que muestra un dato, sin atribuir causa' },
+  ], status: 'Norma' },
+  { title: 'Tiempo', fields: [
+    { label: 'Hecho', value: 'Fecha del hecho' },
+    { label: 'Publicación', value: 'Fecha de publicación del dato' },
+    { label: 'Consulta', value: 'Cuándo se guardó la instantánea' },
+  ], status: 'Norma' },
+  { title: 'Correcciones', fields: [
+    { label: 'Regla', value: 'Una corrección añade una versión nueva' },
+    { label: 'Historial', value: 'La versión anterior permanece enlazada' },
+  ], status: 'Norma' },
+];
 ---
 <BaseLayout title="Metodología">
-  <h2>La regla de evidencia</h2>
-  <p>Ninguna afirmación se publica sin tres elementos:</p>
-  <ol>
-    <li><strong>Fuente</strong>: URL exacta, publicador, nivel, fecha de consulta y hash de la instantánea.</li>
-    <li><strong>Highlight</strong>: cita literal del texto, con localizador y posición, mostrada resaltada.</li>
-    <li><strong>Instantánea</strong>: copia inmutable guardada en <code>corpus/</code>, que debe contener la cita.</li>
-  </ol>
-
-  <h2>Flujo</h2>
-  <p>Recolección → extracción de candidatos → verificación adversarial → seguimiento de compromisos → redacción → validación → publicación.</p>
-  <p>El verificador intenta refutar cada candidato, exige fuente primaria y registras los matices. El editor solo lee hechos verificados y escribe en español con tono descriptivo.</p>
-
-  <h2>Promesas y resultados</h2>
-  <p>Una promesa, un anuncio y una ejecución son cosas distintas y se etiquetan por separado. El estado de un compromiso se calcula con una regla declarada contra un indicador, nunca por juicio del agente. Si no hay dato, el estado es <code>sin datos</code>.</p>
-
-  <h2>Congelación T0</h2>
-  <p>Los indicadores se congelan en la fecha de toma de posesión, con el vintage de publicación vigente entonces. Si el publicador revisa un dato después, se guarda como nueva observación; la línea base no se reescribe.</p>
-
-  <h2>Trazabilidad</h2>
-  <p>Cada artefacto es un commit atómico con identificador de fuente, hash y tarea asociada. Las ramas de agentes se integran en <code>main</code> solo si pasan el validador de evidencia y la compilación del sitio.</p>
+  <section class="question">
+    <h2>Cómo funciona esto</h2>
+    <p class="lead">La web muestra el resultado de un proceso con reglas fijas. Esta página describe esas reglas; no añade hechos nuevos.</p>
+  </section>
+  <section class="section">
+    {pasos.map((p) => <StatementRow title={p.title} fields={p.fields} statusLabel={p.status} />)}
+  </section>
+  <section class="reading-note">
+    <h2>Límites</h2>
+    <p>Sin datos no es lo mismo que sin propuesta. Una fuente oficial prueba la procedencia de un documento, no la verdad material ni la ejecución de lo anunciado.</p>
+  </section>
 </BaseLayout>

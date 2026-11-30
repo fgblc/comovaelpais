@@ -1,66 +1,52 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatementRow from '../../components/StatementRow.astro';
 import { readData } from '../../lib/data';
 
-interface Respaldo {
-  path: string;
-  quote: string;
-  sha256: string;
-  commit: string;
-}
-interface Block {
-  id: string;
-  titulo: string;
-  texto: string;
-  dinamico?: boolean;
-  comandos?: string[];
-  respaldo?: Respaldo;
-}
-interface Mission {
-  pagina: { titulo: string; resumen: string };
-  sugerencias?: { habilitado?: boolean; motivo?: string };
-  bloques: Block[];
-}
-interface Summary {
-  total: number;
-  por_tipo: Record<string, number>;
-  por_estado: Record<string, number>;
-  backlog_mediatico?: number;
-}
-
+interface Respaldo { path: string; quote: string; sha256: string; commit: string }
+interface Block { id: string; titulo: string; texto: string; dinamico?: boolean; comandos?: string[]; respaldo?: Respaldo }
+interface Mission { pagina: { titulo: string; resumen: string }; sugerencias?: { habilitado?: boolean; motivo?: string }; bloques: Block[] }
+interface Summary { total: number; backlog_mediatico?: number }
 const mission = readData<Mission>('mission', { pagina: { titulo: 'Misión', resumen: '' }, bloques: [] });
-const summary = readData<Summary>('summary', { total: 0, por_tipo: {}, por_estado: {} });
+const summary = readData<Summary>('summary', { total: 0 });
 ---
 <BaseLayout title={mission.pagina.titulo} description={mission.pagina.resumen}>
-  <p>{mission.pagina.resumen}</p>
-  <p class="muted">Este es un registro de reglas y límites, no una declaración de imparcialidad ni de ausencia de errores. Cada afirmación muestra su respaldo.</p>
+  <section class="question">
+    <h2>Reglas y límites</h2>
+    <p class="lead">{mission.pagina.resumen} No es una declaración de imparcialidad ni de ausencia de errores; cada afirmación muestra su respaldo.</p>
+  </section>
 
-  {mission.bloques.map((block) => (
-    <section class="card">
-      <h2>{block.titulo}</h2>
-      <p>{block.texto}</p>
+  <section class="section">
+    {mission.bloques.map((block) => {
+      const fields = block.id === 'estado_actual' ? [
+        { label: 'Hechos verificados', value: String(summary.total) },
+        { label: 'Titulares de contexto', value: String(summary.backlog_mediatico ?? 0) },
+        { label: 'Comprobación', value: (block.comandos ?? []).join(' · ') },
+      ] : [];
+      return (
+        <StatementRow
+          title={block.titulo}
+          fields={fields}
+          statusLabel={block.respaldo ? 'Respaldo interno' : 'Estado generado'}
+          statusForm={block.respaldo ? 'solid' : 'dashed'}
+          caveats={block.texto}
+          snapshot={block.respaldo ? {
+            texto: block.respaldo.quote,
+            cita: block.respaldo.quote,
+            publicador: block.respaldo.path,
+            instantanea: `commit ${block.respaldo.commit}`,
+            sha256: block.respaldo.sha256,
+          } : undefined}
+          evidenceLabel="Ver respaldo"
+        />
+      );
+    })}
+  </section>
 
-      {block.id === 'estado_actual' && (
-        <ul>
-          <li>Hechos verificados publicados: <strong>{summary.total}</strong></li>
-          <li>Instantáneas y fuentes: <span class="muted">ver resultado de readiness en cada build</span></li>
-          <li>Titulares de backlog (no evidencia): <strong>{summary.backlog_mediatico ?? 0}</strong></li>
-          <li>Comandos de comprobación: {(block.comandos ?? []).map((c) => <code>{c}</code>)}</li>
-        </ul>
-      )}
-
-      {block.respaldo && (
-        <details>
-          <summary>Respaldo</summary>
-          <p>Cita literal: <q>{block.respaldo.quote}</q></p>
-          <p>Archivo: <code>{block.respaldo.path}</code> · Commit <code>{block.respaldo.commit}</code></p>
-          <p>SHA-256: <code>{block.respaldo.sha256}</code></p>
-        </details>
-      )}
-
-      {block.id === 'participacion' && mission.sugerencias?.habilitado === false && (
-        <p class="muted">{mission.sugerencias?.motivo ?? 'Canal de sugerencias no configurado.'}</p>
-      )}
+  {mission.sugerencias?.habilitado === false && (
+    <section class="reading-note">
+      <h2>Participación</h2>
+      <p>{mission.sugerencias?.motivo ?? 'Canal de sugerencias no configurado.'}</p>
     </section>
-  ))}
+  )}
 </BaseLayout>

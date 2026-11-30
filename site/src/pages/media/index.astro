@@ -1,11 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
+import StatementRow from '../../components/StatementRow.astro';
 import { readData } from '../../lib/data';
 
-interface MediaItem {
-  id: string; dia: string; titular: string; publicador: string; enlace: string; fecha: string;
-}
+interface MediaItem { id: string; dia: string; titular: string; publicador: string; enlace: string }
 const items = readData<MediaItem[]>('media', []);
 const porDia = new Map<string, number>();
 const porPublicador = new Map<string, number>();
@@ -17,35 +16,35 @@ const dias = [...porDia.entries()].sort((a, b) => b[0].localeCompare(a[0])).slic
 const publicadores = [...porPublicador.entries()].sort((a, b) => b[1] - a[1]).slice(0, 6);
 ---
 <BaseLayout title="Cobertura mediática">
-  <p class="lead">Registro de titulares a lo largo del tiempo. Es contexto, <strong>no evidencia</strong>: ningún titular se usa como prueba de un hecho.</p>
+  <section class="question">
+    <h2>Registro de titulares</h2>
+    <p class="lead">Es contexto, <strong>no evidencia</strong>. Ningún titular se usa como prueba de un hecho.</p>
+  </section>
 
   {items.length === 0 ? (
-    <EmptyState title="Sin titulares registrados" text="El backlog aún no se ha ejecutado." />
+    <EmptyState title="Todavía no hay datos suficientes" text="El backlog no se ha ejecutado." />
   ) : (
     <>
       <section class="section">
-        <div class="stats">
-          <div class="stat"><b>{items.length}</b><span>titulares registrados</span></div>
-          <div class="stat"><b>{publicadores.length}</b><span>publicadores principales</span></div>
-        </div>
+        <StatementRow title="Titulares registrados" fields={[
+          { label: 'Total', value: String(items.length) },
+          { label: 'Publicadores principales', value: String(publicadores.length) },
+        ]} statusLabel="No evidencia" statusForm="dashed" />
       </section>
-
       <section class="section">
         <h2>Por día y publicador</h2>
-        <div class="card small">
-          {dias.map(([dia, n]) => <p><strong>{n}</strong> · {dia}</p>)}
-          <hr />
-          {publicadores.map(([nombre, n]) => <p>{nombre}: <strong>{n}</strong></p>)}
+        <div class="plate">
+          {dias.map(([dia, n]) => <p class="small"><span class="num">{n}</span> · {dia}</p>)}
+          {publicadores.map(([nombre, n]) => <p class="small">{nombre}: <span class="num">{n}</span></p>)}
         </div>
       </section>
-
       <section class="section">
-        <div class="section-head"><h2>Últimos titulares</h2><span class="muted small">enlace al original</span></div>
+        <h2>Últimos titulares</h2>
         <details class="evidence">
           <summary>Ver {Math.min(items.length, 30)} titulares</summary>
-          <ul class="small">
+          <ul class="entry-list">
             {items.slice(-30).reverse().map((item) => (
-              <li><a href={item.enlace} rel="noopener noreferrer">{item.titular}</a> <span class="muted">· {item.publicador}</span></li>
+              <li><a href={item.enlace} rel="noopener noreferrer">{item.titular}</a><span>{item.publicador}</span></li>
             ))}
           </ul>
         </details>

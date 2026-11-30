@@ -8,14 +8,14 @@ const { categories = [], placeholder = 'Filtrar por texto…' } = Astro.props;
 <div class="filters">
   <input id="filtro-texto" type="search" placeholder={placeholder} aria-label="Filtrar por texto" />
   {categories.map((c) => (
-    <button class="chip" type="button" data-cat={c} aria-pressed="false">{c}</button>
+    <button class="filter-btn" type="button" data-cat={c} aria-pressed="false">{c}</button>
   ))}
 </div>
 <p class="small muted" id="filtro-estado" aria-live="polite"></p>
 
 <script>
   const input = document.getElementById('filtro-texto') as HTMLInputElement | null;
-  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.chip'));
+  const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-btn'));
   const status = document.getElementById('filtro-estado');
   const items = Array.from(document.querySelectorAll<HTMLElement>('.filter-item'));
 

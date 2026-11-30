@@ -2,35 +2,29 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { readData } from '../../lib/data';
 
-interface Tema { id: string; titulo: string; descripcion: string; topics: string[] }
-interface Explainer {
-  temas: Tema[];
-  notas: Record<string, string>;
-}
+interface Tema { id: string; titulo: string; descripcion: string }
+interface Explainer { temas: Tema[]; notas: Record<string, string> }
 const cfg = readData<Explainer>('explainer', { temas: [], notas: {} });
 ---
 <BaseLayout title="Explicador">
-  <section class="hero">
+  <section class="question">
+    <h2>¿Qué quieres consultar?</h2>
     <p class="lead">Elige un tema. Verás qué se propuso, qué plazo y meta se fijaron, qué se sabe ahora y qué documentos lo respaldan.</p>
   </section>
 
   <section class="section">
-    <h2>¿Qué quieres consultar?</h2>
-    <div class="entry-grid">
+    <h2>Temas</h2>
+    <ul class="entry-list topic-index">
       {cfg.temas.map((t) => (
-        <a class="entry" href={`/explicador/${t.id}/`}>
-          <b>{t.titulo}</b><span>{t.descripcion}</span>
-        </a>
+        <li><a href={`/explicador/${t.id}/`}>{t.titulo}</a><span>{t.descripcion}</span></li>
       ))}
-    </div>
+    </ul>
   </section>
 
-  <section class="section">
+  <section class="reading-note">
     <h2>Cómo leer esta página</h2>
-    <div class="card small">
-      <p><strong>Propuesta:</strong> {cfg.notas.propuesta}</p>
-      <p><strong>Actuación:</strong> {cfg.notas.actuacion}</p>
-      <p><strong>Resultado:</strong> {cfg.notas.resultado}</p>
-    </div>
+    <p><strong>Propuesta:</strong> {cfg.notas.propuesta}</p>
+    <p><strong>Actuación:</strong> {cfg.notas.actuacion}</p>
+    <p><strong>Resultado:</strong> {cfg.notas.resultado}</p>
   </section>
 </BaseLayout>

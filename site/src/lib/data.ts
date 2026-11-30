@@ -7,6 +7,13 @@ export function readData<T>(name: string, fallback: T): T {
   return JSON.parse(fs.readFileSync(file, 'utf-8')) as T;
 }
 
+export function statusForm(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
+  if (value === 'sin_datos' || value === 'no_evaluable') return 'dashed';
+  if (value === 'parcial' || value === 'cumplido_fuera_de_plazo' || value === 'dato_obsoleto') return 'half';
+  if (value === 'incumplido' || value === 'retirado') return 'struck';
+  return 'solid';
+}
+
 export interface EvidenceRecord {
   id?: string;
   status?: string;
@@ -15,6 +22,8 @@ export interface EvidenceRecord {
   nombre?: string;
   definicion?: string;
   unidad?: string;
+  attribution?: { issued_by_actor_id?: string; party_actor_id?: string; executed_by_actor_id?: string | null };
+  metric?: string;
   status_detail?: { current?: string };
   status_from?: string;
   status_to?: string;
@@ -34,6 +43,8 @@ export interface EvidenceRecord {
     fin?: number;
     url?: string;
     publicador?: string;
+    nivel?: string;
+    consultado?: string;
     sha256?: string;
     instantanea?: string;
     rol?: string;

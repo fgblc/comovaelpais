@@ -1,0 +1,164 @@
+---
+name: España 2030
+description: Evidencia, no opinión — a filed public statement of promises and reality
+colors:
+  paper: "#f3f2ed"
+  plate: "#fffefb"
+  ink: "#18212b"
+  muted: "#59616b"
+  rule: "#c8c5ba"
+  rule-strong: "#8f8c82"
+  active: "#1b4f72"
+  mark: "#f2dfa6"
+typography:
+  headline:
+    fontFamily: "Archivo, Arial, sans-serif"
+    fontSize: "clamp(1.6rem, 3.6vw, 2.35rem)"
+    fontWeight: 600
+    lineHeight: 1.1
+    letterSpacing: "-0.035em"
+  title:
+    fontFamily: "Archivo, Arial, sans-serif"
+    fontSize: "1.12rem"
+    fontWeight: 600
+    lineHeight: 1.5
+    letterSpacing: "-0.015em"
+  body:
+    fontFamily: "Source Serif 4, Georgia, serif"
+    fontSize: "1.02rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  label:
+    fontFamily: "Archivo, Arial, sans-serif"
+    fontSize: "0.78rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  mono:
+    fontFamily: "ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "0.76rem"
+rounded:
+  none: "0px"
+spacing:
+  sm: "8px"
+  md: "16px"
+  lg: "32px"
+components:
+  statement-row:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.ink}"
+    padding: "18px 0 12px"
+  evidence-plate:
+    backgroundColor: "{colors.plate}"
+    textColor: "{colors.ink}"
+    padding: "16px 18px"
+  primary-nav:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.muted}"
+    padding: "2px 13px"
+  filter-input:
+    backgroundColor: "{colors.plate}"
+    textColor: "{colors.ink}"
+    padding: "7px 10px"
+  filter-button:
+    backgroundColor: "{colors.paper}"
+    textColor: "{colors.muted}"
+    padding: "6px 3px"
+---
+
+# Design System: España 2030
+
+## Overview
+
+**Creative North Star: "The Filed Statement"**
+
+The interface is a public document, not a product dashboard. Its authority comes from ruled rows, exact references and a visible chain of evidence. The visitor meets a calm paper ground, a topic rail, and one statement at a time; detail is always one disclosure away. Colour is rare and structural: a single ink-blue active rule marks where the reader is. Nothing performs behind the text.
+
+Density is deliberately low because the primary reader does not know the subject. A row carries the promise, its author, date, meta, deadline, situation and caveats in a fixed order. The reading column stays near 70 characters; the world lives in the masthead, the rail, the rules and the evidence plate.
+
+**Key Characteristics:**
+- Ruled statement rows replace cards as the primary unit.
+- Status is line form plus words, never a colour badge.
+- Evidence opens into a plate containing the verbatim quote and its reference line.
+- Self-hosted Archivo for labels and statements; Source Serif 4 for reading prose.
+
+## Colors
+
+A cool paper field with one active blue, used only for current position and links.
+
+### Primary
+- **Ink Blue Rule** (#1b4f72): active navigation, topic marker, filter state, links, disclosure labels. It never encodes status.
+
+### Neutral
+- **Cool Paper** (#f3f2ed): page field.
+- **Reading Plate** (#fffefb): opened evidence surface.
+- **Filing Ink** (#18212b): headings, statement text, rules.
+- **Quiet Note** (#59616b): field labels and secondary prose.
+- **Hairline Rule** (#c8c5ba): row separators and field boundaries.
+- **Strong Rule** (#8f8c82): active topic underline, scrollbar, hollow state marks.
+- **Highlight** (#f2dfa6): the literal quote inside the stored text.
+
+**The Single Accent Rule.** Ink blue marks position and action only. It is never used to signal good, bad, complete or failed.
+
+## Typography
+
+Archivo is the document's filing voice; Source Serif 4 is the reading voice. A monospaced face is reserved for hashes, paths and dates in evidence plates.
+
+### Hierarchy
+- **Headline** (600, clamp 1.6rem–2.35rem, 1.1, -0.035em): page title under the masthead rule.
+- **Title** (600, 1.12rem, 1.5, -0.015em): statement row opening line.
+- **Body** (400, 1.02rem, 1.5): lead and reading prose, 62–70ch measure.
+- **Label** (400, 0.78rem): field names and small notes.
+- **Mono** (400, 0.76rem): hashes, file paths, URLs.
+
+**The Reading Column Rule.** The world owns the frame; the column stays a normal document. No decorative type enters body prose.
+
+## Layout
+
+A masthead spans the full width with a 2px ink bottom rule. Below it a two-column shell: a 10–13rem sticky topic rail separated by a hairline, and a reading column capped at 70ch. Breadcrumbs sit above the page title. At 760px the rail becomes a horizontal scroll of underlined topics, the breadcrumb is hidden, and the reading column fills the width. Spacing rhythm: 8px inside rows, 16px between fields, 32px between sections; more space above a heading than below.
+
+## Elevation & Depth
+
+Flat by default. Depth comes from rules and a one-step tonal change, not shadows. The only shadow is ambient and low, applied to the opened evidence plate.
+
+### Shadow Vocabulary
+- **ambient plate** (`box-shadow: 0 3px 12px rgba(24,33,43,.05)`): the opened evidence plate only.
+
+**The Flat-By-Default Rule.** Surfaces are flat at rest. No offset block shadows, no glow, no glass.
+
+## Shapes
+
+Square corners throughout. The silhouette is a ruled rectangle: a masthead rule, a rail tick, a statement row, an evidence plate. No pills, no rounded cards, no decorative masks.
+
+## Components
+
+### Statement Row
+The primary unit. A top hairline, a title, a definition list of fields in fixed order, optional caveats, and a disclosure. States are solid, dashed, half and struck rule forms plus text.
+
+### Evidence Plate
+Opens under a statement. Contains the canonical text with the quote marked, then a definition list of publisher, locator, role, consulted date, URL, snapshot path and SHA-256.
+
+### Topic Rail
+Sticky list of declared topics with a left tick; active topic uses a solid ink-blue tick. Horizontal on mobile.
+
+### Primary Navigation
+Plain text links separated by hairlines; active link carries a 2px ink-blue underline inset, no pill.
+
+### Filter Input and Buttons
+A single bordered search field and plain text filter buttons with a hairline underline; selected uses ink blue and 600 weight.
+
+### Disclosure Control
+Text label prefixed by an em dash when closed and a plus when open. No icon, no chevron.
+
+## Do's and Don'ts
+
+### Do:
+- **Do** use ruled rows and a fixed field order for every claim.
+- **Do** show status as a rule form plus its plain-language label.
+- **Do** self-host Archivo and Source Serif 4; keep mono for references.
+- **Do** keep the evidence plate flat with one ambient shadow.
+
+### Don't:
+- **Don't** use colour to encode status or party.
+- **Don't** add kickers, section numbers, pills, equal-size icon cards or a hero-metric row.
+- **Don't** use a system display face, gradient text, glyph icons or hard offset shadows.
+- **Don't** let the visual world supply reading order or generate factual prose.

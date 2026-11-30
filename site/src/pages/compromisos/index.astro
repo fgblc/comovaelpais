@@ -1,31 +1,41 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
-import FactCard from '../../components/FactCard.astro';
 import FilterBar from '../../components/FilterBar.astro';
-import { readData, type EvidenceRecord } from '../../lib/data';
+import StatementRow from '../../components/StatementRow.astro';
+import { readData, statusForm, type EvidenceRecord } from '../../lib/data';
 
 const items = readData<EvidenceRecord[]>('commitments', []).filter((x) => x.status === 'verified');
-const categories = [...new Set(items.map((x) => x.status_detail?.current ?? 'sin dato'))].sort();
+const categories = [...new Set(items.map((x) => x.status_detail?.current ?? 'sin_datos'))].sort();
 ---
 <BaseLayout title="Compromisos">
-  <p class="lead">Qué se prometió, con qué indicador se mide y qué evidencia respalda cada cambio de estado. Los estados son descriptivos, no valoraciones.</p>
+  <section class="question">
+    <h2>Qué se prometió y cómo se mide</h2>
+    <p class="lead">La situación se describe con la regla y el dato disponible. No es una valoración del Gobierno ni de un partido.</p>
+  </section>
 
   {items.length === 0 ? (
-    <EmptyState title="Sin compromisos registrados" text="El primero se creará cuando una promesa pueda vincularse a una fuente oficial y a una regla verificable." />
+    <EmptyState title="Todavía no hay datos suficientes" text="Cuando una promesa pueda vincularse a una fuente oficial y a una regla verificable aparecerá aquí." />
   ) : (
     <>
       <FilterBar categories={categories} placeholder="Filtrar compromisos…" />
       <div>
         {items.map((item) => (
-          <FactCard
+          <StatementRow
             title={item.promise ?? item.id}
-            meta={[item.status_detail?.current ?? 'sin dato', item.target?.by ? `objetivo: ${item.target.by}` : ''].filter(Boolean)}
-            status={item.status}
+            fields={[
+              { label: 'Quién lo propuso', value: item.attribution?.party_actor_id ?? item.attribution?.issued_by_actor_id ?? '' },
+              { label: 'Fecha del documento', value: String(item.date_of_fact ?? '') },
+              { label: 'Meta', value: item.target?.value != null ? String(item.target.value) : '' },
+              { label: 'Plazo indicado', value: item.target?.by ?? '' },
+              { label: 'Cómo se mide', value: item.metric ?? '' },
+            ]}
+            statusLabel={item.status_detail?.current?.replace(/_/g, ' ') ?? 'sin datos'}
+            statusForm={statusForm(item.status_detail?.current)}
             caveats={item.caveats}
             snapshot={item._snapshot}
             category={item.status_detail?.current ?? ''}
-            evidenceLabel="Ver promesa y evidencia"
+            evidenceLabel="Ver la promesa original"
           />
         ))}
       </div>

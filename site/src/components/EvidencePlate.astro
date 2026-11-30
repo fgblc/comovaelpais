@@ -1,0 +1,38 @@
+---
+interface Snapshot {
+  texto?: string; cita?: string; localizador?: string; inicio?: number; fin?: number;
+  url?: string; publicador?: string; nivel?: string; consultado?: string;
+  sha256?: string; instantanea?: string; rol?: string;
+}
+interface Props { snapshot?: Snapshot }
+const { snapshot } = Astro.props;
+
+let antes = '', resaltado = '', despues = '';
+if (snapshot?.texto && snapshot.cita) {
+  let inicio = snapshot.inicio;
+  if (typeof inicio !== 'number' || snapshot.texto.slice(inicio, inicio + snapshot.cita.length) !== snapshot.cita) {
+    inicio = snapshot.texto.indexOf(snapshot.cita);
+  }
+  if (inicio >= 0) {
+    antes = snapshot.texto.slice(0, inicio);
+    resaltado = snapshot.texto.slice(inicio, inicio + snapshot.cita.length);
+    despues = snapshot.texto.slice(inicio + snapshot.cita.length);
+  }
+}
+---
+<div class="plate">
+  {resaltado ? (
+    <pre class="snapshot"><code>{antes}<mark>{resaltado}</mark>{despues}</code></pre>
+  ) : (
+    <blockquote><mark>{snapshot?.cita ?? 'Sin cita disponible'}</mark></blockquote>
+  )}
+  <dl class="plate-grid">
+    {snapshot?.publicador && <><dt>Publicador</dt><dd>{snapshot.publicador}</dd></>}
+    {snapshot?.localizador && <><dt>Localizador</dt><dd>{snapshot.localizador}</dd></>}
+    {snapshot?.rol && <><dt>Papel de la evidencia</dt><dd>{snapshot.rol}</dd></>}
+    {snapshot?.consultado && <><dt>Consultado</dt><dd>{snapshot.consultado}</dd></>}
+    {snapshot?.url && <><dt>Fuente original</dt><dd><a href={snapshot.url} rel="noopener noreferrer">{snapshot.url}</a></dd></>}
+    {snapshot?.instantanea && <><dt>Instantánea</dt><dd>{snapshot.instantanea}</dd></>}
+    {snapshot?.sha256 && <><dt>SHA-256</dt><dd>{snapshot.sha256}</dd></>}
+  </dl>
+</div>

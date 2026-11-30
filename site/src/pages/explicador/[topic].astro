@@ -1,8 +1,8 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
-import FactCard from '../../components/FactCard.astro';
-import EvidencePanel from '../../components/EvidencePanel.astro';
+import StatementRow from '../../components/StatementRow.astro';
+import EvidencePlate from '../../components/EvidencePlate.astro';
 import { readData, type EvidenceRecord } from '../../lib/data';
 
 interface Tema { id: string; titulo: string; descripcion: string; topics: string[] }
@@ -15,11 +15,11 @@ interface Explainer {
 const cfg = readData<Explainer>('explainer', {
   temas: [], programas: { habilitado: false }, etiquetas_estado: {}, notas: {},
 });
-export function getStaticPaths() {
-  const cfg = readData<Explainer>('explainer', { temas: [], programas: { habilitado: false }, etiquetas_estado: {}, notas: {} });
-  return cfg.temas.map((t) => ({ params: { topic: t.id } }));
-}
 
+export function getStaticPaths() {
+  const c = readData<Explainer>('explainer', { temas: [], programas: { habilitado: false }, etiquetas_estado: {}, notas: {} });
+  return c.temas.map((t) => ({ params: { topic: t.id } }));
+}
 const { topic } = Astro.params;
 const tema = cfg.temas.find((t) => t.id === topic);
 
@@ -29,8 +29,14 @@ const updates = readData<EvidenceRecord[]>('updates', []).filter((x) => x.status
 const claims = readData<EvidenceRecord[]>('claims', []).filter((x) =>
   x.status === 'verified' && (x.topic ?? []).some((t) => tema?.topics.includes(t)));
 
-function statusLabel(value?: string): string {
+function label(value?: string): string {
   return (value && cfg.etiquetas_estado[value]) || cfg.etiquetas_estado.sin_datos || 'Todavía no hay datos suficientes';
+}
+function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
+  if (value === 'sin_datos' || value === 'no_evaluable') return 'dashed';
+  if (value === 'parcial' || value === 'cumplido_fuera_de_plazo' || value === 'dato_obsoleto') return 'half';
+  if (value === 'incumplido' || value === 'retirado') return 'struck';
+  return 'solid';
 }
 ---
 <BaseLayout title={tema?.titulo ?? 'Tema'}>
@@ -43,28 +49,34 @@ function statusLabel(value?: string): string {
       <section class="section">
         <h2>Objetivos y compromisos</h2>
         {commitments.length === 0 && claims.length === 0 ? (
-          <EmptyState title="Sin objetivos verificados para este tema" text="Cuando haya una fuente oficial verificada aparecerá aquí con su cita." />
+          <EmptyState title="Todavía no hay datos suficientes" text="Cuando haya una fuente oficial verificada aparecerá aquí con su cita." />
         ) : (
           <>
             {commitments.map((c) => (
-              <FactCard
+              <StatementRow
                 title={c.promise ?? c.id}
-                meta={[
-                  `Situación: ${statusLabel(c.status_detail?.current)}`,
-                  c.target?.by ? `Plazo indicado: ${c.target.by}` : '',
-                ].filter(Boolean)}
-                status={c.status}
+                fields={[
+                  { label: 'Quién lo propuso', value: c.attribution?.party_actor_id ?? c.attribution?.issued_by_actor_id ?? '' },
+                  { label: 'Fecha del documento', value: String(c.date_of_fact ?? '') },
+                  { label: 'Meta', value: c.target?.value != null ? String(c.target.value) : '' },
+                  { label: 'Plazo indicado', value: c.target?.by ?? '' },
+                  { label: 'Cómo se mide', value: c.metric ?? '' },
+                ]}
+                statusLabel={label(c.status_detail?.current)}
+                statusForm={form(c.status_detail?.current)}
                 caveats={c.caveats}
                 snapshot={c._snapshot}
                 evidenceLabel="Ver la promesa original"
               />
             ))}
             {claims.map((c) => (
-              <FactCard
+              <StatementRow
                 title={c.claim ?? c.id}
-                meta={[c._snapshot?.publicador ?? '', String(c.date_of_fact ?? c.published_at ?? '')].filter(Boolean)}
-                status={c.status}
-                caveats={c.caveats}
+                fields={[
+                  { label: 'Publicador', value: c._snapshot?.publicador ?? '' },
+                  { label: 'Fecha del documento', value: String(c.date_of_fact ?? c.published_at ?? '') },
+                ]}
+                statusLabel="Hecho verificado"
                 snapshot={c._snapshot}
               />
             ))}
@@ -75,14 +87,15 @@ function statusLabel(value?: string): string {
       {updates.length > 0 && (
         <section class="section">
           <h2>Cambios comunicados</h2>
-          <div class="card small">
-            {updates.map((u) => (
-              <div style="margin-bottom:.7rem">
-                <strong>{u.date}</strong> · {u.status_from} → {statusLabel(u.status_to)}
-                <EvidencePanel snapshot={u._snapshot} label="Ver documento de este cambio" />
-              </div>
-            ))}
-          </div>
+          {updates.map((u) => (
+            <StatementRow
+              title={`${u.date} · ${u.status_from ?? ''} → ${label(u.status_to)}`}
+              statusLabel="Cambio documentado"
+              statusForm="half"
+              snapshot={u._snapshot}
+              evidenceLabel="Ver documento de este cambio"
+            />
+          ))}
         </section>
       )}
 
@@ -91,7 +104,7 @@ function statusLabel(value?: string): string {
         {cfg.programas.habilitado ? (
           <p class="muted">{cfg.programas.notas ?? cfg.notas.aviso_programas}</p>
         ) : (
-          <div class="card small">
+          <div class="plate">
             <p class="muted">{cfg.programas.motivo}</p>
             <p class="muted">{cfg.notas.sin_identificar}</p>
           </div>
@@ -100,7 +113,7 @@ function statusLabel(value?: string): string {
 
       <section class="section">
         <h2>Qué no sabemos</h2>
-        <div class="card small">
+        <div class="plate">
           <p class="muted">Los matices, datos ausentes, fechas de revisión y huecos de cobertura se muestran aquí. Ninguna ausencia se interpreta como que un partido no propuso algo.</p>
         </div>
       </section>

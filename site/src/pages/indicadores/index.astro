@@ -1,27 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
-import FactCard from '../../components/FactCard.astro';
 import FilterBar from '../../components/FilterBar.astro';
+import StatementRow from '../../components/StatementRow.astro';
 import { readData, type EvidenceRecord } from '../../lib/data';
 
 const items = readData<EvidenceRecord[]>('indicators', []).filter((x) => x.status === 'verified');
 const categories = [...new Set(items.map((x) => x.unidad ?? 'sin unidad'))].sort();
 ---
 <BaseLayout title="Indicadores">
-  <p class="lead">Definiciones versionadas de series oficiales. Cada observación conserva su fecha de publicación y su fuente; una revisión crea otra observación, nunca reescribe la anterior.</p>
+  <section class="question">
+    <h2>Definiciones de series oficiales</h2>
+    <p class="lead">Un indicador es una regla para obtener un dato, no una cifra suelta. Una revisión crea otra observación; nunca reescribe la anterior.</p>
+  </section>
 
   {items.length === 0 ? (
-    <EmptyState title="Sin indicadores publicados" text="Las definiciones y sus valores T0 se publicarán cuando puedan citarse en una fuente oficial." />
+    <EmptyState title="Todavía no hay datos suficientes" text="Las definiciones y sus valores T0 se publicarán cuando puedan citarse en una fuente oficial." />
   ) : (
     <>
       <FilterBar categories={categories} placeholder="Filtrar indicadores…" />
       <div>
         {items.map((item) => (
-          <FactCard
+          <StatementRow
             title={item.nombre ?? item.id}
-            meta={[item.unidad ?? '', item.definicion ?? ''].filter(Boolean)}
-            status={item.status}
+            fields={[
+              { label: 'Unidad', value: item.unidad ?? '' },
+              { label: 'Definición', value: item.definicion ?? '' },
+            ]}
+            statusLabel="Definición verificada"
             caveats={item.caveats}
             snapshot={item._snapshot}
             category={item.unidad ?? ''}

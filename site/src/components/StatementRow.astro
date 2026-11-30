@@ -1,0 +1,46 @@
+---
+import EvidencePlate from './EvidencePlate.astro';
+
+interface Snapshot {
+  texto?: string; cita?: string; localizador?: string; inicio?: number; fin?: number;
+  url?: string; publicador?: string; nivel?: string; consultado?: string;
+  sha256?: string; instantanea?: string; rol?: string;
+}
+interface Field { label: string; value: string }
+interface Props {
+  title: string;
+  fields?: Field[];
+  statusLabel?: string;
+  statusForm?: 'solid' | 'dashed' | 'half' | 'struck';
+  caveats?: string;
+  snapshot?: Snapshot;
+  evidenceLabel?: string;
+  category?: string;
+}
+const {
+  title, fields = [], statusLabel, statusForm = 'solid', caveats,
+  snapshot, evidenceLabel = 'Ver respaldo', category = '',
+} = Astro.props;
+const search = [title, ...fields.map((f) => f.value), caveats ?? ''].join(' ').toLowerCase();
+---
+<article class="statement filter-item" data-text={search} data-categoria={category}>
+  <p class="statement-title">{title}</p>
+  <dl class="fields">
+    {fields.map((f) => f.value && (
+      <>
+        <dt>{f.label}</dt><dd>{f.value}</dd>
+      </>
+    ))}
+    {statusLabel && (
+      <>
+        <dt>Situación</dt>
+        <dd><span class:list={['status', `status-${statusForm}`]}><span class="status-line"></span>{statusLabel}</span></dd>
+      </>
+    )}
+  </dl>
+  {caveats && <p class="small muted">{caveats}</p>}
+  <details class="evidence">
+    <summary>{evidenceLabel}</summary>
+    <EvidencePlate snapshot={snapshot} />
+  </details>
+</article>

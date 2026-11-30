@@ -1,27 +1,33 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
-import FactCard from '../../components/FactCard.astro';
 import FilterBar from '../../components/FilterBar.astro';
+import StatementRow from '../../components/StatementRow.astro';
 import { readData, type EvidenceRecord } from '../../lib/data';
 
 const items = readData<EvidenceRecord[]>('events', []).filter((x) => x.status === 'verified');
 const categories = [...new Set(items.flatMap((x) => x.topic ?? []))].sort();
 ---
 <BaseLayout title="Anuncios oficiales">
-  <p class="lead">Actos y disposiciones publicados por fuentes oficiales. Solo aparecen aquí los que han pasado la verificación.</p>
+  <section class="question">
+    <h2>Actos y disposiciones</h2>
+    <p class="lead">Solo aparecen aquí los actos oficiales que han pasado la verificación, con su cita y su instantánea.</p>
+  </section>
 
   {items.length === 0 ? (
-    <EmptyState title="Sin anuncios verificados" text="Cuando un acto oficial se verifique aparecerá aquí con su cita resaltada." />
+    <EmptyState title="Todavía no hay datos suficientes" text="Cuando un acto oficial se verifique aparecerá aquí con su cita." />
   ) : (
     <>
       <FilterBar categories={categories} placeholder="Filtrar anuncios…" />
       <div>
         {items.map((item) => (
-          <FactCard
+          <StatementRow
             title={item.claim ?? item.id}
-            meta={[item._snapshot?.publicador ?? '', String(item.date_of_fact ?? item.published_at ?? '')].filter(Boolean)}
-            status={item.status}
+            fields={[
+              { label: 'Publicador', value: item._snapshot?.publicador ?? '' },
+              { label: 'Fecha del documento', value: String(item.date_of_fact ?? item.published_at ?? '') },
+            ]}
+            statusLabel="Hecho verificado"
             caveats={item.caveats}
             snapshot={item._snapshot}
             category={(item.topic ?? [])[0] ?? ''}
