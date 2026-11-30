@@ -29,7 +29,7 @@ const secondary = [
   <body>
     <header class="masthead">
       <div class="masthead-inner">
-        <a class="brand" href="/">España 2030<small>Evidencia, no opinión</small></a>
+        <a class="brand" href="/"><img class="brand-mark" src="/mark.svg" alt="" width="32" height="32" /><span>España 2030<small>Seguimiento independiente de promesas · no es un plan oficial</small></span></a>
         <nav class="primary-nav" aria-label="Navegación principal">
           {primary.map(([href, label]) => (
             <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
