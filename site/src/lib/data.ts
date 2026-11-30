@@ -1,9 +1,10 @@
 import fs from 'node:fs';
+import path from 'node:path';
 
 export function readData<T>(name: string, fallback: T): T {
-  const url = new URL(`../data/${name}.json`, import.meta.url);
-  if (!fs.existsSync(url)) return fallback;
-  return JSON.parse(fs.readFileSync(url, 'utf-8')) as T;
+  const file = path.join(process.cwd(), 'src', 'data', `${name}.json`);
+  if (!fs.existsSync(file)) return fallback;
+  return JSON.parse(fs.readFileSync(file, 'utf-8')) as T;
 }
 
 export interface EvidenceRecord {
