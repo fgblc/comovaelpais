@@ -1,0 +1,25 @@
+schema_version: 1
+id: boe-f0413fa81eda
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25135
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25135
+host: www.boe.es
+title: 'Resolución de 20 de noviembre de 2026, de la Dirección General de Justicia,
+  del Departamento de Presidencia, Justicia, Cultura y Deporte, por la que se corrigen
+  errores en la de 11 de noviembre de 2026, por la que se publica la relación de plazas
+  correspondientes al ámbito de la Comunidad Autónoma de Aragón, que se ofrecen a
+  las personas aprobadas en el proceso selectivo para ingreso, por el sistema general
+  de acceso libre, por oposición, al Cuerpo de Tramitación Procesal y Administrativa
+  de la '
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:21.790880+00:00'
+sha256: f0413fa81edab01ccefefd5f76cf3acc7588309930a73e6ab50143898e465689
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: bb2c019ba05b10702ef3a716eb8e409ecd55224068220df567eb5c6886576fe6
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25135.pdf
+ref_id: 6496dc92772edefd0733
+run_id: '177988213505'
+raw_file: raw

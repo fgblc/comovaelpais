@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-1e22d83eef0e
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25169
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25169
+host: www.boe.es
+title: Resolución de 20 de noviembre de 2026, de ICEX España Exportación e Inversiones,
+  E.P.E., por la que se publica la Adenda de prórroga del Convenio con la Fundación
+  Cre100do, para colaborar en proyectos de apoyo a la competitividad y a la internacionalización
+  de las empresas españolas en el entorno del Programa TRAS100DE.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:26.679208+00:00'
+sha256: 1e22d83eef0e6a0ac63c40fd79eaa9c9144d8499165d9736fc1b1073c9df590f
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: ca005c50c41fe42dbade79a74ffe5cdfc85576961a928d7c9fa954c1b83f6c9b
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25169.pdf
+ref_id: 74959b9dfb44bec82a58
+run_id: '177988213505'
+raw_file: raw

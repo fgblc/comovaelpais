@@ -1,0 +1,24 @@
+schema_version: 1
+id: boe-5a1e47d1366b
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39620
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39620
+host: www.boe.es
+title: 'Anuncio de la Delegación Territorial de Economía, Hacienda y Fondos Europeos
+  y de Universidad, Industria, Energía e Innovación en Jaén, por el que se convoca
+  el levantamiento de actas previas a la ocupación de bienes y derechos afectados
+  por el proyecto de Instalación fotovoltaica, de 49,99 Mwp Guadame III y línea de
+  media tensión 30 kV CS Guadame III – SET Zumajo I" en los términos municipales de
+  Marmolejo, Lopera y Arjona (Jaén). EXPTE.: PRETOR 2449.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:46.213764+00:00'
+sha256: 5a1e47d1366bccb85c8620403695ee9c8dd3dfb84691800f223fa3001bb04697
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: a154481c139a7574efc1b147a9fe0faad025a9e87be43cf95d2d0a51c3a5bcdf
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39620.pdf
+ref_id: f2cd472ed438ea98e780
+run_id: '177988213505'
+raw_file: raw

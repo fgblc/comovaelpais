@@ -1,0 +1,23 @@
+schema_version: 1
+id: bopv-803a2d98a0f7
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605112a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605112a.shtml
+host: www.euskadi.eus
+title: RESOLUCIÓN de 23 de noviembre de 2026, del director general de Lanbide-Servicio
+  Público Vasco de Empleo, por la que se procede a la publicación de la convocatoria,
+  para el ejercicio 2027, de las ayudas al mantenimiento de puestos de trabajo de
+  personas con discapacidad en los centros especiales de empleo, en el ámbito de la
+  Comunidad Autónoma de Euskadi.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:30.851222+00:00'
+sha256: 803a2d98a0f779bb6ceed777a6507860bea457bb0b1a6f1915a50e2d4df49a7e
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: 5725276c74e7d0a19004608bdaff2b5416aacce543a16fa3f030e04fe3ac6a35
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605112a.shtml
+ref_id: d0c979f4547a83560e40
+run_id: 841bdcee76d7
+raw_file: raw

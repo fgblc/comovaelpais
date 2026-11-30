@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-9e7b59e780ec
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25159
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25159
+host: www.boe.es
+title: Resolución de 17 de noviembre de 2026, de la Secretaría de Estado de Seguridad,
+  por la que se aprueban, para el año 2027, el calendario y las bases de las convocatorias
+  de las pruebas de selección para guardas rurales y sus especialidades.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:25.026000+00:00'
+sha256: 9e7b59e780ec73eb4ea986004a32a39d447bc28b8a5feb5dd5eba00066ff38d4
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 013e7306587298dc72e4b7dc63124126ffc0d5bd9fc526c22e74314d14e58093
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25159.pdf
+ref_id: 65ae08bca00ddd94d96f
+run_id: '177988213505'
+raw_file: raw

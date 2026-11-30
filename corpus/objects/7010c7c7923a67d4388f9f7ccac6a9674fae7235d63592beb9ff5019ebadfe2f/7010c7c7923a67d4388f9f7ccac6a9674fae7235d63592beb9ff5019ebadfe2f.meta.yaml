@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-7010c7c7923a
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39549
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39549
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Delegación Especial de la Agencia
+  Estatal de Administración Tributaria en Cataluña. Objeto: Servicio de radiología
+  destinado al control del tráfico de estupefacientes en el recinto de pasajeros dependiente
+  de la Aduana del Aeropuerto Josep Tarradellas Barcelona-El Prat. Expediente: 26A90064400.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:37.547836+00:00'
+sha256: 7010c7c7923a67d4388f9f7ccac6a9674fae7235d63592beb9ff5019ebadfe2f
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 07c0034f622047700aaae997fbd1659eac06a75721c975e91e6b885fa8ac0e32
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39549.pdf
+ref_id: 75cd6f6f6a113289af5f
+run_id: '177988213505'
+raw_file: raw

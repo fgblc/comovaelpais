@@ -1,0 +1,20 @@
+schema_version: 1
+id: comision-eu-35fbe0fb2350
+url: https://ec.europa.eu/commission/presscorner/detail/es/ip_26_2594
+final_url: https://ec.europa.eu/commission/presscorner/detail/es/ip_26_2594
+host: ec.europa.eu
+title: Temu se compromete a cumplir las normas de protección de los consumidores de
+  la UE tras la actuación de las autoridades nacionales
+publisher: Comisión Europea
+tier: primary
+fetched_at: '2026-11-30T10:19:52.757433+00:00'
+sha256: 35fbe0fb2350bf1ac0daf4398980f44f7e173a97c973e2d24e423057ef92ea11
+content_file: text
+content_type: text/html
+source_id: comision-eu
+parser_version: html_text:v1
+text_sha256: 49cb5a862d9e07db1f82511fbb17691295b230cc99167eb0cbbd8ac7e29318f2
+official_id: https://ec.europa.eu/commission/presscorner/detail/es/ip_26_2594
+ref_id: 6efb8978535a08496557
+run_id: '177988213505'
+raw_file: raw

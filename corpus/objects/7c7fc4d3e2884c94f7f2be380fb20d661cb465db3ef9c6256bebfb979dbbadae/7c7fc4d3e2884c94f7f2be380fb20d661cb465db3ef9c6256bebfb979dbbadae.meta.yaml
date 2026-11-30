@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-7c7fc4d3e288
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39576
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39576
+host: www.boe.es
+title: 'Anuncio de licitación de: Organismo Autónomo Parques Nacionales. Objeto: Servicio
+  de limpieza de las instalaciones del Centro Montes de Valsaín y Cabeza de Hierro,
+  en el Real Sitio de San Ildefonso (Segovia). Expediente: 44026028.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:40.646891+00:00'
+sha256: 7c7fc4d3e2884c94f7f2be380fb20d661cb465db3ef9c6256bebfb979dbbadae
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 18cbb448ba02237edc814044c8931c38dfaadc06bf0e88b716d106578d5afe7f
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39576.pdf
+ref_id: ea33a78c85db20d8252e
+run_id: '177988213505'
+raw_file: raw

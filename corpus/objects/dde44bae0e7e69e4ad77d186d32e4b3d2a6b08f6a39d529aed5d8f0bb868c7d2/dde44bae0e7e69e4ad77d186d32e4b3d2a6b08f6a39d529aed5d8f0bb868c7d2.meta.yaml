@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-dde44bae0e7e
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39489
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39489
+host: www.boe.es
+title: CASTELLON DE LA PLANA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:30.355270+00:00'
+sha256: dde44bae0e7e69e4ad77d186d32e4b3d2a6b08f6a39d529aed5d8f0bb868c7d2
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 28218804f27190d44cbd321916eaa4437237f114b15ae0cd78e8e7882e86166d
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39489.pdf
+ref_id: 689104eb47d5897d7f47
+run_id: '177988213505'
+raw_file: raw

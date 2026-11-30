@@ -1,0 +1,24 @@
+schema_version: 1
+id: boe-d9c6710c2350
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39622
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39622
+host: www.boe.es
+title: 'Anuncio de la Delegación Territorial de Economía, Hacienda y Fondos Europeos
+  y de Universidad, Industria, Energía e Innovación en Jaén, por el que se convoca
+  el levantamiento de actas previas a la ocupación de bienes y derechos afectados
+  por el proyecto de instalación del parque solar fotovoltaico 30 MWp Marmolejo Solar
+  I y línea media tensión 30kV CS Marmolejo Solar I – Set Zumajo I", en los términos
+  municipales de Marmolejo y Lopera (Jaén). EXPTE.: PRETOR 2453.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:46.481169+00:00'
+sha256: d9c6710c2350b24324ee4672441abc897d405b13e01e6ac17ce8523960649b47
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: f638343a6318f2ebb09eb61f5c19e846b5dd9e0307d8462db2d24b54e623fe8a
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39622.pdf
+ref_id: 01af3d193d3b43974d2e
+run_id: '177988213505'
+raw_file: raw

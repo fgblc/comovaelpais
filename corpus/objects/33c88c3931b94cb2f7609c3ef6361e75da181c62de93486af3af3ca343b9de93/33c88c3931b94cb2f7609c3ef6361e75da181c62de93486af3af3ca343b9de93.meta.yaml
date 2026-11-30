@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-33c88c3931b9
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39548
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39548
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Jefatura de Intendencia de Asuntos
+  Económicos Este. Objeto: Suministro MINI para atender necesidades derivadas de SSI
+  de la IGE. Expediente: 2026/ETSAE0327/00007002E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:37.426759+00:00'
+sha256: 33c88c3931b94cb2f7609c3ef6361e75da181c62de93486af3af3ca343b9de93
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 3a35a8f64ae10b713476ffb929f15b3a6f7cdf7bef03376ed93c340deb0db74a
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39548.pdf
+ref_id: 95712a6161dd5a658b0d
+run_id: '177988213505'
+raw_file: raw

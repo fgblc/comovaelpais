@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-4d727219990f
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39603
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39603
+host: www.boe.es
+title: 'Anuncio de la Demarcación de Costas en Cantabria sobre solicitud de prórroga
+  de la concesión de dominio público marítimo-terrestre con destino a saneamiento
+  y depuración de Guriezo y para el abastecimiento de Castro Urdiales, en los términos
+  municipales de Guriezo y de Castro Urdiales (Cantabria). Referencia: CNC10/04/39/0002-CNC13/01.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:43.991072+00:00'
+sha256: 4d727219990fd9f0105f387c70cab067fd928f77735707d57688f5b8c0fb8662
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: e2e45392c524ccfd0251402d730406bcee8af36f5710c96c0fc6b5dfb45b7668
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39603.pdf
+ref_id: 329f60cffaa956f0646b
+run_id: '177988213505'
+raw_file: raw

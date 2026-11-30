@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-7b2436628711
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39545
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39545
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Jefatura de Asuntos Económicos del
+  CG de la Comandancia Gral. de Melilla. Objeto: Conservación y mantenimiento de la
+  cubierta del comedor de verano BAÑULS en el núcleo HÍPICA-GENERAL BAÑULS del Centro
+  Socio Deportivo Cultural Militar de Melilla. Expediente: 2026/ETSAE0287/00001357E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:37.024237+00:00'
+sha256: 7b2436628711cf223cf6d2678a72977f93913cd5841567948d79cc5ff305992b
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 788cd476604b4e0f40189a0eaebfd64b250777471409a89f4e90f148717d8547
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39545.pdf
+ref_id: 6ec7d842fbf82374ea9d
+run_id: '177988213505'
+raw_file: raw

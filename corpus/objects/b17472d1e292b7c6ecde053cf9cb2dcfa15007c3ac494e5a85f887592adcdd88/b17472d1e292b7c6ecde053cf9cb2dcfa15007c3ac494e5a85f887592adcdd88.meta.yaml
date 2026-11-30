@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-b17472d1e292
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39543
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39543
+host: www.boe.es
+title: 'Anuncio de licitación de: Inspección General de Sanidad de la Defensa. Objeto:
+  TA 2027 Adquisición de equipamiento y maquinaria de hostelería para la cocina y
+  el autoservicio de público en el HCD Gómez Ulla. Expediente: 2026/SP01460020/00002627E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:36.791102+00:00'
+sha256: b17472d1e292b7c6ecde053cf9cb2dcfa15007c3ac494e5a85f887592adcdd88
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 9380059942d189a883cc7fb01edc43fa029ca37f866451486808425fdef834c4
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39543.pdf
+ref_id: 8f23e361059751a0cb5f
+run_id: '177988213505'
+raw_file: raw

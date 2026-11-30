@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-aaeb1e9fd1b0
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25086
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25086
+host: www.boe.es
+title: Resolución de 12 de noviembre de 2026, de la Dirección General para la Eficiencia
+  del Servicio Público de Justicia, por la que se declara la jubilación de doña Teresa
+  Compte Massachs, Fiscal con destino en la Fiscalía de la Comunidad Autónoma de Cataluña.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:14.964527+00:00'
+sha256: aaeb1e9fd1b054c84bb1fc4e28bfdc3e6cda60cdea13794c9878f24ef95b4785
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 24517d7f62dc051b90b50a07b8d0032ce140757352fadfa6f67bc27fc43bd103
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25086.pdf
+ref_id: f04f47da9460fef5a954
+run_id: '177988213505'
+raw_file: raw

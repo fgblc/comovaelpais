@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-52c73d45348c
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39480
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39480
+host: www.boe.es
+title: HUERCAL-OVERA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:29.208742+00:00'
+sha256: 52c73d45348c73e04852abebc0a98980b48f38437f3c966120a33a5307c52603
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: b0a5dd24ba3b8b3fbb749cf8cdea1d3bc5d117a07ff0ff899bb06af4bb556062
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39480.pdf
+ref_id: 60d1cfca8a1eba8a55af
+run_id: '177988213505'
+raw_file: raw

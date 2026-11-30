@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-af8b38ff0145
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39535
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39535
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Subdirección General de Contratación
+  de Tecnologías de la Información y de las Comunicaciones (TIC). Objeto: Adquisición
+  de 1.000 Monitores de 23,6 para la Renovación Tecnológica del Ministerio de Defensa.
+  Expediente: 2026/SP03032007/00000467.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:35.927432+00:00'
+sha256: af8b38ff01455a172f8108c6715dac42beacfbd58610a2e3068e7b729cf9eac0
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 58f112f64d8106384826373238b6a259de2e830dc1968327a82e9a805d6be005
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39535.pdf
+ref_id: 226866410acfe1786db8
+run_id: '177988213505'
+raw_file: raw

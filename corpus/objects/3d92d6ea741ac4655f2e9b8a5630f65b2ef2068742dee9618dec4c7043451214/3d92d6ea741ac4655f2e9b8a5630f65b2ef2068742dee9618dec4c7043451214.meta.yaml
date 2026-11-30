@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-3d92d6ea741a
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25102
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25102
+host: www.boe.es
+title: Resolución de 18 de noviembre de 2026, de la Universidad Carlos III de Madrid,
+  por la que se nombra Profesora Titular de Universidad a doña Ángela Inmaculada Barreda
+  Gómez.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:17.094680+00:00'
+sha256: 3d92d6ea741ac4655f2e9b8a5630f65b2ef2068742dee9618dec4c7043451214
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 899ef202ecfd19b53f3a4c574225461d2388e66cf6abb4fd0fe56e70ce227ab3
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25102.pdf
+ref_id: aa1a3cfe752d55b275c5
+run_id: '177988213505'
+raw_file: raw

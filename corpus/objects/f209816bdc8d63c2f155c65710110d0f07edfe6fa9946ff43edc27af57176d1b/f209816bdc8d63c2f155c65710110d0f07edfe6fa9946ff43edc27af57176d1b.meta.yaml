@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-f209816bdc8d
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25147
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25147
+host: www.boe.es
+title: Resolución de 24 de noviembre de 2026, del Ayuntamiento de Oleiros (A Coruña),
+  referente a la convocatoria para proveer una plaza.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:23.304493+00:00'
+sha256: f209816bdc8d63c2f155c65710110d0f07edfe6fa9946ff43edc27af57176d1b
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: cf0672c9d1f3990508939e6fffbf187f567fd4098195bc69cfe0c2a4c5a768e7
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25147.pdf
+ref_id: 75201acd181a1688f22b
+run_id: '177988213505'
+raw_file: raw

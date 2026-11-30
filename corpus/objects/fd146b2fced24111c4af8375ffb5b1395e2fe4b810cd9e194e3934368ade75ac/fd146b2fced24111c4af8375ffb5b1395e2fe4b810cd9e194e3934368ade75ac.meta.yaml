@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-fd146b2fced2
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39516
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39516
+host: www.boe.es
+title: LLEIDA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:33.674833+00:00'
+sha256: fd146b2fced24111c4af8375ffb5b1395e2fe4b810cd9e194e3934368ade75ac
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: ac193fab09148a3323170bccdd8f28dc6e2a76479e872283fe73a69c806f63a2
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39516.pdf
+ref_id: 403d58d118cbabdf0339
+run_id: '177988213505'
+raw_file: raw

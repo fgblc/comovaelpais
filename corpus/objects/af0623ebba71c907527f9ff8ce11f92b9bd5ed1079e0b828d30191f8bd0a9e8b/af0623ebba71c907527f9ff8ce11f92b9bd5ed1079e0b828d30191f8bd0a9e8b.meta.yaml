@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-af0623ebba71
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25173
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25173
+host: www.boe.es
+title: Resolución de 20 de noviembre de 2026, de la Universidad Internacional Menéndez
+  Pelayo, O.A., por la que se publica el Convenio con Centros Comerciales Carrefour,
+  SA, para la realización de prácticas académicas externas por parte de estudiantes
+  de postgrado.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:27.362593+00:00'
+sha256: af0623ebba71c907527f9ff8ce11f92b9bd5ed1079e0b828d30191f8bd0a9e8b
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 019d05814740c23c89d6fe6491534bb2cde294b6688fd7bedb17b1f304473296
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25173.pdf
+ref_id: e438ebc4a6e1526fe1ca
+run_id: '177988213505'
+raw_file: raw

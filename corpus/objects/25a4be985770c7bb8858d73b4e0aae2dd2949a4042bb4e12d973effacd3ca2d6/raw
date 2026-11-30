@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="es">
+
+
+
+
+<head>
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<!-- Directiva para la previsualizacización de la plantilla, se borrar, de las páginas -->
+
+
+<!-- Area visual que contiene parametros del head en cada idioma:title description metas Este VA es OBLIGATORIO!!!! y tiene que estar en la seccion HEAD	-->
+
+
+<!--:************************************************************:-->
+<!--: Euskadi.net: Eusko Jaurlaritza - Gobierno Vasco            :-->
+<!--: Created by:                                                :-->
+<!--:     EJIE, S.A. Eusko Jaurlaritzaren Informatika Elkartea   :-->
+<!--:     Avda. Mediterraneo, 14                                 :-->
+<!--:     01010 Vitoria-Gasteiz                                  :-->
+<!--:************************************************************:-->
+<link href="/r01commonresources/styles/r01ClaimStyle.css" rel="stylesheet" type="text/css" />
+
+<script><!-- Matomo Tag Manager -->
+var _mtm = window._mtm = window._mtm || [];
+_mtm.push({'mtm.startTime': (new Date().getTime()), 'event': 'mtm.Start'});
+(function() {
+var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+g.async=true; g.src='https://webanalytics.aws.euskadi.eus/js/container_GmXKgPFG.js'; s.parentNode.insertBefore(g,s);
+})();<!-- End Matomo Tag Manager --></script>
+
+<script>
+<!-- GTM -->
+(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-Q22T');
+<!-- End GTM-->
+</script>
+
+
+
+		<!-- **** IE only StyleSheet resources for all AV type **** -->
+		<link rel="schema.dc" href="http://purl.org/dc/elements/1.1/" />
+<meta name="dc.description" content="Boletín Oficial del Pais Vasco" />
+<meta name="dc.title" content="Bolet&#237;n Oficial del Pais Vasco" />
+<meta name="dc.language" content="es" />
+<meta name="dc.date" content="" />
+<meta name="dc.identifier" content="es_r01gtpd0187314e638a2f1680af06565c25bdf4409" />
+<meta name="dc.creator" content="r01epd0122e4ed314423e0db04c97a47b5baa317f,r01eD8D7C1E64FE2825A79B634CE8FAD03FFBA38D58D,r01epd013ea6decc4c1635fd7a7d870bbfaf659de,r01e00000fe4e66771ba470b8b16eead1a456352e" />
+
+	<title>Bolet&#237;n Oficial del Pais Vasco</title>
+
+        <!-- **** MetaTags **** -->
+        <meta name="author" content="Eusko Jaurlaritza - Gobierno Vasco" />
+		<meta name="robots" content="noindex"/>
+		<meta http-equiv="content-type" content="text/html; charset=iso-8859-1"/>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<link rel='stylesheet' type='text/css' href='/appcont/servibopvi/styles/r01PortalResetToBaseStyles.css' /> 
+<link rel='stylesheet' type='text/css' href='/appcont/servibopvi/styles/calendar.css' />
+<link rel='stylesheet' type='text/css' href='/appcont/servibopvi/styles/r48-boletin.css?v=20250626' /> 
+<link rel='stylesheet' type='text/css' href='/appcont/servibopvi/styles/r48-sumario.css' />
+<link rel='stylesheet' type='text/css' href='/appcont/servibopvi/styles/r48-disposicion.css' /> 
+<link rel='stylesheet' type='text/css' href='/appcont/servibopvi/styles/r48-jquery-ui-1.8.16.custom.css' /> 
+
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@type":"GovernmentOrganization",
+"name":"Basque Administration Web Portal",
+"url":"https://www.euskadi.eus/",
+"logo":"https://www.euskadi.eus/images/web01-2014_euskadieus_logo_menu_01.gif"
+}
+</script>
+<script type='text/javascript'>
+	function setGDPRCookie(value) {
+		var request = new XMLHttpRequest();
+		request.open("GET", "/r01commonresources/portal/common/r01setGdprCookie.txt?now="+Date.now()+"&value="+value);
+		request.send();
+	}
+</script>
+
+        <!-- **** JavaScript for the PageTags **** -->
+        <script type='text/javascript'>
+              var r01gIsAdminPage='false';
+              var r01gLang='es';
+              var r01gPortalCode='web01';
+              var r01gPageCode='bopv';
+		</script>
+		<!-- **** Script resources for all AV type **** -->
+		<script type='text/javascript' src='/scripts/web01-bopvVAScripts.sjs'></script>
+		<!-- **** StyleSheet resources for all AV instances **** -->
+		<link rel='stylesheet' type='text/css' href='/styles/web01-bopvVAStyles.scss' />
+
+
+	<!-- **** StyleSheet/Javascript resources for content **** -->
+<script type="text/javascript">
+var r01ServerTime = new Date('Monday, November 30, 2026');
+var r01AttachPrefix = ' ';
+var file = ' '
+var r01OpendataContacts = '/ / / /';
+</script>
+<script type="text/javascript" src="/r01commonresources/scripts/jwplayer714/jwplayer.js"></script>
+<script type="text/javascript">try{if(typeof(jwplayer) != undefined)jwplayer.key="UtbXfJfGtRz4EyBhra0W7sy9aeOQC/0r+jCiTg==";}catch(e){}</script>
+<link rel="stylesheet" type="text/css" href="/r01commonresources/scripts/jwplayer714/r01jwplayer_patch.css" />
+
+		<!-- **** StyleSheet/Javascript TYPE resources for content **** -->
+
+<script type="text/javascript" src="/r01commonresources/r01gContainerVA/scripts/r01gContentCommonScripts.js"></script>
+<link rel="stylesheet" type="text/css" href="/r01commonresources/r01gContainerVA/styles/r01gContentCommonScripts.css" />
+
+<!--
+	Este fichero js se encarga de solucionar los problemas con url
+	1. - Adjuntos o imagenes con path relativo al documento  que con url amigables no se resuelven
+	2. - Directivas SSI para pagina y portal que no se resuelven en ficheros .html
+ -->
+<script type="text/javascript" src="/r01customresources/r01gContainerVA/scripts/r01gUrlSanitize.js"></script>
+
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="apple-touch-icon" sizes="57x57" href="/images/ico/apple-icon-57x57.png">
+<link rel="apple-touch-icon" sizes="60x60" href="/images/ico/apple-icon-60x60.png">
+<link rel="apple-touch-icon" sizes="72x72" href="/images/ico/apple-icon-72x72.png">
+<link rel="apple-touch-icon" sizes="76x76" href="/images/ico/apple-icon-76x76.png">
+<link rel="apple-touch-icon" sizes="114x114" href="/images/ico/apple-icon-114x114.png">
+<link rel="apple-touch-icon" sizes="120x120" href="/images/ico/apple-icon-120x120.png">
+<link rel="apple-touch-icon" sizes="144x144" href="/images/ico/apple-icon-144x144.png">
+<link rel="apple-touch-icon" sizes="152x152" href="/images/ico/apple-icon-152x152.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/images/ico/apple-icon-180x180.png">
+<link rel="icon" type="image/png" sizes="192x192"  href="/images/ico/android-icon-192x192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/images/ico/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/images/ico/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/images/ico/favicon-16x16.png">
+<meta name="msapplication-TileColor" content="#ffffff">
+<meta name="msapplication-TileImage" content="/images/ico/ms-icon-144x144.png">
+<meta name="theme-color" content="#ffffff">
+<link href='https://fonts.googleapis.com/css?family=Open+Sans:400,400italic,600,600italic,700,700italic,300,300italic' rel='stylesheet' type='text/css'>
+<link rel="stylesheet" href="/styles/web01-app_reset.css" media="screen" />
+<link rel="stylesheet" href="/styles/web01-app_screen.css" media="screen" />
+<!--[if IE]>
+<link rel="stylesheet" type="text/css" href="/styles/web01-app_ie.css" media="screen" />
+<![endif]-->
+<link rel="stylesheet" media="only screen and (max-width: 768px)" href="/styles/web01-app_mugikorra.css" />
+<link rel="stylesheet" href="/styles/web01-app_print.css" media="print">
+<link href="/styles/web01-app_agintaritzaren_aldizkaria.css" rel="stylesheet" type="text/css" />  
+</head>
+<body class="r01PrintablePage web01-bopv"><!-- Fichero que se carga despues del tag body en las paginas de portal -->
+
+
+
+<header role="banner" class="app_estilo_komunak">
+  <!-- Goiburua -->
+  
+  
+<!-- ************** INIT Visual Area: r01gEditorVA ************** -->
+        <!--@@<xml id='1000'><avInst oid='r01gpd014912d589d61becdb4c105f6d7a187b459' type='r01gEditorVA' /></xml>@@--><p><a title="Acceso por teclado:S" class="lasterbideak" accesskey="S" href="#main" style="letter-spacing: 0px;">Ir al contenido</a></p>
+<nav aria-label="Navegaci&oacute;n principal de Euskadi.eus" id="nabigazio_nagusia">
+<div id="pattern" class="pattern">
+<div class="offcanvas-top">
+<div class="o-content">
+<ul aria-label="Opciones principales" class="zutabeak">
+<li class="o-content-zutabe"><strong>euskadi.eus</strong>
+<ul>
+<li><a href="/inicio/">P&aacute;gina de inicio</a></li>
+<li><a href="/temas/">Temas</a></li>
+<li><a href="/gobierno-vasco/inicio/">Gobierno Vasco</a></li>
+<li><a href="/gobierno-vasco/tramites-servicios/">Tr&aacute;mites</a></li>
+</ul>
+</li>
+<li class="o-content-zutabe"><strong>Herramientas</strong>
+<ul>
+<li><a href="/gobierno-vasco/zuzenean-atencion-ciudadana/">Contacto</a></li>
+<li class="inv_mugik"><a href="/busqueda/">Buscador</a></li>
+<li class="inv_mugik"><a href="/informacion/-/mapa-web-euskadieus/">Mapa web</a></li>
+<li class="inv_screen ikus_mugik bila_mugik"><form accept-charset="UTF-8" method="get" action="/busqueda"><input type="hidden" value="Home_mugikorra" name="cat" /> <label class="inv" for="home_bilaketa_mugikorra">Buscar en euskadi.eus</label> <input id="home_bilaketa_mugikorra" title="Buscar en Euskadi.eus" name="q" placeholder="Buscar en euskadi.eus" type="text" /> <input class="submit botoiak" type="submit" value="Buscar" /></form></li>
+</ul>
+</li>
+<li class="o-content-zutabe"><strong>Informaci&oacute;n general</strong>
+<ul>
+<li><a href="/informacion/-/accesibilidad-euskadieus/">Accesibilidad</a></li>
+<li><a href="/informacion/-/informacion-legal/">Informaci&oacute;n legal</a></li>
+<!--<li><a href="/gobierno-vasco/-/gobierno-abierto/">Gobierno abierto</a></li>-->
+<li><a href="/informacion/-/politica-cookies-euskadieus/">Pol&iacute;tica de cookies</a></li>
+<li><a href="/sede-electronica/">Sede Electr&oacute;nica</a></li>
+</ul>
+</li>
+<li class="o-content-zutabe hizkuntza_aldaketa_mgk"><strong>Idioma</strong></li>
+</ul>
+</div>
+</div>
+</div>
+<div aria-label="Cambio de idioma" class="goib_hizkuntza"></div>
+<div aria-label="Enlaces r&aacute;pidos" class="goib_estekak">
+<ul>
+<li class="scontainer"><form id="bilaketa_orokorra" class="searchbox" accept-charset="UTF-8" method="get" name="bilaketa_orokorra" action="/busqueda/"><input type="hidden" value="Goiburua" name="cat" /> <label class="inv" for="search-input-header">Buscar en euskadi.eus</label> <input onmouseup="buttonUp();" onkeyup="buttonUp();" id="search-input-header" title="Buscar en Euskadi.eus" class="searchbox-input" name="q" placeholder="Buscar en euskadi.eus" autocomplete="off" type="search" /> <input class="searchbox-submit" type="submit" value="Buscar" /> <span class="searchbox-icon">Buscar</span></form></li>
+<li class="goib_kontaktu"><a href="/gobierno-vasco/zuzenean-atencion-ciudadana/">Contacto</a></li>
+<li class="goib_kontaktu"><a href="/mi-carpeta/web01-sede/es/">Mi carpeta</a></li>
+</ul>
+</div>
+</nav>
+<!-- ************** END Visual Area: r01gEditorVA ************** -->
+
+  <!-- AMAIERA Goiburua-->
+</header>
+<!-- Ogi-papurrak -->
+
+
+<!-- ************** INIT Visual Area: r01gEditorVA ************** -->
+        <!--@@<xml id='1010'><avInst oid='r01g0pd014a15393b9c53f1475cea300b252ab68bb' type='r01gEditorVA' /></xml>@@-->
+<!-- ************** END Visual Area: r01gEditorVA ************** -->
+
+<!-- AMAIERA ogi-papurrak-->
+<main class="edukiontzia" role="main">
+  <div class="lan_arlo_goiburu app_estilo_komunak" >
+    <!-- EJ Logoa -->
+    
+    
+<!-- ************** INIT Visual Area: r01gEditorVA ************** -->
+        <!--@@<xml id='1020'><avInst oid='r01gtpd0186e9a34abe3ec494df01a7711ff378abe' type='r01gEditorVA' /></xml>@@--><div id="r01gEditoreditor_bopv" class="r01gEditor r01gEditoreditor_bopv"><h1><a href="/web01-bopv/es/bopv2/datos/Ultimo.shtml">Bolet&iacute;n Oficial del Pa&iacute;s Vasco</a></h1></div>
+<!-- ************** END Visual Area: r01gEditorVA ************** -->
+
+    <!-- AMAIERA EJ Logoa-->
+    <!-- EJ Menua -->
+    
+    
+<!-- ************** INIT Visual Area: r01gEditorVA ************** -->
+        <!--@@<xml id='1030'><avInst oid='r01gtpd15adb31a87819180e4c61cfde9caceb38ab' type='r01gEditorVA' /></xml>@@--><p class="barne_logoa"><a title="Acceder a la p&aacute;gina de inicio de la Sede electr&oacute;nica" href="/sede-electronica/">Sede electr&oacute;nica</a></p>
+<!-- ************** END Visual Area: r01gEditorVA ************** -->
+
+    <!-- AMAIERA EJ Menua-->
+  </div>
+  <div class="bilaketa bilaketa_eduki app_edukiontzi">
+  
+  
+<!-- ************** INIT Visual Area: r01gEditorVA ************** -->
+        <!--@@<xml id='1100'><avInst oid='r01g0pd014a15393b9c53f1475cea300b252ab68bb' type='r01gEditorVA' /></xml>@@-->
+<!-- ************** END Visual Area: r01gEditorVA ************** -->
+
+  <!-- Edukia ta bilaketak-->
+  
+  
+<!-- ************** INIT Visual Area: r01gContainerVA ************** -->
+        <!--@@<xml id='2000'><avInst oid='r01gtpd186e43bd5f2559219827abafdca1173e594' type='r01gContainerVA' /></xml>@@--><!-- Es un CONTENIDO CARGADO POR URL -->
+<div id="containercont_edukiontzi_bopv" class="r01gContainer  r01gContainercont_edukiontzi_bopv r01  r01  r01 _ ">
+     			
+
+
+
+
+
+<div class="prinColLeft"><!-- Panel Calendario -->
+<h2 class='tituGeneral'>Consulta</h2><div class='busqsimpCal'>            
+<!-- Modif 16/07/2014: incluye r48-calendario.js, para asegurar que existe func resizeIframe() que adapta calendario -->
+<script language="JavaScript" type="text/javascript" src="/appcont/servibopvi/scripts/r48-calendario.js"></script>
+<script language="JavaScript" type="text/javascript">
+    document.write("<iframe id='calendarioBOPV' name='calendarioBOPV' frameborder=0 scrolling=no width=100% src='/bopv2/datos/CalUltimo.shtml' onLoad='resizeIframe();'></iframe>");
+</script>
+<!--Modif 20/03/2017: no se debe usar noscript por accesibilidad-->
+<!--
+<noscript>	
+     <form name="calendarioBusqueda" id="calendarioBusqueda" action="/p43aBOPVWebWar/IrACalendario.do" method="post">
+     		<input type="hidden" name="idiomaCalendario" id="idiomaCalendario" value="es"> 	 
+	     <div class="formuBuscarFecha">
+	         <div><label>Consultar el sumario:</label></div>
+	         <div class="clr"></div>
+	         <div><input type="text" name="fechaBOPV" id="fechaBOPV" class="buscarFecha" value="dd/mm/aaaa" maxlength="10" size="10"/>     
+	              <input type="submit" name="btnIrACalendario" id="btnIrACalendario" value="Buscar" class="btnBuscarFecha"/></div>
+	     </div>
+     </form>
+</noscript> 
+-->
+</div>	
+
+<div class="clr"></div>
+<!-- Panel Consulta simple -->
+<h2 class="tituGeneral">Consulta simple</h2>
+<div class="formuSimple">
+
+
+<form name="avanzada" id="formConsultaSimple" action="/p43aBOPVWebWar/realizarBusquedaAvanzada.do?submit=cargar" method="post">
+ 	<input type="hidden" name="tipoBusqueda" value="1" />  
+	<input type="hidden" name="paginaActual" value="1" />
+	<input type="hidden" name="busquedaBRS" value="false" />
+	<input type="hidden" name="seccionSeleccionado" value="-1" />
+	<input type="hidden" name="rangoSeleccionado" value="-1" />
+	<input type="hidden" name="organoEmisorSeleccionado" value="" />
+	<input type="hidden" name="descriptorSeleccionado" value="" />
+	<input type="hidden" name="idioma" value="1" />	
+	<div><input type="text" name="textoDisposicion" id="textoDisposicionID" class="buscarPrinci" title="Consulta simple" />
+<script language="JavaScript" type="text/javascript">
+	function fnContarResultados( ){
+		var urlCount="/p43aBOPVWebWar/realizarBusquedaAvanzada.do";
+		var parametrosurl="idioma=1&R01HNoPortal=true&submit=Contar&textoDisposicion="+$('#textoDisposicionID').val();
+		var respuesta=$.ajax( {
+			async: true,
+			url: urlCount,
+	        crossDomain: true,
+	        type: 'GET',
+   	        data: parametrosurl,
+   	        dataType: 'jsonp', 
+			error: function (XMLHttpRequest, textStatus, errorThrown) {
+				alert('Error al obtener numero total de registros');
+			},
+			success:function (data, textStatus, jqXHR) {
+				if (data.count!=0 && data.count!='Error') {
+					$('#formConsultaSimple').submit();
+				} else {
+					if (data.count==0) {
+						alert('No se han encontrado resultados');
+					}
+				}
+			}
+		} );
+	}
+   document.write("<a href='javascript:fnContarResultados()'><img src='/appcont/servibopvi/images/buscarPrinci.gif' alt='Buscar' /></a>");
+</script>
+	</div>
+<!--Modif 20/03/2017: no se debe usar noscript por accesibilidad-->
+<!--  
+<noscript>	
+		<input type="image" name="buscar" src="/appcont/servibopvi/images/buscarPrinci.gif" /></div>
+</noscript>
+--> 
+</form>
+	
+	<div class="clr"></div>
+</div>
+ 
+<!-- Panel Servicios -->
+<div class="clr"></div>
+<h2 class="tituServicio">Servicios</h2>
+<ul class="menuIzqda">
+	<!-- <li><a href="/y22-izapide/es/x43kToolkitWar/form/fdp?language=es&procedureId=0101003">Solicitar una publicación</a></li> -->
+	<li><a href="/peticion_servicios/solicitud-publicacion-en-el-bopv/web01-tramite/es/#pills_applyProcedure_X882756436804FB272423EA8621BBF774517FB0F">Solicitar una publicación</a></li>
+	
+		<li><a href="/web01-bopv/es/p43aBOPVWebWar/buscarAvanzada.do?idioma=es&tipoBusqueda=2">Consulta avanzada</a></li>
+	
+	<li><a href="/web01-bopv/es/p43aBOPVWebWar/listarTextosConsol.do?idioma=es&submit=">Textos consolidados</a></li>
+ 	<li><a href="/web01-bopv/es/p43aBOPVWebWar/difuEntradaUsuario.do?idioma=es&submit=cargar">Difusi&oacute;n selectiva</a></li>
+ 	<li class="lastItm"><a href="/web01-bopv/es/p43aFirmaAsuntoWar/consultaBoletines.do?idioma=1&amp;method=cargar">Verificaci&oacute;n Bolet&iacute;n Electr&oacute;nico</a></li>
+</ul>
+
+<br />
+<p class="bopvEnlacerss"><a href="/bopv2/datos/Ultimo.xml">&Uacute;ltimo bolet&iacute;n</a> <a href="/bopv2/datos/Ultimo.xml"><img src="/appcont/servibopvi/images/rss.png" alt="" border="0" /> RSS</a>
+</p>
+</div><div class="prinColCenter"><div class="colCentralinterior">
+      <div class="BOPVDisCabecera"><img src="/appcont/servibopvi/images/bopv_anuncio_c.png" alt="Boletin Oficial del País Vasco"/></div>
+      <h2 class="tituGeneral">N.º <span>229</span>, lunes 30 de noviembre de  2026</h2><div class="enlaceSumario"><a href="s26_0229.shtml">									
+														Ir al sumario
+										</a></div><div class="clr"><br/></div>
+      <div>
+        <ul class="listaFormatos">Otros formatos: <li class="formatoPdf"><a href="2605107a.pdf" target="_blank" title="Este enlace se abrirá en nueva ventana">
+													PDF 
+													<span>							
+																(359 KB - 12 Pág.)
+															</span></a></li> <li class="formatoePub"><a href="2605107a.epub" target="_blank" title="Este enlace se abrirá en nueva ventana">
+													EPUB 
+													<span>							
+																(264 KB)</span></a></li> <li class="formatoBilingue"><a href="/web01-bopv/es/p43aBOPVWebWar/VerParalelo.do
+									?cd2026005107">Texto bilingüe</a></li>
+        </ul>
+      </div>
+      <p class="otrosFormatos">
+							El contenido de los otros formatos que aquí se muestran, se ha obtenido mediante una transformación del documento electrónico PDF oficial y auténtico
+					</p><script>
+$(document).ready(function(){
+if ($("#bopvNumOrden").length) {
+	var $selectorCapaImprimir = $("#capaBotonImprimir");
+	if ($("#capaBotonImprimir", $("div.bopvBloquedcha")).length==0) {
+		$selectorCapaImprimir =	$("#capaBotonImprimir");
+	} else {
+		$selectorCapaImprimir = $("#capaBotonImprimir", $("div.bopvBloquedcha"));
+	}
+	$selectorCapaImprimir.prepend("<div style='float:right;'><span class='bopvanalisisdoc'><a href='#' onclick='javascript:modalWinCas(); return false;' title='Este enlace se abrirá en nueva ventana'>Análisis documental</a></span></div>");
+}
+});
+</script>
+<!-- Panel Boton Imprimir -->
+<script language="JavaScript" type="text/javascript">	
+	document.write("<div id='capaBotonImprimir' class='bopvImprimir'>");
+	document.write("<a href='#'>");
+	document.write("<img src='/appcont/servibopvi/images/imprimir.png' alt='Imprimir' border='0' onclick='javascript:self.print();'/>");
+	document.write("</a>");		
+	document.write("</div>");
+</script><h3 class="BOPVDerogada">
+      </h3>
+      <h4 class="BOPVSeccion">OTRAS DISPOSICIONES</h4>
+      <h4 class="BOPVSubseccion">
+      </h4>
+      <h5 class="BOPVOrganismo">DEPARTAMENTO DE CULTURA Y POLÍTICA LINGÜÍSTICA<br/></h5>
+      <h5 class="BOPVOrden">5107</h5>
+      <p class="BOPVTitulo">RESOLUCIÓN de 9 de noviembre de 2026, del viceconsejero de Cultura, por la que se incoa y se somete a información pública y audiencia a los interesados el expediente para la declaración de Bien Cultural de Protección Media, con la categoría de Monumento, a favor del edificio ubicado en la avenida Altos Hornos de Vizcaya 33 de Barakaldo, Bizkaia (Pabellón Ilgner).</p>
+      <p class="BOPVDetalle">La Comunidad Autónoma del País Vasco, al amparo del artículo 148.1.16 de la Constitución y a tenor del artículo 10.19 del Estatuto de Autonomía, asumió la competencia exclusiva en materia de Patrimonio Cultural. En ejercicio de la competencia asumida, se aprueba la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco que rige los procedimientos de declaración de bienes de interés cultural de la Comunidad Autónoma del País Vasco.</p>
+      <p class="BOPVDetalle">Visto el interés patrimonial del edificio ubicado en la avenida Altos Hornos de Vizcaya 33 de Barakaldo, Bizkaia (Pabellón Ilgner), y atendiendo a la propuesta de resolución presentada por los Servicios Técnicos del Centro de la CAPV de Patrimonio Cultural Vasco,</p>
+      <h6 class="BOPVClave">RESUELVO:</h6>
+      <p class="BOPVDetalle">Primero.&#x2013; Incoar el expediente de declaración como bien cultural de protección media, con la categoría de monumento, a favor del edificio ubicado en la avenida Altos Hornos de Vizcaya 33 de Barakaldo, Bizkaia (Pabellón Ilgner), teniendo en cuenta la delimitación que figura en el Anexo I de la presente Resolución, así como la descripción que se recoge en el Anexo II y el régimen particular de protección que se incorpora en el Anexo III.</p>
+      <p class="BOPVDetalle">La incoación de este expediente de protección determinará respecto al edificio ubicado en la avenida Altos Hornos de Vizcaya 33 de Barakaldo, Bizkaia (Pabellón Ilgner), la aplicación inmediata y provisional del régimen particular de protección, así como del régimen común y específico previsto en la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco, para los bienes culturales de protección media.</p>
+      <p class="BOPVDetalle">Segundo.&#x2013; Abrir un período de información pública del expediente incoado para la declaración de bien cultural de protección media, con la categoría de monumento, a favor del edificio ubicado en la avenida Altos Hornos de Vizcaya 33 de Barakaldo, Bizkaia (Pabellón Ilgner), en base a la delimitación que figura en el Anexo I, teniendo en cuenta la descripción del Anexo II y estableciendo el régimen particular de protección que se incorpora como Anexo III del mismo, para que durante el plazo de 20 días contados a partir del día siguiente a la publicación de la Resolución en el Boletín Oficial del País Vasco, se puedan efectuar las alegaciones y presentar la documentación que se estimen oportunas, como previenen los artículos 82 y 83 de la Ley 39/2015, de 1 de octubre, del Procedimiento Administrativo Común de las Administraciones Públicas, encontrándose el expediente de manifiesto en el Centro de la CAPV de Patrimonio Cultural Vasco, sito en la Calle Donostia-San Sebastián n.º 1 de Vitoria-Gasteiz.</p>
+      <p class="BOPVDetalle">Tercero.&#x2013; Hacer saber al Ayuntamiento de Barakaldo y a los Departamentos de Euskera, Cultura y Deporte y de Infraestructuras y Desarrollo Territorial de la Diputación Foral de Bizkaia, que la incoación del presente procedimiento causa la suspensión del otorgamiento de las licencias de parcelación, edificación o demolición en las zonas protegidas, así como de los efectos de las ya otorgadas, en los términos establecidos en el régimen particular de protección. Las obras que por razón de fuerza mayor hubieran de realizarse con carácter inaplazable en la finca precisarán, en todo caso, autorización de la Diputación Foral de Bizkaia.</p>
+      <p class="BOPVDetalle">Cuarto.&#x2013; Continuar la tramitación del expediente de acuerdo con las disposiciones vigentes.</p>
+      <p class="BOPVDetalle">Quinto.&#x2013; Notificar la presente Resolución al BIC Bizkaia Ezkerraldea, al Ayuntamiento de Barakaldo, a los Departamentos de Euskera, Cultura y Deporte y de Infraestructuras y Desarrollo Territorial de la Diputación Foral de Bizkaia y al Departamento de Vivienda y Agenda Urbana del Gobierno Vasco.</p>
+      <p class="BOPVDetalle">Sexto.&#x2013; Publicar la presente Resolución en el Boletín Oficial del País Vasco y en el Boletín Oficial de Bizkaia para su general conocimiento.</p>
+      <p class="BOPVFirmaLugFec">En Vitoria-Gasteiz, a 9 de noviembre de 2026.</p>
+      <p class="BOPVFirmaPuesto">El viceconsejero de Cultura,</p>
+      <p class="BOPVFirmaNombre">ANDONI ITURBE AMOREBIETA.</p>
+      <h6 class="BOPVClave">ANEXO I</h6>
+      <h6 class="BOPVClave">DELIMITACIÓN</h6>
+      <p class="BOPVDetalle">La delimitación propuesta incluye el Pabellón Ilgner, los volúmenes integrados en su configuración actual y el espacio libre inmediato que lo rodea, comprendiendo la plaza situada frente a la fachada principal, las áreas urbanizadas circundantes y los espacios ajardinados y arbolados necesarios para garantizar la adecuada percepción, conservación y puesta en valor del inmueble.</p>
+      <p class="BOPVDetalle">Queda excluido de la delimitación el edificio de construcción posterior situado al oeste del monumento y conectado al mismo mediante una pasarela elevada, por tratarse de una edificación diferenciada que no participa de los valores culturales que justifican la presente declaración.</p>
+      <p class="BOPVDetalle">Justificación.</p>
+      <p class="BOPVDetalle">La delimitación propuesta viene justificada por la necesidad de preservar los valores históricos, tecnológicos, industriales, arquitectónicos y paisajísticos asociados al Pabellón Ilgner.</p>
+      <p class="BOPVDetalle">El ámbito delimitado incluye no solo el inmueble, sino también los espacios libres que permiten su adecuada contemplación y comprensión como elemento singular del paisaje industrial de Galindo. En particular, la plaza situada frente a la fachada principal favorece la percepción de la volumetría y de la composición arquitectónica del edificio, mientras que las zonas ajardinadas y arboladas contribuyen a mantener una perspectiva amplia sobre el mismo y a reforzar su carácter de hito visual dentro del entorno.</p>
+      <p class="BOPVDetalle">Asimismo, la delimitación incorpora los volúmenes actualmente integrados en la configuración del inmueble y que forman parte de su evolución histórica reciente, manteniendo una lectura coherente de su estado actual.</p>
+      <p class="BOPVDetalle">Por el contrario, se excluye de la delimitación el edificio unido mediante la pasarela elevada, al tratarse de una construcción contemporánea funcionalmente vinculada al inmueble, pero ajena a los valores históricos, tecnológicos, industriales y arquitectónicos que fundamentan la presente declaración.</p>
+      <h6 class="BOPVClave">PLANO DEL ANEXO I</h6>
+      <h6 class="BOPVClave">(Véase el .PDF)</h6>
+      <h6 class="BOPVClave">ANEXO II</h6>
+      <h6 class="BOPVClave">DESCRIPCIÓN</h6>
+      <p class="BOPVDetalle">El Pabellón Ilgner se localiza en el municipio de Barakaldo (Bizkaia), en la Avenida Altos Hornos de Vizcaya 33, dentro del ámbito de los antiguos terrenos industriales de Altos Hornos de Vizcaya, S.A., en el área de Galindo y próximo a la confluencia del río Galindo y la ría del Nervión.</p>
+      <p class="BOPVDetalle">El inmueble se inscribe en el proceso de modernización tecnológica experimentado por la siderurgia vizcaína durante las primeras décadas del siglo XX. Fue inaugurado en 1927 para albergar la subestación eléctrica asociada al sistema Ilgner, destinada al suministro energético de los trenes de laminación de la factoría de Altos Hornos de Vizcaya, S.A. La instalación permaneció vinculada a la actividad siderúrgica durante buena parte del siglo XX, hasta el progresivo desmantelamiento de los equipos asociados a finales de la década de 1960.</p>
+      <p class="BOPVDetalle">Se trata de un edificio de planta rectangular y dos niveles. Su estructura portante se resuelve mediante hormigón armado, configurada por una sucesión regular de pilares que organizan tanto los espacios interiores como la composición de las fachadas. Los cerramientos exteriores son de ladrillo visto, combinados con amplios huecos acristalados que proporcionan iluminación natural al interior.</p>
+      <p class="BOPVDetalle">El edificio se asienta sobre una singular cimentación diseñada para resolver las difíciles condiciones del terreno. Para su construcción se ejecutó una gran losa de hormigón armado y se realizaron inyecciones de mortero a presión, constituyendo una solución técnica avanzada para la época.</p>
+      <p class="BOPVDetalle">La organización espacial conserva la lectura de la configuración funcional original. La planta baja se articula como un amplio espacio diáfano, mientras que la planta superior mantiene la referencia a la antigua sala Ilgner. La distribución interior integra los nuevos usos implantados durante la rehabilitación junto con diversos elementos industriales conservados de la instalación original.</p>
+      <p class="BOPVDetalle">El edificio presenta una composición arquitectónica de marcado carácter monumental. Exteriormente, la estructura de hormigón queda visible mediante una sucesión regular de pilares que organizan las fachadas, contrastando con los paños de ladrillo y los amplios ventanales verticales. La fachada principal se resuelve mediante una composición simétrica rematada por un frontón triangular, evocando las proporciones de la arquitectura clásica y otorgando al inmueble una imagen representativa poco habitual en la arquitectura industrial de su época.</p>
+      <p class="BOPVDetalle">La cubierta se resuelve a dos aguas mediante cerchas metálicas remachadas y correas metálicas, constituyendo el principal elemento estructural metálico del inmueble. Bajo la línea de cornisa se desarrolla una banda continua de ventilación mediante celosías, favoreciendo la iluminación y ventilación natural de los espacios interiores.</p>
+      <p class="BOPVDetalle">En el interior se conservan elementos que permiten reconocer el carácter industrial original del inmueble, entre ellos parte de la maquinaria histórica, cuadros eléctricos y el puente grúa asociado a la antigua instalación. Asimismo, se mantienen diversos elementos constructivos y decorativos originales, como vanos de acceso resueltos mediante arcos rebajados y algunos lienzos de muro con revestimientos de azulejería de motivos geométricos, que evidencian la calidad de ejecución del edificio. Estos elementos conviven con los espacios resultantes de la rehabilitación realizada para su adaptación a nuevos usos, permitiendo mantener una lectura clara de la evolución del edificio y de la función que desempeñó dentro del complejo industrial.</p>
+      <p class="BOPVDetalle">La adaptación del inmueble a sus usos actuales se completó mediante la incorporación de edificaciones y espacios complementarios de construcción posterior, manteniéndose una clara diferenciación formal, material y constructiva entre el volumen histórico del Pabellón Ilgner y las intervenciones contemporáneas.</p>
+      <h6 class="BOPVClave">ANEXO III</h6>
+      <h6 class="BOPVClave">RÉGIMEN PARTICULAR DE PROTECCIÓN</h6>
+      <h6 class="BOPVClave">CAPÍTULO I</h6>
+      <h6 class="BOPVClave">DISPOSICIONES GENERALES</h6>
+      <p class="BOPVDetalle">Artículo 1.&#x2013; Objeto.</p>
+      <p class="BOPVDetalle">El presente Régimen de Protección se justifica en base a la necesidad establecida en el artículo 16 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco, y en virtud de la incoación del procedimiento para la declaración como bien cultural de protección media con la categoría de Monumento, del edificio ubicado en la Avenida de Altos Hornos de Vizcaya 33 de Barakaldo, en adelante Pabellón Ilgner.</p>
+      <p class="BOPVDetalle">Artículo 2.&#x2013; Ámbito de aplicación.</p>
+      <p class="BOPVDetalle">El Régimen de Protección que se fija a continuación será de aplicación, en el ámbito que se delimita y describe en los Anexos I y II respectivamente.</p>
+      <p class="BOPVDetalle">Artículo 3.&#x2013; Valores culturales.</p>
+      <p class="BOPVDetalle">1.&#x2013; Se definen como valores culturales del edificio Pabellón Ilgner, en Barakaldo, aquellos que, según lo establecido en el artículo 2 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco, merezcan ser considerados de interés para su reconocimiento y transmisión intergeneracional.</p>
+      <p class="BOPVDetalle">2.&#x2013; Los valores culturales del monumento desde el punto de vista histórico, antropológico y tecnológico son los siguientes:</p>
+      <p class="BOPVDetalle">&#x2013; Su vinculación con la actividad desarrollada por Altos Hornos de Vizcaya, S.A. y con la evolución de la siderurgia vasca durante el siglo XX, constituyendo un testimonio relevante de la memoria industrial y social de Barakaldo y de la Margen Izquierda.</p>
+      <p class="BOPVDetalle">&#x2013; Su condición de testimonio de los procesos de modernización tecnológica y electrificación de la producción siderúrgica, conservando elementos industriales asociados al sistema Ilgner y al suministro energético de los trenes de laminación.</p>
+      <p class="BOPVDetalle">3.&#x2013; Los valores culturales del monumento desde el punto de vista ambiental/paisajístico son los siguientes:</p>
+      <p class="BOPVDetalle">&#x2013; Su papel como uno de los principales elementos conservados del paisaje industrial histórico de Barakaldo.</p>
+      <p class="BOPVDetalle">&#x2013; Su condición de hito visual del paisaje industrial de Galindo, constituyendo un elemento de referencia para la comprensión de la evolución industrial y urbana del entorno y para la preservación de la memoria visual asociada a la antigua factoría de Altos Hornos de Vizcaya, S.A.</p>
+      <p class="BOPVDetalle">4.&#x2013; Los valores culturales del monumento desde el punto de vista artístico y arquitectónico son los siguientes:</p>
+      <p class="BOPVDetalle">&#x2013; Su condición de ejemplo representativo de la arquitectura industrial desarrollada en el ámbito siderúrgico vasco.</p>
+      <p class="BOPVDetalle">&#x2013; El empleo del hormigón armado como sistema estructural principal, combinado con cerramientos de ladrillo visto y amplias superficies acristaladas.</p>
+      <p class="BOPVDetalle">&#x2013; La composición monumental de sus fachadas, organizada mediante pilares estructurales visibles y rematada por un frontón triangular, recurso compositivo poco habitual en la arquitectura industrial de su tiempo.</p>
+      <p class="BOPVDetalle">&#x2013; Su adscripción a las denominadas arquitecturas de la electricidad desarrolladas en Europa durante las primeras décadas del siglo XX.</p>
+      <p class="BOPVDetalle">&#x2013; La conservación de la configuración arquitectónica esencial del inmueble y de los elementos industriales que mantiene en su interior, que permiten interpretar su función y evolución histórica.</p>
+      <p class="BOPVDetalle">Artículo 4.&#x2013; Carácter vinculante.</p>
+      <p class="BOPVDetalle">Las prescripciones del presente régimen de protección tienen carácter vinculante, debiendo conservarse el inmueble con sujeción al mismo. Asimismo, las prescripciones del presente régimen vinculan a los instrumentos de ordenación urbanística, territorial y medioambiental que deberán ajustarse a aquel y contener las determinaciones necesarias para garantizar la protección y conservación del bien cultural protegido, tal como prevé el artículo 47.3 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco. En cumplimiento del citado precepto legal, dichos instrumentos deberán contar con el informe favorable del departamento del Gobierno Vasco competente en materia de patrimonio cultural.</p>
+      <p class="BOPVDetalle">Artículo 5.&#x2013; Prescripciones generales.</p>
+      <p class="BOPVDetalle">1.&#x2013; El bien afecto al presente Régimen de Protección estará sujeto en cuanto a régimen de autorización, uso, actividad, defensa, sanciones, infracciones y demás extremos a lo previsto en la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco.</p>
+      <p class="BOPVDetalle">2.&#x2013; Tal y como establece el artículo 29 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco, los propietarios, poseedores y demás titulares de derechos reales sobre los inmuebles que integran el bien, afecto al presente Régimen de Protección vendrán obligados al cumplimiento de las obligaciones de conservación, cuidado, protección y uso impuestas por la legislación vigente en materia de urbanismo y patrimonio cultural, para asegurar su integridad, y evitar su pérdida, destrucción o deterioro.</p>
+      <p class="BOPVDetalle">3.&#x2013; Las personas titulares del bien protegido deberán facilitar a las autoridades competentes o al personal funcionario responsable la información que resulte necesaria y el acceso al mismo para la ejecución de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco. Asimismo, estarán obligadas a permitir su estudio a las personas investigadoras expresamente autorizadas, así como permitir la visita pública, en los términos expresados en los artículos 32.2 y 32.3 de la Ley 6/2019.</p>
+      <p class="BOPVDetalle">4.&#x2013; Únicamente podrá procederse al derribo total o parcial de cualquiera de los inmuebles que integran el bien protegido, de conformidad con lo dispuesto en el artículo 51 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco.</p>
+      <h6 class="BOPVClave">CAPÍTULO II</h6>
+      <h6 class="BOPVClave">RÉGIMEN DE INTERVENCIÓN</h6>
+      <h6 class="BOPVClave">SECCION 1.ª</h6>
+      <h6 class="BOPVClave">CRITERIOS COMUNES DE INTERVENCIÓN Y CONSERVACIÓN</h6>
+      <p class="BOPVDetalle">Artículo 6.&#x2013; Autorización de las intervenciones.</p>
+      <p class="BOPVDetalle">De acuerdo a lo establecido en el artículo 33 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco, las intervenciones sobre el bien cultural afecto al presente Régimen de Protección precisarán, con carácter general, la autorización del órgano competente en materia cultural de la Diputación Foral de Bizkaia. Asimismo, y tal y como establece el artículo 46 de dicha ley, la autorización será preceptiva con carácter previo al otorgamiento de las licencias urbanísticas.</p>
+      <p class="BOPVDetalle">Artículo 7.&#x2013; Criterios generales de intervención.</p>
+      <p class="BOPVDetalle">1.&#x2013; Las intervenciones sobre el bien protegido garantizarán por todos los medios de la ciencia y de la técnica su conocimiento, conservación, restauración y rehabilitación para su puesta en valor, en los términos establecidos por el artículo 34 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco, en todo aquello que no se haya especificado en este régimen de protección.</p>
+      <p class="BOPVDetalle">Artículo 8.&#x2013; Usos permitidos y prohibidos.</p>
+      <p class="BOPVDetalle">1.&#x2013; El uso al que se destine el bien cultural protegido deberá garantizar su conservación y puesta en valor, sin contravenir, en ningún momento, las especificaciones de los Títulos V y VI de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco.</p>
+      <p class="BOPVDetalle">2.&#x2013; A los efectos del punto anterior, se considera uso predominante del monumento el siguiente: terciario &#x2013; administrativo.</p>
+      <p class="BOPVDetalle">3.&#x2013; No se consideran admisibles los usos que produzcan daños en el bien cultural protegido o que atenten contra alguno de sus valores culturales, definidos en el artículo 3 de este régimen de protección.</p>
+      <p class="BOPVDetalle">Artículo 9.&#x2013; Aplicación de la normativa sectorial y la de accesibilidad.</p>
+      <p class="BOPVDetalle">1.&#x2013; Se autorizarán las intervenciones dirigidas al cumplimiento de la normativa sectorial vigente, con los límites de actuación fijados en el presente régimen particular de protección, buscando siempre y, en todo caso, que no se menoscaben los valores culturales del bien protegido, tal y como establece el artículo 34.10 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco.</p>
+      <p class="BOPVDetalle">2.&#x2013; En materia de accesibilidad, y en cumplimiento de lo establecido por los artículos 16.g) y 32.4 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco, se contemplan una serie de ajustes y propuestas razonables para permitir el acceso de forma autónoma por personas de movilidad reducida, siempre que las actuaciones que se lleven a cabo sean compatibles con los valores culturales protegidos del bien.</p>
+      <p class="BOPVDetalle">En el caso del Pabellón Ilgner, las condiciones actuales del inmueble permiten el acceso practicable a sus diferentes espacios y plantas, posibilitando su utilización y recorrido en condiciones adecuadas de accesibilidad. Por ello, no se considera necesaria, en el momento actual, la ejecución de obras específicas de adaptación en materia de accesibilidad.</p>
+      <p class="BOPVDetalle">3.&#x2013; En caso de cualquier actuación futura, deberá concretarse y justificarse mediante un proyecto técnico que demuestre tanto la viabilidad técnica como económica de la posible actuación, así como el mantenimiento de los valores culturales del bien. A tal efecto, corresponde a la Diputación Foral de Bizkaia la determinación del contenido del proyecto, así como la autorización de la intervención.</p>
+      <p class="BOPVDetalle">Artículo 10.&#x2013; Proyecto y memoria de intervención.</p>
+      <p class="BOPVDetalle">1.&#x2013; Las intervenciones que afecten al bien deberán contar con un proyecto técnico específico adecuado a la naturaleza del bien y de la propia intervención, que deberá ser presentado por la persona titular del bien para su aprobación al departamento competente en materia de patrimonio cultural de la Diputación Foral de Bizkaia, según lo establecido en el artículo 35.1 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco.</p>
+      <p class="BOPVDetalle">2.&#x2013; Al término de cada intervención, para su verificación y registro, la persona titular del bien deberá presentar la correspondiente memoria en el departamento competente en materia de patrimonio cultural de la Diputación Foral de Bizkaia.</p>
+      <p class="BOPVDetalle">3.&#x2013; La ejecución de los trabajos pertinentes para la restauración del bien protegido deberá partir del Estudio Histórico-Arquitectónico del mismo. Tanto el proyecto como la memoria de la intervención deberán ser redactados por profesionales y empresas especializadas que acrediten la capacidad técnica necesaria para llevarlos a cabo con las máximas garantías, incluyendo, cuando así lo requiera la naturaleza de la intervención, un equipo interdisciplinar adecuado a las necesidades del bien. Obras que, en todo caso, se deben ajustar al respeto y mejora de la percepción de los valores del mismo.</p>
+      <h6 class="BOPVClave">SECCION 2.ª</h6>
+      <h6 class="BOPVClave">CRITERIOS PARTICULARES DE INTERVENCIÓN</h6>
+      <p class="BOPVDetalle">Artículo 11.&#x2013; Criterios particulares de intervención.</p>
+      <p class="BOPVDetalle">En cumplimiento de lo establecido en el artículo 43.1 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco, las intervenciones que se realicen sobre el bien afecto al presente régimen de protección irán encaminadas a la restauración de todos los sistemas constructivos.</p>
+      <p class="BOPVDetalle">Asimismo, además del uso terciario y administrativo definido en el artículo 8 del presente régimen particular de protección, serán compatibles aquellos usos culturales, expositivos, institucionales, formativos y de servicios u otros que resulten compatibles con la conservación y puesta en valor del inmueble, siempre que no perjudiquen su autenticidad, integridad ni los valores culturales que motivan su protección.</p>
+      <p class="BOPVDetalle">Artículo 12.&#x2013; Elementos a preservar del bien cultural protegido.</p>
+      <p class="BOPVDetalle">Tomando en consideración los valores culturales descritos en el artículo 3 del presente régimen particular de protección, son elementos a preservar del bien cultural protegido los que se citan a continuación:</p>
+      <p class="BOPVDetalle">&#x2013; La configuración general del Pabellón Ilgner, entendida como su volumetría, implantación, alineaciones y relación con los espacios libres que forman parte de la delimitación.</p>
+      <p class="BOPVDetalle">&#x2013; La volumetría exterior del inmueble, incluyendo sus fachadas, cubierta, frontón triangular, cornisas y demás elementos que definen su imagen arquitectónica característica.</p>
+      <p class="BOPVDetalle">&#x2013; La composición de las fachadas y sus elementos constitutivos, incluyendo la estructura visible de hormigón armado, los cerramientos de ladrillo visto, los huecos, ventanales, celosías y demás recursos compositivos originales.</p>
+      <p class="BOPVDetalle">&#x2013; La estructura portante del edificio, constituida fundamentalmente por pilares, vigas y demás elementos estructurales de hormigón armado, así como la estructura metálica de cubierta formada por cerchas y correas.</p>
+      <p class="BOPVDetalle">&#x2013; La organización espacial general del inmueble, particularmente la configuración diáfana de la planta baja y la lectura de los espacios vinculados a la antigua sala Ilgner y a las instalaciones industriales asociadas.</p>
+      <p class="BOPVDetalle">&#x2013; Los elementos constructivos y decorativos interiores originales conservados, entre los que destacan los revestimientos cerámicos murales, la azulejería de motivos geométricos y los vanos resueltos mediante arcos rebajados, que evidencian la calidad arquitectónica y constructiva del edificio.</p>
+      <p class="BOPVDetalle">&#x2013; Los elementos industriales conservados que permiten interpretar la función original del edificio, entre los que se incluyen la maquinaria histórica, los cuadros eléctricos, el puente grúa y demás componentes asociados al sistema Ilgner que hayan llegado hasta la actualidad.</p>
+      <p class="BOPVDetalle">Artículo 13.&#x2013; Elementos degradantes del bien cultural protegido.</p>
+      <p class="BOPVDetalle">No se identifican elementos degradantes de carácter significativo que alteren o menoscaben de forma apreciable los valores culturales que justifican la protección del Pabellón Ilgner.</p>
+      <p class="BOPVDetalle">Las intervenciones realizadas para la adaptación del inmueble a nuevos usos se encuentran integradas en el conjunto y forman parte de su evolución histórica, permitiendo la conservación y reutilización del edificio sin impedir la adecuada comprensión de sus valores arquitectónicos, industriales y tecnológicos.</p>
+      <p class="BOPVDetalle">No obstante, tendrán la consideración de elementos degradantes aquellas actuaciones, instalaciones, añadidos o modificaciones que alteren la percepción de los valores culturales definidos en el artículo 3 o que supongan la eliminación, ocultación o transformación de los elementos a preservar recogidos en el artículo 12.</p>
+      <p class="BOPVDetalle">Asimismo, se considerarán elementos degradantes las intervenciones que incorporen soluciones, materiales, acabados o elementos constructivos incompatibles con el carácter industrial y la imagen arquitectónica del edificio, distorsionando la correcta percepción de sus valores culturales.</p>
+      <p class="BOPVDetalle">En este sentido, cabe señalar la posibilidad de mejora en algunos elementos presentes en el inmueble, particularmente en la fachada del volumen adosado de menor altura situado en la parte posterior del edificio, en la cartelería exterior existente y en determinadas soluciones de cierre de huecos mediante bloques de vidrio. Cualquier intervención futura que afecte a estos elementos debería valorar la adopción de soluciones de diseño, materiales y acabados más acordes con el lenguaje arquitectónico y el carácter industrial del edificio, favoreciendo una lectura más coherente de sus valores patrimoniales.</p>
+      <p class="BOPVDetalle">Artículo 14.&#x2013; Determinaciones específicas de intervención sobre el bien cultural protegido.</p>
+      <p class="BOPVDetalle">1.&#x2013; De forma general, no se permitirá la realización de aquellas intervenciones que supongan daño o menoscabo para los valores culturales de los inmuebles y de sus elementos a preservar, así como las que contravengan cualquier otro extremo del presente régimen particular de protección. Por el contrario, las intervenciones autorizadas serán aquellas que respeten los elementos tipológicos, formales, espaciales y estructurales del edificio.</p>
+      <p class="BOPVDetalle">2.&#x2013; A tal efecto, a continuación, se citan las determinaciones específicas del régimen de intervención a aplicar en el bien protegido y sus elementos a preservar definidos en el artículo 12 del presente régimen particular de protección:</p>
+      <p class="BOPVDetalle">a) No se permiten modificaciones de volumen de la edificación, salvo que se deriven de la eliminación de degradantes. Tampoco se permiten aumentos de superficie, ampliaciones ni alteraciones de la disposición general del inmueble.</p>
+      <p class="BOPVDetalle">b) Se debe mantener la actual composición y materiales de las fachadas, los elementos que las componen, su ornamentación, así como el número de sus huecos de fachada, debiéndose mantener las formas, tamaños y proporciones originales de los mismos. Toda intervención que se realice sobre las fachadas debe ir encaminada a la recuperación y restauración de estas y de sus elementos compositivos y ornamentales.</p>
+      <p class="BOPVDetalle">c) No están permitidos los tratamientos de limpieza que alteren de forma irrecuperable la textura o la composición de los acabados exteriores del edificio.</p>
+      <p class="BOPVDetalle">d) Se debe restaurar cualquier elemento de carpintería original, tanto en huecos de fachada como en puertas, y se debe recuperar el material original de aquellas carpinterías que hayan sufrido un cambio de material a otro distinto del original.</p>
+      <p class="BOPVDetalle">e) Se debe mantener la organización estructural general del bien cultural, formado por un armazón estructural de hormigón armado.</p>
+      <p class="BOPVDetalle">f) Se deben mantener las distribuciones interiores generales en cuanto a su ubicación, dimensiones y esquemas de circulación e interconexión.</p>
+      <p class="BOPVDetalle">g) Se admiten reformas puntuales de la distribución y organización interna para adaptarse a las necesidades de los nuevos usos, siempre que no afecte a las características de la organización estructural general del conjunto edificatorio y a las fachadas y la volumetría de los mismos.</p>
+      <p class="BOPVDetalle">h) Se autorizarán las obras encaminadas a la restauración de los espacios interiores de notoria importancia arquitectónica o cultural manteniendo los elementos arquitectónicos de decoración, así como al restablecimiento de los elementos, partes o materiales alterados.</p>
+      <p class="BOPVDetalle">i) Se autorizarán las intervenciones para la eliminación de los elementos degradantes especificados en el artículo 13 o de aquellos que menoscaben tanto los valores culturales definidos en el artículo 3 como los valores de los elementos a preservar del bien cultural protegido definidos en el artículo 12. Así mismo, se autorizarán las intervenciones que permite la legislación urbanística aplicable sobre el deber de conservación de los inmuebles.</p>
+      <p class="BOPVDetalle">j) La introducción de las instalaciones necesarias deberán hacerse de la forma más discreta posible y los registros quedarán integrados, respetando al máximo los elementos a preservar especificados en el artículo 12.</p>
+      <p class="BOPVDetalle">k) Atendiendo a lo establecido por el artículo 50 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco, queda prohibida la instalación de elementos que originen contaminación visual o acústica sobre el bien cultural protegido, impidiendo, dificultando o distorsionando la contemplación del monumento y degradando sus valores contextuales.</p>
+      <p class="BOPVDetalle">Artículo 15.&#x2013; Entorno del bien cultural protegido.</p>
+      <p class="BOPVDetalle">Las intervenciones sobre el entorno del monumento deberán reconocer los valores ambientales, paisajísticos e históricos asociados al Pabellón Ilgner y ser compatibles con su conservación, contemplación y puesta en valor.</p>
+      <p class="BOPVDetalle">Cualquier actuación que se desarrolle en el ámbito delimitado deberá respetar las perspectivas visuales y la percepción del inmueble desde los espacios libres que lo rodean. Asimismo, las intervenciones sobre la urbanización, zonas verdes, arbolado, pavimentos, mobiliario urbano e instalaciones deberán realizarse de forma compatible con los valores culturales del bien protegido.</p>
+      <p class="BOPVDetalle">Las nuevas edificaciones, ampliaciones, elevaciones de volumen o modificaciones de las construcciones existentes en el entorno delimitado deberán ser compatibles con la preservación de las perspectivas visuales y de la presencia dominante del Pabellón Ilgner, evitando actuaciones que dificulten su contemplación o comprensión como elemento singular del paisaje industrial de Galindo.</p>
+      <p class="BOPVDetalle">Atendiendo a lo establecido por el artículo 50 de la Ley 6/2019, de 9 de mayo, de Patrimonio Cultural Vasco, queda prohibida la instalación de elementos que originen contaminación visual o acústica sobre el bien cultural protegido, impidiendo, dificultando o distorsionando la contemplación del monumento y degradando sus valores ambientales y paisajísticos.</p>
+      <p class="BOPVDetalle">A este respecto, para el entorno protegido delimitado en el Anexo I, se definen los siguientes elementos generadores de contaminación visual y acústica, en aquellos casos en que por sus características constructivas o de diseño supongan una perturbación visual y/o acústica del bien cultural:</p>
+      <p class="BOPVDetalle">&#x2013; Nuevas edificaciones, ampliaciones o elevaciones de volumen que alteren significativamente la percepción del inmueble o menoscaben su protagonismo dentro del entorno.</p>
+      <p class="BOPVDetalle">&#x2013; Construcciones o instalaciones de carácter temporal que, por su altura, volumetría o ubicación, puedan perturbar la contemplación del monumento.</p>
+      <p class="BOPVDetalle">&#x2013; Instalaciones para suministros, generación y consumo energéticos y telecomunicaciones que, por su forma, tamaño o emplazamiento, supongan un impacto visual relevante en el entorno protegido.</p>
+      <p class="BOPVDetalle">&#x2013; La colocación de rótulos, señales, vallas y publicidad exterior que, por sus características y ubicación, menoscaben los valores culturales del bien protegido.</p>
+      <p class="BOPVDetalle">&#x2013; Elementos destinados a la recogida de residuos urbanos, depósitos, acopios de materiales u otros elementos análogos que, por sus dimensiones o ubicación, dificulten la percepción del inmueble.</p>
+      <p class="BOPVDetalle">&#x2013; Actividades o instalaciones generadoras de elevados niveles de ruido incompatibles con la adecuada contemplación y puesta en valor del bien cultural protegido.</p>
+      <p class="BOPVDetalle">Artículo 16.&#x2013; Elementos muebles vinculados.</p>
+      <p class="BOPVDetalle">Forma parte del monumento declarado, como elemento mueble vinculado al Pabellón Ilgner, la maquinaria perteneciente al sistema Ilgner conservada en el interior del inmueble, por su relación funcional, histórica, tecnológica e industrial con la antigua subestación eléctrica de Altos Hornos de Vizcaya, S.A. Por lo mismo, gozará del mismo nivel de protección media establecido en este expediente para el inmueble.</p>
+      <p class="BOPVDetalle">Esta maquinaria constituye uno de los principales testimonios materiales conservados de los procesos de electrificación de la siderurgia desarrollados durante el primer tercio del siglo XX y forma parte inseparable de los valores tecnológicos e industriales que justifican la protección del edificio.</p>
+      <p class="BOPVDetalle">A los efectos del artículo 54 de la Ley 6/2019, de 9 de mayo, se consideran elementos muebles vinculados son aquellos componentes del sistema Ilgner que se conservan actualmente en el inmueble, incluyendo el motor, el volante de inercia, las dinamos asociadas, así como los cuadros y elementos de control vinculados a su funcionamiento histórico. Igualmente, tendrá la consideración de elemento mueble vinculado el puente grúa conservado en el interior del edificio.</p>
+      <p class="BOPVDetalle">Los elementos muebles vinculados deberán conservarse en su ubicación actual, garantizando su adecuada protección, mantenimiento y puesta en valor, de forma que se preserve la relación funcional e interpretativa existente entre la maquinaria y el inmueble que la alberga. Solo con carácter excepcional se podrá autorizar su separación del inmueble al que pertenecen, siempre que existan razones debidamente justificadas que lo motiven y cuente con la correspondiente autorización del Gobierno Vasco.</p>
+      <p class="BOPVDetalle">Cualquier intervención que afecte a dichos elementos deberá contar con la autorización del órgano competente en materia de patrimonio cultural de la Diputación Foral de Bizkaia y deberá quedar debidamente documentada mediante la correspondiente memoria técnica, garantizando en todo caso la preservación de sus valores históricos, tecnológicos e industriales.</p>
+      <div class="clr"><br/></div><input type="hidden" name="bopvNumOrden" id="bopvNumOrden" value="2026005107"></input><!-- Panel Calificación -->          
+<script language="JavaScript" type="text/javascript">
+function modalWinCas() {
+var nOrden;
+//if (parent.document.getElementById("bopvNumOrden").value == ""){
+if (document.getElementById("bopvNumOrden").value == ""){
+	//Modif 03/04/2018: correccion analisis docum desde busqueda. Intenta sin parent, y con parent. 
+	//nOrden=parent.document.URL;
+	//var lastPosition = nOrden.lastIndexOf('/bopv2/datos/');
+	nOrden = document.URL;
+	var lastPosition = nOrden.lastIndexOf('/bopv2/datos/');
+	if (lastPosition==-1 && parent){
+		nOrden = parent.document.URL;	
+		lastPosition = nOrden.lastIndexOf('/bopv2/datos/');
+	}
+	if (lastPosition!=-1){
+		lastPosition = lastPosition + '/bopv2/datos/'.length;
+		nOrden=nOrden.substr(lastPosition,4)+'0'+nOrden.substr(lastPosition+10,5);
+	}
+}else {
+	//nOrden = parent.document.getElementById("bopvNumOrden").value;
+	if ($("#bopvNumOrden").length){
+		nOrden=$("#bopvNumOrden").val();
+	} else {
+		nOrden = document.getElementById("bopvNumOrden").value;
+	}
+}
+var w="600";
+var h="300";
+if (typeof screen!='undefined') {
+ w = screen.availWidth/2;
+ h = screen.availHeight/2;
+}
+if (window.showModalDialog) {
+window.showModalDialog("/p43aBOPVWebWar/VerCalificacion.do?nOrden=" + nOrden + "&idioma=es&R01HNoPortal=true","calificacion",
+"dialogWidth:"+w+"px;dialogHeight:"+h+"px;location:no;resizable=yes");
+} else {
+window.open("/p43aBOPVWebWar/VerCalificacion.do?nOrden=" + nOrden + "&idioma=es&R01HNoPortal=true","calificacion",
+"height="+h+"px,width="+w+"px,toolbar=no,directories=no,status=no,menubar=no,scrollbars=no,location=no,resizable=yes,modal=yes");
+}
+}
+</script> 
+<span class="bopvanalisisdoc">
+<a href="#" onclick="javascript:modalWinCas(); return false;" title="Este enlace se abrirá en nueva ventana">Análisis documental</a>
+</span>
+<div class="BOPVDisPie"><br/></div>
+    </div></div><script type="text/javascript" src="/appcont/servibopvi/scripts/r48-jquery-1.6.2.min.js"></script>
+<script type="text/javascript" src="/appcont/servibopvi/scripts/r48-jquery-ui-1.8.16.custom.min.js"></script>
+<script type="text/javascript" src="/appcont/servibopvi/scripts/r48-calendario.js"></script>
+	</div>	<!-- ************** END Visual Area: r01gContainerVA ************** -->
+
+  <!-- AMAIERA Edukia-->
+  
+  
+<!-- ************** INIT Visual Area: r01gEditorVA ************** -->
+        <!--@@<xml id='3000'><avInst oid='r01g0pd014a15393b9c53f1475cea300b252ab68bb' type='r01gEditorVA' /></xml>@@-->
+<!-- ************** END Visual Area: r01gEditorVA ************** -->
+
+  </div>
+</main>
+<footer role="contentinfo" class="app_estilo_komunak">
+  <!-- Orri-oina -->
+  
+  
+<!-- ************** INIT Visual Area: r01gEditorVA ************** -->
+        <!--@@<xml id='9000'><avInst oid='r01gpd01464ce2d87b18e212acd0da4668f685ced' type='r01gEditorVA' /></xml>@@--><div class="beheko_estekak">
+<h2 class="inv">Servicios mas demandados en Euskadi.eus</h2>
+<div>
+<h3>Informaci&oacute;n general</h3>
+<ul>
+<li><a href="/gobierno-vasco/zuzenean-atencion-ciudadana/">Contacto</a></li>
+<li><a href="/informacion/-/mapa-web-euskadieus/">Mapa web</a></li>
+<li><a href="/informacion/-/accesibilidad-euskadieus/">Accesibilidad</a></li>
+<li><a href="/sede-electronica/">Sede Electr&oacute;nica</a></li>
+<li><a href="/informacion/-/informacion-legal/">Informaci&oacute;n Legal</a></li>
+<li><a href="/informacion/-/politica-cookies-euskadieus/">Pol&iacute;tica de cookies</a></li>
+</ul>
+</div>
+<div>
+<h3>Gobierno Vasco</h3>
+<ul>
+<li><a href="/gobierno-vasco/inicio/">P&aacute;gina de inicio</a></li>
+<li><a href="/gobierno-vasco/-/conoce-el-gobierno-vasco/">Conoce el Gobierno</a></li>
+<li><a href="/gobierno-vasco/-/departamentos-y-entidades-del-gobierno-vasco/">Departamentos y entidades</a></li>
+<!--<li><a href="/gobierno-vasco/noticias-eventos/">Noticias y eventos</a></li>--><!--<li><a href="/gobierno-vasco/tramites-servicios/">Tr&aacute;mites</a></li>-->
+<li><a href="/gobierno-vasco/zuzenean-atencion-ciudadana/">Atenci&oacute;n ciudadana</a></li>
+<li><a href="/gobierno-vasco/-/gobierno-abierto/">Gobierno abierto</a></li>
+<li><a href="https://www.gardena.euskadi.eus/inicio/">Gardena, portal de transparencia</a></li>
+</ul>
+</div>
+<div>
+<h3>Tr&aacute;mites y servicios</h3>
+<ul>
+<li><a href="/micarpeta/">Mi carpeta</a></li>
+<li><a href="/gobierno-vasco/tramites-servicios/?r01kQry=tT:ayuda_subvencion;cO:r01epd0122e4ed314423e0db04c97a47b5baa317f,r01epd0122e4edf39923e0db0b11fff216b637726;mA:documentLanguage.EQ.es,procedureCollection.EQ.0,procedureStatus.EQ.16;pp:r01PageSize.20;p:Inter,Inter_portal&amp;r01SearchEngine=meta">Ayudas y subvenciones</a></li>
+<li><a href="https://www.contratacion.euskadi.eus/inicio/">Contrataciones</a></li>
+<li><a href="/mipago/">Mi pago</a></li>
+<li><a href="https://www.euskalmet.euskadi.eus/inicio/">Meteorolog&iacute;a</a></li>
+<li><a href="https://www.trafikoa.eus/">Estado del tr&aacute;fico</a></li>
+<li><a href="/gobierno-vasco/estadistica/">Estad&iacute;stica</a></li>
+</ul>
+</div>
+<div class="azkena">
+<h3>Boletines oficiales</h3>
+<ul>
+<li><a href="https://www.euskadi.eus/bopv">Bolet&iacute;n Oficial del Pa&iacute;s Vasco</a></li>
+<li><a title="Este enlace se abrira en una nueva ventana" href="http://www.araba.eus/botha/" target="_blank">Bolet&iacute;n Oficial de &Aacute;lava</a></li>
+<li><a title="Este enlace se abrira en una nueva ventana" href="http://apps.bizkaia.eus/BT00/" target="_blank">Bolet&iacute;n Oficial de Bizkaia</a></li>
+<li><a title="Este enlace se abrira en una nueva ventana" href="https://egoitza.gipuzkoa.eus/es/BOG" target="_blank">Bolet&iacute;n Oficial de Gipuzkoa</a></li>
+<li><a title="Este enlace se abrira en una nueva ventana" href="http://www.boe.es/" target="_blank">Bolet&iacute;n Oficial del Estado</a></li>
+<li><a title="Este enlace se abrira en una nueva ventana" href="http://eur-lex.europa.eu/oj/direct-access.html?locale=es" target="_blank">Diario Oficial de la Uni&oacute;n Europea</a></li>
+</ul>
+</div>
+</div>
+<div class="oina"><img aria-hidden="true" alt="Euskadi berria - Gobierno Vasco" src="/images/web01-eusko-jaurlaritza-harmarria.svg" />
+<div>
+<p>Sitio web desarrollado y gestionado por el <a href="/gobierno-vasco/servicio-web/inicio/">Servicio Web del Gobierno Vasco</a></p>
+</div>
+<h3 class="inv">Gizarte sareak</h3>
+<div class="gizarte_sareak">
+<ul>
+<li><a target="_blank" href="https://twitter.com/Gob_eus"><span class="inv">X - Twitter (se abre en nueva ventana)</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-twitter-x" viewbox="0 0 16 16"> <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865z"></path> </svg></a></li>
+<li><a target="_blank" href="https://www.facebook.com/EuskoJaurlaritza"><span class="inv">Facebook (se abre en nueva ventana)</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-facebook" viewbox="0 0 16 16"> <path d="M16 8.049c0-4.446-3.582-8.05-8-8.05C3.58 0-.002 3.603-.002 8.05c0 4.017 2.926 7.347 6.75 7.951v-5.625h-2.03V8.05H6.75V6.275c0-2.017 1.195-3.131 3.022-3.131.876 0 1.791.157 1.791.157v1.98h-1.009c-.993 0-1.303.621-1.303 1.258v1.51h2.218l-.354 2.326H9.25V16c3.824-.604 6.75-3.934 6.75-7.951"></path> </svg></a></li>
+<li><a target="_blank" href="https://www.linkedin.com/company/eusko-jaurlaritza-gobierno-vasco"><span class="inv">Linkedin (se abre en nueva ventana)</span><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-linkedin" viewbox="0 0 16 16"> <path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"></path> </svg></a></li>
+</ul>
+</div>
+<div>
+<h3 class="inv">Contacto</h3>
+<ul>
+<li><a class="bb_hizkuntza" href="/hasiera/" lang="eu">Euskarazko bertsioa</a></li>
+<li><a class="arreta" href="/gobierno-vasco/zuzenean-atencion-ciudadana/">Contacto</a></li>
+<li class="scrollup-p"><a class="scrollup" href="#nabigazio_nagusia">Volver arriba</a></li>
+</ul>
+</div>
+</div>
+<!--<div class="feedback_eman_behekoa"><a href="/contactar/-/valora-euskadi-eus/">Valora euskadi.eus!</a></div>-->
+<!-- ************** END Visual Area: r01gEditorVA ************** -->
+
+  <!-- Hizkuntza aldaketa -->
+  
+  
+<!-- ************** INIT Visual Area: r01gLangSelectorVA ************** -->
+        <!--@@<xml id='9100'><avInst oid='r01gtpd0186ea537e0e3ec494d898082f50a26ba8a' type='r01gLangSelectorVA' /></xml>@@-->
+<ul id="lang-selectorhizkuntza_aldaketa_bopv" class="r01gLangSelector_custom"><li class="r01gFirstLang"><a href="/web01-bopv/eu/bopv2/datos/Azkena.shtml" hreflang="eu" xml:lang="eu" class="r01gLangUnSelected" lang="eu"><abbr xml:lang="eu" lang="eu" title="">EU</abbr></a></li><li class="r01gLastLang"><span class="r01gLangSelected"><abbr title="">ES</abbr></span></li></ul>
+<!-- ************** END Visual Area: r01gLangSelectorVA ************** -->
+
+  <!-- AMAIERA Hizkuntza aldaketa -->
+</footer>
+<script type="text/javascript" src="/scripts/web01-aplikazioak.sjs"></script>
+<script type="text/javascript" src="/scripts/web01-bopv_lang.js"></script>
+<!-- Fichero que se carga antes del tag de cierre de body en las paginas de portal -->
+
+<!-- REGLAS PARA insertar el CLAIM -->
+<!-- *************************************************** -->
+<!-- #include virtual='/r01commonresources/html/r01Claim.shtml' -->
+<!-- REGLAS PARA insertar el CLAIM -->
+<!-- *************************************************** -->
+
+
+
+
+
+<!-- REGLAS PARA OBTENER LA URL LOGICA DE UN CONTENIDO -->
+<!-- ************************************************* -->
+
+
+<!-- REGLAS PARA OBTENER LA URL AMIGABLE DE UN CONTENIDO -->
+<!-- *************************************************** -->
+
+
+
+
+<!-- REGLAS PARA MOSTRAR TODAS LAS VARIABLES SSI -->
+<!-- ******************************************* -->
+
+
+</body>
+</html>

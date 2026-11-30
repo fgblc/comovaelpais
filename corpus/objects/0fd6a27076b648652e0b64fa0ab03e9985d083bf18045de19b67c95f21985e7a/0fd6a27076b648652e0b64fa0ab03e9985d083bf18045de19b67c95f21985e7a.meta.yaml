@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-0fd6a27076b6
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39553
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39553
+host: www.boe.es
+title: 'Anuncio de licitación de: Subdirección General de Planificacion y Gestion
+  de Infraestructuras y Medios para la Seguridad. Objeto: Adquisición de elementos
+  de ayuda a la puntería para fusil, para su montaje en armas de dotación colectiva
+  en las distintas unidades de la Policía Nacional. Expediente: X260374PAGAE.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:38.026763+00:00'
+sha256: 0fd6a27076b648652e0b64fa0ab03e9985d083bf18045de19b67c95f21985e7a
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 6226f47f058c7f330523fcb610e310cd1c75e8041fadfc3c4d94a14b66472c73
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39553.pdf
+ref_id: be95ce1c5c8d89091efa
+run_id: '177988213505'
+raw_file: raw

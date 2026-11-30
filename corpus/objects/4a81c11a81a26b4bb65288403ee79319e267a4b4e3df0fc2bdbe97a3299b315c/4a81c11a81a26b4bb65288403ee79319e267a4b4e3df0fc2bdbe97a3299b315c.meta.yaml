@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-4a81c11a81a2
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39599
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39599
+host: www.boe.es
+title: Anuncio de la Confederación Hidrográfica del Duero, O.A., de información pública
+  de revisión de autorización de vertido de aguas residuales, en el término municipal
+  de Montejo de Arévalo (Segovia).
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:43.467525+00:00'
+sha256: 4a81c11a81a26b4bb65288403ee79319e267a4b4e3df0fc2bdbe97a3299b315c
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 2ecfd7aa29ffa3662ac261ee80fedfe02a6e6b6100d8a4fc3190ea4127af5473
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39599.pdf
+ref_id: 4883a0cfe9be328c6ba0
+run_id: '177988213505'
+raw_file: raw

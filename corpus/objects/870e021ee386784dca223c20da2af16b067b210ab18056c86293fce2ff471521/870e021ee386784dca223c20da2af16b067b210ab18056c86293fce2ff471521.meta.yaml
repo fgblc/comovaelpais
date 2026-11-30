@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-870e021ee386
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39613
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39613
+host: www.boe.es
+title: Anuncio de la Comisaría de Aguas de la Confederación Hidrográfica del Ebro
+  sobre la resolución del expediente de concesión de un aprovechamiento de aguas públicas,
+  de referencia 2023-P-333 en el término municipal de Talarn (Lleida).
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:45.305308+00:00'
+sha256: 870e021ee386784dca223c20da2af16b067b210ab18056c86293fce2ff471521
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 83806506b8cf327905f97764f55b3c114b4ffeeafd1fe525f2e15bf45ae2764e
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39613.pdf
+ref_id: c1bd390c47f0d6771505
+run_id: '177988213505'
+raw_file: raw

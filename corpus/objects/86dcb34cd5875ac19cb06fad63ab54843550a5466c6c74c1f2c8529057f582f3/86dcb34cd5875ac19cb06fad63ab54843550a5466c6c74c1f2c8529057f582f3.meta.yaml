@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-86dcb34cd587
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39497
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39497
+host: www.boe.es
+title: ORIHUELA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:31.392232+00:00'
+sha256: 86dcb34cd5875ac19cb06fad63ab54843550a5466c6c74c1f2c8529057f582f3
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: d364664e924a92c78f5ad26bb88c996b12a6e75d116bca948655f52b36afa901
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39497.pdf
+ref_id: a7f51da5384d4fa4af6c
+run_id: '177988213505'
+raw_file: raw

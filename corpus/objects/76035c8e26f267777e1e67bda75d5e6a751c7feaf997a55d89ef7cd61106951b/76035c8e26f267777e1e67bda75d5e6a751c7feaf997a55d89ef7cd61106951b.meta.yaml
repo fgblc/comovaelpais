@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-76035c8e26f2
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25155
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25155
+host: www.boe.es
+title: Resolución de 24 de noviembre de 2026, de la Universidad de Cádiz, por la que
+  se convoca concurso de acceso a plazas de cuerpos docentes universitarios.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:24.383644+00:00'
+sha256: 76035c8e26f267777e1e67bda75d5e6a751c7feaf997a55d89ef7cd61106951b
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 6f66eda666b745ff7f30bfc15b6c1d097c04cf3b79c1530ec9643e386d490024
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25155.pdf
+ref_id: 964b0d8bef6f5dd9e901
+run_id: '177988213505'
+raw_file: raw

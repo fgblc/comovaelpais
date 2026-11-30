@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-3323f06f878e
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25178
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25178
+host: www.boe.es
+title: Resolución de 10 de noviembre de 2026, de la Universidad de Valladolid, por
+  la que se publica la modificación del plan de estudios de Graduado o Graduada en
+  Estudios Clásicos.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:28.141901+00:00'
+sha256: 3323f06f878ecbbea06622c334aac1c912b0e373dbd673d8a1becccf90628bb7
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 59de0c6520b12f7b4594f157bce4628790eae5723fd819fbf878e16ccd826f16
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25178.pdf
+ref_id: 2138150b8d136d15eae8
+run_id: '177988213505'
+raw_file: raw

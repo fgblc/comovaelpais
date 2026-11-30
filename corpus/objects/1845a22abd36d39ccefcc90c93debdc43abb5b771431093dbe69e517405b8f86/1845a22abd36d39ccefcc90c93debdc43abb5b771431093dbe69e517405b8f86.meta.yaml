@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-1845a22abd36
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39634
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39634
+host: www.boe.es
+title: Anuncio de la Comunidad de Regantes El Puntal sobre convocatoria de Junta.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:48.009711+00:00'
+sha256: 1845a22abd36d39ccefcc90c93debdc43abb5b771431093dbe69e517405b8f86
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: a7e509d889fcdeb5c78e487fe527268c6d56f451249523e17ee7c65696276630
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39634.pdf
+ref_id: 8dfa987dd42388b09eb2
+run_id: '177988213505'
+raw_file: raw

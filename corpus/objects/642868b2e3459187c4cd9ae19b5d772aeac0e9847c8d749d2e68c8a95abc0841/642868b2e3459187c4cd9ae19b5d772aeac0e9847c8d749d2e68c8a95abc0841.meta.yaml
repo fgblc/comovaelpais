@@ -1,0 +1,24 @@
+schema_version: 1
+id: boe-642868b2e345
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39568
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39568
+host: www.boe.es
+title: 'Anuncio de corrección de errores de: ADIF - Presidencia. Objeto: Dirección
+  facultativa del proyecto de dotación, modificación y adecuación de las instalaciones
+  de señalización, telecomunicaciones fijas y móviles para la ejecución del proyecto
+  constructivo para la ejecución de afecciones de control, mando y señalización en
+  bifurcación Aigües, variante de Vallbona y soterramiento Montcada i Reixac. Expediente:
+  3.26/06110.0208.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:39.753464+00:00'
+sha256: 642868b2e3459187c4cd9ae19b5d772aeac0e9847c8d749d2e68c8a95abc0841
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 4ab299eee5149f3907b1ce9efee4138fe8eb54d1ddadde38ba99f6c49823e2af
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39568.pdf
+ref_id: efc7c12bdb172ee3e4bd
+run_id: '177988213505'
+raw_file: raw

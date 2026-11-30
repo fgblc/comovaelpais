@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-f02e1a0ce564
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25109
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25109
+host: www.boe.es
+title: Resolución de 19 de noviembre de 2026, de la Universidad de Málaga, por la
+  que se nombra Catedrático de Universidad a don Antonio Jurado Navas.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:18.104131+00:00'
+sha256: f02e1a0ce56478104b0516888718e6b2e7febda911efb10164f32c7fcb7f04e5
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 7fd8bcc2362b18b731e93735183320ba8a7a0487a5c995f20b60317a73d42425
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25109.pdf
+ref_id: 00efcc33ee9513e28b22
+run_id: '177988213505'
+raw_file: raw

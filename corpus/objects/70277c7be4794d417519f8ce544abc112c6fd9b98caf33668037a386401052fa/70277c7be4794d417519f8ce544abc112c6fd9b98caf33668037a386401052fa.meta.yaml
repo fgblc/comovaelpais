@@ -1,0 +1,23 @@
+schema_version: 1
+id: bopv-70277c7be479
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605111a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605111a.shtml
+host: www.euskadi.eus
+title: ORDEN de 10 de noviembre de 2026, del consejero de Ciencia, Universidades e
+  Innovación, de corrección de errores de la Orden de 6 de octubre de 2026, por la
+  que se aprueban las bases reguladoras de las subvenciones para impulsar el programa
+  Faros de Innovación, en las modalidades Erronkak y Plataformak, y su convocatoria
+  para el período 2026-2028.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:30.471870+00:00'
+sha256: 70277c7be4794d417519f8ce544abc112c6fd9b98caf33668037a386401052fa
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: 4fb4890eb36b40c8856c45f21e1677c78267b05bd3e7bff31422939eafdcbded
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605111a.shtml
+ref_id: 421f6b0febd56cc886f0
+run_id: 841bdcee76d7
+raw_file: raw

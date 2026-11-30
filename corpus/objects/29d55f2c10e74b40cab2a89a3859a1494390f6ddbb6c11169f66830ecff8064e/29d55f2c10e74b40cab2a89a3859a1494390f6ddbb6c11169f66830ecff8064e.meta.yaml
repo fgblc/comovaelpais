@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-29d55f2c10e7
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39597
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39597
+host: www.boe.es
+title: 'Anuncio de la Confederación Hidrográfica del Duero, O.A, de resolución de
+  la concesión de un aprovechamiento de aguas superficiales, con destino a riego,
+  en el término municipal de Torrelara (Burgos). Ref. exp.: C-0185/2026 (INTEGRA-AYE)
+  BU.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:43.205628+00:00'
+sha256: 29d55f2c10e74b40cab2a89a3859a1494390f6ddbb6c11169f66830ecff8064e
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: c51ca6e708d7558e17145d723cc6dc2e3c1ed1f6675f2a146aeee339c62602ff
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39597.pdf
+ref_id: bcdaae93ee01953a5935
+run_id: '177988213505'
+raw_file: raw

@@ -190,6 +190,15 @@ def main() -> int:
         except Exception as exc:
             print(f"{source['id']}: parser falló ({str(exc)[:120]})", file=sys.stderr)
             continue
+        if not refs and discovery["method"] == "api":
+            # Series estadísticas: la "referencia" es el release consultado,
+            # con identidad derivada del dataset y sus filtros.
+            refs = [{
+                "official_id": hashlib.sha256(endpoint.encode()).hexdigest()[:20],
+                "url": endpoint,
+                "titulo": f"release {source['id']}",
+                "publicado": "",
+            }]
         new = 0
         if not args.dry_run:
             with path.open("a", encoding="utf-8") as fh:

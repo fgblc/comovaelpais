@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-e1a7219e91c2
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25142
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25142
+host: www.boe.es
+title: Resolución de 24 de noviembre de 2026, del Ayuntamiento de Sagunt/Sagunto (Valencia/València),
+  referente a la convocatoria para proveer varias plazas.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:22.561368+00:00'
+sha256: e1a7219e91c282c26f06e492f0aeb8cf81050f193779490668b07172b511fce2
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: ce66c1cde875585a8b36eac1e7216573aafd15d9b4fb3c55e52a407d6523cba8
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25142.pdf
+ref_id: a0ada7d2ad4075810202
+run_id: '177988213505'
+raw_file: raw

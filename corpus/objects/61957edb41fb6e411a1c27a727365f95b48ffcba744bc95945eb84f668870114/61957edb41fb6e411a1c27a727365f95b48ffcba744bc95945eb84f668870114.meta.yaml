@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-61957edb41fb
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39558
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39558
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: ADIF - Presidencia. Objeto: Suministro
+  y transporte de traviesas para la renovación de vía en el trayecto Zamora - Puebla
+  de Sanabria. Expediente: 3.26/27510.0044.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:38.597164+00:00'
+sha256: 61957edb41fb6e411a1c27a727365f95b48ffcba744bc95945eb84f668870114
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 221669304bef1abe82b9e502d6e12f53fc6035b3a44299c1297c7f8631059220
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39558.pdf
+ref_id: 87f501a4ce6e4ed15b99
+run_id: '177988213505'
+raw_file: raw

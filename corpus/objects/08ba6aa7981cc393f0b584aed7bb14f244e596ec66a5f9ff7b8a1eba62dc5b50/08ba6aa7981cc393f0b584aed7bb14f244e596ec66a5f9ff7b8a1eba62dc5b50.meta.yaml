@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-08ba6aa7981c
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25112
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25112
+host: www.boe.es
+title: Resolución de 19 de noviembre de 2026, de la Universidad de Girona, por la
+  que se nombra Catedrático de Universidad a don Carles Borrego Moré.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:18.446802+00:00'
+sha256: 08ba6aa7981cc393f0b584aed7bb14f244e596ec66a5f9ff7b8a1eba62dc5b50
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 0a955cc5d5fa4135d08eab1217b5118f244465020d3612d91927dcb447a7e6fc
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25112.pdf
+ref_id: 4bc93819ae2df91e2d47
+run_id: '177988213505'
+raw_file: raw

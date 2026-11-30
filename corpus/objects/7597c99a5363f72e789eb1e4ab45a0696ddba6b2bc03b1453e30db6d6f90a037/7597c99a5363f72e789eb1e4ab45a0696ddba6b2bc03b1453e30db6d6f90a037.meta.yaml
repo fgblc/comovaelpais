@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-7597c99a5363
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39520
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39520
+host: www.boe.es
+title: MURCIA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:34.130283+00:00'
+sha256: 7597c99a5363f72e789eb1e4ab45a0696ddba6b2bc03b1453e30db6d6f90a037
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: c63b737423ab47b6a3c96c3e321775754265bbbde94d192efab3ef6be94449ef
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39520.pdf
+ref_id: 58f4260a9f9440a8e008
+run_id: '177988213505'
+raw_file: raw

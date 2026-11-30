@@ -1,0 +1,33 @@
+id: 2026-11-30-es-001
+schema_version: 1
+kind: claim
+status: verified
+claim: "El Real Decreto 1044/2026 entrará en vigor el día siguiente al de su publicación en el BOE."
+topic: [economia, regulacion]
+date_of_fact: "2026-11-25"
+published_at: "2026-11-30T10:19:14.451319+00:00"
+created_at: "2026-11-30T10:25:00Z"
+actor_ids: [gobierno-central]
+territory_ids: [ES]
+source:
+  url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25082"
+  title: "Real Decreto 1044/2026, de 25 de noviembre"
+  publisher: "Boletín Oficial del Estado"
+  tier: primary
+  fetched_at: "2026-11-30T10:19:14.451319+00:00"
+  sha256: 65fee6693454b2b450bcea322e659432236aca8a997328233b16021c714172fc
+  snapshot: corpus/objects/65fee6693454b2b450bcea322e659432236aca8a997328233b16021c714172fc/65fee6693454b2b450bcea322e659432236aca8a997328233b16021c714172fc.meta.yaml
+highlight:
+  quote: "entrada en vigor el día siguiente al de su publicación en el «Boletín Oficial del Estado»."
+  locator: "Preámbulo"
+  evidence_role: documenta
+  start_char: 9887
+  end_char: 9977
+verification:
+  method: "lectura directa de instantánea canónica"
+  checked_at: "2026-11-30T10:30:00Z"
+  reviewer: "verificador-adversarial"
+  attempted_refutation: true
+  entailment: supported
+  notes: "La cita declara expresamente la entrada en vigor al día siguiente de la publicación."
+caveats: "Documenta la entrada en vigor prevista en la norma, no su ejecución material. Verificación automatizada pendiente de auditoría independiente."

@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-d5bc1e9e78bf
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25115
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25115
+host: www.boe.es
+title: Resolución de 20 de noviembre de 2026, de la Universidad de Granada, por la
+  que se nombran Profesoras y Profesores Titulares de Universidad.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:18.853259+00:00'
+sha256: d5bc1e9e78bf60129dcb134f1dc83810dcd87cb21e7448772514b4651e4bf460
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 86d94739ef0a9258ea074b73ffe392e03270ac7d39ab4e8effc276ba985a4955
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25115.pdf
+ref_id: 9e9855334fc1565639d8
+run_id: '177988213505'
+raw_file: raw

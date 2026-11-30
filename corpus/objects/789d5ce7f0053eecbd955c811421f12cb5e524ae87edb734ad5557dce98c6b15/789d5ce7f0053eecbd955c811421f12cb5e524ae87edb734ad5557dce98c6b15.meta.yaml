@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-789d5ce7f005
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39606
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39606
+host: www.boe.es
+title: Anuncio de la Comisaría de Aguas de la Confederación Hidrográfica del Guadalquivir
+  de información pública de procedimiento de extinción del derecho de una concesión
+  de aguas públicas para riego y un volumen de 16.320 m³/año a captar de aguas subterráneas
+  en el término municipal de Torreblascopedro (Jaén). Expediente X-2708/2026-ing.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:44.449256+00:00'
+sha256: 789d5ce7f0053eecbd955c811421f12cb5e524ae87edb734ad5557dce98c6b15
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: fb04990d0d4a16609f0ece27039f307b20b1250f4a3a006b51e9ef7d8918abf3
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39606.pdf
+ref_id: 919055f1bb483ea7ca89
+run_id: '177988213505'
+raw_file: raw

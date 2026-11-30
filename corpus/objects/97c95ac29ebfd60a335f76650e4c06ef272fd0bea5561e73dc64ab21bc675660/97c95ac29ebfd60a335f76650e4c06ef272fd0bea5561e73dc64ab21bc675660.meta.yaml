@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-97c95ac29ebf
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39514
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39514
+host: www.boe.es
+title: ALBACETE
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:33.446305+00:00'
+sha256: 97c95ac29ebfd60a335f76650e4c06ef272fd0bea5561e73dc64ab21bc675660
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 5dfc2b96133d3a96215eced7f181ec2e5b0dbf161ad6dde0567ee9a99ae30034
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39514.pdf
+ref_id: 4267ef44bde69dd448ab
+run_id: '177988213505'
+raw_file: raw

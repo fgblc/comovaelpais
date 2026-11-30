@@ -1,0 +1,22 @@
+schema_version: 1
+id: bopv-8647780ff1ea
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605109a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605109a.shtml
+host: www.euskadi.eus
+title: RESOLUCIÓN 112/2026, de 24 de noviembre, del director de la Secretaría del
+  Gobierno y de Relaciones con el Parlamento, por la que se dispone la publicación
+  del Acuerdo por el que se designa representante del Gobierno Vasco en la Comisión
+  Arbitral.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:29.630660+00:00'
+sha256: 8647780ff1ea6e249fe3aee66e112dd29a375ce4676bd5352cb02c09ffd67354
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: d45648dcfa8d27d3c17f91a870196819f6a770bdebd306c294bddf0c62f5ab4b
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605109a.shtml
+ref_id: 4b196df314ce521c79c8
+run_id: 841bdcee76d7
+raw_file: raw

@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-b9358d793694
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25103
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25103
+host: www.boe.es
+title: Resolución de 18 de noviembre de 2026, de la Universidad Carlos III de Madrid,
+  por la que se nombran Profesoras y Profesores Titulares de Universidad.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:17.215441+00:00'
+sha256: b9358d7936949dc4b196cb9b0e5e3c6504d4241fc56035848a3e66515b57ba7f
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 183386a9a5f2e815a2baf323ebc173ce5867a7a2bf70128111526facef2a875d
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25103.pdf
+ref_id: 731177a16985f758c70a
+run_id: '177988213505'
+raw_file: raw

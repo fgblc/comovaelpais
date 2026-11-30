@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-9104235ce6b6
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39560
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39560
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Dirección General de Carreteras.
+  Objeto: 30.1109/25; AC-507/25 Coordinación en materia de seguridad y salud en las
+  actuaciones de conservación y explotación de la Red de Carreteras del Estado en
+  Asturias, Galicia, La Rioja y Andalucía occidental. Expediente: C30259031606.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:38.844038+00:00'
+sha256: 9104235ce6b6e1a9b8444e89c4cefa36e56da684cf4674c25835b5f11ada2dcb
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: ae2831d82e8e299447d85d6cab07974f1f228af0a51b260c42ac869c865f4c5b
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39560.pdf
+ref_id: 770993f5617f7b17703f
+run_id: '177988213505'
+raw_file: raw

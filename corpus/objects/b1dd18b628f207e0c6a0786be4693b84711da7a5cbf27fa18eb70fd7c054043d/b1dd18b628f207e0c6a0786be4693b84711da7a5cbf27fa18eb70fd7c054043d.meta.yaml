@@ -1,0 +1,21 @@
+schema_version: 1
+id: bopv-b1dd18b628f2
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605115a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605115a.shtml
+host: www.euskadi.eus
+title: ANUNCIO de 18 de noviembre de 2026, de la directora de Apoyos para la Vida
+  Plena, por el que se notifican requerimientos de subsanación, recursos y resoluciones
+  administrativas.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:32.219852+00:00'
+sha256: b1dd18b628f207e0c6a0786be4693b84711da7a5cbf27fa18eb70fd7c054043d
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: 3fce40e449dfa483a9dc9cd20ab33dd61924288da194687667c952b755834a01
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605115a.shtml
+ref_id: 745a69c7fecc447a7c60
+run_id: 841bdcee76d7
+raw_file: raw

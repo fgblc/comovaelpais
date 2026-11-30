@@ -1,0 +1,24 @@
+schema_version: 1
+id: boe-8c469b0572ca
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25119
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25119
+host: www.boe.es
+title: Resolución 452/38475/2026, de 27 de noviembre, de la Subsecretaría, por la
+  que se modifica la Resolución 452/38323/2021, de 11 de agosto, por la que se publica
+  la relación definitiva de personas propuestas para ser nombradas alumnos y alumnas
+  para el ingreso en los centros docentes militares de formación para la incorporación,
+  como militar de carrera o adscripción como militar de complemento, a las Escalas
+  de Oficiales y Escalas Técnicas de los Cuerpos de Ingenieros.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:19.340974+00:00'
+sha256: 8c469b0572ca3f7970411a877dd87f548b51f8367a425ff8b5605781016f5ac8
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: d92f9e64503d2fd5485581fe86b1b6ccc2d192e6947220e38ee071b09f9b36b2
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25119.pdf
+ref_id: 4291f12b99c28698f0a8
+run_id: '177988213505'
+raw_file: raw

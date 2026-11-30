@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no">
+    <meta name="Description" content="BOE-A-2026-25154 Resolución de 21 de noviembre de 2026, de la Universidad de Alcalá, por la que se convoca concurso de acceso a plazas de cuerpos docentes universitarios." />
+    <title>BOE-A-2026-25154 Resolución de 21 de noviembre de 2026, de la Universidad de Alcalá, por la que se convoca concurso de acceso a plazas de cuerpos docentes universitarios.</title>
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <base target="_top" />
+    <link type="text/css" href="/estilos/boe.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/estilos/texto.css" type="text/css">
+    <link rel="stylesheet" href="/estilos/diario-boe.css" type="text/css">
+  
+    <link rel="canonical" href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25154"/>
+    <!--[if lt IE 10]>
+    <link rel="stylesheet" type="text/css" href="/estilos/boe_ie9.css" />
+    <![endif]-->
+    <!--[if lt IE 9]>
+    <link rel="stylesheet" type="text/css" href="/estilos/boe_ie8.css" />
+    <![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <div id="header">
+      <h1 class="fuera">Agencia Estatal Bolet&iacute;n Oficial del Estado</h1>
+      <ul class="fuera">
+        <li><a accesskey="c" href="#contenedor" tabindex="-1">Ir a contenido</a></li>
+        <li><a accesskey="5" href="/diario_boe/" tabindex="-1">Consultar el diario oficial BOE</a></li>
+      </ul>
+      <div id="logosInicio">
+        <span id="logoPresidenciaMovil"><a href="https://www.mpr.gob.es/" title="Ir al Ministerio de la Presidencia"><img src="/imagenes/logoMPRmovil.png" srcset="/imagenes/logoMPRmovil.svg" alt="Ministerio de la Presidencia"></a></span>
+        <span id="logoPresidencia"><a href="https://www.mpr.gob.es/" title="Ir al Ministerio de la Presidencia"><img src="/imagenes/logoMPR.png" srcset="/imagenes/logoMPR.svg" alt="Ministerio de la Presidencia"></a></span>
+
+        <span id="logoAgencia"><a accesskey="1" href="/" title="Ir a la p&aacute;gina de inicio"><img src="/imagenes/logoBOE.gif" srcset="/imagenes/logoBOE.svg" alt="Agencia Estatal Bolet&iacute;n Oficial del Estado"></a></span>
+        
+      </div> <!-- #logosInicio -->
+    </div> <!-- #header -->
+    <div id="top" class="banda-menu">
+    <div class="menu-wrapper">
+      <div id="logo-movil-boe-container">
+        <a href="/" title="Ir a la p&aacute;gina de inicio"><img alt="Agencia Estatal Bolet&iacute;n Oficial del Estado" src="/imagenes/logoBlanco128.png"></a>
+      </div>
+      <ul class="menu">
+        <li class="menu-item menu-idiomas">
+          <div id="selector-idioma">
+            <span class="fuera">Idioma actual:</span>
+            <input id="activar-idiomas" type="checkbox" class="fuera">
+            <label class="idioma-actual" for="activar-idiomas" title="Idiomas: Haga clic o utilice barra espaciadora para abrir o cerrar opciones"><span class="descripcion-idioma pc tablet">Castellano</span><span class="fuera"> / </span><span class="descripcion-idioma movil">es</span><span class="triangulo"><span></span></span></label>
+            <p class="fuera">Puede seleccionar otro idioma:</p>
+            <ul id="lista-idiomas">
+              <li><a href="txt.php?lang=es&amp;id=BOE-A-2026-25154" lang="es" hreflang="es"><span aria-hidden="true" class="idioma"><abbr title="espa&ntilde;ol/castellano">es</abbr><span class="fuera"> / </span><em>Castellano</em></span></a></li>
+              <li><a href="txt.php?lang=ca&amp;id=BOE-A-2026-25154" lang="ca" hreflang="ca"><span aria-hidden="true" class="idioma"><abbr title="catal&agrave;">ca</abbr><span class="fuera"> / </span><em>Catal&agrave;</em></span></a></li>
+              <li><a href="txt.php?lang=gl&amp;id=BOE-A-2026-25154" lang="gl" hreflang="gl"><span aria-hidden="true" class="idioma"><abbr title="galego">gl</abbr><span class="fuera"> / </span><em>Galego</em></span></a></li>
+              <li><a href="txt.php?lang=eu&amp;id=BOE-A-2026-25154" lang="eu" hreflang="eu"><span aria-hidden="true" class="idioma"><abbr title="euskara">eu</abbr><span class="fuera"> / </span><em>Euskara</em></span></a></li>
+              <li><a href="txt.php?lang=va&amp;id=BOE-A-2026-25154" lang="ca-valencia" hreflang="ca-valencia"><span aria-hidden="true" class="idioma"><abbr title="valenci&agrave;">va</abbr><span class="fuera"> / </span><em>Valenci&agrave;</em></span></a></li>
+              <li><a href="txt.php?lang=en&amp;id=BOE-A-2026-25154" lang="en" hreflang="en"><span aria-hidden="true" class="idioma"><abbr title="english">en</abbr><span class="fuera"> / </span><em>English</em></span></a></li>
+              <li><a href="txt.php?lang=fr&amp;id=BOE-A-2026-25154" lang="fr" hreflang="fr"><span aria-hidden="true" class="idioma"><abbr title="fran&ccedil;ais">fr</abbr><span class="fuera"> / </span><em>Fran&ccedil;ais</em></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="menu-item resto">
+          <a accesskey="4" href="/buscar/"><span class="botonBuscar">Buscar</span></a>
+        </li>
+        <li class="menu-item resto">
+          <a href="/mi_boe/">
+            <span class="botonMiBOE">Mi BOE <span class="luz">Desconectado.<br/>Pulse para acceder al servicio 'Mi BOE'</span></span>
+          </a>
+        </li>
+        <li class="menu-item movil buscar">
+          <a href="/buscar/">
+            <img alt="Buscar" src="/imagenes/logoBuscar.png" srcset="/imagenes/logoBuscar.svg">
+          </a>
+        </li>
+        <li class="menu-item movil">
+          <a href="/mi_boe/">
+            <img alt="Mi BOE" src="/imagenes/logoMiBOE.png" srcset="/imagenes/logoMiBOE.svg">
+          </a>
+        </li>
+        <li class="menu-item menu-menu"><!--  -->
+          <input id="activar-menu" name="activar" type="checkbox" title="Desplegar men&uacute;" class="fuera">
+          <label class="click-desplegar resto" for="activar-menu" title="Men&uacute;: Haga clic o utilice barra espaciadora para abrir o cerrar opciones">Men&uacute;
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
+          <input id="activar-menu-movil" name="activar" type="checkbox" title="Desplegar men&uacute;">
+          <label class="click-desplegar movil" for="activar-menu-movil"><em>Men&uacute;</em>
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
+          <div class="menu-container">
+            <ul class="menu-item-list">
+              <li class="menu-item first">
+                <p><a href="/index.php#diarios" class="inline">Diarios Oficiales</a></p>
+                <ul class="sub-menu">
+                  <li><a href="/diario_boe">BOE</a></li>
+                  <li><a href="/diario_borme">BORME</a></li>
+                  <li><a href="/legislacion/otros_diarios_oficiales.php">Otros diarios oficiales</a></li>
+                </ul>
+              </li>
+              <li class="menu-item">
+                <p><a href="/index.php#juridico">Informaci&oacute;n Jur&iacute;dica</a></p>
+                <ul class="sub-menu">
+                  <li><a href="/legislacion/">Todo el Derecho</a></li>
+                  <li><a href="/biblioteca_juridica/">Biblioteca Jur&iacute;dica Digital</a></li>
+                </ul>
+              </li>
+              <li class="menu-item last">
+                <p><a href="/index.php#servicios-adicionales">Otros servicios</a></p>
+                <ul class="sub-menu">
+                  <li><a href="/notificaciones">Notificaciones</a></li>
+                  <li><a href="/edictos_judiciales">Edictos judiciales</a></li>
+                  <li><a href="https://subastas.boe.es">Portal de subastas</a></li>
+                  <li><a href="/anuncios">Anunciantes</a></li>
+                  <li><a href="/datosabiertos/api/api.php">Datos abiertos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div> <!-- .menu-container -->
+        </li><!--  -->
+      </ul>
+    </div> <!-- .menu-wrapper -->
+    </div> <!-- .banda-menu -->
+    <div id="franjaMigas">
+      <div class="contMigas">
+        <span class="fraseMigas">Est&aacute; <abbr title="usted">Vd.</abbr> en</span>
+        <ul class="migas">
+<li><a href="/">Inicio</a></li>
+<li><a href="/diario_boe/">BOE</a></li>
+<li class="destino">Documento BOE-A-2026-25154</li>
+        </ul>
+        <div id="solapa">
+<div class="antPost">
+  <ul class="listaHoriz">
+    <li><a href="../diario_boe/txt.php?id=BOE-A-2026-25153"><span class="linkBack">anterior</span></a></li>
+    <li><a href="../diario_boe/txt.php?id=BOE-A-2026-25155"><span class="linkFwd">siguiente</span></a></li>
+  </ul>
+</div> <!-- .andPost -->
+        </div><!-- solapa -->
+      </div><!-- contMigas -->
+    </div> <!-- #franjaMigas -->
+    <div id="contenedor">
+      <div id="contenido" class="poolAgencia">
+<h2 class="fuera">Documento BOE-A-2026-25154</h2>
+<div class="enlacesDoc" id="barraSep">
+  <h3 class="documento-tit">Resolución de 21 de noviembre de 2026, de la Universidad de Alcalá, por la que se convoca concurso de acceso a plazas de cuerpos docentes universitarios.</h3>
+  <div class="metadatosDoc">
+    <div class="metadatos">
+      <dl>
+        <dt>Publicado en:</dt>
+        <dd>«<abbr title="Boletín Oficial del Estado">BOE</abbr>» <abbr title="número">núm.</abbr> 297, de 30 de noviembre de 2026, páginas 163095 a 163113 (19 <abbr title="páginas">págs.</abbr>)</dd>
+        <dt>Sección:</dt>
+        <dd>II. Autoridades y personal<span> - B. Oposiciones y concursos</span></dd>
+        <dt>Departamento:</dt>
+        <dd>Universidades</dd>
+        <dt>Referencia:</dt>
+        <dd>BOE-A-2026-25154</dd>
+      </dl>
+    </div>
+    <ul class="enlaces-doc">
+      <li class="tit-enlaces">Otros formatos:</li>
+      <li class="puntoPDF">
+        <a title="Documento PDF de la publicación original" href="/boe/dias/2026/11/30/pdfs/BOE-A-2026-25154.pdf">PDF</a>
+      </li>
+      <li class="puntoXML">
+        <a target="_blank" title="Texto y metadatos en formato XML" href="/diario_boe/xml.php?id=BOE-A-2026-25154">XML</a>
+      </li>
+    </ul>
+  </div>
+  <!-- .metadatosDoc -->
+</div>
+<!-- .enlacesDoc -->
+<div class="pretexto">
+  <div class="tabs">
+    <input name="tabs" type="radio" id="tab-texto" class="input" checked="checked"/>
+    <label for="tab-texto" class="label">Texto</label>
+    <div id="DOdocText" class="panel">
+      <h4>TEXTO ORIGINAL</h4>
+      <div id="textoxslt">
+        <p class="parrafo">Una vez autorizada por el Consejo de Gobierno de la Comunidad de Madrid, en su sesión de 12 de junio de 2024, la convocatoria de plazas de funcionarios/as de los cuerpos docentes correspondientes al 120 % de la tasa de reposición en virtud de las bajas producidas en el año 2023, asimismo aprobadas por el Consejo de Gobierno de la Universidad de Alcalá, en su sesión de 20 de junio de 2024, y tras la publicación de la Oferta de Empleo Público de Personal Docente e Investigador para el ejercicio 2024 de la Universidad de Alcalá por Resolución de fecha 28 de junio de 2024 (BOCM de 15 de julio de 2024),</p>
+        <p class="parrafo">Este Rectorado ha resuelto convocar a concurso de acceso por promoción interna las plazas que se relaciona en el anexo I de la presente resolución, de acuerdo con lo establecido en la Ley Orgánica 2/2023, de 22 de marzo, del Sistema Universitario, en el Real Decreto 678/2023, de 18 de julio, por el que se regula la acreditación estatal para el acceso a los cuerpos docentes universitarios y el régimen de los concurso de acceso a plazas de dichos cuerpos, en los Estatutos de la Universidad de Alcalá –en todo lo que no se opongan a las normas precedentes–, en la Normativa Reguladora de los concursos de acceso a las plazas de los cuerpos docentes universitarios, aprobada por el Consejo de Gobierno de la Universidad de Alcalá –sesión del 17 de septiembre de 2026– (BOCM de 1 de octubre), y por las demás normas de carácter general que resulten de aplicación, garantizando el respeto a los principios de publicidad, mérito, capacidad, igualdad, libre concurrencia y transparencia, y con arreglo a las bases que a continuación se indican.</p>
+        <h5 class="articulo">Primera.</h5>
+        <p class="parrafo">Para ser admitido a este concurso son necesarios los siguientes requisitos generales:</p>
+        <p class="parrafo_2">a) Ser español o nacional de alguno de los demás Estados miembros de la Unión Europea o de los Estados en los que es de aplicación la libre circulación de trabajadores, así como sus cónyuges siempre que no estén separados de derecho, y los descendientes y los de sus cónyuges, menores de veintiún años o mayores de dicha edad que vivan a sus expensas.</p>
+        <p class="parrafo">En el momento de presentación de la solicitud de participación en el proceso selectivo deberá acreditarse la nacionalidad, así como, en su caso, el vínculo de parentesco y el de vivir a expensas, conforme a lo previsto en el artículo 8 del Real Decreto 543/2001, de 18 de mayo, sobre acceso al empleo público de la Administración General del Estado y sus organismos públicos de nacionales de otros Estados a los que es de aplicación el derecho a la libre circulación de trabajadores.</p>
+        <p class="parrafo">La acreditación de la nacionalidad y demás requisitos exigidos en la convocatoria se realizará por medio de los documentos correspondientes, certificados por las autoridades competentes de su país de origen, traducidos al español, que será la lengua oficial en la que tendrá lugar el desarrollo de las pruebas.</p>
+        <p class="parrafo">Si la solicitud es presentada por personas extranjeras cuya lengua materna sea diferente del castellano, en el momento de presentación de las solicitudes, deberán estar en posesión de una certificación oficial de nivel de idiomas de C1, conforme al Marco Común Europeo de Referencia de Lenguas, en español. Potestativamente se admitirá la certificación oficial de nivel de idiomas de B2 en el caso de que la persona aspirante acredite una experiencia docente de, al menos, dos años en una universidad pública española.</p>
+        <p class="parrafo">b) Edad: Tener cumplidos dieciséis años y no haber alcanzado la edad de jubilación establecida por la legislación vigente.</p>
+        <p class="parrafo">c) No haber sido separado, mediante expediente disciplinario, del servicio de la Administración del Estado o de la Administración Autonómica, Local o Institucional, ni hallarse inhabilitado para el ejercicio de funciones públicas. Los aspirantes cuya nacionalidad no sea la española deberán acreditar, igualmente, no estar sometidos a sanción disciplinaria o condena penal que impida, en su Estado o en España, el acceso a la función pública.</p>
+        <p class="parrafo">d) No padecer enfermedad ni defecto físico que impida el desempeño de las funciones correspondientes a Catedrático/a de Universidad.</p>
+        <h5 class="articulo">Segunda.</h5>
+        <p class="parrafo">Además de los requisitos generales para ser admitidos al concurso, los candidatos deberán acreditar:</p>
+        <p class="parrafo_2">a) Ser funcionario de carrera del cuerpo de Profesores/as Titulares de Universidad o de la Escala de Investigadores/as Científicos/as de los Organismos Públicos de Investigación o bien ser Profesor/a Contratado/a Doctor/a o Profesor/a Permanente Laboral, y haber prestado, como mínimo, dos años de servicios efectivos bajo dicha condición.</p>
+        <p class="parrafo">b) Estar acreditado para el cuerpo docente de Catedráticos/as de Universidad de acuerdo con lo que prevé el Real Decreto 1312/2007, de 5 de octubre, por el que se establece la acreditación nacional para el acceso a los cuerpos docentes universitarios, o estar habilitado conforme a lo establecido en el Real Decreto 774/2002, de 26 de julio, por el que se regula el sistema de habilitación nacional para el acceso a cuerpos de funcionarios docentes universitarios y el régimen de los concursos de acceso respectivos.</p>
+        <p class="parrafo_2">Asimismo, no podrán participar en estos concursos quienes se hallen incursos en la prohibición contenida en el artículo 71.2 de la Ley Orgánica 2/2023, de 22 de marzo, es decir, aquellos/as que no hayan desempeñado durante dos años, al menos, la plaza anteriormente obtenida en un concurso de acceso.</p>
+        <p class="parrafo">Los requisitos enumerados en la presente Base y en la Base Primera, deberán poseerse en la fecha de finalización del plazo de presentación de solicitudes y mantenerse hasta el momento de la toma de posesión como funcionario/a de carrera del Cuerpo de Catedráticos/as de Universidad.</p>
+        <h5 class="articulo">Tercera.</h5>
+        <p class="parrafo">Las personas interesadas deberán presentar su solicitud a través del procedimiento habilitado en la Sede Electrónica de la Universidad de Alcalá, disponible en la dirección https://sede.uah.es/convocatorias, dentro de la convocatoria correspondiente, para lo cual deberán disponer de los medios electrónicos necesarios para su identificación y firma electrónica. En caso de no disponer de los medios electrónicos necesarios para la firma de la solicitud, podrán obtener un certificado electrónico siguiendo las instrucciones recogidas en el siguiente enlace de la Universidad de Alcalá:</p>
+        <p class="centro">https://www.uah.es/es/conoce-la-uah/organizacion-y-gobierno/servicios-universitarios/informacion-universitaria/centro-de-informacion/#firma-electronica</p>
+        <p class="parrafo_2">El único medio válido de presentación de solicitudes es a través del procedimiento habilitado en la Sede Electrónica de la Universidad de Alcalá, utilizando el enlace correspondiente a esta convocatoria.</p>
+        <p class="parrafo">El plazo de presentación es de veinte días naturales a partir del siguiente al de la publicación de la presente convocatoria en el BOE, adjuntando electrónicamente los siguientes documentos que acrediten que se reúne los requisitos para participar en el presente concurso:</p>
+        <p class="parrafo_2">a) Fotocopia del documento nacional de identidad, pasaporte o tarjeta de identidad.</p>
+        <p class="parrafo">b) Certificaciones en las que se acredite el cumplimiento de los requisitos específicos que señala la base Segunda para participar en el concurso de acceso por promoción interna.</p>
+        <p class="parrafo">c) Si la solicitud es presentada por personas extranjeras cuya lengua materna sea diferente del castellano, certificación oficial de nivel de idiomas de C1, conforme al Marco Común Europeo de Referencia de Lenguas, en español. Potestativamente se admitirá la certificación oficial de nivel de idiomas de B2 en el caso de que la persona aspirante acredite una experiencia docente de, al menos, dos años en una universidad pública española.</p>
+        <p class="parrafo">d) El pago de la tasa se realizará por alguno de los siguientes medios:</p>
+        <p class="parrafo_2">– Mediante tarjeta bancaria, a través del procedimiento telemático de presentación de solicitudes.</p>
+        <p class="parrafo">– Mediante transferencia bancaria, utilizando la carta de pago generada en el procedimiento de presentación de solicitudes. En este caso, la solicitud únicamente adquirirá validez una vez que se haya aportado la carta de pago debidamente validada por la entidad bancaria.</p>
+        <p class="parrafo_2">La falta de abono de estos derechos durante el plazo de presentación de instancias no es subsanable, y determinará la exclusión del aspirante. No obstante, de conformidad con texto refundido de la Ley de Tasas y Precios Públicos de la Comunidad de Madrid, estarán exentos del pago de la tasa, debiéndose remitir en formato electrónico la correspondiente acreditación:</p>
+        <p class="parrafo_2">– Las personas con discapacidad de grado igual o superior al 33 por 100.</p>
+        <p class="parrafo">– Las víctimas del terrorismo, sus cónyuges e hijos.</p>
+        <p class="parrafo">– Las víctimas de violencia de género.</p>
+        <p class="parrafo">– Las familias numerosas, en los siguientes términos:</p>
+        <p class="parrafo_2">a) 100 % de exención a los miembros de familias de categoría especial.</p>
+        <p class="parrafo">b) 50 % de exención a los miembros de familias de categoría general.</p>
+        <p class="parrafo_2">Si una vez cumplimentada la solicitud por sede electrónica, no les fuera posible firmarla electrónicamente, podrán enviar un correo a firma.electronica@uah.es junto con el impreso de autorización de firma de funcionario habilitado, debidamente cumplimentado, incluyendo el campo código de trámite o actuación electrónica. Este impreso está disponible en el siguiente enlace:</p>
+        <p class="centro">https://www.uah.es/export/shared/es/conoce-la-uah/organizacion-y-gobierno/.galleries/Documentos-Servicios-Administrativos/AnexoII-Consentimiento-en-Registro.pdf</p>
+        <p class="parrafo_2">Tanto la solicitud cumplimentada en la Sede Electrónica como el correo dirigido a firma.electronica@uah.es y la documentación necesaria para la actuación mediante funcionario habilitado deberán remitirse dentro del plazo de presentación de solicitudes establecido en la presente convocatoria.</p>
+        <p class="parrafo">El correo firma.electronica@uah.es no constituye una vía alternativa de presentación de solicitudes ni un medio de envío de documentación para participar en la convocatoria, sino exclusivamente un canal de asistencia para aquellos casos en los que no sea posible realizar la firma electrónica de una solicitud previamente cumplimentada a través de la Sede Electrónica.</p>
+        <p class="parrafo">Guía de presentación de las solicitudes en sede electrónica de la UAH:</p>
+        <p class="centro">https://uah.atlassian.net/wiki/spaces/CAU/pages/459735057/Gu+a+para+presentaci+n+de+solicitudes+en+procesos+selectivos</p>
+        <p class="parrafo_2">En caso de incidencias técnicas en la presentación electrónica a través de la sede electrónica de la UAH, podrá dirigirse a sae@uah.es</p>
+        <p class="parrafo">En caso de ampliación de plazos de presentación de solicitudes se publicarán en el tablón de anuncios de la sede electrónica de la UAH:</p>
+        <p class="centro">https://sede.uah.es/tablon/categoria/pdi/</p>
+        <h5 class="articulo">Cuarta.</h5>
+        <p class="parrafo">4.1 Finalizado el plazo de presentación de solicitudes, en el plazo máximo de quince días hábiles, la Universidad hará públicas las listas provisionales de admitidos/as y excluidos/as en la siguiente dirección:</p>
+        <p class="centro">https://sede.uah.es/tablon/categoria/pdi/</p>
+        <p class="parrafo_2">Las personas interesadas dispondrán de un plazo de diez días hábiles para subsanar los motivos de exclusión de forma electrónica, a través del enlace que se les remitirá mediante una comunicación a su correo electrónico, o en su caso, por el registro electrónico de la sede electrónica de la UAH indicando en asunto el título de la presente resolución: https://sede.uah.es/web/guest/registro-electronico.</p>
+        <p class="parrafo">4.2 Finalizado el plazo anterior, la Universidad hará pública por los mismos medios antes indicados la resolución declarando aprobada las listas definitivas de candidatos/as admitidos/as y excluidos/as, en la siguiente dirección:</p>
+        <p class="centro">https://sede.uah.es/tablon/categoria/pdi/</p>
+        <p class="parrafo_2">Contra esta resolución, las personas interesadas podrán interponer recurso de reposición ante el Rector, a través del siguiente enlace en el plazo de un mes: https://sede.uah.es/tgauth/login?redirect=%2Fov%2Ftramitar%3Fprocessdef%3DSOLICI%26param1%3DRECREP o contencioso-administrativo en el plazo de dos meses, en ambos casos a contar desde el día siguiente a su publicación.</p>
+        <h5 class="articulo">Quinta.</h5>
+        <p class="parrafo">5.1 La composición de las Comisiones es la que figura en el anexo II de esta convocatoria. En lo relativo a la constitución, sustituciones y funcionamiento de la misma se estará a lo previsto en el artículo 6 de la «Normativa reguladora de los concursos de acceso a plazas de los cuerpos docentes universitarios» aprobada por el Consejo de Gobierno de la Universidad de Alcalá en fecha 17 de septiembre de 2026 y, en lo que aplique, en el artículo 173 los Estatutos de esta Universidad.</p>
+        <p class="parrafo">5.2 La Comisión deberá constituirse en un plazo máximo de dos meses contados desde el día siguiente a la fecha de publicación de las listas definitivas de aspirantes admitidos/as y excluidos/as. Para ello, el/la Presidente/a de la Comisión, realizadas las consultas pertinentes con los restantes miembros, convocará a los/las vocales titulares y, en su caso, suplentes, para proceder al acto de constitución de la misma, fijando día, hora y lugar, que les deberá ser notificado con una antelación mínima de diez días hábiles. Dicha constitución será, preferentemente, por medios electrónicos con las herramientas telemáticas soportadas por la Universidad de Alcalá.</p>
+        <p class="parrafo">5.3 La constitución de la Comisión exigirá la presencia de la totalidad de sus miembros titulares. Quienes no comparezcan al acto de constitución no adquirirán la condición de miembros de la Comisión. Si no se alcanzase el número de personas legalmente exigidas para su constitución –titulares y suplentes–, deberá procederse a un nuevo sorteo.</p>
+        <p class="parrafo">En cada una de las siguientes sesiones, para que la Comisión pueda actuar válidamente será necesaria la presencia de la persona que ocupe la presidencia, de la persona que ocupe la secretaría y de, al menos, una de las personas designadas como vocales.</p>
+        <p class="parrafo">5.4 En el acto de constitución, la Comisión fijará y su secretario/a hará público en la Sede Electrónica, antes del acto de presentación de las personas candidatas admitidas, el baremo desglosado para la valoración del <em>curriculum vitae</em> según los siguientes criterios, para lo cual las personas candidatas ajustarán la presentación de su <em>curriculum vitae</em> a los mismos:</p>
+        <p class="parrafo_2">1. Criterio general: Actividad investigadora y de transferencia e intercambio de conocimiento. 40 %.</p>
+        <p class="parrafo">2. Criterio general: Actividad docente. 40 %.</p>
+        <p class="parrafo">3. Criterio general: Participación en tareas de gestión. 10 %.</p>
+        <p class="parrafo">4. Criterio general: Medidas de acción positiva que garanticen la aplicación de criterios de equidad y de igualdad de oportunidades en los procesos de selección del profesorado. 5 %.</p>
+        <p class="parrafo">5. Otros méritos. 5 %.</p>
+        <p class="parrafo_2">En el mismo acto, la Comisión fijará y su Secretario/a publicará en la Sede Electrónica, los criterios que habrán de seguirse para puntuar y calificar la prueba, consistente en la exposición oral de los méritos e historial académico, docente e investigador, la adecuación del proyecto docente, la solidez, coherencia y cobertura del proyecto docente, el contenido científico-técnico del proyecto investigador y grado de innovación, y la claridad en la argumentación tras el debate con la Comisión y dominio de las materias que defenderán las personas aspirantes durante la realización de la prueba.</p>
+        <p class="parrafo">En este mismo acto, igualmente, la Comisión acordará el procedimiento que se seguirá para distribuir el tiempo que se concederá para la exposición de las personas aspirantes en la prueba, así como aquel del que dispondrá cada uno de los miembros de la Comisión para sus intervenciones.</p>
+        <h5 class="articulo">Sexta.</h5>
+        <p class="parrafo">6.1 En el mismo acto de constitución, la Comisión acordará la fecha, hora y lugar en la que tendrá lugar el acto de presentación de candidatos/as, lo que será publicado en la Sede Electrónica y fehacientemente notificado por la Secretaría de la Comisión, con el V.ºB.º del/la Presidente/a, a todas las personas admitidas, con una antelación mínima de diez días hábiles a la fecha acordada para su celebración.</p>
+        <p class="parrafo">6.2 El acto de presentación, que será público, tendrá lugar preferentemente por medios electrónicos con las herramientas telemáticas soportadas por la Universidad de Alcalá. Por este motivo, en el tablón de anuncios de la sede electrónica [https://sede.uah.es/tablon/categoria/pdi/] se publicará con la antelación necesaria el enlace habilitado para el acceso. En todo caso, dicho acto quedará grabado e incorporado al expediente, a los efectos oportunos.</p>
+        <p class="parrafo">Excepcionalmente, en aquellos casos en los que sólo conste una persona admitida como candidata, el acto de presentación podrá acordarse por la Comisión que se celebre de forma presencial. En tal caso, una vez notificada la fecha de su celebración, la persona candidata podrá solicitar a la Comisión la celebración de la prueba a continuación del citado acto. Esta solicitud deberá ser cursada por escrito con una antelación mínima de cinco días hábiles a la fecha señalada para la celebración del acto de presentación.</p>
+        <p class="parrafo">Dicho acto será igualmente de carácter público, debiendo a tal fin indicarse en la Sede Electrónica de la Universidad.</p>
+        <p class="parrafo">6.3 En el acto público de presentación, los/as candidatos/as entregarán al presidente/a de la Comisión la siguiente documentación en formato electrónico:</p>
+        <p class="parrafo_2">a) <em>Curriculum vitae.</em> Deberá incluir, al menos, su historial académico, su historial docente y su historial investigador (incluyendo la transferencia e intercambio de conocimiento), y ajustar su presentación a los criterios indicados en la Base 5.4 de la presente convocatoria.</p>
+        <p class="parrafo">b) Proyecto docente. Versará sobre las actividades docentes relacionadas con las materias asignadas al Departamento. Se desarrollará, de forma resumida (extensión recomendada: 50 páginas) señalando claramente los objetivos que se pretende alcanzar, la organización temporal, los hitos fundamentales, así como la metodología docente y la bibliografía recomendada comentada.</p>
+        <p class="parrafo">c) Proyecto investigador, que estará relacionado con las líneas de la/s especialidad/es a la/s que está adscrita la plaza.</p>
+        <p class="parrafo_2">Junto con esta documentación, los/las candidatos/as presentarán los documentos acreditativos de lo consignado en el <em>curriculum vitae</em> en formato electrónico. Los/las candidatos/as que no presenten la documentación estipulada decaerán en su derecho de participar en el proceso de selección.</p>
+        <p class="parrafo">En aquellos casos en los que la capacidad del sistema no permita la entrega por medios electrónicos de la totalidad de la documentación, la persona interesada deberá presentar un resguardo acreditativo del intento, remitiendo la documentación mediante los medios alternativos que se determine por parte de la Comisión de Selección, garantizando en todo caso su integridad, autenticidad y disponibilidad para dicha Comisión.</p>
+        <p class="parrafo">6.4 En el acto público de presentación se determinará, mediante sorteo, el orden de actuación de los aspirantes y se fijará el lugar, la fecha y la hora del comienzo de la/s prueba/s, circunstancia que se hará pública por la Comisión. Asimismo, se fijará el plazo durante el cual los/las candidatos/as podrán examinar la documentación presentada por el resto.</p>
+        <p class="parrafo">A tal fin, se habilitarán los mecanismos electrónicos precisos para que la revisión de la documentación presentada sea accesible a todas las personas candidatas admitidas, con todas las garantías de cumplimiento del deber de confidencialidad y de la normativa existente en materia de protección de datos.</p>
+        <p class="parrafo">Sin perjuicio de lo dispuesto en el apartado 2 del presente artículo, y salvo causas debidamente justificadas por la Comisión, la prueba deberá comenzar en el plazo máximo de diez días hábiles, que deberán contabilizarse desde el día siguiente a aquel en que haya tenido lugar el acto de presentación.</p>
+        <h5 class="articulo">Séptima.</h5>
+        <p class="parrafo">7.1 El concurso de acceso por promoción interna consistirá en una única prueba que se celebrará en sesión pública y se requerirá la presencialidad de al menos el/la Presidente/a, el/la Secretario/a y de los/as candidatos/as en alguna de las instalaciones de la Universidad de Alcalá. Los vocales podrán participar, si así lo considerasen, de forma remota haciendo uso de las herramientas telemáticas proporcionadas por la Universidad de Alcalá.</p>
+        <p class="parrafo">La duración máxima de la prueba, para cada aspirante, será de tres horas.</p>
+        <p class="parrafo">Esta prueba tendrá un valor máximo de 10 puntos y para superarla habrá que obtener una puntuación igual o superior a 5 puntos y consistirá en la exposición oral de sus méritos e historial académico, docente, investigador y asistencial, y en el estudio de sus proyectos docente e investigador. La valoración se realizará como sigue:</p>
+        <p class="parrafo_2">– Exposición de los méritos e historial académico, docente e investigador. Valor máximo 3 puntos.</p>
+        <p class="parrafo">– Adecuación, solidez, coherencia y cobertura del proyecto docente. Valor máximo 2,5 puntos.</p>
+        <p class="parrafo">– Contenido científico-técnico del proyecto investigador y grado de innovación. Valor máximo 2,5 puntos.</p>
+        <p class="parrafo">– Claridad en la argumentación tras el debate con la Comisión y dominio de las materias. Valor máximo 2 puntos.</p>
+        <p class="parrafo_2">7.2 Una vez finalizada la prueba, la Comisión de forma colectiva, o cada integrante de forma individual, elaborará un informe razonado sobre el <em>currículum vitae </em>de cada candidato/a ajustado a los criterios de valoración establecidos en la Base 5.4 de la presente convocatoria, en el que se efectuará la calificación de 0 a 10 de conformidad con los criterios valorativos establecidos en la citada base.</p>
+        <p class="parrafo">Seguidamente, también colectivamente o de forma individual, se elaborará un segundo informe, en el que se consignarán las puntuaciones numéricas de 0 a 10 de la sesión pública celebrada, de acuerdo con los criterios específicos que previamente haya establecido y publicado la Comisión. En el caso de que los informes en este caso sean individuales, la valoración final de cada prueba se obtendrá calculando la media aritmética de las puntuaciones otorgadas por cada uno/a de los miembros de la Comisión.</p>
+        <p class="parrafo">La valoración global de cada candidato/a se obtendrá de la suma ponderada de la puntuación del <em>curriculum vitae</em> y de la puntuación de la sesión pública, asignando un peso del 60 % al <em>curriculum vitae</em> y un peso del 40 % a la sesión pública.</p>
+        <p class="parrafo">7.3 En el caso de que exista infrarrepresentación de alguno de los sexos en la especialidad o especialidades de conocimiento de la plaza objeto del concurso, si se produjese un empate en el resultado final del proceso entre personas de distinto sexo, se dirimirá el empate a favor del menos representado.</p>
+        <p class="parrafo">Si no existiera infrarrepresentación de ninguno de los sexos o si el empate se produce entre personas del mismo sexo, entre las personas aspirantes con igual puntuación se llevará a cabo una votación por parte de quienes formen parte de la Comisión, dando preferencia a aquel o aquella aspirante que obtenga al menos la mayoría de los votos. Cada miembro de la Comisión deberá motivar su voto y no se considerará válida la abstención. Si persiste el empate, se procederá a nueva votación únicamente entre las dos personas aspirantes más votadas.</p>
+        <h5 class="articulo">Octava.</h5>
+        <p class="parrafo">8.1 La Comisión que juzgue el concurso de acceso por promoción interna propondrá al Rector, motivadamente y con carácter vinculante, una relación de todas las personas candidatas por orden de puntuación obtenida para su nombramiento y sin que se pueda exceder en la propuesta el número de plazas convocadas a concurso.</p>
+        <p class="parrafo">El tiempo transcurrido entre la publicación de la convocatoria del concurso de acceso por promoción interna en el «Boletín Oficial del Estado» y la resolución del mismo no podrá exceder de cuatro meses. En el caso de que durante dicho plazo exista un periodo vacacional, éste se ampliará automáticamente a cinco meses.</p>
+        <p class="parrafo">El proceso podrá concluir con la propuesta de la Comisión de no proveer la plaza convocada.</p>
+        <p class="parrafo">8.2 En todo caso, contra la propuesta de la Comisión juzgadora será posible presentar la oportuna Reclamación ante el Rector, en el plazo de diez días hábiles contados a partir del siguiente al de su publicación, de acuerdo con el procedimiento establecido en el artículo 10 de la Normativa Reguladora de los concursos de acceso a las plazas de los cuerpos docentes universitarios –aprobada por el Consejo de Gobierno de la Universidad de Alcalá de fecha 17 de septiembre de 2026–, a través del siguiente enlace: https://sede.uah.es/web/guest/registro-electronico.</p>
+        <p class="parrafo">Admitida a trámite la reclamación, se suspenderán el nombramiento hasta su resolución.</p>
+        <h5 class="articulo">Novena.</h5>
+        <p class="parrafo">9.1 El nombramiento se realizará por resolución del Rector, una vez que la persona propuesta por la Comisión acredite, en el plazo máximo de diez días hábiles contados desde el siguiente a la publicación de la propuesta de provisión, el cumplimiento de los requisitos establecidos en las Bases Primera y Segunda de la presente convocatoria.</p>
+        <p class="parrafo">9.2 El nombramiento, que se publicará en el «Boletín Oficial del Estado», especificará la denominación de la plaza: cuerpo, especialidad de conocimiento y departamento, así como su código en la relación de puestos de trabajo.</p>
+        <p class="parrafo">9.3 En el plazo máximo de veinte días hábiles, contados desde el día siguiente al de la publicación del nombramiento en el «Boletín Oficial del Estado», el/la candidato/a propuesto/a deberá tomar posesión de su plaza, momento en que adquirirá la condición de Catedrático/a de Universidad, con los derechos y deberes que le son propios.</p>
+        <p class="parrafo">9.4 La plaza obtenida tras el concurso de acceso por promoción interna deberá desempeñarse durante al menos dos años, antes de poder participar en un nuevo concurso para obtener una plaza en la Universidad de Alcalá o en otra Universidad.</p>
+        <p class="parrafo">9.5 Los datos personales que los/las aspirantes faciliten mediante la presentación de sus instancias se incorporarán al fichero de automatizado de gestión de recursos humanos de la Universidad de Alcalá, bajo la responsabilidad de gerencia. Los datos de carácter personal serán tratados de acuerdo con las previsiones de la Ley Orgánica 3/2018, de 5 de diciembre, de protección de datos personales y garantía de los derechos digitales, y se adoptarán las medidas de seguridad necesarias para garantizar la confidencialidad y la integridad de la información. Los derechos de acceso, de rectificación, de cancelación y de oposición podrán ejercitarse ante la Secretaría General de la Universidad de Alcalá.</p>
+        <h5 class="articulo">Décima.</h5>
+        <p class="parrafo">Esta resolución pone fin a la vía administrativa y contra ella podrá interponerse recurso contencioso-administrativo ante el Tribunal de Instancia de Madrid en el plazo de dos meses, contados desde el día siguiente al de su notificación. Sin perjuicio de lo anterior, la presente resolución podrá ser recurrida, potestativamente, en reposición ante el mismo órgano que la ha dictado, en el plazo de un mes. En este caso, no podrá interponerse recurso contencioso-administrativo hasta que sea resuelto expresamente o se haya producido la desestimación presunta del recurso de reposición interpuesto.</p>
+        <p class="parrafo_2">Alcalá de Henares, 21 de noviembre de 2026.–El Rector, Carmelo Andrés García Pérez.</p>
+        <h5 class="anexo_num">ANEXO I</h5>
+        <h5 class="anexo_tit">Cuerpo: Catedráticos/as de Universidad</h5>
+        <p class="parrafo_2">1. Área de Conocimiento: «Construcciones Arquitectónicas». Departamento al que está adscrita: «Arquitectura». Perfil Docente: «Intervención en la Edificación». Perfil Investigador: «Patrimonio Arquitectónico Sostenible e Intervención geotécnica». Número de plazas: Una. Código de la plaza: Z040/DCA103.</p>
+        <p class="parrafo">2. Área de Conocimiento: «Expresión Gráfica Arquitectónica». Departamento al que está adscrita: «Arquitectura». Perfil Docente: «Expresión Gráfica Arquitectónica. Geometría y Representación». Perfil Investigador: «Arqueología, Patrimonio Arquitectónico y Arquitectura sostenible». Número de plazas: Una. Código de la plaza: Z040/DEX103.</p>
+        <p class="parrafo">3. Área de Conocimiento: «Arquitectura y Tecnología de Computadores». Departamento al que está adscrita: «Automática». Perfil Docente: «Arquitecturas Tolerantes a Fallos (Grado en Física e Instrumentación Espacial)». Perfil Investigador: «Técnicas computacionales en instrumentación». Número de plazas: Una. Código de la plaza: Z029/DAQ104.</p>
+        <p class="parrafo">4. Área de Conocimiento: «Ingeniería Telemática». Departamento al que está adscrita: «Automática». Perfil Docente: «Arquitectura de Redes II e Ingeniería de Redes y Servicios (Grado en Ingeniería Telemática)». Perfil Investigador: «Ingeniería de Redes y Servicios para la Movilidad de Personas y Vehículos». Número de plazas: Una. Código de la plaza: Z029/DIT103.</p>
+        <p class="parrafo">5. Área de Conocimiento: «Microbiología». Departamento al que está adscrita: «Biomedicina y Biotecnología». Perfil Docente: «Microbiología Médica (Grado en Medicina)». Perfil Investigador: «Epidemiología de las enfermedades infecciosas zoonóticas producidas por robovirus y por las transmitidas por artrópodos». Número de plazas: Una. Código de la plaza: Z065/DMC106.</p>
+        <p class="parrafo">6. Área de Conocimiento: «Parasitología». Departamento al que está adscrita: «Biomedicina y Biotecnología». Perfil Docente: «Parasitología Sanitaria (Grado en Biología Sanitaria)». Perfil Investigador: «Estudio de organismos causantes de antropozoonosis». Número de plazas: Una. Código de la plaza: Z065/DPS103.</p>
+        <p class="parrafo">7. Área de Conocimiento: «Farmacia y Tecnología Farmacéutica». Departamento al que está adscrita: «Ciencias Biomédicas». Perfil docente: «Tecnología Farmacéutica». Perfil investigador: «Estudio de la solubilidad en preformulación y desarrollo de medicamentos». Número de plazas: Una. Código de la plaza: Z066/DFF101.</p>
+        <p class="parrafo">8. Área de Conocimiento: «Lenguajes y Sistemas Informáticos». Departamento al que está adscrita: «Ciencias de la Computación». Perfil Docente: «Programación Avanzada (Grado en Ingeniería Informática y Grado en Ingeniería de Computadores)». Perfil Investigador: «Arquitecturas de razonamiento sostenible para modelos de lenguaje ecológicos». Número de plazas: Una. Código de la plaza: Z037/DLS107.</p>
+        <p class="parrafo">9. Área de Conocimiento: «Lenguajes y Sistemas Informáticos». Departamento al que está adscrita: «Ciencias de la Computación». Perfil Docente: «Fundamentos Matemáticos (Grado en Ingeniería Informática, Grado en Ingeniería de Computadores y Grado en Ingeniería en Sistemas de Información)». Perfil Investigador: «Sistemas inteligentes en el cuidado de la salud». Número de plazas: Una. Código de la plaza: Z037/DLS108.</p>
+        <p class="parrafo">10. Área de Conocimiento: «Lenguajes y Sistemas Informáticos». Departamento al que está adscrita: «Ciencias de la Computación». Perfil Docente: «Redes (Grado en Ingeniería en Sistemas de Información)». Perfil Investigador: «Métodos y sistemas de anonimización, privacidad y protección de datos en entornos digitales». Número de plazas: Una. Código de la plaza: Z037/DLS109.</p>
+        <p class="parrafo">11. Área de Conocimiento: «Derecho Financiero y Tributario». Departamento al que está adscrita: «Ciencias Jurídicas». Perfil Docente e Investigador: «Derecho Financiero y Tributario». Número de plazas: Una. Código de la plaza: Z050/DDF102.</p>
+        <p class="parrafo">12. Área de Conocimiento: «Filología Griega». Departamento al que está adscrita: «Filología, Comunicación y Documentación». Perfil Docente: «Lengua clásica: Griego». Perfil Investigador: «Sintaxis griega». Número de plazas: Una. Código de la plaza: Z067/DFG101.</p>
+        <p class="parrafo">13. Área de Conocimiento: «Lengua Española». Departamento al que está adscrita: «Filología, Comunicación y Documentación». Perfil Docente: «Historia del español. Fonética y fonología (Grado de Estudios Hispánicos)». Perfil Investigador: «Historia de la lengua española: lengua y escritura de mujeres (siglo XVI-siglo XIX)». Número de plazas: Una. Código de la plaza: Z067/DLE108.</p>
+        <p class="parrafo">14. Área de Conocimiento: «Lengua Española». Departamento al que está adscrita: «Filología, Comunicación y Documentación». Perfil Docente: «Lengua Española (Grado en Lenguas Modernas y Traducción)». Perfil Investigador: «Construcción discursiva y multimodal de la emoción y la identidad en español». Número de plazas: Una. Código de la plaza: Z067/DLE109.</p>
+        <p class="parrafo">15. Área de Conocimiento: «Lengua Española». Departamento al que está adscrita: «Filología, Comunicación y Documentación». Perfil Docente: «Lengua española II (Grado en Humanidades)». Perfil Investigador: «Sintaxis del español: estructuras de predicación». Número de plazas: Una. Código de la plaza: Z067/DLE110.</p>
+        <p class="parrafo">16. Área de Conocimiento: «Literatura Española». Departamento al que está adscrita: «Filología, Comunicación y Documentación». Perfil Docente: «Literatura española contemporánea (Grado en Humanidades/Doble Grado en Humanidades y Educación Primaria)». Perfil Investigador: «Narrativa española de los siglos XX y XXI: autoficción y estudios de género». Número de plazas: Una. Código de la plaza: Z067/DLI107.</p>
+        <p class="parrafo">17. Área de Conocimiento: «Filología Inglesa». Departamento al que está adscrita: «Filología Moderna». Perfil Docente: «Culturas y civilizaciones de los países de habla inglesa». Perfil Investigador: «La cultura y la civilización de los Estados Unidos de América a través de sus presidentes». Número de plazas: Una. Código de la plaza: Z032/DFI117.</p>
+        <p class="parrafo">18. Área de Conocimiento: «Traducción e Interpretación». Departamento al que está adscrita: «Filología Moderna». Perfil Docente: «Gestión de Proyectos de Traducción». Perfil Investigador: «Ataques contra la imagen en interpretación telefónica en el ámbito sanitario». Número de plazas: Una. Código de la plaza: Z032/DTI106.</p>
+        <p class="parrafo">19. Área de Conocimiento: «Geografía Humana». Departamento al que está adscrita: «Geología, Geografía y Medio Ambiente». Perfil Docente: «Tecnologías de la Información Geográfica». Perfil Investigador: «Tecnologías de la Información Geográfica aplicadas a la planificación y los estudios urbanos». Número de plazas: Una. Código de la plaza: Z072/DGH102.</p>
+        <p class="parrafo">20. Área de Conocimiento: «Historia Antigua». Departamento al que está adscrita: «Historia y Filosofía». Perfil Docente: «Historia de la Antigüedad I». Perfil Investigador: «Historia Antigua del Próximo Oriente y Egipto». Número de plazas: Una. Código de la plaza: Z059/DHA104.</p>
+        <h5 class="anexo_num">ANEXO II</h5>
+        <h5 class="anexo_tit">Plaza: Catedrático/a de Universidad</h5>
+        <p class="centro_cursiva">Área: Construcciones Arquitectónicas</p>
+        <p class="centro_redonda">Código: Z040/DCA103</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Fernando Galván Reula, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Carlos Rubio Bellido, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo">Doña Madelyn Rosa Marrero Meléndez, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo">Doña Mercedes del Río Merino, C.U. de la Universidad Politécnica de Madrid.</p>
+        <p class="parrafo_2">– Secretario: Don Javier Rivera Blanco, Profesor Emérito de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Sebastián Sánchez Prieto, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Ángel Rodríguez Saiz, C.U. de la Universidad de Burgos.</p>
+        <p class="parrafo">Doña María Dolores Robador González, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo">Doña Verónica Calderón Carpintero, C.U. de la Universidad de Burgos.</p>
+        <p class="parrafo_2">– Secretario: Don Alberto Lastra Sedano, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Expresión Gráfica Arquitectónica</p>
+        <p class="centro_redonda">Código: Z040/DEX103</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Doña Rosa Cervera Sardá, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Juan Calatrava Escobar, C.U. de la Universidad de Granada.</p>
+        <p class="parrafo">Don Alberto Grijalba Bengoetxea, C.U. de la Universidad de Valladolid.</p>
+        <p class="parrafo">Don Javier Raposo, C.U. de la Universidad Politécnica de Madrid.</p>
+        <p class="parrafo_2">– Secretario: Doña Ángeles Layuno Rosas, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Sebastián Sánchez Prieto, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Eduardo Carazo Lefort, C.U. de la Universidad de Valladolid.</p>
+        <p class="parrafo">Doña María Concepción López González, C.U. de la Universitat Politècnica de València.</p>
+        <p class="parrafo">Doña Carmen Díez Medina, C.U. de la Universidad de Zaragoza.</p>
+        <p class="parrafo_2">– Secretario: Don Gonzalo Barluenga Badiola, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Arquitectura y Tecnología de Computadores</p>
+        <p class="centro_redonda">Código: Z029/DAQ104</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Miguel Ángel Sotelo Vázquez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Manuel Mendías Cuadros, C.U. de la Universidad Complutense.</p>
+        <p class="parrafo">Don Juan Antonio Maestro de la Cuerda, C.U. de la Universidad Complutense.</p>
+        <p class="parrafo">Doña Eva Rajo Iglesias, C.U. de la Universidad Carlos III de Madrid.</p>
+        <p class="parrafo_2">– Secretario: Doña María del Carmen Pérez Rubio, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Luciano Boquete Vázquez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Juan Antonio Gómez Pulido, C.U. de la Universidad de Extremadura.</p>
+        <p class="parrafo">Doña Ana María Vázquez Alejos, C.U. de la Universidad de Vigo.</p>
+        <p class="parrafo">Doña Ángela María Coves Soler, C.U. de la Universidad Miguel Hernández.</p>
+        <p class="parrafo_2">– Secretario: Don Emilio José Bueno Peña, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Ingeniería Telemática</p>
+        <p class="centro_redonda">Código: Z029/DIT103</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Sebastián Sánchez Prieto, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Fernán Martínez Ortega, C.U. de la Universidad Politécnica de Madrid.</p>
+        <p class="parrafo">Don Carlos Ángel Iglesias Fernández, C.U. de la Universidad Politécnica de Madrid.</p>
+        <p class="parrafo">Doña Cristina Soguero Ruiz, C.U. de la Universidad Rey Juan Carlos.</p>
+        <p class="parrafo_2">– Secretario: Doña Elena García Barriocanal, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Miguel Ángel Sotelo Vázquez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Carlos García Rubio, C.U. de la Universidad Carlos III de Madrid.</p>
+        <p class="parrafo">Don Sebastián García Galán, C.U. de la Universidad de Jaén.</p>
+        <p class="parrafo">Doña María Dolores Cano Baños, C.U. de la Universidad Politécnica de Cartagena.</p>
+        <p class="parrafo_2">– Secretario: Doña Sonia Pérez Díaz, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Microbiología</p>
+        <p class="centro_redonda">Código: Z065/DMC106</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don José Vicente Saz Pérez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Antonio López Guerrero, C.U. de la Universidad Autónoma de Madrid.</p>
+        <p class="parrafo">Doña María del Carmen Cuéllar del Hoyo, C.U. de la Universidad Complutense.</p>
+        <p class="parrafo">Doña Gloria Molero Martín-Portugués, C.U. de la Universidad Complutense.</p>
+        <p class="parrafo_2">– Secretario: Don Santiago Moreno Guillén, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Jorge Pérez Serrano, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Víctor Jiménez Cid, C.U. de la Universidad Complutense.</p>
+        <p class="parrafo">Doña Encarnación Mellado Durán, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo">Doña Carolina Sousa Martín, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo_2">– Secretario: Don José Luis Copa Patiño, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Parasitología</p>
+        <p class="centro_redonda">Código: Z065/DPS103</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Gabriel Arriba de la Fuente, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Rodrigo Morchón García, C.U. de la Universidad de Salamanca.</p>
+        <p class="parrafo">Don Pedro Fernández Soto, C.U. de la Universidad de Salamanca.</p>
+        <p class="parrafo">Doña María Valero Alexandre, C.U. de la Universidad de Valencia.</p>
+        <p class="parrafo_2">– Secretario: Doña María del Mar Royuela García, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Doña Dolores Ruiz Berdún, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Marius Vicent Fuentes Ferrer, C.U. de la Universidad de Valencia.</p>
+        <p class="parrafo">Don Francisco Javier Martínez Moreno, C.U. de la Universidad de Córdoba.</p>
+        <p class="parrafo">Don Antonio Marcilla Díaz, C.U. de la Universidad de Valencia.</p>
+        <p class="parrafo_2">– Secretario: Doña Ángeles Cuadrado Bermejo, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Farmacia y Tecnología Farmacéutica</p>
+        <p class="centro_redonda">Código: Z066/DFF101</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Francisco Javier de la Mata de la Mata, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Antonio María Rabasco Álvarez, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo">Don Francisco Javier Otero Espinar, C.U. de la Universidad de Santiago de Compostela.</p>
+        <p class="parrafo">Doña María Luisa González Rodríguez, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo_2">– Secretaria: Doña Gemma Montalvo García, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Rafael Gómez Ramírez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Bruno Celso Fariña Espinosa, C.U. de la Universidad de La Laguna.</p>
+        <p class="parrafo">Don Isidoro Caraballo Rodríguez, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo">Doña Beatriz Clares Naveros, C.U. de la Universidad de Granada.</p>
+        <p class="parrafo_2">– Secretaria: Doña Ana María Bajo Chueca, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Lenguajes y Sistemas Informáticos</p>
+        <p class="centro_redonda">Código: Z037/DLS107</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Antonio García Cabot, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Gregorio Robles Martínez, C.U. de la Universidad Rey Juan Carlos.</p>
+        <p class="parrafo">Doña Sira Vegas Hernández, C.U. de la Universidad Politécnica de Madrid.</p>
+        <p class="parrafo">Doña Carmen de Pablos Heredero, C.U. de la Universidad Rey Juan Carlos.</p>
+        <p class="parrafo_2">– Secretario: Don José Ramón Hilera González, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don José Antonio Portilla Figueras, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Javier Dolado Cosín, C.U. de la Universidad del País Vasco.</p>
+        <p class="parrafo">Don José Luis Ferrer Gomila, C.U. de la Universidad de las Islas Baleares.</p>
+        <p class="parrafo">Doña María Magdalena Payeras Capellà, C.U. de la Universidad de las Islas Baleares.</p>
+        <p class="parrafo_2">– Secretaria: Doña Sonia Pérez Díaz, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Lenguajes y Sistemas Informáticos</p>
+        <p class="centro_redonda">Código: Z037/DLS108</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Antonio García Cabot, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Luis Ferrer Gomila, C.U. de la Universidad de las Islas Baleares.</p>
+        <p class="parrafo">Doña Ernestina Menasalvas Ruiz, C.U. de la Universidad Politécnica de Madrid.</p>
+        <p class="parrafo">Doña Carmen de Pablos Heredero, C.U. de la Universidad Rey Juan Carlos.</p>
+        <p class="parrafo_2">– Secretario: Don José Ramón Hilera González, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Doña Sonia Pérez Díaz, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Javier Dolado Cosín, C.U. de la Universidad del País Vasco.</p>
+        <p class="parrafo">Doña Sira Vegas Hernández, C.U. de la Universidad Politécnica de Madrid.</p>
+        <p class="parrafo">Doña Marta Ortiz de Urbina Criado, C.U. de la Universidad Rey Juan Carlos.</p>
+        <p class="parrafo_2">– Secretario: Don Carlos Delgado Hita, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Lenguajes y Sistemas Informáticos</p>
+        <p class="centro_redonda">Código: Z037/DLS109</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Antonio García Cabot, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Luis Ferrer Gomila, C.U. de la Universidad de las Islas Baleares.</p>
+        <p class="parrafo">Doña Ernestina Menasalvas Ruiz, C.U. de la Universidad Politécnica de Madrid.</p>
+        <p class="parrafo">Doña Carmen de Pablos Heredero, C.U. de la Universidad Rey Juan Carlos.</p>
+        <p class="parrafo_2">– Secretario: Don José Ramón Hilera González, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Carlos Delgado Hita, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Javier Dolado Cosín, C.U. de la Universidad del País Vasco.</p>
+        <p class="parrafo">Don Gregorio Robles Martínez, C.U. de la Universidad Rey Juan Carlos.</p>
+        <p class="parrafo">Doña Sira Vegas Hernández, C.U. de la Universidad Politécnica de Madrid.</p>
+        <p class="parrafo_2">– Secretario: Doña Elena García Barriocanal, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Derecho Financiero y Tributario</p>
+        <p class="centro_redonda">Código: Z050/DDF102</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Miguel Rodríguez Blanco, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Antonio Cubero Truyo, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo">Don Isaac Merino Jara, C.U. de la Universidad del País Vasco.</p>
+        <p class="parrafo">Doña Yolanda García Calvente, C.U. de la Universidad de Granada.</p>
+        <p class="parrafo_2">– Secretaria: Doña Eva Desdentado Daroca, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Doña María Isabel Garrido Gómez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Felipe Alonso Murillo, C.U. de la Universidad de Valladolid.</p>
+        <p class="parrafo">Don Isidoro Martín Dégano, C.U. de la UNED.</p>
+        <p class="parrafo">Don José Pedreira Menéndez, C.U. de la Universidad de Oviedo.</p>
+        <p class="parrafo_2">– Secretaria: Doña Encarnación Carmona Cuenca, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Filología Griega</p>
+        <p class="centro_redonda">Código: Z067/DFG101</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Antonio Alvar Ezquerra, Profesor Emérito de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Felipe Hernández Muñoz, C.U. de la Universidad Complutense.</p>
+        <p class="parrafo">Don Manuel Sanz Morales, C.U. de la Universidad de Extremadura.</p>
+        <p class="parrafo">Doña Emilia Ruiz Yamuza, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo_2">– Secretaria: Doña Teresa Jiménez Calvente, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Manuel Pérez Jiménez, Profesor Emérito de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Jesús de la Villa Polo, C.U. de la Universidad Autónoma de Madrid.</p>
+        <p class="parrafo">Doña Mercedes Díaz de Cerio Díez, C.U. de la Universidad de Santiago de Compostela.</p>
+        <p class="parrafo">Doña Ana I. Jiménez San Cristóbal, C.U. de la Universidad Complutense.</p>
+        <p class="parrafo_2">– Secretario: Don Jairo Javier García Sánchez, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Lengua Española</p>
+        <p class="centro_redonda">Código: Z067/DLE108</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidenta: Doña María Ángeles Álvarez Martínez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Miguel Calderón Campos, C.U. de la Universidad de Granada.</p>
+        <p class="parrafo">Don José Luis Blas Arroyo, C.U. de la Universitat Jaume I.</p>
+        <p class="parrafo">Doña Inés Fernández-Ordóñez Hernández, C.U. de la Universidad Autónoma de Madrid.</p>
+        <p class="parrafo_2">– Secretario: Don Manuel Martí Sánchez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Jairo Javier García Sánchez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Andrés Enrique Arias, C.U. de la Universitat de les Illes Balears.</p>
+        <p class="parrafo">Don Francisco Javier Herrero Ruiz de Loizaga, C.U. de la Universidad Complutense.</p>
+        <p class="parrafo">Doña Gloria Clavería Nadal, C.U. de la Universitat Autònoma de Barcelona.</p>
+        <p class="parrafo_2">– Secretaria: Doña Isabel Molina Martos, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Lengua Española</p>
+        <p class="centro_redonda">Código: Z067/DLE109</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidenta: Doña María Ángeles Álvarez Martínez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Francisco Fernández García, C.U. de la Universidad de Jaén.</p>
+        <p class="parrafo">Don Javier de Santiago Guervós, C.U. de la Universidad de Salamanca.</p>
+        <p class="parrafo">Doña Sara Robles Ávila, C.U. de la Universidad de Málaga.</p>
+        <p class="parrafo_2">– Secretario: Don Antonio García Gómez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Jairo Javier García Sánchez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Xosé Padilla García, C.U. de la Universidad de Alicante.</p>
+        <p class="parrafo">Don Antonio Miguel Bañón Hernández, C.U. de la Universidad de Almería.</p>
+        <p class="parrafo">Doña M. Noemí Domínguez García, C.U. de la Universidad de Salamanca.</p>
+        <p class="parrafo_2">– Secretaria: Doña Mercedes Díez Prados, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Lengua Española</p>
+        <p class="centro_redonda">Código: Z067/DLE110</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidenta: Doña María Ángeles Álvarez Martínez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Luis Mendívil Giró, C.U. de la Universidad de Zaragoza.</p>
+        <p class="parrafo">Don Bruno Camus Bergareche, C.U. de la Universidad de Castilla-La Mancha.</p>
+        <p class="parrafo">Doña Josefa Martín García, C.U. de la Universidad Autónoma de Madrid.</p>
+        <p class="parrafo_2">– Secretario: Don Antonio García Gómez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Manuel Martí Sánchez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Enrique Federico Quero Gervilla, C.U. de la Universidad de Granada.</p>
+        <p class="parrafo">Don Ángel Luis Jiménez Fernández, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo">Doña Victoria Marrero Aguiar, C.U. de la UNED.</p>
+        <p class="parrafo_2">– Secretaria: Doña Ingrid Cáceres Würsig, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Literatura Española</p>
+        <p class="centro_redonda">Código: Z067/DLI107</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidenta: Doña María Ángeles Álvarez Martínez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Eduardo Becerra Grande, C.U. de la Universidad Autónoma de Madrid.</p>
+        <p class="parrafo">Don Ángel Abuín González, C.U. de la Universidad de Santiago de Compostela.</p>
+        <p class="parrafo">Doña Beatriz Ferrús Antón, C.U. de la Universitat Autónoma de Barcelona.</p>
+        <p class="parrafo_2">– Secretario: Don Fernando Larraz Elorriaga, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Manuel Pérez Jiménez, Profesor Emérito de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Jaume Peris Blanes, C.U. de la Universidad de Valencia.</p>
+        <p class="parrafo">Don Gonzalo Pontón Gijón, C.U. de la Universitat Autònoma de Barcelona.</p>
+        <p class="parrafo">Doña Carmen Alemany Bay, C.U. de la Universidad de Alicante.</p>
+        <p class="parrafo_2">– Secretaria: Doña Teresa Jiménez Calvente, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Filología Inglesa</p>
+        <p class="centro_redonda">Código: Z032/DFI117</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don José Antonio Gurpegui Palacios, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Juan Manuel Hernández-Campoy, C.U. de la Universidad de Murcia.</p>
+        <p class="parrafo">Don Antonio Ballesteros González, C.U. de la UNED.</p>
+        <p class="parrafo">Doña María Camino Bueno Alastuey, C.U. de la Universidad Pública de Navarra.</p>
+        <p class="parrafo_2">– Secretaria: Doña Mercedes Díez Prados, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Francisco Javier de la Mata de la Mata, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Ramón Espejo Romero, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo">Don Carlos José Villar Flor, C.U. de la Universidad de La Rioja.</p>
+        <p class="parrafo">Doña Amaya Ibarrarán Vigalondo, C.U. de la Universidad del País Vasco.</p>
+        <p class="parrafo_2">– Secretaria: Doña Margarita Vallejo Girvés, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Traducción e Interpretación</p>
+        <p class="centro_redonda">Código: Z032/DTI106</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidenta: Doña María del Mar Sánchez Ramos, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Juan M. Zarandona Fernández, C.U. de la Universidad de Valladolid.</p>
+        <p class="parrafo">Don Jorge Leiva Rojo, C.U. de la Universidad de Málaga.</p>
+        <p class="parrafo">Don Miguel Tolosa Igualada, C.U. de la Universidad de Alicante.</p>
+        <p class="parrafo_2">– Secretaria: Doña Paloma Ortiz de Urbina Sobrino, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidenta: Doña Ingrid Cáceres Würsig, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Enrique Federico Quero Gervilla, C.U. de la Universidad de Granada.</p>
+        <p class="parrafo">Don Frederic Chaume Varela, C.U. de la Universitat Jaume I.</p>
+        <p class="parrafo">Doña Miriam Seghiri Domínguez, C.U. de la Universidad de Málaga.</p>
+        <p class="parrafo_2">– Secretario: Don David Fernández Vítores, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Geografía Humana</p>
+        <p class="centro_redonda">Código: Z072/DGH102</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidente: Don Emilio Chuvieco Salinero, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don José Luis García Cuesta, C.U. de la Universidad de Valladolid.</p>
+        <p class="parrafo">Doña Julia Salom Carrasco, C.U. de la Universidad de Valencia.</p>
+        <p class="parrafo">Doña Carme Miralles-Guasch, C.U. de la Universitat Autónoma de Barcelona.</p>
+        <p class="parrafo_2">– Secretario: Don Francisco Javier Escobar Martínez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidente: Don Francisco Javier Salas Rey, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Ángel Pueyo Campos, C.U. de la Universidad de Zaragoza.</p>
+        <p class="parrafo">Don Xavier Pons Fernández, C.U. de la Universitat Autónoma de Barcelona.</p>
+        <p class="parrafo">Doña María Luisa de Lázaro Torres, C.U. de la UNED.</p>
+        <p class="parrafo_2">– Secretaria: Doña Inmaculada Aguado Suárez, C.U. de la Universidad de Alcalá.</p>
+        <p class="centro_cursiva">Área: Historia Antigua</p>
+        <p class="centro_redonda">Código: Z059/DHA104</p>
+        <p class="parrafo_2">Comisión titular:</p>
+        <p class="parrafo_2">– Presidenta: Doña Margarita Vallejo Girvés, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Eduardo Ferrer Albelda, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo">Don Juan Manuel Abascal Palazón, C.U. de la Universidad de Alicante.</p>
+        <p class="parrafo">Don José Miguel Serrano Delgado, C.U. de la Universidad de Sevilla.</p>
+        <p class="parrafo_2">– Secretaria: Doña Primitiva Bueno Ramírez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo_2">Comisión suplente:</p>
+        <p class="parrafo_2">– Presidenta: Doña María Ángeles Álvarez Martínez, C.U. de la Universidad de Alcalá.</p>
+        <p class="parrafo">– Vocales:</p>
+        <p class="parrafo_2">Don Josep Vilella Masana, C.U. de la Universidad de Barcelona.</p>
+        <p class="parrafo">Don Raúl González Salinero, C.U. de la UNED.</p>
+        <p class="parrafo">Don Juan José Palao Vicente, C.U. de la Universidad de Salamanca.</p>
+        <p class="parrafo_2">– Secretaria: Doña Teresa Jiménez Calvente, C.U. de la Universidad de Alcalá.</p>
+      </div>
+      <!-- #textoxslt -->
+    </div>
+    <!-- #DOdocText -->
+    <input name="tabs" type="radio" id="tab-analisis" class="input"/>
+    <label for="tab-analisis" class="label">Análisis</label>
+    <div class="panel" id="panelAnalisis">
+      <div id="analisis" class="analisisDoc">
+<h4>ANÁLISIS</h4>
+<ul class="bullet-boe">
+  <li>Rango: Resolución</li>
+  <li>Fecha de disposición: 21/11/2026</li>
+  <li>Fecha de publicación: 30/11/2026</li>
+  <li>Convocatoria. Catedrático/a de Universidad, varias plazas.</li>
+</ul>
+</div>
+    </div>
+  </div>
+</div>
+<p class="linkSubir"><a href="#top">subir</a></p>
+      </div> <!-- .pool -->
+    </div> <!-- #contenedor -->
+    <div id="pie">
+      <div id="menuPie">
+        <div class="otros-enlaces">
+          <div class="grupo-otros-enlaces">
+          	<div class="lista-pie">
+          	<ul>
+            <li><div class="enlace"><a href="/contactar/" accesskey="3">Contactar</a></div></li>
+            <li><div class="enlace"><a href="/informacion/index.php">Sobre la sede electr&oacute;nica</a></div></li>
+            <li><div class="enlace"><a href="/informacion/mapa_web/" accesskey="2">Mapa</a></div></li>
+            <li><div class="enlace"><a href="/informacion/aviso_legal/index.php">Aviso legal</a></div></li>
+            <li><div class="enlace"><a href="/informacion/accesibilidad/" accesskey="0">Accesibilidad</a></div></li>
+            <li><div class="enlace"><a href="/informacion/index.php#proteccion-de-datos">Protecci&oacute;n de datos</a></div></li>
+            <li><div class="enlace"><a href="/informacion/sistema_interno_informacion.php">Sistema Interno de Informaci&oacute;n</a></div></li>
+            <li><div class="enlace"><a href="/informacion/tutoriales/">Tutoriales</a></div></li>
+            <li><div class="enlace"><a href="/transparencia/empleo/">Empleo en la AEBOE</a></div></li>
+            </ul>
+            </div>
+          </div>
+          <div class="espacio"></div>
+          <div class="grupo-otros-enlaces">
+          	<div class="lista-pie">
+          	<ul>
+            <li><div class="enlace icono"><a href="/rss/" lang="es" title="RSS"><img src="/imagenes/home/rss_32.png" srcset="/imagenes/home/rss_32.svg" alt="RSS"></a></div></li>
+            <li><div class="enlace icono"><a href="/redes_sociales?pag=tw" lang="es" title="boegob, el BOE en X"><img src="/imagenes/home/twitter_32.png" srcset="/imagenes/home/twitter_32.svg"  alt="X"></a></div></li>
+            <li><div class="enlace icono"><a href="/redes_sociales?pag=fb" lang="es" title="El BOE en Facebook"><img src="/imagenes/home/facebook_32.png" srcset="/imagenes/home/facebook_32.svg" alt="Facebook"></a></div></li>
+            <li><div class="enlace icono"><a href="/redes_sociales?pag=ln" lang="es" title="El BOE en LinkedIn"><img src="/imagenes/home/linkedin_32.png" srcset="/imagenes/home/linkedin_32.svg" alt="LinkedIn"></a></div></li>
+            <li><div class="enlace icono"><a href="/redes_sociales?pag=yt" lang="es" title="El BOE en YouTube"><img src="/imagenes/home/youtube_32.png" srcset="/imagenes/home/youtube_32.svg" alt="YouTube"></a></div></li>
+            </ul>
+            </div>
+          </div>
+        </div> <!-- .franjaMenu -->
+      </div> <!-- #menuPie -->
+      <div class="franja-pie">
+        <p class="nombre-organismo">Agencia Estatal Bolet&iacute;n Oficial del Estado</p>
+        <p class="direccion-organismo"><abbr title="Avenida">Avda.</abbr> de Manoteras, 54 - 28050 Madrid</p>
+      </div>
+    </div> <!-- #pie -->
+    <script src="/js/desplegable.js"></script>
+  </body>
+</html>

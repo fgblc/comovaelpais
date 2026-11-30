@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-a3f4376d1f56
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39533
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39533
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Jefatura de Intendencia de Asuntos
+  Económicos Este. Objeto: Suministro de máquinas para el gimnasio del acuartelamiento
+  Héroes del Revellín. Expediente: 2026/ETSAE0327/00005045E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:35.696533+00:00'
+sha256: a3f4376d1f567f86fe6d7b748db46b97cc51c719f30f8d791e2669c9722727e8
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 0fce59d8e85867485c97ed062bfe2ff6194af84157e4cc2c476f85c711266768
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39533.pdf
+ref_id: a11cf088d9e8aafbe4ef
+run_id: '177988213505'
+raw_file: raw

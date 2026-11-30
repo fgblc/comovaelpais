@@ -1,0 +1,23 @@
+schema_version: 1
+id: boe-7ac2027bcf03
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39565
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39565
+host: www.boe.es
+title: 'Anuncio de licitación de: Dirección General de Carreteras. Objeto: OC-B-26003;
+  51.848/26 Sustitución de los sistemas de contención existentes para adaptarlos a
+  la O.C. 35/2014 sobre criterios de aplicación de los sistemas de contención de vehículos,
+  en la carretera B-20, entre los PP.KK. 17+051 y 21+342. Provincia de Barcelona.
+  33-B-50205. Expediente: C51260826003.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:39.448468+00:00'
+sha256: 7ac2027bcf031140f16d9e800554c1a7621ca2002a7f42dcc5437372c7bed3ce
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: d5b5d23b4f56faf447f97034e413c6185886e2d28a257579b36ad748f004e20c
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39565.pdf
+ref_id: 2f37c25732d4d776ac13
+run_id: '177988213505'
+raw_file: raw

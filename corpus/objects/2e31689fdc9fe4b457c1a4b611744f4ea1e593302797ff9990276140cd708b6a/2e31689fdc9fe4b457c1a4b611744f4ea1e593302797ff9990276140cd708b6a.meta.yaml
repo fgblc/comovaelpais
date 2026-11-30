@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-2e31689fdc9f
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39598
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39598
+host: www.boe.es
+title: 'Anuncio de la Confederación Hidrográfica del Duero, O.A, de resolución de
+  la concesión de un aprovechamiento de aguas superficiales, con destino a uso ganadero,
+  en el término municipal de Añover de Tormes (Salamanca). Ref. exp.: C-0086/2026
+  (INTEGRA-AYE) SA.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:43.323846+00:00'
+sha256: 2e31689fdc9fe4b457c1a4b611744f4ea1e593302797ff9990276140cd708b6a
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 6a796560c1e9ad3044f7eaee3b7b549b5187a71daae080f198a486cfb0fa3173
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39598.pdf
+ref_id: 2551157b7b71f2062fa6
+run_id: '177988213505'
+raw_file: raw

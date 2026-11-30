@@ -1,0 +1,20 @@
+schema_version: 1
+id: bopv-3e1fb3a216a7
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605113a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605113a.shtml
+host: www.euskadi.eus
+title: ANUNCIO por el que se notifican requerimientos para retirar vehículos del lugar
+  en el que se encuentran.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:31.393880+00:00'
+sha256: 3e1fb3a216a7fcb071b909e9f823452aa117e201bf974326ce1f0f7ad26af911
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: 823579473fe4ffd49dabd7734f2534f0ebaafbf3b1eb093fa39d050cbd3dad7a
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605113a.shtml
+ref_id: cef202ff6cc6380015c5
+run_id: 841bdcee76d7
+raw_file: raw

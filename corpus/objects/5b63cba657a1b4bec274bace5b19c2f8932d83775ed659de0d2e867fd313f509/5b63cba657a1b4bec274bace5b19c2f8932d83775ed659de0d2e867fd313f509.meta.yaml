@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-5b63cba657a1
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39610
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39610
+host: www.boe.es
+title: Anuncio de la Confederación Hidrográfica del Duero, O.A., de información pública
+  de autorización de vertido de aguas residuales, en el término municipal de San Emiliano
+  (León).
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:44.930582+00:00'
+sha256: 5b63cba657a1b4bec274bace5b19c2f8932d83775ed659de0d2e867fd313f509
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 4e348249a72e66df726ec6a6bae2888921872144b4724bb9d264d6bdf83fdad6
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39610.pdf
+ref_id: edc31dbfd6225536d46a
+run_id: '177988213505'
+raw_file: raw

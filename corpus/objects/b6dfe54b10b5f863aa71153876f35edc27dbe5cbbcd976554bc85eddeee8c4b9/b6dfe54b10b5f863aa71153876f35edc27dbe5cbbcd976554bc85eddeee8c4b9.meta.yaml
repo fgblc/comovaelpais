@@ -1,0 +1,22 @@
+schema_version: 1
+id: bopv-b6dfe54b10b5
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605108a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605108a.shtml
+host: www.euskadi.eus
+title: RESOLUCIÓN de 23 de noviembre de 2026, del director general de HABE, por la
+  que se regula el incremento de las ayudas económicas para el alumnado con nivel
+  inicial A0A0, A1A0, A1A1, A2A1 o A2A2, y para el alumnado de 16 a 18 años con nivel
+  objetivo C1C1 en el curso 2026-2027.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:29.286443+00:00'
+sha256: b6dfe54b10b5f863aa71153876f35edc27dbe5cbbcd976554bc85eddeee8c4b9
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: 0fd831fb2536d33ecc1eb171a3ee1fdd7d101091966c713a3d62414f05ca5526
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605108a.shtml
+ref_id: ea1076c37fc571de7b3c
+run_id: 841bdcee76d7
+raw_file: raw

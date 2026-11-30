@@ -1,0 +1,19 @@
+schema_version: 1
+id: comision-eu-24bcd8d9268e
+url: https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2595
+final_url: https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2595
+host: ec.europa.eu
+title: Daily News 26/ 11/ 2026
+publisher: Comisión Europea
+tier: primary
+fetched_at: '2026-11-30T10:19:52.258266+00:00'
+sha256: 24bcd8d9268e76cf426779317e42e353d05e6c56472c5d45828a3ef550b26ef6
+content_file: text
+content_type: text/html
+source_id: comision-eu
+parser_version: html_text:v1
+text_sha256: 49cb5a862d9e07db1f82511fbb17691295b230cc99167eb0cbbd8ac7e29318f2
+official_id: https://ec.europa.eu/commission/presscorner/detail/en/mex_26_2595
+ref_id: bd99a56d7cf1d977a161
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="format-detection" content="telephone=no">
+    <meta name="Description" content="BOE-A-2026-25166 Resolución de 23 de noviembre de 2026, de la Subsecretaría, por la que se publica el Convenio con la Comunidad Autónoma de Andalucía, en materia de estadística para el año 2026." />
+    <title>BOE-A-2026-25166 Resolución de 23 de noviembre de 2026, de la Subsecretaría, por la que se publica el Convenio con la Comunidad Autónoma de Andalucía, en materia de estadística para el año 2026.</title>
+    <link rel="shortcut icon" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+    <base target="_top" />
+    <link type="text/css" href="/estilos/boe.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="/estilos/texto.css" type="text/css">
+    <link rel="stylesheet" href="/estilos/diario-boe.css" type="text/css">
+  
+    <link rel="canonical" href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25166"/>
+    <!--[if lt IE 10]>
+    <link rel="stylesheet" type="text/css" href="/estilos/boe_ie9.css" />
+    <![endif]-->
+    <!--[if lt IE 9]>
+    <link rel="stylesheet" type="text/css" href="/estilos/boe_ie8.css" />
+    <![endif]-->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  </head>
+  <body>
+    <div id="header">
+      <h1 class="fuera">Agencia Estatal Bolet&iacute;n Oficial del Estado</h1>
+      <ul class="fuera">
+        <li><a accesskey="c" href="#contenedor" tabindex="-1">Ir a contenido</a></li>
+        <li><a accesskey="5" href="/diario_boe/" tabindex="-1">Consultar el diario oficial BOE</a></li>
+      </ul>
+      <div id="logosInicio">
+        <span id="logoPresidenciaMovil"><a href="https://www.mpr.gob.es/" title="Ir al Ministerio de la Presidencia"><img src="/imagenes/logoMPRmovil.png" srcset="/imagenes/logoMPRmovil.svg" alt="Ministerio de la Presidencia"></a></span>
+        <span id="logoPresidencia"><a href="https://www.mpr.gob.es/" title="Ir al Ministerio de la Presidencia"><img src="/imagenes/logoMPR.png" srcset="/imagenes/logoMPR.svg" alt="Ministerio de la Presidencia"></a></span>
+
+        <span id="logoAgencia"><a accesskey="1" href="/" title="Ir a la p&aacute;gina de inicio"><img src="/imagenes/logoBOE.gif" srcset="/imagenes/logoBOE.svg" alt="Agencia Estatal Bolet&iacute;n Oficial del Estado"></a></span>
+        
+      </div> <!-- #logosInicio -->
+    </div> <!-- #header -->
+    <div id="top" class="banda-menu">
+    <div class="menu-wrapper">
+      <div id="logo-movil-boe-container">
+        <a href="/" title="Ir a la p&aacute;gina de inicio"><img alt="Agencia Estatal Bolet&iacute;n Oficial del Estado" src="/imagenes/logoBlanco128.png"></a>
+      </div>
+      <ul class="menu">
+        <li class="menu-item menu-idiomas">
+          <div id="selector-idioma">
+            <span class="fuera">Idioma actual:</span>
+            <input id="activar-idiomas" type="checkbox" class="fuera">
+            <label class="idioma-actual" for="activar-idiomas" title="Idiomas: Haga clic o utilice barra espaciadora para abrir o cerrar opciones"><span class="descripcion-idioma pc tablet">Castellano</span><span class="fuera"> / </span><span class="descripcion-idioma movil">es</span><span class="triangulo"><span></span></span></label>
+            <p class="fuera">Puede seleccionar otro idioma:</p>
+            <ul id="lista-idiomas">
+              <li><a href="txt.php?lang=es&amp;id=BOE-A-2026-25166" lang="es" hreflang="es"><span aria-hidden="true" class="idioma"><abbr title="espa&ntilde;ol/castellano">es</abbr><span class="fuera"> / </span><em>Castellano</em></span></a></li>
+              <li><a href="txt.php?lang=ca&amp;id=BOE-A-2026-25166" lang="ca" hreflang="ca"><span aria-hidden="true" class="idioma"><abbr title="catal&agrave;">ca</abbr><span class="fuera"> / </span><em>Catal&agrave;</em></span></a></li>
+              <li><a href="txt.php?lang=gl&amp;id=BOE-A-2026-25166" lang="gl" hreflang="gl"><span aria-hidden="true" class="idioma"><abbr title="galego">gl</abbr><span class="fuera"> / </span><em>Galego</em></span></a></li>
+              <li><a href="txt.php?lang=eu&amp;id=BOE-A-2026-25166" lang="eu" hreflang="eu"><span aria-hidden="true" class="idioma"><abbr title="euskara">eu</abbr><span class="fuera"> / </span><em>Euskara</em></span></a></li>
+              <li><a href="txt.php?lang=va&amp;id=BOE-A-2026-25166" lang="ca-valencia" hreflang="ca-valencia"><span aria-hidden="true" class="idioma"><abbr title="valenci&agrave;">va</abbr><span class="fuera"> / </span><em>Valenci&agrave;</em></span></a></li>
+              <li><a href="txt.php?lang=en&amp;id=BOE-A-2026-25166" lang="en" hreflang="en"><span aria-hidden="true" class="idioma"><abbr title="english">en</abbr><span class="fuera"> / </span><em>English</em></span></a></li>
+              <li><a href="txt.php?lang=fr&amp;id=BOE-A-2026-25166" lang="fr" hreflang="fr"><span aria-hidden="true" class="idioma"><abbr title="fran&ccedil;ais">fr</abbr><span class="fuera"> / </span><em>Fran&ccedil;ais</em></span></a></li>
+            </ul>
+          </div>
+        </li>
+        <li class="menu-item resto">
+          <a accesskey="4" href="/buscar/"><span class="botonBuscar">Buscar</span></a>
+        </li>
+        <li class="menu-item resto">
+          <a href="/mi_boe/">
+            <span class="botonMiBOE">Mi BOE <span class="luz">Desconectado.<br/>Pulse para acceder al servicio 'Mi BOE'</span></span>
+          </a>
+        </li>
+        <li class="menu-item movil buscar">
+          <a href="/buscar/">
+            <img alt="Buscar" src="/imagenes/logoBuscar.png" srcset="/imagenes/logoBuscar.svg">
+          </a>
+        </li>
+        <li class="menu-item movil">
+          <a href="/mi_boe/">
+            <img alt="Mi BOE" src="/imagenes/logoMiBOE.png" srcset="/imagenes/logoMiBOE.svg">
+          </a>
+        </li>
+        <li class="menu-item menu-menu"><!--  -->
+          <input id="activar-menu" name="activar" type="checkbox" title="Desplegar men&uacute;" class="fuera">
+          <label class="click-desplegar resto" for="activar-menu" title="Men&uacute;: Haga clic o utilice barra espaciadora para abrir o cerrar opciones">Men&uacute;
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
+          <input id="activar-menu-movil" name="activar" type="checkbox" title="Desplegar men&uacute;">
+          <label class="click-desplegar movil" for="activar-menu-movil"><em>Men&uacute;</em>
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
+          <div class="menu-container">
+            <ul class="menu-item-list">
+              <li class="menu-item first">
+                <p><a href="/index.php#diarios" class="inline">Diarios Oficiales</a></p>
+                <ul class="sub-menu">
+                  <li><a href="/diario_boe">BOE</a></li>
+                  <li><a href="/diario_borme">BORME</a></li>
+                  <li><a href="/legislacion/otros_diarios_oficiales.php">Otros diarios oficiales</a></li>
+                </ul>
+              </li>
+              <li class="menu-item">
+                <p><a href="/index.php#juridico">Informaci&oacute;n Jur&iacute;dica</a></p>
+                <ul class="sub-menu">
+                  <li><a href="/legislacion/">Todo el Derecho</a></li>
+                  <li><a href="/biblioteca_juridica/">Biblioteca Jur&iacute;dica Digital</a></li>
+                </ul>
+              </li>
+              <li class="menu-item last">
+                <p><a href="/index.php#servicios-adicionales">Otros servicios</a></p>
+                <ul class="sub-menu">
+                  <li><a href="/notificaciones">Notificaciones</a></li>
+                  <li><a href="/edictos_judiciales">Edictos judiciales</a></li>
+                  <li><a href="https://subastas.boe.es">Portal de subastas</a></li>
+                  <li><a href="/anuncios">Anunciantes</a></li>
+                  <li><a href="/datosabiertos/api/api.php">Datos abiertos</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div> <!-- .menu-container -->
+        </li><!--  -->
+      </ul>
+    </div> <!-- .menu-wrapper -->
+    </div> <!-- .banda-menu -->
+    <div id="franjaMigas">
+      <div class="contMigas">
+        <span class="fraseMigas">Est&aacute; <abbr title="usted">Vd.</abbr> en</span>
+        <ul class="migas">
+<li><a href="/">Inicio</a></li>
+<li><a href="/diario_boe/">BOE</a></li>
+<li class="destino">Documento BOE-A-2026-25166</li>
+        </ul>
+        <div id="solapa">
+<div class="antPost">
+  <ul class="listaHoriz">
+    <li><a href="../diario_boe/txt.php?id=BOE-A-2026-25165"><span class="linkBack">anterior</span></a></li>
+    <li><a href="../diario_boe/txt.php?id=BOE-A-2026-25167"><span class="linkFwd">siguiente</span></a></li>
+  </ul>
+</div> <!-- .andPost -->
+        </div><!-- solapa -->
+      </div><!-- contMigas -->
+    </div> <!-- #franjaMigas -->
+    <div id="contenedor">
+      <div id="contenido" class="poolAgencia">
+<h2 class="fuera">Documento BOE-A-2026-25166</h2>
+<div class="enlacesDoc" id="barraSep">
+  <h3 class="documento-tit">Resolución de 23 de noviembre de 2026, de la Subsecretaría, por la que se publica el Convenio con la Comunidad Autónoma de Andalucía, en materia de estadística para el año 2026.</h3>
+  <div class="metadatosDoc">
+    <div class="metadatos">
+      <dl>
+        <dt>Publicado en:</dt>
+        <dd>«<abbr title="Boletín Oficial del Estado">BOE</abbr>» <abbr title="número">núm.</abbr> 297, de 30 de noviembre de 2026, páginas 163277 a 163283 (7 <abbr title="páginas">págs.</abbr>)</dd>
+        <dt>Sección:</dt>
+        <dd>III. Otras disposiciones</dd>
+        <dt>Departamento:</dt>
+        <dd>Ministerio de Agricultura, Pesca y Alimentación</dd>
+        <dt>Referencia:</dt>
+        <dd>BOE-A-2026-25166</dd>
+      </dl>
+    </div>
+    <ul class="enlaces-doc">
+      <li class="tit-enlaces">Otros formatos:</li>
+      <li class="puntoPDF">
+        <a title="Documento PDF de la publicación original" href="/boe/dias/2026/11/30/pdfs/BOE-A-2026-25166.pdf">PDF</a>
+      </li>
+      <li class="puntoXML">
+        <a target="_blank" title="Texto y metadatos en formato XML" href="/diario_boe/xml.php?id=BOE-A-2026-25166">XML</a>
+      </li>
+    </ul>
+  </div>
+  <!-- .metadatosDoc -->
+</div>
+<!-- .enlacesDoc -->
+<div id="DOdocText">
+  <h4>TEXTO ORIGINAL</h4>
+  <div id="textoxslt">
+    <p class="parrafo">De acuerdo con lo establecido en el artículo 48.8 de la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, procede la publicación en el «Boletín Oficial del Estado» del Convenio suscrito entre el Ministerio de Agricultura, Pesca y Alimentación y la Comunidad Autónoma de Andalucía en materia de estadística para 2026, que figura como anexo a esta resolución.</p>
+    <p class="parrafo_2">Madrid, 23 de noviembre de 2026.–El Subsecretario de Agricultura, Pesca y Alimentación, Ernesto Abati García-Manso.</p>
+    <h5 class="anexo_num">ANEXO</h5>
+    <h5 class="anexo_tit">Convenio entre la Administración General del Estado, a través del Ministerio de Agricultura, Pesca y Alimentación, y la Junta de Andalucía, a través de la Consejería de Agricultura, Pesca, Agua y Desarrollo Rural, en materia de estadística, año 2026</h5>
+    <p class="parrafo_2">Madrid, 20 de noviembre de 2026.</p>
+    <p class="centro_redonda">REUNIDOS</p>
+    <p class="parrafo_2">De una parte, el Ministerio de Agricultura, Pesca y Alimentación, y en su nombre, don Ernesto Abati García-Manso, Subsecretario de Agricultura, Pesca y Alimentación, en virtud del Real Decreto 961/2021, de 2 de noviembre, por el que se dispone su nombramiento, en nombre y representación del citado Departamento, conforme a las atribuciones delegadas en la Orden APA/1511/2024, de 2 de diciembre, de fijación de límites para administrar ciertos gastos y de delegación de competencias.</p>
+    <p class="parrafo">De otra, la Consejería de Agricultura, Pesca, Agua y Desarrollo Rural, y en su nombre, don Ramón Fernández-Pacheco Monterreal, Consejero de Agricultura, Pesca, Agua y Desarrollo Rural, en virtud del Decreto del Presidente 10/2026, de 9 de julio, y en el ejercicio de las competencias atribuidas por el Decreto 193/2026, de 30 de julio, por el que se establece la estructura orgánica de la Consejería de Agricultura, Pesca, Agua y Desarrollo Rural, y facultado a los efectos del presente convenio por los artículos 9 y 26 de la Ley 9/2007, de 22 de octubre, de la Administración de la Junta de Andalucía.</p>
+    <p class="parrafo_2">Ambas partes se reconocen capacidad jurídica suficiente para suscribir el presente convenio y, a tal efecto,</p>
+    <p class="centro_redonda">EXPONEN</p>
+    <h5 class="articulo">Primero.</h5>
+    <p class="parrafo">Que el Ministerio de Agricultura, Pesca y Alimentación actúa conforme a lo establecido en el artículo 149.1.31.ª de la Constitución Española, que reserva de forma exclusiva al Estado la competencia en materia de estadística para fines estatales.</p>
+    <p class="parrafo">Por otra parte, la Administración de la Junta de Andalucía ha asumido la competencia exclusiva sobre las estadísticas de interés para la Comunidad Autónoma, de conformidad con lo previsto en el artículo 76.3 del Estatuto de Autonomía para Andalucía (Ley Orgánica 2/2007, de 19 de marzo).</p>
+    <h5 class="articulo">Segundo.</h5>
+    <p class="parrafo">Que la Ley 12/1989, de 9 de mayo, de la Función Estadística Pública, cuyo objeto es la regulación de la función estadística para fines estatales, establece en el artículo 41 que los servicios estadísticos de la Administración del Estado y de las comunidades autónomas podrán celebrar convenios relativos al desarrollo de operaciones estadísticas cuando ello convenga para el perfeccionamiento y eficacia de las mismas o para evitar duplicidades y gastos. Los citados convenios habrán de fijar, cuando la debida coordinación lo requiera, los procedimientos técnicos relativos a la recogida, tratamiento y difusión de la información, incluyendo los plazos en que han de llevarse a cabo dichas operaciones. En el marco de los convenios podrán establecerse fórmulas de participación de los servicios estatales en la financiación de estadísticas para fines estatales o autonómicos.</p>
+    <h5 class="articulo">Tercero.</h5>
+    <p class="parrafo">Que el Ministerio de Agricultura, Pesca y Alimentación y la Junta de Andalucía han mantenido una estrecha relación de cooperación mediante la firma de convenios bilaterales en materia de estadística para llevar a cabo, cada año, las funciones precisas en la recogida de información, grabación y validación de los datos en su ámbito territorial para la ejecución del correspondiente programa de estadísticas.</p>
+    <h5 class="articulo">Cuarto.</h5>
+    <p class="parrafo">Que las partes consideran conveniente suscribir un convenio para la armonización y comparabilidad de las estadísticas elaboradas en virtud de sus competencias, así como para establecer una única fuente de recogida de información, que evite duplicidades, divergencias y molestias al informante y minimice el coste que supone la ejecución del Programa Estadístico, garantizando el suficiente grado de cobertura, fiabilidad y oportunidad, acorde con las exigencias de la normativa nacional y de la Unión Europea.</p>
+    <h5 class="articulo">Quinto.</h5>
+    <p class="parrafo">Que la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público, prevé la suscripción de convenios entre dos o más Administraciones Públicas, que podrán incluir la utilización de medios, servicios y recursos, para el ejercicio de competencias propias o delegadas. Consecuentemente, las partes están habilitadas para la suscripción de este convenio interadministrativo conforme establece el artículo 47.2,a) de la citada ley.</p>
+    <p class="parrafo_2">Por todo lo expuesto, las partes acuerdan suscribir el presente convenio, con sujeción a las siguientes</p>
+    <p class="centro_redonda">CLÁUSULAS</p>
+    <h5 class="articulo">Primero. Objeto.</h5>
+    <p class="parrafo">El presente convenio tiene por objeto establecer la acción conjunta de las partes firmantes, en materia de estadística agraria, ganadera y de pesca, para llevar a cabo, durante el año 2026, las funciones precisas en la recogida de información en explotaciones agrarias, establecimientos, empresas industriales y mercados de productos agrarios; así como la grabación y validación de los mismos, en el ámbito territorial de la Junta de Andalucía, para la ejecución de los Programas de Estadística referidos en la cláusula 4 del presente convenio.</p>
+    <h5 class="articulo">Segunda. Actuaciones.</h5>
+    <p class="parrafo">1. La Consejería de Agricultura, Pesca, Agua y Desarrollo Rural de la Junta de Andalucía se compromete a realizar las siguientes actuaciones:</p>
+    <p class="parrafo_2">a) Las operaciones estadísticas precisas para la ejecución de su programa de estadísticas en ejercicio de su competencia exclusiva sobre las estadísticas para fines de la Comunidad Autónoma.</p>
+    <p class="parrafo">b) Realizar durante el año 2026 las operaciones estadísticas acordadas entre ambas partes y posterior entrega de los resultados obtenidos al Ministerio de Agricultura, Pesca y Alimentación, de acuerdo con el calendario establecido.</p>
+    <p class="parrafo">c) Disponer de los recursos materiales y humanos necesarios, ya sea de forma directa o indirecta para realizar las operaciones estadísticas acordadas.</p>
+    <p class="parrafo_2">2. El Ministerio de Agricultura, Pesca y Alimentación se compromete a realizar las siguientes actuaciones:</p>
+    <p class="parrafo_2">a) El tratamiento, depuración, integración y difusión de las operaciones, en materia de estadística, realizadas por la Comunidad Autónoma, según el calendario acordado.</p>
+    <p class="parrafo">b) Financiar conforme lo establecido en la cláusula tercera aquella parte de los trabajos que debe realizar la Comunidad Autónoma conducentes a la realización del Programa de Estadísticas.</p>
+    <p class="parrafo_2">3. El detalle de las actuaciones y el presupuesto para el año 2026 se incluyen en el anexo.</p>
+    <h5 class="articulo">Tercera. Presupuesto, financiación y forma de pago.</h5>
+    <p class="parrafo">El presente convenio será financiado por el Ministerio de Agricultura, Pesca y Alimentación con cargo a la aplicación presupuestaria 21.01.411M.640.08, de los Presupuestos Generales del Estado vigentes en el año 2026.</p>
+    <p class="parrafo">La contribución máxima del Ministerio de Agricultura, Pesca y Alimentación asciende a 179.499,11 euros, que se destinarán a la ejecución de las operaciones estadísticas acordadas por las partes conforme la planificación anual y los calendarios de las operaciones estadísticas que se acuerden.</p>
+    <p class="parrafo">El Ministerio de Agricultura, Pesca y Alimentación abonará a la Junta de Andalucía dicho importe, mediante transferencia a la cuenta bancaria, códigos: ES52 2100 8688 7102 0012 7886, una vez comprobados los trabajos realizados, y certificada la conformidad de los mismos por el Ministerio.</p>
+    <p class="parrafo">La Comunidad Autónoma aportará los medios materiales y humanos necesarios para la realización de las operaciones estadísticas acordadas.</p>
+    <h5 class="articulo">Cuarta. Programas de trabajo.</h5>
+    <p class="parrafo">Las operaciones estadísticas, así como los trabajos concretos que se efectúen, a realizar por la Comunidad Autónoma, base de este convenio, serán las asignadas en el Plan Estadístico Nacional 2025-2028 (PEN) al Ministerio de Agricultura, Pesca y Alimentación, y en las que figure la Comunidad Autónoma como organismo colaborador, aprobado mediante el Real Decreto 1225/2024, de 3 de diciembre, siendo de aplicación el Real Decreto 55/2026, de 3 de febrero, por el que se aprueba el Programa anual 2026 del Plan Estadístico Nacional 2025-2028, así como aquellas operaciones necesarias para la elaboración de las Cuentas Económicas Regionales de la Agricultura de acuerdo con la Metodología publicada por el Ministerio de Agricultura, Pesca y Alimentación.</p>
+    <p class="parrafo">Estas operaciones estadísticas son obligatorias por responder a la reglamentación europea o ser fuente de información necesaria para cumplir con los reglamentos europeos.</p>
+    <p class="parrafo">La entrega de los datos se realizará con la antelación suficiente para poder cumplir con los plazos indicados tanto en la reglamentación europea, como en los calendarios de difusión publicados en los programas anuales referidos en el apartado anterior.</p>
+    <h5 class="articulo">Quinta. Comisión de seguimiento.</h5>
+    <p class="parrafo">Se crea una Comisión de seguimiento para evaluar el grado de cumplimiento del presente convenio, formada por dos representantes de cada parte. Dicha Comisión se reunirá, como mínimo una vez al año y siempre que las necesidades así lo requieran. Una copia del acta, informe o acuerdo se remitirá a los integrantes de dicha Comisión.</p>
+    <p class="parrafo">Actuará como Presidente de dicha Comisión el Subdirector General de Análisis, Coordinación y Estadística del Ministerio de Agricultura, Pesca y Alimentación o persona en quien delegue y como Secretario/a un/a funcionario/a de la Comunidad Autónoma.</p>
+    <p class="parrafo">Las decisiones de la Comisión de seguimiento se tomarán por consenso entre las partes.</p>
+    <p class="parrafo">Los representantes de la Comisión de la Comunidad Autónoma serán nombrados por el titular del Órgano competente de la misma.</p>
+    <p class="parrafo">La Comisión de seguimiento se ocupará del seguimiento, vigilancia y control de la ejecución del convenio y de la resolución de los problemas de interpretación y cumplimiento que puedan plantearse en su ejecución.</p>
+    <h5 class="articulo">Sexta. Eficacia y duración.</h5>
+    <p class="parrafo">El presente convenio resultará eficaz una vez inscrito, en el plazo de cinco días hábiles desde su formalización, en el Registro Electrónico estatal de Órganos e Instrumentos de Cooperación del sector público estatal, y surtirá efectos hasta el 31 de diciembre de 2026. Asimismo, será publicado, en el plazo de diez días hábiles desde su formalización, en el «Boletín Oficial del Estado».</p>
+    <p class="parrafo">Una vez en vigor el convenio, la Comunidad Autónoma podrá proceder a su publicación en su portal de Transparencia. Previamente y con carácter facultativo, se podrá publicar en el «Boletín Oficial de la Junta de Andalucía» (BOJA).</p>
+    <h5 class="articulo">Séptima. Modificación y extinción.</h5>
+    <p class="parrafo">El presente convenio podrá ser modificado por acuerdo de las partes, a propuesta de cualquiera de éstas, mediante la suscripción de la oportuna adenda modificativa, formalizada antes de la finalización de la duración del mismo.</p>
+    <p class="parrafo">De acuerdo con el artículo 51.1 de la Ley 40/2015, de Régimen Jurídico del Sector Público, los convenios se extinguen por el cumplimiento de las actuaciones que constituyen su objeto o por incurrir en causa de resolución.</p>
+    <p class="parrafo">Además, según el apartado 2 del mismo artículo, serán causas de resolución del presente convenio:</p>
+    <p class="parrafo_2">a) El transcurso del plazo de vigencia del convenio, sin haberse acordado la prórroga del mismo.</p>
+    <p class="parrafo">b) El acuerdo unánime de todos los firmantes.</p>
+    <p class="parrafo">c) El incumplimiento de las obligaciones y compromisos asumidos por parte de alguno de los firmantes.</p>
+    <p class="parrafo">En este caso, cualquiera de las partes podrá notificar a la parte incumplidora un requerimiento para que cumpla, en un determinado plazo, con las obligaciones o compromisos que se consideran incumplidos. Este requerimiento será comunicado al responsable del mecanismo de seguimiento, vigilancia y control de la ejecución del convenio y a las demás partes firmantes.</p>
+    <p class="parrafo">Si trascurrido el plazo indicado en el requerimiento persistiera el incumplimiento, la parte que lo dirigió notificará a las partes firmantes la concurrencia de la causa de resolución y se entenderá resuelto el convenio.</p>
+    <p class="parrafo">d) Por decisión judicial declaratoria de la nulidad del convenio.</p>
+    <p class="parrafo">e) Por cualquier otra causa distinta de las anteriores prevista en el convenio o en otras leyes.</p>
+    <p class="parrafo_2">En el caso de resolución anticipada del convenio las actuaciones en curso continuarán efectuándose hasta su completa finalización, en un plazo improrrogable que será fijado por las partes cuando se resuelva el convenio, pero no se iniciarán nuevas actuaciones.</p>
+    <h5 class="articulo">Octava. Régimen jurídico y resolución de conflictos o jurisdicción.</h5>
+    <p class="parrafo">El presente convenio cumple lo previsto en la Ley 40/2015, de 1 de octubre, de Régimen Jurídico del Sector Público.</p>
+    <p class="parrafo">Las controversias que pudieran plantearse sobre la interpretación y ejecución del presente convenio, que no hayan podido ser resueltas por la Comisión de seguimiento, serán de conocimiento por la Jurisdicción Contencioso-Administrativa, de acuerdo con la Ley 29/1998, de 13 de julio, reguladora de este orden jurisdiccional.</p>
+    <p class="parrafo_2">Y, en prueba de conformidad, y para la debida constancia de cuanto queda convenido, las partes firman el presente convenio electrónicamente.–El Ministro de Agricultura, Pesca y Alimentación, P. D. (Orden APA/1511/2024, de 2 de diciembre), el Subsecretario, Ernesto Abati García-Manso.–El Consejero de Agricultura, Pesca, Agua y Desarrollo Rural (Decreto del Presidente 10/2026, de 9 de julio), Ramón Fernández-Pacheco Monterreal.</p>
+    <h5 class="anexo_num">ANEXO</h5>
+    <h5 class="anexo_tit">Listado general de operaciones estadísticas, características metodológicas y presupuesto de financiación del Ministerio</h5>
+    <p class="centro_cursiva">Convenio Ministerio de Agricultura, Pesca y Alimentación-Junta de Andalucía. Año 2026</p>
+    <table class="tabla_girada">
+      <colgroup>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+      </colgroup>
+      <thead>
+        <tr>
+          <th>N.º</th>
+          <th>Denominación</th>
+          <th>Clase de operación</th>
+          <th>Objetivos</th>
+          <th>Campo de observación</th>
+          <th>Periodicidad</th>
+          <th>Desagregación territorial de resultados</th>
+          <th>Demandantes de su ejecución*</th>
+          <th>Presupuesto de Financiación del Ministerio (€)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq">1</td>
+          <td class="cuerpo_tabla_izq">Encuesta Anual de Superficies y Rendimientos de Cultivos.</td>
+          <td class="cuerpo_tabla_izq">Población y encuesta por muestreo.</td>
+          <td class="cuerpo_tabla_izq">Determinación de superficies, rendimientos y producciones de los diferentes cultivos (incluidos frutales).</td>
+          <td class="cuerpo_tabla_izq">Zonas de mayor intensidad de cultivo.</td>
+          <td class="cuerpo_tabla_izq">Anual.</td>
+          <td class="cuerpo_tabla_izq">Comunidad autónoma y provincia.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Programa 2026.</p>
+            <p class="cuerpo_tabla_izq">UE.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">24.125,00</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">2</td>
+          <td class="cuerpo_tabla_izq">Avances Mensuales de Superficies y Producciones Agrícolas.</td>
+          <td class="cuerpo_tabla_izq">Elaboración de síntesis.</td>
+          <td class="cuerpo_tabla_izq">Determinación de superficies y producciones de los cultivos más representativos.</td>
+          <td class="cuerpo_tabla_izq">Zonas ocupadas por los principales cultivos.</td>
+          <td class="cuerpo_tabla_izq">Mensual.</td>
+          <td class="cuerpo_tabla_izq">Provincia.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Programa 2026.</p>
+            <p class="cuerpo_tabla_izq">UE.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">29.757,27</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">3</td>
+          <td class="cuerpo_tabla_izq">Estadísticas sobre Superficies y Producciones Anuales de Cultivos.</td>
+          <td class="cuerpo_tabla_izq">Elaboración de síntesis.</td>
+          <td class="cuerpo_tabla_izq">Determinación de superficies, rendimientos y producciones de los diferentes cultivos.</td>
+          <td class="cuerpo_tabla_izq">Zonas ocupadas por los cultivos.</td>
+          <td class="cuerpo_tabla_izq">Anual.</td>
+          <td class="cuerpo_tabla_izq">Provincia y municipio.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Programa 2026.</p>
+            <p class="cuerpo_tabla_izq">UE.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">19.923,78</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">4</td>
+          <td class="cuerpo_tabla_izq">Estadísticas sobre Efectivos de Ganado (directorios y encuestas).</td>
+          <td class="cuerpo_tabla_izq">Constitución de marcos, diseño muestral y realización de encuestas.</td>
+          <td class="cuerpo_tabla_izq">Determinación de efectivos de ganado de acuerdo a una tipología definida.</td>
+          <td class="cuerpo_tabla_izq">Explotación con bovino, ovino-caprino y porcino.</td>
+          <td class="cuerpo_tabla_izq">Semestrales y anuales.</td>
+          <td class="cuerpo_tabla_izq">Municipio-estrato de explotaciones.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Programa 2026.</p>
+            <p class="cuerpo_tabla_izq">UE.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">400,00</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">5</td>
+          <td class="cuerpo_tabla_izq">Estadísticas de Producciones Ganaderas (directorios y encuestas).</td>
+          <td class="cuerpo_tabla_izq">Constitución de marcos, diseño muestral y realización de encuestas.</td>
+          <td class="cuerpo_tabla_izq">Otras producciones ganaderas.</td>
+          <td class="cuerpo_tabla_izq">Mataderos y otros centros.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Anual (censo).</p>
+            <p class="cuerpo_tabla_izq">Mensual (muestra).</p>
+          </td>
+          <td class="cuerpo_tabla_izq">Comunidad autónoma y provincia.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Programa 2026.</p>
+            <p class="cuerpo_tabla_izq">UE.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">940,00</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">6</td>
+          <td class="cuerpo_tabla_izq">Evaluación del movimiento comercial pecuario.</td>
+          <td class="cuerpo_tabla_izq">Elaboración de síntesis.</td>
+          <td class="cuerpo_tabla_izq">Conocimiento del movimiento interprovincial de ganado.</td>
+          <td class="cuerpo_tabla_izq">Explotaciones.</td>
+          <td class="cuerpo_tabla_izq">Anual.</td>
+          <td class="cuerpo_tabla_izq">Provincial.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Elaboración de las Cuentas Económicas Regionales de la Agricultura según Metodología del Ministerio.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">300,00</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">7</td>
+          <td class="cuerpo_tabla_izq">Precios Coyunturales de Productos Agrícolas y Ganaderos.</td>
+          <td class="cuerpo_tabla_izq">Información estadística de mercado.</td>
+          <td class="cuerpo_tabla_izq">Obtención de precios medios de los productos agrícolas y ganaderos y tipologías más importantes, en mercados representativos.</td>
+          <td class="cuerpo_tabla_izq">Productores, entidades comercializadoras, explotaciones agrarias, asociaciones en zonas de producción.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Diario y semana (agrícolas).</p>
+            <p class="cuerpo_tabla_izq">Semanal y mensual (ganaderos).</p>
+          </td>
+          <td class="cuerpo_tabla_izq">Zonas de producción y provincias.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Programa 2026.</p>
+            <p class="cuerpo_tabla_izq">UE.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">19.174,14</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">8</td>
+          <td class="cuerpo_tabla_izq">Precios Medios Nacionales.</td>
+          <td class="cuerpo_tabla_izq">Información estadística de mercado.</td>
+          <td class="cuerpo_tabla_izq">Obtención de precios medios para diversos productos agrarios.</td>
+          <td class="cuerpo_tabla_izq">Productores, entidades comercializadoras, explotaciones agrarias, asociaciones en zonas de producción.</td>
+          <td class="cuerpo_tabla_izq">Semanal.</td>
+          <td class="cuerpo_tabla_izq">Zonas de producción y provincias.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Programa 2026.</p>
+            <p class="cuerpo_tabla_izq">UE.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">43.187,57</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">9</td>
+          <td class="cuerpo_tabla_izq">Estadísticas Mensuales y Anuales de Precios y Salarios Agrarios.</td>
+          <td class="cuerpo_tabla_izq">Encuestas por muestreo.</td>
+          <td class="cuerpo_tabla_izq">Obtención de precios medios ponderados y cálculo de índices de percibidos y pagados por los agricultores y salarios.</td>
+          <td class="cuerpo_tabla_izq">Productores, entidades comercializadoras, explotaciones agrarias, asociaciones.</td>
+          <td class="cuerpo_tabla_izq">Trimestral, mensual y anual.</td>
+          <td class="cuerpo_tabla_izq">Nacional.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Programa 2026.</p>
+            <p class="cuerpo_tabla_izq">UE.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">32.664,20</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">10</td>
+          <td class="cuerpo_tabla_izq">Cánones Anuales de Arrendamientos Rústicos.</td>
+          <td class="cuerpo_tabla_izq">Encuesta por muestreo.</td>
+          <td class="cuerpo_tabla_izq">Obtención de cánones de arrendamiento medios por CC.AA., para diversos tipos de aprovechamiento.</td>
+          <td class="cuerpo_tabla_izq">Provincias y clases de uso de suelos más representativas.</td>
+          <td class="cuerpo_tabla_izq">Anual.</td>
+          <td class="cuerpo_tabla_izq">Comunidad autónoma y provincia.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Programa 2026.</p>
+            <p class="cuerpo_tabla_izq">UE.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">8.027,15</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq">11</td>
+          <td class="cuerpo_tabla_izq">Cuentas Económicas Regionales de la Agricultura.</td>
+          <td class="cuerpo_tabla_izq">Elaboración de síntesis.</td>
+          <td class="cuerpo_tabla_izq">Determinación de los principales indicadores macroeconómicos de la actividad agraria.</td>
+          <td class="cuerpo_tabla_izq">Estadísticas de contenido físico, económico y social.</td>
+          <td class="cuerpo_tabla_izq">Anual.</td>
+          <td class="cuerpo_tabla_izq">Nacional y comunidad autónoma.</td>
+          <td class="cuerpo_tabla_izq">
+            <p class="cuerpo_tabla_izq">Ministerio.</p>
+            <p class="cuerpo_tabla_izq">Programa 2026.</p>
+            <p class="cuerpo_tabla_izq">UE.</p>
+          </td>
+          <td class="cuerpo_tabla_coma">1.000,00</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq" colspan="8"> Total (euros):</td>
+          <td class="cuerpo_tabla_coma">179.499,11</td>
+        </tr>
+      </tbody>
+    </table>
+    <table class="tabla_girada">
+      <colgroup>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+        <col/>
+      </colgroup>
+      <tbody>
+        <tr>
+          <td class="cuerpo_tabla_izq" colspan="3">Ministerio de Agricultura, Pesca y Alimentación:</td>
+          <td class="cuerpo_tabla_izq" colspan="6">Normativa del Departamento y/o interés general.</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq" colspan="3">* P.E.N. y Programa anual:</td>
+          <td class="cuerpo_tabla_izq" colspan="6">Plan Estadístico Nacional (PEN) 2025-2028, aprobado por Real Decreto 1225/2024, de 3 de diciembre, y Programa anual 2026, de desarrollo del PEN, aprobado por el Real Decreto 55/2026, de 3 de febrero.</td>
+        </tr>
+        <tr>
+          <td class="cuerpo_tabla_izq" colspan="3">U.E.:</td>
+          <td class="cuerpo_tabla_izq" colspan="6">Normativa de la Unión Europea (reglamentos, directivas, decisiones,…).</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <!-- #textoxslt -->
+</div>
+<!-- #DOdocText -->
+<p class="linkSubir"><a href="#top">subir</a></p>
+      </div> <!-- .pool -->
+    </div> <!-- #contenedor -->
+    <div id="pie">
+      <div id="menuPie">
+        <div class="otros-enlaces">
+          <div class="grupo-otros-enlaces">
+          	<div class="lista-pie">
+          	<ul>
+            <li><div class="enlace"><a href="/contactar/" accesskey="3">Contactar</a></div></li>
+            <li><div class="enlace"><a href="/informacion/index.php">Sobre la sede electr&oacute;nica</a></div></li>
+            <li><div class="enlace"><a href="/informacion/mapa_web/" accesskey="2">Mapa</a></div></li>
+            <li><div class="enlace"><a href="/informacion/aviso_legal/index.php">Aviso legal</a></div></li>
+            <li><div class="enlace"><a href="/informacion/accesibilidad/" accesskey="0">Accesibilidad</a></div></li>
+            <li><div class="enlace"><a href="/informacion/index.php#proteccion-de-datos">Protecci&oacute;n de datos</a></div></li>
+            <li><div class="enlace"><a href="/informacion/sistema_interno_informacion.php">Sistema Interno de Informaci&oacute;n</a></div></li>
+            <li><div class="enlace"><a href="/informacion/tutoriales/">Tutoriales</a></div></li>
+            <li><div class="enlace"><a href="/transparencia/empleo/">Empleo en la AEBOE</a></div></li>
+            </ul>
+            </div>
+          </div>
+          <div class="espacio"></div>
+          <div class="grupo-otros-enlaces">
+          	<div class="lista-pie">
+          	<ul>
+            <li><div class="enlace icono"><a href="/rss/" lang="es" title="RSS"><img src="/imagenes/home/rss_32.png" srcset="/imagenes/home/rss_32.svg" alt="RSS"></a></div></li>
+            <li><div class="enlace icono"><a href="/redes_sociales?pag=tw" lang="es" title="boegob, el BOE en X"><img src="/imagenes/home/twitter_32.png" srcset="/imagenes/home/twitter_32.svg"  alt="X"></a></div></li>
+            <li><div class="enlace icono"><a href="/redes_sociales?pag=fb" lang="es" title="El BOE en Facebook"><img src="/imagenes/home/facebook_32.png" srcset="/imagenes/home/facebook_32.svg" alt="Facebook"></a></div></li>
+            <li><div class="enlace icono"><a href="/redes_sociales?pag=ln" lang="es" title="El BOE en LinkedIn"><img src="/imagenes/home/linkedin_32.png" srcset="/imagenes/home/linkedin_32.svg" alt="LinkedIn"></a></div></li>
+            <li><div class="enlace icono"><a href="/redes_sociales?pag=yt" lang="es" title="El BOE en YouTube"><img src="/imagenes/home/youtube_32.png" srcset="/imagenes/home/youtube_32.svg" alt="YouTube"></a></div></li>
+            </ul>
+            </div>
+          </div>
+        </div> <!-- .franjaMenu -->
+      </div> <!-- #menuPie -->
+      <div class="franja-pie">
+        <p class="nombre-organismo">Agencia Estatal Bolet&iacute;n Oficial del Estado</p>
+        <p class="direccion-organismo"><abbr title="Avenida">Avda.</abbr> de Manoteras, 54 - 28050 Madrid</p>
+      </div>
+    </div> <!-- #pie -->
+    <script src="/js/desplegable.js"></script>
+  </body>
+</html>

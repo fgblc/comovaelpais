@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-a892668b594c
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25181
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25181
+host: www.boe.es
+title: Resolución de 18 de noviembre de 2026, de la Universitat de València, por la
+  que se publica la modificación del plan de estudios de Graduado o Graduada en Finanzas
+  y Contabilidad.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:28.559532+00:00'
+sha256: a892668b594cb4f60ca8fcb129b233f86425c5548caf733b6d9fc331ffe39edf
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 8b2af97281092961e0dcce1eabd1b0465ad8cc597c823764f006a2146edfbc47
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25181.pdf
+ref_id: 7c228207f51e119e14f7
+run_id: '177988213505'
+raw_file: raw

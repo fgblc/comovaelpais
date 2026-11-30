@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-64548432c787
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39569
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39569
+host: www.boe.es
+title: 'Anuncio de licitación de: Presidencia de la Autoridad Portuaria de Ceuta.
+  Objeto: Servicio de mantenimiento de las pasarelas móviles de embarque de pasajeros.
+  Expediente: 51/2026.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:39.884491+00:00'
+sha256: 64548432c787bced51490f08a494d0c6a34eba9dd39ba7bf1544737d2be468bf
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 57cb80a0a87e6f4a46a50d4334eabfaed8ba43fff8b7ac4d356c1934822d68ca
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39569.pdf
+ref_id: d2875fe86ab984e323fc
+run_id: '177988213505'
+raw_file: raw

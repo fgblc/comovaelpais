@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-f9e269946150
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39562
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39562
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: ADIF - Presidencia. Objeto: Servicios
+  de calibración-verificación de equipos y calibración de equipos-patrón. Expediente:
+  2.26/28520.0029.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:39.122174+00:00'
+sha256: f9e2699461504caa624014d86feb8506b3ca166cc96d4bba22009fcdf628d7b0
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: f2658de928b7ed4b117e9633be6835373399aeb45ef66027cdb0272ddfd2add5
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39562.pdf
+ref_id: 2eec80e73f332e4641b9
+run_id: '177988213505'
+raw_file: raw

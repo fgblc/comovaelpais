@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-88579a28dc42
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39528
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39528
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Jefatura de la Sección Económico-Administrativa
+  26 - Base Aérea de Zaragoza (Agrupación BASE). Objeto: Suministro de neumáticos
+  para vehículos EADA. Expediente: 2026/EA26/00001938E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:35.061623+00:00'
+sha256: 88579a28dc4216c46e98145265868b61d987d53f4f0a28c4f7e49c953847dd91
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: e2861b6172c582d149c81425f184226ff11baaf3b9f994a52ec46a52fe0f9a4e
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39528.pdf
+ref_id: 5ce512bb3ab528c35153
+run_id: '177988213505'
+raw_file: raw

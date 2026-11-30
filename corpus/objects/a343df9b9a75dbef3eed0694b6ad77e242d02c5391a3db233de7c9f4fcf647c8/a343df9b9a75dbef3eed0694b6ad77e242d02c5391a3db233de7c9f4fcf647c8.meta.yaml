@@ -1,0 +1,25 @@
+schema_version: 1
+id: boe-a343df9b9a75
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25126
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25126
+host: www.boe.es
+title: Resolución de 24 de noviembre de 2026, del Instituto Nacional de Administración
+  Pública, O.A., por la que se aprueba la relación provisional de personas admitidas
+  y excluidas, se anuncia el lugar de celebración del ejercicio único y se designa
+  al Tribunal calificador de los procesos selectivos de acceso en el Cuerpo de Técnicos
+  Auxiliares de Informática, en el Cuerpo de Gestión de Sistemas de Informática y
+  en el Cuerpo Superior de Sistemas y Tecnologías de la Información de la Administración
+  del
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:20.399799+00:00'
+sha256: a343df9b9a75dbef3eed0694b6ad77e242d02c5391a3db233de7c9f4fcf647c8
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 76f76ada066c8e3875ad39f6e9629ef0a39cdfcda7f833b040a1fd3a20d0a36d
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25126.pdf
+ref_id: a82e4a3ab30065a5ac9c
+run_id: '177988213505'
+raw_file: raw

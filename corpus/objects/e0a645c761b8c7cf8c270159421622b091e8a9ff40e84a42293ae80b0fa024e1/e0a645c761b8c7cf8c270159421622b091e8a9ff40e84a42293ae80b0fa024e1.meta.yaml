@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-e0a645c761b8
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39579
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39579
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Presidencia de la Confederación
+  Hidrográfica del Ebro. Objeto: Asistencia técnica para la redacción y actualización
+  de proyectos y apoyo técnico al área de Proyectos y Obras I. Expediente: 041/26-S.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:40.960579+00:00'
+sha256: e0a645c761b8c7cf8c270159421622b091e8a9ff40e84a42293ae80b0fa024e1
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 7c463b1c3035f8ac713d8f38368b2ea4b52608ce3f3d1543704e9b3099a1710c
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39579.pdf
+ref_id: 58c3fa975a0f1af25e27
+run_id: '177988213505'
+raw_file: raw

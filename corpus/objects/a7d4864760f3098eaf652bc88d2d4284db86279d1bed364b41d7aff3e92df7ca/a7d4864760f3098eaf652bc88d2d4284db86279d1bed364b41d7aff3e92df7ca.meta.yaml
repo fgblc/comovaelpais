@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-a7d4864760f3
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25087
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25087
+host: www.boe.es
+title: Resolución de 20 de noviembre de 2026, de la Dirección General para la Eficiencia
+  del Servicio Público de Justicia, por la que se declara la jubilación de doña Isabel
+  Rodríguez López, Fiscal con destino en la Sección Territorial de Vélez-Málaga de
+  la Fiscalía Provincial de Málaga.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:15.085233+00:00'
+sha256: a7d4864760f3098eaf652bc88d2d4284db86279d1bed364b41d7aff3e92df7ca
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: c70b6ed710c40a96bb33d61da7960c0cea698387f0d702c9b03a11a625ce4b4f
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25087.pdf
+ref_id: 866c454262e87ffe64b2
+run_id: '177988213505'
+raw_file: raw

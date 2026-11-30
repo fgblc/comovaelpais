@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-7ffc2b7b4580
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25114
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25114
+host: www.boe.es
+title: Resolución de 20 de noviembre de 2026, de la Universidad de Granada, por la
+  que se nombran Catedráticas y Catedráticos de Universidad.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:18.739413+00:00'
+sha256: 7ffc2b7b458061cf8593a17b17129ef7bb0a24c7d9964f312f863642535b955f
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: def06ddda07c7d6a0af95eaf26d0081f4e9c51958f8c15400642297e75dd4918
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25114.pdf
+ref_id: 64215c6593970ed35544
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-65fee6693454
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25082
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25082
+host: www.boe.es
+title: Real Decreto 1044/2026, de 25 de noviembre, por el que se modifica el Real
+  Decreto 579/2017, de 9 de junio, por el que se regulan determinados aspectos relativos
+  a la fabricación, presentación y comercialización de los productos del tabaco y
+  los productos relacionados.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:14.451319+00:00'
+sha256: 65fee6693454b2b450bcea322e659432236aca8a997328233b16021c714172fc
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 95908778c99cac406de711a6b40bd9fa10efb940105f39859f3b017ec43b9b6b
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25082.pdf
+ref_id: 8c9dac3c585ecb2eb76e
+run_id: '177988213505'
+raw_file: raw

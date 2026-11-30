@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-cc62c63b0931
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25168
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25168
+host: www.boe.es
+title: Resolución de 23 de noviembre de 2026, de la Dirección General de Patrimonio
+  Cultural y Bellas Artes, por la que se publica el Convenio con la Fundación Carmen
+  Pardo-Valcarce, para la realización de prácticas formativas no laborales del alumnado
+  de los programas de formación.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:26.547893+00:00'
+sha256: cc62c63b093136ef4c82dd2e9831977137e16796491542a8ba1a47253c6e5cf6
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 3b3e4fa1af641fefc1eb29b0e1c8337f6b07a99f343bf67ae8ed52f85a7e82a4
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25168.pdf
+ref_id: cb91cd82a17a6bd0b64e
+run_id: '177988213505'
+raw_file: raw

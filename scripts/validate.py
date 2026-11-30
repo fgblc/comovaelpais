@@ -141,19 +141,29 @@ def read_snapshot(meta_path: Path, source: dict, label: str) -> tuple[dict, str]
         errors.append(f"{rel(meta_path)}: {loc}: {err.message}")
 
     content = Path(str(meta.get("content_file", "")))
-    if content.is_absolute() or ".." in content.parts:
-        errors.append(f"{rel(meta_path)}: content_file debe estar dentro de corpus/")
-        return None
+    raw = Path(str(meta.get("raw_file") or content))
+    for name, ref in (("content_file", content), ("raw_file", raw)):
+        if ref.is_absolute() or ".." in ref.parts:
+            errors.append(f"{rel(meta_path)}: {name} debe estar dentro de corpus/")
+            return None
     content_path = meta_path.parent / content
-    if not content_path.is_file() or not str(content_path.resolve()).startswith(str(CORPUS.resolve())):
-        errors.append(f"{rel(meta_path)}: content_file no existe o sale de corpus/")
-        return None
+    raw_path = meta_path.parent / raw
+    for name, p in (("content_file", content_path), ("raw_file", raw_path)):
+        if not p.is_file() or not str(p.resolve()).startswith(str(CORPUS.resolve())):
+            errors.append(f"{rel(meta_path)}: {name} no existe o sale de corpus/")
+            return None
 
-    actual = hashlib.sha256(content_path.read_bytes()).hexdigest()
+    # El hash declarado es de los BYTES originales; la cita se comprueba sobre
+    # el texto canónico inmutable (content_file).
+    actual = hashlib.sha256(raw_path.read_bytes()).hexdigest()
     if actual != meta.get("sha256"):
         errors.append(f"{rel(meta_path)}: hash recalculado {actual} != hash declarado {meta.get('sha256')}")
     if actual != source.get("sha256"):
         errors.append(f"{label}: source.sha256 {source.get('sha256')} != hash real {actual}")
+    if meta.get("text_sha256"):
+        text_hash = hashlib.sha256(content_path.read_bytes()).hexdigest()
+        if text_hash != meta["text_sha256"]:
+            errors.append(f"{rel(meta_path)}: text_sha256 no coincide con el texto canónico")
 
     for field in ("url", "publisher", "tier"):
         if source.get(field) != meta.get(field):
@@ -380,7 +390,8 @@ def check_corpus_meta() -> None:
         if content.is_absolute() or ".." in content.parts:
             errors.append(f"{rel(meta)}: content_file debe ser relativo y estar en corpus/")
             continue
-        p = meta.parent / content
+        raw = Path(str(data.get("raw_file") or content))
+        p = meta.parent / raw
         if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() != data.get("sha256"):
             errors.append(f"{rel(meta)}: hash del contenido no coincide con metadata")
 

@@ -1,0 +1,22 @@
+schema_version: 1
+id: bopv-a693cd2f6f04
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605106a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605106a.shtml
+host: www.euskadi.eus
+title: RESOLUCIÓN de 16 de noviembre de 2026, del secretario general de Acción Exterior
+  y Euskadi Global, por la que se resuelve la convocatoria de subvenciones para la
+  realización de giras culturales con destino en lugares en que estén radicados los
+  Centros Vascos-Euskal Etxeak en el exterior para el año 2026.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:28.163567+00:00'
+sha256: a693cd2f6f04ee6a5dca0773c0a52f38c2eba09d30fd43d67eede01c82b48a47
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: a7c34081e0956a6442c6f4c0d34b65bcc4478d952d947bec4e8df341046bf312
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605106a.shtml
+ref_id: 0357979bc65a3e8d60a2
+run_id: 841bdcee76d7
+raw_file: raw

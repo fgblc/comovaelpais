@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-9a44c0bbbd6e
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39567
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39567
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: ADIF - Presidencia. Objeto: Retirada
+  de contenedores de papel-cartón en el punto limpio de la estación intermodal bilbao
+  abando indalecio prieto. Expediente: 2.26/24108.0161.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:39.655774+00:00'
+sha256: 9a44c0bbbd6e494c0094d354163f91375c28ae496f91613d08b9fbe9a72a2a54
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 7f64795ed049485774a37088be4b2b41af85f92e13bec77733d5f1ca1e4fc0cd
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39567.pdf
+ref_id: 8437ff0bac9e0e5938fc
+run_id: '177988213505'
+raw_file: raw

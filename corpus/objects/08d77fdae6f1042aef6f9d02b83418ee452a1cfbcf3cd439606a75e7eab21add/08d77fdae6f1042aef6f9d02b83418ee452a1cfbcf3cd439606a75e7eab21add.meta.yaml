@@ -1,0 +1,20 @@
+schema_version: 1
+id: comision-eu-08d77fdae6f1
+url: https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2593
+final_url: https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2593
+host: ec.europa.eu
+title: Speech by Commissioner Hoekstra in the European Parliament's Plenary debate
+  on the Outcome of the Antalya UN climate summit (COP 31)
+publisher: Comisión Europea
+tier: primary
+fetched_at: '2026-11-30T10:19:53.202074+00:00'
+sha256: 08d77fdae6f1042aef6f9d02b83418ee452a1cfbcf3cd439606a75e7eab21add
+content_file: text
+content_type: text/html
+source_id: comision-eu
+parser_version: html_text:v1
+text_sha256: 49cb5a862d9e07db1f82511fbb17691295b230cc99167eb0cbbd8ac7e29318f2
+official_id: https://ec.europa.eu/commission/presscorner/detail/en/speech_26_2593
+ref_id: 3eeaeb2858e7bf9374f9
+run_id: '177988213505'
+raw_file: raw

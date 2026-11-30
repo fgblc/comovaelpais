@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-6e13ecc26ce3
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25166
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25166
+host: www.boe.es
+title: Resolución de 23 de noviembre de 2026, de la Subsecretaría, por la que se publica
+  el Convenio con la Comunidad Autónoma de Andalucía, en materia de estadística para
+  el año 2026.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:26.278482+00:00'
+sha256: 6e13ecc26ce3fabca9f26bcff16f5c83a15262f876467c8db892e4886d7854f4
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 76d7cd343ca81a2258ba8522075fda8b9b60d23881a9652d132925b784d02531
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25166.pdf
+ref_id: db330c188a117e21a7ad
+run_id: '177988213505'
+raw_file: raw

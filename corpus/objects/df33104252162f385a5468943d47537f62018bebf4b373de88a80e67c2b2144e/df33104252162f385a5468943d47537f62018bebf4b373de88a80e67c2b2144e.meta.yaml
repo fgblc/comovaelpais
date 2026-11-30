@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-df3310425216
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39524
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39524
+host: www.boe.es
+title: 'Anuncio de licitación de: Consejo de Administración del Patrimonio Nacional.
+  Objeto: Concesión para la explotación de dos cafeterías en los Palacios de La Granja
+  de San Ildefonso y Riofrío. Expediente: 202652PA0360.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:34.595222+00:00'
+sha256: df33104252162f385a5468943d47537f62018bebf4b373de88a80e67c2b2144e
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 89a462e4d5b7fc8544b3e509522f3c63dbe85095bc090114fa891ec024a109d5
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39524.pdf
+ref_id: 1712aba78a024bbc2ab9
+run_id: '177988213505'
+raw_file: raw

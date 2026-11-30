@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-5808ae267fac
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39596
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39596
+host: www.boe.es
+title: 'Anuncio de la Confederación Hidrográfica del Duero, O.A, de resolución de
+  la concesión de un aprovechamiento de aguas subterráneas, con destino a riego, en
+  el término municipal de Olmedillo de Roa (Burgos). Ref. exp: C-0361/2025 (INTEGRA-AYE)
+  BU.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:43.081205+00:00'
+sha256: 5808ae267facf7029ec80a1f60daaba5a2c62501c3ff683a023d52c6ea2945cd
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 02ee3f8a549433505f16645e519bf774bed21417ab3c6c35c01f857984ef1cc9
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39596.pdf
+ref_id: d009513520fa0d9c2516
+run_id: '177988213505'
+raw_file: raw

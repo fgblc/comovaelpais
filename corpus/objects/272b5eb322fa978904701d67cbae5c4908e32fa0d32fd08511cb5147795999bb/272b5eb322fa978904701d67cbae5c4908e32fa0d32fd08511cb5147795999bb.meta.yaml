@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-272b5eb322fa
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39486
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39486
+host: www.boe.es
+title: ZAMORA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:29.913042+00:00'
+sha256: 272b5eb322fa978904701d67cbae5c4908e32fa0d32fd08511cb5147795999bb
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: d308856c27bb9f2687dd4b410424dc32cfed89b2ec44036a5e68b818faba9955
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39486.pdf
+ref_id: 0f8b876a0d4a94564895
+run_id: '177988213505'
+raw_file: raw

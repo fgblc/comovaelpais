@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "source_id": "comision-eu",
+  "run_id": "177988213505",
+  "day": "2026-11-30",
+  "discovered": 10,
+  "downloaded": 10,
+  "duplicates": 0,
+  "failed": 0,
+  "hashes": [
+    "22e158a3d37440f9475bf5f0340b23a4939d56fd415aef26a512e1f754cea9db",
+    "f61c12f3dd9acd148111f4067e6a06a61830f8bf6b729889b9bdbbe4ca9cf20f",
+    "d01f92e321a129aa45593d0b064786a65e70aef900db68b521599b69cfd7ac18",
+    "ece7f58632919d385913b2ad31f152dc2ad8cb31601912f96a46bd1635526ed1",
+    "1642202afd973209326c390d7416bf327dfdd15208a6bc7579c8b067158fb538",
+    "d22104b69ec01fd3c1d2e9857e634a473ec455856bd42474ae01223ee760ecde",
+    "4d89f4b960820287a43e2a5aae7c236bbad0ec8c774587e92e74d87d35616e80",
+    "24bcd8d9268e76cf426779317e42e353d05e6c56472c5d45828a3ef550b26ef6",
+    "35fbe0fb2350bf1ac0daf4398980f44f7e173a97c973e2d24e423057ef92ea11",
+    "08d77fdae6f1042aef6f9d02b83418ee452a1cfbcf3cd439606a75e7eab21add"
+  ],
+  "coverage_status": "complete"
+}

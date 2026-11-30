@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-6d0499a5d425
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39527
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39527
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Dirección de Adquisiciones del Mando
+  de Apoyo Logístico del Ejército del Aire y del Espacio. Objeto: 20266323 Adquisición
+  de carretillas de 8T aerotransportables. Expediente: 2026/EA02/00000530E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:34.947316+00:00'
+sha256: 6d0499a5d42506103d158047dc7f4275f0afa5f19a0646afcdc82ab6d24ab9b1
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: ae0ce7ef1fb7bb8d1ec109de42bf81491ae7930d1049ccb69bfb85a8fcee5528
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39527.pdf
+ref_id: 8cc83eb64b3f4db0b90c
+run_id: '177988213505'
+raw_file: raw

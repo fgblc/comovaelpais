@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-80114f6bf0dc
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25144
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25144
+host: www.boe.es
+title: Resolución de 24 de noviembre de 2026, del Ayuntamiento de Riola (Valencia/València),
+  referente a la convocatoria para proveer una plaza.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:22.863599+00:00'
+sha256: 80114f6bf0dc962fac88acf285046a313948f294cfb16a1dddc590757a0ed7ef
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 224f846b4bddd1d1f6ae4adb38aea765a38848e5f8a8bbd64052ddfc00f272f0
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25144.pdf
+ref_id: 95c13da9ea7c64a5dca4
+run_id: '177988213505'
+raw_file: raw

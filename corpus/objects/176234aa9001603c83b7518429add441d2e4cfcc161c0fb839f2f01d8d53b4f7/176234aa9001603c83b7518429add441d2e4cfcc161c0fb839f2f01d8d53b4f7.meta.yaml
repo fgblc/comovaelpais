@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-176234aa9001
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39630
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39630
+host: www.boe.es
+title: Anuncio de la Facultad de Geografía e Historia de la Universidad de Salamanca
+  sobre extravío de título universitario.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:47.505747+00:00'
+sha256: 176234aa9001603c83b7518429add441d2e4cfcc161c0fb839f2f01d8d53b4f7
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 7bb3ab7be77632f663879c969315769a2eee0ae061c5c72c454cf75c0d1b35f0
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39630.pdf
+ref_id: 30692f3fd4a0b2746dfb
+run_id: '177988213505'
+raw_file: raw
