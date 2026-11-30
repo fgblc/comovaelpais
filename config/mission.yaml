@@ -58,11 +58,11 @@ bloques:
 
   - id: limitaciones
     titulo: "Limitaciones y correcciones"
-    texto: "Las pruebas formales abarcan solo el modelo Bend. No sustituyen a la validación de Python, ni prueban fuentes, citas o veracidad."
+    texto: "TLC explora exhaustivamente una configuración finita de un modelo TLA+ de algunas reglas del contrato. Comprueba esas reglas dentro del modelo; no comprueba que Python, Astro, parsers, el índice o el exportador las implementen. Tampoco comprueba archivos, fuentes, citas o hashes reales, ni la veracidad, neutralidad, cobertura, seguridad, privacidad, RGPD u otro cumplimiento normativo. Un resultado correcto para `LAWS.cfg` no significa que el contrato, el sistema o la evidencia estén verificados, ni demuestra las propiedades para tamaños no acotados."
     respaldo:
       path: docs/architecture-v1.md
-      quote: "Las pruebas se limitan a la semántica del modelo Bend."
-      sha256: bfa4b9ac87d26b6b294bb16259d5468e68a91d268089eb2038efb99216b40fbc
+      quote: "Las comprobaciones se limitan a la semántica del modelo TLA+ y a las constantes finitas declaradas en `LAWS.cfg`."
+      sha256: 731e300d08b981ff60bfd03d499b3716c708afff98ea77ac1ab74fc302012b70
       commit: c347bc4
 
   - id: participacion
@@ -71,7 +71,7 @@ bloques:
     respaldo:
       path: docs/architecture-v1.md
       quote: "En v1 no existen peticiones publicadas por usuarios, votos, contadores de apoyos ni prioridades editoriales derivadas de participación."
-      sha256: bfa4b9ac87d26b6b294bb16259d5468e68a91d268089eb2038efb99216b40fbc
+      sha256: 731e300d08b981ff60bfd03d499b3716c708afff98ea77ac1ab74fc302012b70
       commit: c347bc4
 
   - id: estado_actual

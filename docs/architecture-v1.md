@@ -119,7 +119,7 @@ No construir: mapas interactivos, rankings o semáforos, puntuaciones agregadas,
 
 ## 13. Secuencia de arranque
 
-1. Congelar la enmienda recortada: misión y Bend auxiliar en v1; peticiones con upvotes expresamente diferidas a v2.
+1. Congelar la enmienda recortada: misión y TLA+ auxiliar en v1; peticiones con upvotes expresamente diferidas a v2.
 2. Corregir esquemas y crear registros canónicos.
 3. Crear `config/mission.yaml`, su esquema y el validador de referencias internas, citas y hashes.
 4. Resolver el universo oficial: hosts, métodos y endpoints.
@@ -132,11 +132,11 @@ No construir: mapas interactivos, rankings o semáforos, puntuaciones agregadas,
 11. Recorridos verticales manuales: BOE, boletín autonómico, fuente UE, serie revisada y backlog mediático.
 12. Cerrar T0 y baseline con regla ejecutable.
 13. Probar idempotencia, concurrencia, reconstrucción del índice y restauración.
-14. Redactar la matriz contrato → ley → prueba → test y revisar humanamente `LAWS.bend`.
-15. Implementar únicamente el modelo puro y `PROOF.bend`; fijar Bend 2.0.40, probar fallos y activar `--verdict` en CI sin sustituir otros gates.
+14. Redactar la matriz contrato → propiedad TLA+ → configuración TLC → prueba adversarial y revisar humanamente `LAWS.tla` y `LAWS.cfg`.
+15. Implementar únicamente el modelo puro `LAWS.tla` y su configuración finita `LAWS.cfg`; fijar TLA+ Tools 1.8.0, Java y hashes, probar fallos y activar TLC en CI sin sustituir otros gates.
 16. Configurar y comprobar el canal externo de sugerencias; si no existe, retirar ese bloque de la misión.
 17. Configurar la publicación real y verificar los enlaces públicos de auditoría.
-18. Ensayo sin programación, comprobando que ningún job escribe en `main`, misión o `LAWS.bend`.
+18. Ensayo sin programación, comprobando que ningún job escribe en `main`, misión, `LAWS.tla` o `LAWS.cfg`.
 19. Primera automatización: solo ingesta e índice. Ninguna petición, voto, API pública o escritura editorial autónoma.
 20. Abrir v2 únicamente cuando se decida activar participación con upvotes; antes deben aprobarse backend, modelo de abuso, privacidad, retención, moderación y auditoría.
 
@@ -171,12 +171,12 @@ En v1 no existen peticiones publicadas por usuarios, votos, contadores de apoyos
 
 ## 15. Pruebas formales auxiliares
 
-`LAWS.bend` contiene especificaciones formales de un subconjunto de invariantes sobre un modelo puro de los datos. Es de propiedad humana: los agentes no pueden añadir, borrar ni reformular leyes. `PROOF.bend` contiene sus pruebas y puede ser generado por agentes.
+`LAWS.tla` contiene un modelo puro de un subconjunto de invariantes del contrato y `LAWS.cfg` fija sus constantes finitas y las propiedades que debe comprobar TLC. Ambos archivos son de propiedad humana: los agentes no pueden añadir, borrar ni reformular leyes, invariantes o propiedades. TLC explora exhaustivamente el espacio de estados de esa configuración finita; un resultado correcto no constituye una prueba para tamaños no acotados.
 
-Cada ley debe estar vinculada a una regla del contrato y a una prueba adversarial de la implementación. La ausencia de una ley no implica que la regla haya sido verificada formalmente.
+Cada invariante o propiedad debe estar vinculado a una regla del contrato, a una configuración TLC y a una prueba adversarial de la implementación. La ausencia de una propiedad en el modelo no implica que la regla haya sido verificada formalmente.
 
-CI fija la versión y el hash de Bend y ejecuta `bend PROOF.bend --verdict`. Un fallo bloquea el build. El resultado se informa por separado de `validate.py` y nunca se denomina «contrato verificado», «sistema probado» o «evidencia verificada».
+CI fija la versión de Java y de TLA+ Tools, así como el SHA-256 de `tla2tools.jar`, y ejecuta `java -jar tla2tools.jar -config LAWS.cfg LAWS.tla -workers 1 -nodeadlock`. Un fallo bloquea el build. Las pruebas negativas deben producir un contraejemplo o un fallo de TLC sin modificar los archivos canónicos. El resultado se conserva como artefacto separado de `validate.py` y de las pruebas Python, y nunca se denomina «contrato verificado», «sistema probado» o «evidencia verificada».
 
-Las pruebas se limitan a la semántica del modelo Bend. No prueban Python, Astro, parsers, archivos reales, hashes reales, fuentes, citas, veracidad, neutralidad, cobertura, seguridad ni cumplimiento normativo. Bend complementa `validate.py` y las pruebas Python; no los sustituye.
+Las comprobaciones se limitan a la semántica del modelo TLA+ y a las constantes finitas declaradas en `LAWS.cfg`. No prueban Python, Astro, parsers, archivos reales, hashes reales, fuentes reales, citas reales, veracidad, neutralidad, cobertura, seguridad, RGPD ni otro cumplimiento normativo. TLA+ complementa `validate.py` y las pruebas Python; no los sustituye.
 
 **No se arranca con el código actual y se va ajustando.** Con este contrato congelado, añadir fuentes y datos es acumulación, no rediseño.
