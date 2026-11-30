@@ -50,7 +50,11 @@ La comprobación completa (equivalente a CI):
 ```sh
 python3 scripts/validate.py && python3 scripts/build-data.py && npm --prefix site run build
 python3 scripts/validate.py --readiness        # gate de preparación, no solo consistencia
-python3 -m unittest discover -s tests -v        # 10 pruebas de evasión del gate
+python3 -m unittest discover -s tests -v        # pruebas de evasión y del descubridor
+python3 scripts/discover_official.py --dry-run  # referencias de fuentes oficiales
+python3 scripts/store.py --dry-run              # almacenamiento content-addressed
+python3 scripts/index.py                        # índice SQLite derivado
+python3 scripts/query.py estado                 # consulta solo lectura
 ```
 
 Solo los registros `verified` se exportan al sitio; el sitio vuelve a filtrar y CI comprueba los JSON públicos. El validador recalcula hashes, vincula fuente↔instantánea↔registro, exige `evidence_role`, `entailment` y verificación independiente, rechaza corroboraciones inventadas y **prohíbe usar fuentes con `evidence_eligible: false`** (backlog mediático) como evidencia.
