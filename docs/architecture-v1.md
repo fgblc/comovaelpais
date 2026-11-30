@@ -106,6 +106,16 @@ Consultas obligatorias: actuaciones por emisor/ejecutor/territorio/jurisdicción
 
 Conjunto cerrado de rutas: `/`, `/actuaciones/`, `/actuaciones/[id]/`, `/compromisos/`, `/compromisos/[id]/`, `/indicadores/`, `/indicadores/[id]/`, `/financiacion/`, `/territorios/[id]/`, `/explicador/`, `/explicador/[topic]/`, `/fuentes/`, `/media/`, `/metodologia/`, `/mision/`. `/anuncios/` se sustituye por `/actuaciones/` con redirección. La comparación documental PP/Vox no tiene ruta autónoma: solo aparece como bloque temático dentro de `/explicador/[topic]/`.
 
+La ruta `/` es una portada documental cronológica. Presenta únicamente las anclas de investidura y toma de posesión verificadas conforme a la sección 7, registros `event` verificados, no superados y con `date_of_fact` completa, y, como excepción futura, la fecha de votación contenida en un Real Decreto de convocatoria de elecciones generales publicado en el BOE y verificado conforme a la sección 7. La cronología se genera mediante DTO derivados del índice; no se alimenta directamente de `claims.json` ni incorpora redacción factual propia. `published_at`, `fetched_at` y `created_at` nunca sustituyen a `date_of_fact`.
+
+La portada muestra un corte de edición con la fecha y hora de generación del sitio. No calcula ni representa días transcurridos o restantes, porcentaje de legislatura, progreso, totales, balances ni distancias gráficas proporcionales al tiempo. La única fecha futura admitida es la votación convocada mediante el Real Decreto citado. Una previsión, un anuncio, una fecha límite legal o una fecha estimada no constituyen una fecha electoral verificada. Si no existe fecha verificada, se muestra «Todavía no hay una fecha de votación verificada en este archivo», sin estimación, nodo temporal ni cuenta atrás.
+
+La investidura y la toma de posesión son hechos distintos y nunca se sustituyen entre sí. Un nombramiento no prueba por sí solo la toma de posesión. En ausencia de toma de posesión verificada, T0 permanece `null` y la portada muestra «T0 pendiente de verificación», sin calcular tiempo transcurrido ni posición dentro de la legislatura.
+
+Una actuación solo puede presentarse junto a un compromiso cuando exista una relación documental explícita, declarada y verificada, con su propia evidencia. Una coincidencia temática o textual no basta. La yuxtaposición no implica cumplimiento, causalidad, ejecución, equivalencia entre anuncio y actuación ni exhaustividad. Cada parte conserva su autor, fecha, tipo documental, cita, evidencia y caveats. Los estados de compromiso proceden exclusivamente de la regla y observación verificadas; una actuación relacionada no modifica ese estado por sí misma.
+
+La disposición visual no podrá introducir rankings, semáforos, puntuaciones, rellenos de progreso, códigos cromáticos de estado o partido, iconos de éxito o fracaso, ni lenguaje promocional o electoral.
+
 La página `/mision/` es estática y se rige por la sección 14. En v1 la participación se limita a un canal externo de sugerencias configurado y verificado. No hay lista pública de peticiones, upvotes, identidad de votantes ni backend de participación.
 
 No construir: mapas interactivos, rankings o semáforos, puntuaciones agregadas, comparadores partidistas —salvo la yuxtaposición documental limitada descrita en esta sección—, grafos, búsqueda semántica, respuestas generadas, atribución causal, alertas, cuentas, API pública, enlaces automáticos titular→hecho, lógica duplicada para Estado/autonomías/UE, listas públicas de peticiones con votación, sistemas de identidad seudónima de votantes ni backends de participación.
@@ -129,7 +139,7 @@ Los estados ordinarios de compromisos se muestran como texto neutro acompañado 
 
 ## 13. Secuencia de arranque
 
-1. Congelar la enmienda recortada: misión y TLA+ auxiliar en v1; peticiones con upvotes expresamente diferidas a v2.
+1. Congelar la enmienda recortada: misión y TLA+ auxiliar en v1; portada `/` como cronología documental sin métricas derivadas; peticiones con upvotes expresamente diferidas a v2.
 2. Corregir esquemas y crear registros canónicos.
 3. Crear `config/mission.yaml`, su esquema y el validador de referencias internas, citas y hashes.
 4. Resolver el universo oficial: hosts, métodos y endpoints.
@@ -137,25 +147,28 @@ Los estados ordinarios de compromisos se muestran como texto neutro acompañado 
 6. Implantar almacenamiento content-addressed, manifiestos, cursores y cobertura.
 7. Construir SQLite y la CLI de consulta.
 8. Rehacer el exportador como salida del índice.
-9. Aplicar el conjunto cerrado de páginas, incluida `/mision/` estática con estado generado y las rutas `/explicador/` y `/explicador/[topic]/`. El explicador consume únicamente DTO generados desde el índice y no incorpora redacción factual propia.
-10. Declarar en configuración los temas del explicador, su correspondencia con la taxonomía canónica y el alcance documental PP/Vox: partidos, convocatoria, versiones y orden alfabético.
-11. Registrar y verificar las fuentes programáticas publicadas por PP y Vox, conservar las instantáneas completas y documentar cobertura de extracción y revisión por tema. Estas fuentes solo acreditan las propuestas del partido emisor con `evidence_role: promete`.
-12. Añadir los campos opcionales de alcance programático e historial y reforzar `validate.py` con los invariantes de publicación, incorporación expresa, retirada expresa, `supersedes`, atribución y cronología.
-13. Extender el índice y el exportador para generar el DTO del explicador, incluida evidencia independiente para promesa, meta, plazo, estado y cada cambio. No editar `site/src/data/` manualmente ni exportar afirmaciones `candidate`, `rejected` o superadas.
-14. Implementar las tarjetas temáticas y la yuxtaposición documental PP/Vox con campos simétricos, estados textuales neutros, ausencia calificada y citas expandibles. No crear una ruta autónoma de comparador partidista.
-15. Añadir pruebas adversariales de ranking, puntuación, semáforo, ganador, diferencias no homologables, mezcla de convocatorias, cobertura incompleta, ausencia inferida, paráfrasis sin evidencia, atribución partidista de ejecución, retirada por omisión y publicación de registros no verificados.
-16. Reforzar `validate.py` y CI con todas las pruebas adversariales, incluidas las de afirmaciones internas y estado obsoleto.
-17. Recorridos verticales manuales: BOE, boletín autonómico, fuente UE, serie revisada y backlog mediático.
-18. Cerrar T0 y baseline con regla ejecutable.
-19. Probar idempotencia, concurrencia, reconstrucción del índice y restauración.
-20. Redactar la matriz contrato → propiedad TLA+ → configuración TLC → prueba adversarial y revisar humanamente `LAWS.tla` y `LAWS.cfg`.
-21. Implementar únicamente el modelo puro `LAWS.tla` y su configuración finita `LAWS.cfg`; fijar TLA+ Tools 1.8.0, Java y hashes, probar fallos y activar TLC en CI sin sustituir otros gates.
-22. Configurar y comprobar el canal externo de sugerencias; si no existe, retirar ese bloque de la misión.
-23. Configurar la publicación real y verificar los enlaces públicos de auditoría.
-24. Ensayo sin programación, comprobando que ningún job escribe en `main`, misión, `LAWS.tla` o `LAWS.cfg`.
-25. Primera automatización: solo ingesta e índice. Ninguna petición, voto, API pública o escritura editorial autónoma.
-26. Abrir v2 cuando se decida activar participación con upvotes o una comparación programática que incluya propuestas no representables en v1. Para upvotes deben aprobarse backend, modelo de abuso, privacidad, retención, moderación y auditoría. Para la ampliación programática deben aprobarse la migración de esquemas, la representación de propuestas sin meta o plazo, la cobertura, el historial y las pruebas adversariales.
+9. Aplicar el conjunto cerrado de páginas, incluida `/` como cronología documental, `/mision/` estática con estado generado y las rutas `/explicador/` y `/explicador/[topic]/`. La portada y el explicador consumen únicamente DTO generados desde el índice y no incorporan redacción factual propia.
+10. Los invariantes de portada deben impedir fechas derivadas de `published_at`, investidura utilizada como T0, elecciones sin Real Decreto verificado, eventos `candidate` o superados, emparejamientos automáticos entre compromisos y actuaciones y cualquier distancia gráfica proporcional al tiempo.
 
+11. El DTO de portada incluirá las anclas verificadas, el corte de generación y solamente eventos con `date_of_fact` completa. No se generará desde la colección genérica de `claims`.
+
+12. Declarar en configuración los temas del explicador, su correspondencia con la taxonomía canónica y el alcance documental PP/Vox: partidos, convocatoria, versiones y orden alfabético.
+13. Registrar y verificar las fuentes programáticas publicadas por PP y Vox, conservar las instantáneas completas y documentar cobertura de extracción y revisión por tema. Estas fuentes solo acreditan las propuestas del partido emisor con `evidence_role: promete`.
+14. Añadir los campos opcionales de alcance programático e historial y reforzar `validate.py` con los invariantes de publicación, incorporación expresa, retirada expresa, `supersedes`, atribución y cronología.
+15. Extender el índice y el exportador para generar el DTO del explicador, incluida evidencia independiente para promesa, meta, plazo, estado y cada cambio. No editar `site/src/data/` manualmente ni exportar afirmaciones `candidate`, `rejected` o superadas.
+16. Implementar las tarjetas temáticas y la yuxtaposición documental PP/Vox con campos simétricos, estados textuales neutros, ausencia calificada y citas expandibles. No crear una ruta autónoma de comparador partidista.
+18. Añadir pruebas adversariales de ranking, puntuación, semáforo, ganador, diferencias no homologables, mezcla de convocatorias, cobertura incompleta, ausencia inferida, paráfrasis sin evidencia, atribución partidista de ejecución, retirada por omisión y publicación de registros no verificados.
+19. Reforzar `validate.py` y CI con todas las pruebas adversariales, incluidas las de afirmaciones internas y estado obsoleto.
+20. Recorridos verticales manuales: BOE, boletín autonómico, fuente UE, serie revisada y backlog mediático.
+21. Cerrar T0 y baseline con regla ejecutable.
+22. Probar idempotencia, concurrencia, reconstrucción del índice y restauración.
+23. Redactar la matriz contrato → propiedad TLA+ → configuración TLC → prueba adversarial y revisar humanamente `LAWS.tla` y `LAWS.cfg`.
+24. Implementar únicamente el modelo puro `LAWS.tla` y su configuración finita `LAWS.cfg`; fijar TLA+ Tools 1.8.0, Java y hashes, probar fallos y activar TLC en CI sin sustituir otros gates.
+25. Configurar y comprobar el canal externo de sugerencias; si no existe, retirar ese bloque de la misión.
+26. Configurar la publicación real y verificar los enlaces públicos de auditoría.
+27. Ensayo sin programación, comprobando que ningún job escribe en `main`, misión, `LAWS.tla` o `LAWS.cfg`.
+28. Primera automatización: solo ingesta e índice. Ninguna petición, voto, API pública o escritura editorial autónoma.
+29. Abrir v2 cuando se decida activar participación con upvotes o una comparación programática que incluya propuestas no representables en v1. Para upvotes deben aprobarse backend, modelo de abuso, privacidad, retención, moderación y auditoría. Para la ampliación programática deben aprobarse la migración de esquemas, la representación de propuestas sin meta o plazo, la cobertura, el historial y las pruebas adversariales.
 ## 14. Misión y afirmaciones sobre el propio proyecto
 
 La ruta `/mision/` es estática. Su contenido canónico reside en `config/mission.yaml` y su salida se genera; no se edita manualmente en `site/src/data/`.

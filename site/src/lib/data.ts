@@ -14,6 +14,27 @@ export function statusForm(value?: string): 'solid' | 'dashed' | 'half' | 'struc
   return 'solid';
 }
 
+export interface TimelineEntry {
+  fecha: string;
+  titulo: string;
+  tipo: string;
+  estado: string;
+  source?: { url?: string; publisher?: string; sha256?: string; snapshot?: string };
+  highlight?: { quote?: string; locator?: string; evidence_role?: string };
+  caveats?: string;
+  id?: string;
+}
+export interface Timeline {
+  schema_version: number;
+  corte: string;
+  t0_verificada: boolean;
+  entradas: TimelineEntry[];
+  votacion: TimelineEntry | null;
+  mensaje_t0: string;
+  mensaje_votacion: string;
+  nota: string;
+}
+
 export interface EvidenceRecord {
   id?: string;
   status?: string;

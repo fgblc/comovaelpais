@@ -1,53 +1,79 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import StatementRow from '../components/StatementRow.astro';
 import EmptyState from '../components/EmptyState.astro';
-import { readData, type EvidenceRecord } from '../lib/data';
+import EvidencePlate from '../components/EvidencePlate.astro';
+import { readData, type Timeline, type TimelineEntry } from '../lib/data';
 
-interface Tema { id: string; titulo: string; descripcion: string }
-interface Explainer { temas: Tema[]; notas: Record<string, string> }
-const cfg = readData<Explainer>('explainer', { temas: [], notas: {} });
-const claims = readData<EvidenceRecord[]>('claims', []).filter((x) => x.status === 'verified');
-const featured = claims[0];
+const t = readData<Timeline>('timeline', {
+  schema_version: 1, corte: '', t0_verificada: false, entradas: [], votacion: null,
+  mensaje_t0: 'T0 pendiente de verificación',
+  mensaje_votacion: 'Todavía no hay una fecha de votación verificada en este archivo',
+  nota: '',
+});
+
+function snapshot(e: TimelineEntry) {
+  const s = e.source;
+  if (!s) return undefined;
+  return {
+    texto: e.highlight?.quote,
+    cita: e.highlight?.quote,
+    localizador: e.highlight?.locator,
+    url: s.url,
+    publicador: s.publisher,
+    sha256: s.sha256,
+    instantanea: s.snapshot,
+    rol: e.highlight?.evidence_role,
+  };
+}
+const corte = t.corte ? new Date(t.corte).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC' : '';
 ---
-<BaseLayout title="Estado actual">
+<BaseLayout title="Cronología documental">
   <section class="question">
-    <h2>¿Qué prometieron y qué ha pasado?</h2>
-    <p class="lead">Mira un hecho verificado. Debajo puedes abrir la cita exacta y la instantánea guardada. Lo que no está demostrado no se presenta como cierto.</p>
+    <h2>Cronología documental</h2>
+    <p class="lead">Qué consta, cuándo consta y qué documento lo acredita.</p>
+    <p class="small muted">Corte de esta edición: {corte}. Esta página contiene los documentos verificados incluidos en esta generación; puede no incluir publicaciones posteriores.</p>
   </section>
 
   <section class="section">
-    <h2>Último hecho verificado</h2>
-    {featured ? (
-      <StatementRow
-        title={featured.claim ?? featured.id}
-        fields={[
-          { label: 'Publicador', value: featured._snapshot?.publicador ?? '' },
-          { label: 'Fecha del documento', value: String(featured.date_of_fact ?? featured.published_at ?? '') },
-        ]}
-        statusLabel="Hecho verificado"
-        statusForm="solid"
-        caveats={featured.caveats}
-        snapshot={featured._snapshot}
-      />
+    {t.entradas.length === 0 && !t.votacion ? (
+      <EmptyState title="Todavía no hay datos suficientes" text={t.mensaje_t0} />
     ) : (
-      <EmptyState title="Todavía no hay datos suficientes" text="Cuando un documento oficial pase la verificación aparecerá aquí con su cita." />
+      <ol class="timeline">
+        {t.entradas.map((e) => (
+          <li class="timeline-entry">
+            <div class="timeline-date num">{e.fecha}</div>
+            <div class="timeline-body">
+              <p class="statement-title">{e.titulo}</p>
+              <p class="small muted">{e.tipo === 'ancla' ? 'Ancla documental' : 'Actuación documentada'}</p>
+              {e.caveats && <p class="small muted">{e.caveats}</p>}
+              <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(e)} /></details>
+            </div>
+          </li>
+        ))}
+        {t.votacion && (
+          <li class="timeline-entry cut">
+            <div class="timeline-date num">{t.votacion.fecha}</div>
+            <div class="timeline-body">
+              <p class="statement-title">Votación convocada para {t.votacion.fecha}</p>
+              <p class="small muted">Convocatoria documentada; no prueba que el acto se haya celebrado.</p>
+              <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(t.votacion)} /></details>
+            </div>
+          </li>
+        )}
+      </ol>
     )}
   </section>
 
   <section class="section">
-    <h2>Empieza por un tema</h2>
-    <ul class="entry-list">
-      {cfg.temas.map((t) => (
-        <li><a href={`/explicador/${t.id}/`}>{t.titulo}</a><span>{t.descripcion}</span></li>
-      ))}
-    </ul>
+    <h2>Fechas pendientes</h2>
+    <div class="plate">
+      {!t.t0_verificada && <p class="muted">{t.mensaje_t0}</p>}
+      {!t.votacion && <p class="muted">{t.mensaje_votacion}</p>}
+      {t.t0_verificada && t.votacion && <p class="muted">Sin fechas pendientes en esta edición.</p>}
+    </div>
   </section>
 
   <section class="reading-note">
-    <h2>Cómo leer esto</h2>
-    <p><strong>Propuesta:</strong> {cfg.notas.propuesta}</p>
-    <p><strong>Actuación:</strong> {cfg.notas.actuacion}</p>
-    <p><strong>Resultado:</strong> {cfg.notas.resultado}</p>
+    <p>{t.nota} <a href="/metodologia/">Cómo funciona esto</a></p>
   </section>
 </BaseLayout>

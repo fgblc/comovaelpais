@@ -1,0 +1,56 @@
+#!/usr/bin/env python3
+"""Pruebas de evasión de la portada cronológica (enmienda de Kimi)."""
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+import yaml
+
+REPO = Path(__file__).resolve().parent.parent
+
+
+class TimelineTest(unittest.TestCase):
+    def test_dto_sin_fechas_derivadas(self) -> None:
+        dto = json.loads((REPO / "site/src/data/timeline.json").read_text(encoding="utf-8"))
+        self.assertEqual(dto["schema_version"], 1)
+        self.assertFalse(dto["t0_verificada"])
+        self.assertEqual(dto["entradas"], [])
+        self.assertIsNone(dto["votacion"])
+        self.assertIn("T0 pendiente", dto["mensaje_t0"])
+        self.assertIn("no hay una fecha de votación verificada", dto["mensaje_votacion"])
+
+    def test_claim_no_aparece_como_evento(self) -> None:
+        dto = json.loads((REPO / "site/src/data/timeline.json").read_text(encoding="utf-8"))
+        titulos = " ".join(e.get("titulo", "") for e in dto["entradas"])
+        self.assertNotIn("Real Decreto 1044/2026", titulos)
+
+    def test_sin_cuenta_atras_ni_progreso_en_html(self) -> None:
+        html = (REPO / "site/dist/index.html").read_text(encoding="utf-8")
+        for frase in ("días para", "días restantes", "progreso", "cumplimiento", "semáforo"):
+            self.assertNotIn(frase, html.lower())
+
+    def test_estados_vacios_visibles(self) -> None:
+        html = (REPO / "site/dist/index.html").read_text(encoding="utf-8")
+        self.assertIn("T0 pendiente de verificación", html)
+        self.assertIn("Todavía no hay una fecha de votación verificada", html)
+        self.assertIn("Corte de esta edición", html)
+
+    def test_logo_sin_simbolos_institucionales(self) -> None:
+        svg = (REPO / "site/public/mark.svg").read_text(encoding="utf-8")
+        self.assertIn('viewBox="0 0 24 24"', svg)
+        self.assertIn("#1b4f72", svg)
+        for token in ("flag", "escudo", "text", "polyline", "circle"):
+            self.assertNotIn(token, svg)
+
+    def test_elections_sin_fecha_fabricada(self) -> None:
+        cfg = yaml.safe_load((REPO / "config/elections.yaml").read_text(encoding="utf-8"))
+        self.assertIsNone(cfg["convocatoria"]["fecha"])
+        self.assertIsNone(cfg["convocatoria"]["source"])
+
+
+if __name__ == "__main__":
+    unittest.main()

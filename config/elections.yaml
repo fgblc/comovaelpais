@@ -1,0 +1,9 @@
+# Solo se publica una fecha de votación si existe un Real Decreto de
+# convocatoria verificado en el BOE, con instantánea y cita literal.
+# Una fecha límite legal, un anuncio o una estimación NO son una convocatoria.
+schema_version: 1
+convocatoria:
+  fecha: null
+  source: null
+  highlight: null
+  nota: "Sin decreto verificado: no se muestra ninguna fecha electoral."
