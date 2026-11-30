@@ -23,9 +23,9 @@ class IdentityTest(unittest.TestCase):
     def test_svg_sin_marco_ni_simbolos(self) -> None:
         svg = (REPO / "site/public/mark.svg").read_text(encoding="utf-8")
         self.assertIn('viewBox="0 0 28 28"', svg)
-        self.assertIn('viewBox="0 0 28 28"', svg)
-        self.assertIn('d="M3 17H25"', svg)
-        self.assertIn('stroke-width="3"', svg)
+        self.assertIn('d="M6 3.5h10l6 6V24.5H6z"', svg)
+        self.assertIn('d="M16 3.5v6h6"', svg)
+        self.assertIn('fill="#f2dfa6"', svg)
         for token in ("rect", "text", "circle", "flag", "escudo", "linearGradient", "stroke-width:1"):
             self.assertNotIn(token, svg)
 

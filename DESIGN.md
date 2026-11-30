@@ -9,7 +9,8 @@ colors:
   rule: "#c8c5ba"
   rule-strong: "#8f8c82"
   active: "#1b4f72"
-  mark: "#f2dfa6"
+  accent: "#f2dfa6"
+  accent-rule: "#d9c477"
 typography:
   headline:
     fontFamily: "Archivo, Arial, sans-serif"
@@ -83,10 +84,14 @@ Density is deliberately low because the primary reader does not know the subject
 
 ## Colors
 
-A cool paper field with one active blue, used only for current position and links.
+A cool paper field with indigo for position and action, plus a restrained warm-gold accent for evidence marking and quiet editorial rules.
 
-### Primary
+### Position and action
 - **Ink Blue Rule** (#1b4f72): active navigation, topic marker, filter state, links, disclosure labels. It never encodes status.
+
+### Evidence accent
+- **Filed Gold** (#f2dfa6): the production mark's selected passage and the literal quote inside evidence surfaces. It is a background mark, never small text.
+- **Gold Rule** (#d9c477): a thin editorial section rule and link underline on hover. It is decorative only and never carries meaning by itself.
 
 ### Neutral
 - **Cool Paper** (#f3f2ed): page field.
@@ -95,9 +100,8 @@ A cool paper field with one active blue, used only for current position and link
 - **Quiet Note** (#59616b): field labels and secondary prose.
 - **Hairline Rule** (#c8c5ba): row separators and field boundaries.
 - **Strong Rule** (#8f8c82): active topic underline, scrollbar, hollow state marks.
-- **Highlight** (#f2dfa6): the literal quote inside the stored text.
 
-**The Single Accent Rule.** Ink blue marks position and action only. It is never used to signal good, bad, complete or failed.
+**The Accent Rule.** Indigo marks position and action only. Filed Gold marks quoted evidence and a few quiet editorial details. Neither hue signals good, bad, complete, failed, political affiliation, or a status category. Gold must not be used for small text on paper; quoted text remains filing ink over the gold background.
 
 ## Typography
 
@@ -156,9 +160,12 @@ Text label prefixed by an em dash when closed and a plus when open. No icon, no 
 - **Do** show status as a rule form plus its plain-language label.
 - **Do** self-host Archivo and Source Serif 4; keep mono for references.
 - **Do** keep the evidence plate flat with one ambient shadow.
+- **Do** use Filed Gold only for the mark's cited line, literal quote backgrounds, thin section rules, and subtle link-hover underlines.
+- **Do** keep body text in filing ink and use indigo for current position and actions.
 
 ### Don't:
 - **Don't** use colour to encode status or party.
+- **Don't** use gold for small text, badges, status marks, party association, or broad decorative fills.
 - **Don't** add kickers, section numbers, pills, equal-size icon cards or a hero-metric row.
 - **Don't** use a system display face, gradient text, glyph icons or hard offset shadows.
 - **Don't** let the visual world supply reading order or generate factual prose.

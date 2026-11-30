@@ -8,7 +8,8 @@
 :root{
   color-scheme:light;
   --paper:#f3f2ed; --plate:#fffefb; --ink:#18212b; --muted:#59616b;
-  --rule:#c8c5ba; --rule-strong:#8f8c82; --active:#1b4f72; --mark:#f2dfa6;
+  --rule:#c8c5ba; --rule-strong:#8f8c82; --active:#1b4f72;
+  --accent:#f2dfa6; --accent-rule:#d9c477;
   --sans:'Archivo',Arial,sans-serif; --read:'Source Serif 4',Georgia,serif;
   --mono:ui-monospace,'SFMono-Regular',Menlo,monospace;
   line-height:1.5; font-size:16px;
@@ -20,7 +21,7 @@ html::-webkit-scrollbar-thumb{background:var(--rule-strong);border:2px solid var
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
 ::selection{background:var(--active);color:#fff}
 a{color:var(--active);text-underline-offset:.18em;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:2px;text-decoration-color:var(--accent-rule)}
 :focus-visible{outline:2px solid var(--active);outline-offset:3px}
 input{caret-color:var(--active)}
 .num{font-variant-numeric:tabular-nums}
@@ -49,6 +50,7 @@ input{caret-color:var(--active)}
 .column{min-width:0;max-width:70ch}
 h1{font-family:var(--sans);font-size:clamp(1.6rem,3.6vw,2.35rem);line-height:1.1;letter-spacing:-.035em;margin:0 0 .6rem;font-weight:600}
 h2{font-family:var(--sans);font-size:1.02rem;font-weight:600;margin:2.2rem 0 .7rem;letter-spacing:-.01em}
+.section h2{padding-bottom:.3rem;border-bottom:1px solid var(--accent-rule)}
 p{font-family:var(--read);font-size:1.02rem;margin:0 0 .9rem}
 .lead{font-size:1.12rem;max-width:62ch}
 .muted{color:var(--muted)}
@@ -78,7 +80,7 @@ p{font-family:var(--read);font-size:1.02rem;margin:0 0 .9rem}
 .plate-grid dt{font-family:var(--sans);color:var(--muted)}
 .plate-grid dd{margin:0;font-family:var(--mono);font-size:.76rem;overflow-wrap:anywhere}
 blockquote{border-left:0;border-top:1px solid var(--ink);margin:.4rem 0 .8rem;padding:.7rem 0 0;font-family:var(--read);font-size:.95rem}
-mark{background:var(--mark);padding:0 .1em;color:var(--ink)}
+mark{background:var(--accent);padding:0 .1em;color:var(--ink)}
 .snapshot{white-space:pre-wrap;max-height:11rem;overflow:auto;font-family:var(--mono);font-size:.74rem;background:#f6f5f0;padding:.7rem;border:1px solid var(--rule);margin:0}
 details.evidence{border-top:1px solid var(--rule);margin-top:.85rem;padding-top:.7rem}
 details.evidence summary{font-family:var(--sans);font-size:.82rem;color:var(--active);cursor:pointer;list-style:none}
