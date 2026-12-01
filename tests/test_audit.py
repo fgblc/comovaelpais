@@ -5,8 +5,8 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
-import tempfile
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -17,8 +17,11 @@ REPO = Path(__file__).resolve().parent.parent
 
 class AuditTest(unittest.TestCase):
     def test_exportador_excluye_superados(self) -> None:
+        # Ningún registro publicado puede estar superado por otro verificado.
         d = json.loads((REPO / "site/src/data/claims.json").read_text(encoding="utf-8"))
-        self.assertTrue(all(not r.get("supersedes") for r in d))
+        ids = {r.get("id") for r in d}
+        superseded = {r.get("supersedes") for r in d if r.get("supersedes")}
+        self.assertTrue(ids.isdisjoint(superseded))
 
     def test_procedencia_presente_y_sin_fabricaciones(self) -> None:
         d = json.loads((REPO / "site/src/data/claims.json").read_text(encoding="utf-8"))
@@ -27,8 +30,10 @@ class AuditTest(unittest.TestCase):
         self.assertEqual(a["parser_version"], "html_text:v1")
         self.assertEqual(len(a["instantanea_sha256"]), 64)
         self.assertEqual(len(a["texto_sha256"]), 64)
-        self.assertEqual(a["agente"], "No registrado")
-        self.assertEqual(a["bead"], "No registrado")
+        self.assertEqual(len(a["registro_sha256"]), 64)
+        # El commit 4e106ff declara Agent: arquitectura y Bead-Id: espana2030-aw3.9, pero no Run-Id.
+        self.assertEqual(a["agente"], "arquitectura")
+        self.assertEqual(a["bead"], "espana2030-aw3.9")
         self.assertEqual(a["run"], "No registrado")
         self.assertNotEqual(a["revisor"], "No registrado")
 
@@ -37,6 +42,8 @@ class AuditTest(unittest.TestCase):
         self.assertIn("Procedencia técnica", html)
         self.assertIn("git checkout --detach", html)
         self.assertNotIn("git checkout main", html)
+        # Los datos ausentes deben figurar explícitamente como «No registrado» (sección 16).
+        self.assertIn("No registrado", html)
 
     def test_sin_auditoria_total_en_html(self) -> None:
         html = (REPO / "site/dist/hechos/index.html").read_text(encoding="utf-8")
@@ -50,10 +57,6 @@ class AuditTest(unittest.TestCase):
                 (tmp / folder).mkdir(parents=True, exist_ok=True)
             for s in (REPO / "schema").glob("*.json"):
                 shutil.copy(s, tmp / "schema" / s.name)
-            for f in ("claim.schema.json", "snapshot.schema.json", "mission.schema.json",
-                      "explainer.schema.json", "common.schema.json"):
-                if (tmp / "schema" / f).is_file():
-                    pass
             shutil.copy(REPO / "scripts/validate.py", tmp / "scripts/validate.py")
             claim = {
                 "id": "x", "schema_version": 1, "kind": "claim", "status": "verified",

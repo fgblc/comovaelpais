@@ -3,8 +3,7 @@
 from __future__ import annotations
 
 import json
-import subprocess
-import sys
+import re
 import unittest
 from pathlib import Path
 
@@ -18,10 +17,14 @@ class TimelineTest(unittest.TestCase):
         dto = json.loads((REPO / "site/src/data/timeline.json").read_text(encoding="utf-8"))
         self.assertEqual(dto["schema_version"], 1)
         self.assertFalse(dto["t0_verificada"])
-        self.assertEqual(dto["entradas"], [])
         self.assertIsNone(dto["votacion"])
         self.assertIn("T0 pendiente", dto["mensaje_t0"])
         self.assertIn("no hay una fecha de votación verificada", dto["mensaje_votacion"])
+        # Todas las entradas deben estar verificadas, tener fecha completa YYYY-MM-DD y respaldo completo.
+        for entry in dto["entradas"]:
+            self.assertEqual(entry["estado"], "verificada")
+            self.assertRegex(entry["fecha"], r"^\d{4}-\d{2}-\d{2}$")
+            self.assertTrue(entry.get("_snapshot") and entry["_snapshot"].get("texto"))
 
     def test_claim_no_aparece_como_evento(self) -> None:
         dto = json.loads((REPO / "site/src/data/timeline.json").read_text(encoding="utf-8"))
@@ -30,8 +33,11 @@ class TimelineTest(unittest.TestCase):
 
     def test_sin_cuenta_atras_ni_progreso_en_html(self) -> None:
         html = (REPO / "site/dist/index.html").read_text(encoding="utf-8")
+        # Excluir citas literales y texto canónico de instantáneas oficiales antes de comprobar la interfaz.
+        ui_only = re.sub(r"<pre class=\"snapshot\">.*?</pre>", "", html, flags=re.S)
+        ui_only = re.sub(r"<blockquote class=\"quote\">.*?</blockquote>", "", ui_only, flags=re.S)
         for frase in ("días para", "días restantes", "progreso", "cumplimiento", "semáforo"):
-            self.assertNotIn(frase, html.lower())
+            self.assertNotIn(frase, ui_only.lower())
 
     def test_estados_vacios_visibles(self) -> None:
         html = (REPO / "site/dist/index.html").read_text(encoding="utf-8")
