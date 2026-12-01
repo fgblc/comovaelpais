@@ -1,0 +1,14 @@
+id: pib-nominal-es-eurostat
+schema_version: 1
+kind: indicator
+status: verified
+nombre: "PIB nominal de España (precios corrientes)"
+unidad: "millones de EUR"
+definicion: "Producto interior bruto a precios de mercado de España (serie anual Eurostat nama_10_gdp, indicador B1GQ, unidad CP_MEUR, territorio ES)."
+fuente_id: eurostat
+serie: "nama_10_gdp (B1GQ, CP_MEUR, geo=ES)"
+frecuencia: anual
+vintage_policy: "Cada actualización de Eurostat se registra como nueva observación con release_date y vintage propios sin reescribir observaciones anteriores."
+territory_ids: [ES]
+created_at: "2026-12-01T18:07:00Z"
+caveats: "Serie en millones de euros a precios corrientes; no mide crecimiento real encadenado ni PIB per cápita. Las cifras más recientes pueden ser provisionales ('p')."
