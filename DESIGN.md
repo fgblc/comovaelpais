@@ -5,31 +5,37 @@ colors:
   paper: "#f5f4ef"
   paper-tint: "#ebe9e1"
   plate: "#fffefb"
-  ink: "#18212b"
+  ink: "#141b24"
   muted: "#59616b"
   rule: "#d4d1c7"
   rule-strong: "#9b978c"
   active: "#1b4f72"
   active-tint: "#e6ecf0"
-  accent: "#f2dfa6"
-  accent-soft: "#faf4e1"
-  accent-rule: "#d9c477"
+  accent: "#f4cc56"
+  accent-soft: "#fcf6df"
+  accent-rule: "#ebba42"
 typography:
   headline:
-    fontFamily: "Archivo, Arial, sans-serif"
-    fontSize: "clamp(1.6rem, 3.6vw, 2.35rem)"
-    fontWeight: 600
+    fontFamily: "Fraunces, Georgia, serif"
+    fontSize: "clamp(1.65rem, 3.4vw, 2.25rem)"
+    fontWeight: 800
     lineHeight: 1.1
-    letterSpacing: "-0.035em"
+    letterSpacing: "-0.025em"
+  brand-kicker:
+    fontFamily: "Barlow Condensed, Archivo, Arial, sans-serif"
+    fontSize: "0.98rem"
+    fontWeight: 700
+    lineHeight: 0.95
+    letterSpacing: "0.24em"
   title:
     fontFamily: "Archivo, Arial, sans-serif"
-    fontSize: "1.12rem"
+    fontSize: "1.08rem"
     fontWeight: 600
-    lineHeight: 1.5
+    lineHeight: 1.35
     letterSpacing: "-0.015em"
   body:
     fontFamily: "Source Serif 4, Georgia, serif"
-    fontSize: "1.02rem"
+    fontSize: "1.01rem"
     fontWeight: 400
     lineHeight: 1.5
   label:
@@ -82,44 +88,48 @@ Density is deliberately low because the primary reader does not know the subject
 **Key Characteristics:**
 - Ruled statement rows replace cards as the primary unit.
 - Status is line form plus words, never a colour badge.
-- Evidence opens into a plate containing the verbatim quote and its reference line.
-- Self-hosted Archivo for labels and statements; Source Serif 4 for reading prose.
+- Evidence opens into a plate containing the verbatim quote, one-click citation copy (`Copiar cita`), and its reference line.
+- Self-hosted Fraunces 800 for page titles and the `el país?` lockup, Barlow Condensed 700 for the `¿CÓMO VA` kicker, Archivo for labels and statements, and Source Serif 4 for reading prose.
 
 ## Colors
 
-A cool paper field with indigo for position and action, plus a restrained warm-gold accent for evidence marking and quiet editorial rules.
+A warm paper field with indigo for position and action, plus a crisp butter-gold accent for evidence marking and quiet editorial rules.
 
 ### Position and action
 - **Ink Blue Rule** (#1b4f72): active navigation, topic marker, filter state, links, disclosure labels. It never encodes status.
 
 ### Evidence accent
-- **Filed Gold** (#f2dfa6): the production mark's selected passage and the literal quote inside evidence surfaces. It is a background mark, never small text.
-- **Gold Rule** (#d9c477): a thin editorial section rule and link underline on hover. It is decorative only and never carries meaning by itself.
+- **Filed Gold** (#f4cc56): the literal quote highlight inside stored snapshots. It is a background mark, never small text.
+- **Gold Rule** (#ebba42): the descender-breaking underline under `el país?`, the evidence plate top rule, blockquote left rule, indicator hero left accent, and link underline on hover. It is decorative/evidence-framing only and never carries status meaning.
+- **Gold Soft** (#fcf6df): warm pull-quote fill inside evidence plates and subtle hover fill on topic chips and copy buttons.
+
+### Brand Mark Carve-out (Hemiciclo)
+- The proportional 4-ring Congreso Hemiciclo (`mark.svg`) uses four muted parliamentary seat-composition hues (`#e6b13c` amber 26°, `#c43c35` crimson 59°, `#2662a8` cobalt 65°, `#4c9455` green 30°) strictly inside the SVG masthead emblem and favicon to depict parliamentary plurality. These hues are **never** used anywhere else in the UI (never on statuses, rows, badges, actors, or evaluations).
 
 ### Chrome
-- **Paper Tint** (#ebe9e1): calm warm-stone footer ground separated by a 1px hairline. No heavy dark top bar; warm paper begins at the top edge of the viewport.
+- **Paper Tint** (#ebe9e1): calm warm-stone footer ground and monospace source tags separated by a 1px hairline. No heavy dark top bar; warm paper begins at the top edge of the viewport.
 - **Indigo Tint** (#e6ecf0): background of the active topic in the desktop rail. Position only.
 
 ### Neutral
-- **Cool Paper** (#f3f2ed): page field.
-- **Reading Plate** (#fffefb): opened evidence surface.
-- **Filing Ink** (#18212b): headings, statement text, rules.
+- **Warm Paper** (#f5f4ef): page field.
+- **Reading Plate** (#fffefb): opened evidence surface, indicator hero block, and topic chips.
+- **Filing Ink** (#141b24): headings, wordmark, vertical separator, statement text, rules.
 - **Quiet Note** (#59616b): field labels and secondary prose.
-- **Hairline Rule** (#c8c5ba): row separators and field boundaries.
-- **Strong Rule** (#8f8c82): active topic underline, scrollbar, hollow state marks.
+- **Hairline Rule** (#d4d1c7): row separators and field boundaries.
+- **Strong Rule** (#9b978c): active hover underlines, scrollbar, hollow state marks.
 
-**The Accent Rule.** Indigo marks position and action only. Filed Gold marks quoted evidence and a few quiet editorial details. Neither hue signals good, bad, complete, failed, political affiliation, or a status category. Gold must not be used for small text on paper; quoted text remains filing ink over the gold background.
+**The Accent Rule.** Indigo marks position and action only. Filed Gold / Gold Rule marks quoted evidence and quiet editorial details. Neither hue signals good, bad, complete, failed, political affiliation, or a status category. Gold must not be used for small text on paper; quoted text remains filing ink over the gold background.
 
 ## Typography
 
-Archivo is the document's filing voice; Source Serif 4 is the reading voice. A monospaced face is reserved for hashes, paths and dates in evidence plates.
+Fraunces 800 gives the masthead and page titles warm editorial authority; Barlow Condensed 700 pairs with it in the `¿CÓMO VA` masthead kicker; Archivo is the document's filing voice; Source Serif 4 is the reading voice. A monospaced face is reserved for source tags, hashes, paths, and dates in evidence plates. All web fonts are self-hosted in `site/public/fonts/`.
 
 ### Hierarchy
-- **Headline** (600, clamp 1.6rem–2.35rem, 1.1, -0.035em): page title under the masthead rule.
-- **Title** (600, 1.12rem, 1.5, -0.015em): statement row opening line.
-- **Body** (400, 1.02rem, 1.5): lead and reading prose, 62–70ch measure.
-- **Label** (400, 0.78rem): field names and small notes.
-- **Mono** (400, 0.76rem): hashes, file paths, URLs.
+- **Headline** (Fraunces 800, clamp 1.65rem–2.25rem, 1.1, -0.025em): page title under the masthead rule.
+- **Title** (Archivo 600, 1.08rem, 1.35, -0.015em): statement row opening line.
+- **Body** (Source Serif 4 400, 1.01rem, 1.5): lead and reading prose, 62–70ch measure.
+- **Label** (Archivo 400, 0.78rem): field names and small notes.
+- **Mono** (400, 0.74–0.76rem): source tags, hashes, file paths, URLs.
 
 **The Reading Column Rule.** The world owns the frame; the column stays a normal document. No decorative type enters body prose.
 
@@ -146,10 +156,19 @@ Square corners throughout. The silhouette is a ruled rectangle: a masthead rule,
 The primary unit. A top hairline, a title, a definition list of fields in fixed order, optional caveats, and a disclosure. States are solid, dashed, half and struck rule forms plus text.
 
 ### Masthead and Mark
-The page opens directly on warm paper with a single 1px hairline below the masthead — no dark top strip and no heavy black bars under headings. The mark (`mark.svg`) is a minimal Swiss-editorial citation glyph: a vertical ink margin line beside three horizontal lines with the middle passage highlighted in Filed Gold (no folded-file frame, no flags, no emblems). The wordmark is set cleanly in Archivo 700 with no decorative underline; the subtitle includes the non-official disclaimer ("Promesas, actuaciones y datos oficiales · No es un canal del Gobierno ni de la UE.").
+The page opens directly on warm paper with an **open, unboxed V5.2 horizontal lockup** and a single 1px hairline below the masthead — no outer border box, no dark top strip, and no heavy black bars under headings. Left to right:
+1. `mark.svg` (`viewBox="0 0 220 112"`, rendered at 84px desktop / 68px mobile, also linked as the SVG favicon): 4 smooth concentric proportional semicircular arcs representing the Congreso Hemiciclo (`#e6b13c`, `#c43c35`, `#2662a8`, `#4c9455`), with zero radial gaps, zero dots, zero flags, and zero coats of arms.
+2. Crisp vertical Filing Ink separator (`1.5px × 42px` desktop / `34px` mobile).
+3. Two-line stacked wordmark: `¿CÓMO VA` in self-hosted Barlow Condensed 700 (`letter-spacing: 0.24em`, flush-right balanced), over `el país?` in self-hosted Fraunces 800 with a 3px Gold Rule (`#ebba42`) underline that breaks cleanly around the `p` descender via a paper-colored `text-shadow` knockout.
+Below the lockup sits the quiet non-official subtitle ("Promesas, actuaciones y datos oficiales · No es un canal del Gobierno ni de la UE.").
 
 ### Evidence Plate
-Opens under a statement. A Reading Plate sheet with a 2px Gold Rule top edge. Order: label "Cita literal" and a warm-tinted blockquote (`#faf4e1` with a 3px Gold Rule left border); label "Texto guardado, con la cita en su contexto" and the scrollable snapshot with the verbatim quote highlighted in Filed Gold (`#f2dfa6`), auto-scrolled to the mark on open; then the definition list of publisher, locator, role, consulted date, URL, snapshot path and SHA-256; and finally a nested "Procedencia técnica" disclosure so each row exposes only one top-level toggle at rest.
+Opens under a statement. A Reading Plate sheet with a 2px Gold Rule top edge. Order: header row with label "Cita literal" and a one-click `Copiar cita` button (copies verbatim quote, publisher, URL, and SHA-256 to the clipboard), followed by a warm-tinted blockquote (`#fcf6df` with a 3px Gold Rule left border); label "Texto guardado, con la cita en su contexto" and the scrollable snapshot with the verbatim quote highlighted in Filed Gold (`#f4cc56`), auto-scrolled to the mark on open; then the definition list of publisher, locator, role, consulted date, URL, snapshot path and SHA-256; and finally a nested "Procedencia técnica" disclosure so each row exposes only one top-level toggle at rest.
+
+### Everyday Topic Chips, Source Tags, and Indicator Hero
+- **Topic Chips (`.topic-chips`)**: On the home page, plain-language entry shortcuts (`Mi trabajo`, `Mi alquiler`, `Mi luz`, `Mis impuestos`, `Mi sanidad`) linking straight to `/explicador/<tema>/` in crisp square-cornered Reading Plate buttons with a subtle arrow cue.
+- **Source Tags (`.source-tag`)**: Compact monospaced publisher tags (`BOE`, `Eurostat`, etc.) placed beside dates in timeline entries so readers immediately see where each official document came from.
+- **Indicator Hero (`.indicator-hero`)**: On `/indicadores/`, each verified indicator surfaces its latest verified value in Fraunces 800 tabular numerals inside a Reading Plate strip with a 3px Gold Rule left border before the ruled detail fields.
 
 ### Empty Slot
 Most pages are empty until sources are verified, so the empty state is a primary surface, not an afterthought. A dashed Strong Rule box with a dashed page outline on the left: a filing slot awaiting a document. Title in Archivo 600 ink (a paragraph, never a heading), text in Quiet Note. Use `EmptyState.astro` or `.empty`; never `.plate` for absences, because a solid plate implies a document exists. No gold, no indigo: an absence is not evidence and not an action.
@@ -172,7 +191,7 @@ Text label prefixed by `+` when closed (expand) and `−` when open (collapse), 
 ## Guidance for agents
 Before changing the site's look, read this file and keep to it. In short:
 - **Colour has jobs.** Paper & Paper Tint = calm page ground. Indigo = where you are / what you can press. Gold = evidence (quote highlight, pull-quote border, plate top rule, mark's cited line). Grey = everything else. If a new element has none of these jobs, it is grey.
-- **Never let colour judge.** No green/red/amber, no party hues, no flag colours, no gold or indigo on a status. Status is rule form plus words.
+- **Never let colour judge.** No green/red/amber status badges, no flag colours, no gold or indigo on a status. Parliamentary seat hues live strictly inside `mark.svg` and never enter content rows. Status is rule form plus words.
 - **Highlight only verbatim text.** Filed Gold behind text means "this is a literal quote from a stored source". Never highlight titles, numbers or our own prose.
 - **Absence looks like absence.** Use the Empty Slot, never a plate, for anything pending or missing.
 - **One heading level per section.** Components inside a section must not emit their own `h2`.

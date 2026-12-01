@@ -49,7 +49,15 @@ const categories = [...new Set(items.map((x) => x.unidad ?? 'sin unidad'))].sort
               audit={latest?._audit ?? item._audit}
               category={item.unidad ?? ''}
               evidenceLabel="Ver dato y fuente oficial"
-            />
+            >
+              {latest && (
+                <div slot="hero" class="indicator-hero">
+                  <span class="indicator-value">{formatEsNumber(latest.valor)}</span>
+                  <span class="indicator-unit">{item.unidad ?? ''}</span>
+                  <span class="indicator-meta">{latest.periodo ?? ''} · {latest._snapshot?.publicador ?? item.fuente_id ?? ''} · entrega {latest.release_date ?? ''}</span>
+                </div>
+              )}
+            </StatementRow>
           );
         })}
       </div>

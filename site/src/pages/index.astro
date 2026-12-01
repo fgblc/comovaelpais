@@ -4,6 +4,9 @@ import EmptyState from '../components/EmptyState.astro';
 import EvidencePlate from '../components/EvidencePlate.astro';
 import { readData, type Timeline, type TimelineEntry } from '../lib/data';
 
+interface Tema { id: string; titulo: string }
+const explainer = readData<{ temas: Tema[] }>('explainer', { temas: [] });
+
 const t = readData<Timeline>('timeline', {
   schema_version: 1, corte: '', t0_verificada: false, entradas: [], votacion: null,
   mensaje_t0: 'T0 pendiente de verificación',
@@ -30,8 +33,15 @@ const corte = t.corte ? new Date(t.corte).toLocaleString('es-ES', { dateStyle: '
 ---
 <BaseLayout title="Cronología documental">
   <section class="question">
-    <p class="lead">Qué consta, cuándo consta y qué documento lo acredita.</p>
+    <p class="lead">Qué consta, cuándo consta y qué documento oficial lo acredita.</p>
     <p class="small muted">Corte de esta edición: {corte}. Esta página contiene los documentos verificados incluidos en esta generación; puede no incluir publicaciones posteriores.</p>
+    {explainer.temas.length > 0 && (
+      <nav class="topic-chips" aria-label="Explorar por tema cotidiano">
+        {explainer.temas.map((tema) => (
+          <a class="topic-chip" href={`/explicador/${tema.id}/`}>{tema.titulo}</a>
+        ))}
+      </nav>
+    )}
   </section>
 
   <section class="section">
@@ -43,8 +53,11 @@ const corte = t.corte ? new Date(t.corte).toLocaleString('es-ES', { dateStyle: '
           <li class="timeline-entry">
             <div class="timeline-date num">{e.fecha}</div>
             <div class="timeline-body">
+              <div class="timeline-meta">
+                <span class="source-tag">{e.source?.publisher ?? 'Fuente oficial'}</span>
+                <span class="small muted">{e.tipo === 'ancla' ? 'Ancla documental' : 'Actuación documentada'}</span>
+              </div>
               <p class="statement-title">{e.titulo}</p>
-              <p class="small muted">{e.tipo === 'ancla' ? 'Ancla documental' : 'Actuación documentada'}</p>
               {e.caveats && <p class="small muted caveats">{e.caveats}</p>}
               <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(e)} /></details>
             </div>

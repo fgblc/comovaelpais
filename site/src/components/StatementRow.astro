@@ -26,6 +26,7 @@ const search = [title, ...fields.map((f) => f.value), caveats ?? ''].join(' ').t
 ---
 <article class="statement filter-item" data-text={search} data-categoria={category}>
   <p class="statement-title">{title}</p>
+  <slot name="hero" />
   <dl class="fields">
     {fields.map((f) => f.value && (
       <>

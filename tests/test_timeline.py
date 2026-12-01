@@ -47,8 +47,9 @@ class TimelineTest(unittest.TestCase):
 
     def test_logo_sin_simbolos_institucionales(self) -> None:
         svg = (REPO / "site/public/mark.svg").read_text(encoding="utf-8")
-        self.assertIn('viewBox="0 0 28 28"', svg)
-        self.assertIn("#18212b", svg)
+        self.assertIn('viewBox="0 0 220 112"', svg)
+        for color in ("#e6b13c", "#c43c35", "#2662a8", "#4c9455"):
+            self.assertIn(color, svg)
         for token in ("flag", "escudo", "text", "polyline", "circle"):
             self.assertNotIn(token, svg)
 

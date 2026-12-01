@@ -28,17 +28,30 @@ if (snapshot?.texto && snapshot.cita) {
     despues = snapshot.texto.slice(inicio + snapshot.cita.length);
   }
 }
+const quoteText = resaltado || snapshot?.cita || '';
+const copyPayload = quoteText
+  ? `«${quoteText}»\n— ${snapshot?.publicador ?? 'Fuente oficial'}${snapshot?.url ? `\n${snapshot.url}` : ''}${snapshot?.sha256 ? `\nSHA-256: ${snapshot.sha256.slice(0, 16)}` : ''}`
+  : '';
 ---
 <div class="plate">
   {resaltado ? (
     <>
-      <p class="plate-label">Cita literal</p>
+      <div class="plate-head">
+        <p class="plate-label">Cita literal</p>
+        {copyPayload && <button type="button" class="copy-btn" data-copy={copyPayload}>Copiar cita</button>}
+      </div>
       <blockquote class="quote">{resaltado}</blockquote>
       <p class="plate-label">Texto guardado, con la cita en su contexto</p>
       <pre class="snapshot"><code>{antes}<mark>{resaltado}</mark>{despues}</code></pre>
     </>
   ) : (
-    <blockquote class="quote">{snapshot?.cita ?? 'Sin cita disponible'}</blockquote>
+    <>
+      <div class="plate-head">
+        <p class="plate-label">Cita literal</p>
+        {copyPayload && <button type="button" class="copy-btn" data-copy={copyPayload}>Copiar cita</button>}
+      </div>
+      <blockquote class="quote">{snapshot?.cita ?? 'Sin cita disponible'}</blockquote>
+    </>
   )}
   <dl class="plate-grid">
     {snapshot?.publicador && <><dt>Publicador</dt><dd>{snapshot.publicador}</dd></>}
@@ -61,6 +74,22 @@ if (snapshot?.texto && snapshot.cita) {
         const m = pre.querySelector('mark');
         if (m instanceof HTMLElement) pre.scrollTop = Math.max(0, m.offsetTop - pre.offsetTop - 24);
       });
+    });
+  });
+
+  // Botón estático para copiar cita literal + fuente oficial.
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.getAttribute('data-copy') || '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = 'Cita copiada';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      } catch {
+        // Sin acceso al portapapeles; no rompe la vista.
+      }
     });
   });
 </script>
