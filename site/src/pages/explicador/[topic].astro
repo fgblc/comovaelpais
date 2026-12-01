@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import StatementRow from '../../components/StatementRow.astro';
-import EvidencePlate from '../../components/EvidencePlate.astro';
 import { readData, type EvidenceRecord } from '../../lib/data';
 
 interface Tema { id: string; titulo: string; descripcion: string; topics: string[] }
@@ -25,7 +24,11 @@ const tema = cfg.temas.find((t) => t.id === topic);
 
 const commitments = readData<EvidenceRecord[]>('commitments', []).filter((x) =>
   x.status === 'verified' && (x.topic ?? []).some((t) => tema?.topics.includes(t)));
-const updates = readData<EvidenceRecord[]>('updates', []).filter((x) => x.status === 'verified');
+const commitmentIds = new Set(commitments.map((c) => c.id).filter(Boolean));
+const updates = readData<EvidenceRecord[]>('updates', []).filter((x) =>
+  x.status === 'verified' && commitmentIds.has(x.promise_id ?? ''));
+const events = readData<EvidenceRecord[]>('events', []).filter((x) =>
+  x.status === 'verified' && (x.topic ?? []).some((t) => tema?.topics.includes(t)));
 const claims = readData<EvidenceRecord[]>('claims', []).filter((x) =>
   x.status === 'verified' && (x.topic ?? []).some((t) => tema?.topics.includes(t)));
 
@@ -47,20 +50,20 @@ function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
       <p class="lead">{tema.descripcion} La cobertura disponible se indica al final.</p>
 
       <section class="section">
-        <h2>Objetivos y compromisos</h2>
-        {commitments.length === 0 && claims.length === 0 ? (
+        <h2>Objetivos, compromisos y actuaciones</h2>
+        {commitments.length === 0 && events.length === 0 && claims.length === 0 ? (
           <EmptyState title="Todavía no hay datos suficientes" text="Cuando haya una fuente oficial verificada aparecerá aquí con su cita." />
         ) : (
           <>
             {commitments.map((c) => (
               <StatementRow
-                title={c.promise ?? c.id}
+                title={c.promise ?? c.id ?? ''}
                 fields={[
                   { label: 'Quién lo propuso', value: c.attribution?.party_actor_id ?? c.attribution?.issued_by_actor_id ?? '' },
-                  { label: 'Fecha del documento', value: String(c.date_of_fact ?? '') },
+                  { label: 'Fecha del documento', value: String(c.date ?? c.date_of_fact ?? '') },
                   { label: 'Meta', value: c.target?.value != null ? String(c.target.value) : '' },
                   { label: 'Plazo indicado', value: c.target?.by ?? '' },
-                  { label: 'Cómo se mide', value: c.metric ?? '' },
+                  { label: 'Cómo se mide', value: c.rule?.indicator_id ?? c.metric ?? '' },
                 ]}
                 statusLabel={label(c.status_detail?.current)}
                 statusForm={form(c.status_detail?.current)}
@@ -70,14 +73,29 @@ function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
                 evidenceLabel="Ver la promesa original"
               />
             ))}
+            {events.map((e) => (
+              <StatementRow
+                title={e.claim ?? e.id ?? ''}
+                fields={[
+                  { label: 'Publicador', value: e._snapshot?.publicador ?? '' },
+                  { label: 'Fecha del hecho', value: String(e.date_of_fact ?? '') },
+                  { label: 'Emisor', value: e.attribution?.issued_by_actor_id ?? '' },
+                ]}
+                statusLabel="Actuación verificada"
+                caveats={e.caveats}
+                snapshot={e._snapshot}
+                audit={e._audit}
+              />
+            ))}
             {claims.map((c) => (
               <StatementRow
-                title={c.claim ?? c.id}
+                title={c.claim ?? c.id ?? ''}
                 fields={[
                   { label: 'Publicador', value: c._snapshot?.publicador ?? '' },
                   { label: 'Fecha del documento', value: String(c.date_of_fact ?? c.published_at ?? '') },
                 ]}
                 statusLabel="Hecho verificado"
+                caveats={c.caveats}
                 snapshot={c._snapshot}
                 audit={c._audit}
               />
@@ -95,7 +113,7 @@ function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
               statusLabel="Cambio documentado"
               statusForm="half"
               snapshot={u._snapshot}
-                audit={u._audit}
+              audit={u._audit}
               evidenceLabel="Ver documento de este cambio"
             />
           ))}
@@ -107,17 +125,19 @@ function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
         {cfg.programas.habilitado ? (
           <p class="muted">{cfg.programas.notas ?? cfg.notas.aviso_programas}</p>
         ) : (
-          <div class="plate">
-            <p class="muted">{cfg.programas.motivo}</p>
-            <p class="muted">{cfg.notas.sin_identificar}</p>
+          <div class="empty">
+            <p class="empty-title">Sin comparación programática habilitada</p>
+            <p>{cfg.programas.motivo}</p>
+            <p>{cfg.notas.sin_identificar}</p>
           </div>
         )}
       </section>
 
       <section class="section">
         <h2>Qué no sabemos</h2>
-        <div class="plate">
-          <p class="muted">Los matices, datos ausentes, fechas de revisión y huecos de cobertura se muestran aquí. Ninguna ausencia se interpreta como que un partido no propuso algo.</p>
+        <div class="empty">
+          <p class="empty-title">Límites de cobertura</p>
+          <p>Los matices, datos ausentes, fechas de revisión y huecos de cobertura se muestran aquí. Ninguna ausencia se interpreta como que un partido no propuso algo.</p>
         </div>
       </section>
     </>

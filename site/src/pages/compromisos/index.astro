@@ -22,13 +22,13 @@ const categories = [...new Set(items.map((x) => x.status_detail?.current ?? 'sin
       <div>
         {items.map((item) => (
           <StatementRow
-            title={item.promise ?? item.id}
+            title={item.promise ?? item.id ?? ''}
             fields={[
               { label: 'Quién lo propuso', value: item.attribution?.party_actor_id ?? item.attribution?.issued_by_actor_id ?? '' },
-              { label: 'Fecha del documento', value: String(item.date_of_fact ?? '') },
+              { label: 'Fecha del documento', value: String(item.date ?? item.date_of_fact ?? '') },
               { label: 'Meta', value: item.target?.value != null ? String(item.target.value) : '' },
               { label: 'Plazo indicado', value: item.target?.by ?? '' },
-              { label: 'Cómo se mide', value: item.metric ?? '' },
+              { label: 'Cómo se mide', value: item.rule?.indicator_id ?? item.metric ?? '' },
             ]}
             statusLabel={item.status_detail?.current?.replace(/_/g, ' ') ?? 'sin datos'}
             statusForm={statusForm(item.status_detail?.current)}

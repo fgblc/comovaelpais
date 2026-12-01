@@ -6,6 +6,15 @@ import StatementRow from '../../components/StatementRow.astro';
 import { readData, type EvidenceRecord } from '../../lib/data';
 
 const items = readData<EvidenceRecord[]>('indicators', []).filter((x) => x.status === 'verified');
+const observations = readData<EvidenceRecord[]>('observations', []).filter((x) => x.status === 'verified');
+const obsByIndicator = new Map<string, EvidenceRecord[]>();
+for (const obs of observations) {
+  const key = obs.indicator_id ?? '';
+  if (!key) continue;
+  const list = obsByIndicator.get(key) ?? [];
+  list.push(obs);
+  obsByIndicator.set(key, list);
+}
 const categories = [...new Set(items.map((x) => x.unidad ?? 'sin unidad'))].sort();
 ---
 <BaseLayout title="Indicadores">
@@ -20,21 +29,29 @@ const categories = [...new Set(items.map((x) => x.unidad ?? 'sin unidad'))].sort
     <>
       <FilterBar categories={categories} placeholder="Filtrar indicadores…" />
       <div>
-        {items.map((item) => (
-          <StatementRow
-            title={item.nombre ?? item.id}
-            fields={[
-              { label: 'Unidad', value: item.unidad ?? '' },
-              { label: 'Definición', value: item.definicion ?? '' },
-            ]}
-            statusLabel="Definición verificada"
-            caveats={item.caveats}
-            snapshot={item._snapshot}
-            audit={item._audit}
-            category={item.unidad ?? ''}
-            evidenceLabel="Ver definición y fuente"
-          />
-        ))}
+        {items.map((item) => {
+          const obsList = obsByIndicator.get(item.id ?? '') ?? [];
+          const latest = obsList[obsList.length - 1];
+          return (
+            <StatementRow
+              title={item.nombre ?? item.id ?? ''}
+              fields={[
+                { label: 'Unidad', value: item.unidad ?? '' },
+                { label: 'Definición', value: item.definicion ?? '' },
+                ...(latest ? [
+                  { label: 'Última observación', value: `${latest.valor} (${latest.periodo ?? ''})` },
+                  { label: 'Publicación / vintage', value: `${latest.release_date ?? ''} · ${latest.vintage ?? ''}` },
+                ] : []),
+              ]}
+              statusLabel={latest ? 'Serie verificada con observación' : 'Definición verificada'}
+              caveats={item.caveats ?? latest?.caveats}
+              snapshot={latest?._snapshot ?? item._snapshot}
+              audit={latest?._audit ?? item._audit}
+              category={item.unidad ?? ''}
+              evidenceLabel="Ver dato y fuente oficial"
+            />
+          );
+        })}
       </div>
     </>
   )}

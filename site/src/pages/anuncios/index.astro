@@ -1,40 +1,10 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import EmptyState from '../../components/EmptyState.astro';
-import FilterBar from '../../components/FilterBar.astro';
-import StatementRow from '../../components/StatementRow.astro';
-import { readData, type EvidenceRecord } from '../../lib/data';
-
-const items = readData<EvidenceRecord[]>('events', []).filter((x) => x.status === 'verified');
-const categories = [...new Set(items.flatMap((x) => x.topic ?? []))].sort();
 ---
-<BaseLayout title="Anuncios oficiales">
+<BaseLayout title="Actuaciones oficiales">
+  <meta http-equiv="refresh" content="0;url=/actuaciones/" />
   <section class="question">
-    <h2>Actos y disposiciones</h2>
-    <p class="lead">Solo aparecen aquí los actos oficiales que han pasado la verificación, con su cita y su instantánea.</p>
+    <h2>Esta ruta se ha trasladado a Actuaciones</h2>
+    <p class="lead">Conforme a la sección 11 del contrato, los actos y disposiciones oficiales se consultan en <a href="/actuaciones/">/actuaciones/</a>.</p>
   </section>
-
-  {items.length === 0 ? (
-    <EmptyState title="Todavía no hay datos suficientes" text="Cuando un acto oficial se verifique aparecerá aquí con su cita." />
-  ) : (
-    <>
-      <FilterBar categories={categories} placeholder="Filtrar anuncios…" />
-      <div>
-        {items.map((item) => (
-          <StatementRow
-            title={item.claim ?? item.id}
-            fields={[
-              { label: 'Publicador', value: item._snapshot?.publicador ?? '' },
-              { label: 'Fecha del documento', value: String(item.date_of_fact ?? item.published_at ?? '') },
-            ]}
-            statusLabel="Hecho verificado"
-            caveats={item.caveats}
-            snapshot={item._snapshot}
-            audit={item._audit}
-            category={(item.topic ?? [])[0] ?? ''}
-          />
-        ))}
-      </div>
-    </>
-  )}
 </BaseLayout>

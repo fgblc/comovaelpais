@@ -10,7 +10,7 @@ interface Props { audit?: Audit; commit?: string }
 const { audit, commit } = Astro.props;
 const pares: [string, string][] = [];
 if (audit) {
-  const candidatos: [string, string | null | undefined][] = [
+  const fijos: [string, string | null | undefined][] = [
     ['Registro', audit.registro],
     ['SHA-256 del registro', audit.registro_sha256],
     ['SHA-256 de bytes', audit.instantanea_sha256],
@@ -24,13 +24,14 @@ if (audit) {
     ['Run', audit.run],
     ['Commit del artefacto', audit.commit_artefacto],
     ['Commit de publicación', audit.commit_publicacion],
-    ['Supera', audit.supersedes],
-    ['Sucedido por', audit.sucedido_por],
   ];
-  for (const par of candidatos) {
-    if (par[1] && par[1] !== 'No registrado') pares.push([par[0], par[1]]);
+  for (const [k, v] of fijos) {
+    pares.push([k, v && v.trim() ? v : 'No registrado']);
   }
+  if (audit.supersedes) pares.push(['Supera', audit.supersedes]);
+  if (audit.sucedido_por) pares.push(['Sucedido por', audit.sucedido_por]);
 }
+const pinnedCommit = commit && commit !== 'No registrado' ? commit : undefined;
 ---
 <details class="evidence provenance">
   <summary>Procedencia técnica</summary>
@@ -41,11 +42,12 @@ if (audit) {
       </dl>
     ) : <p class="muted small">Sin metadatos de procedencia registrados.</p>}
     <p class="small muted">Los nombres de agentes y revisores describen ejecuciones registradas; no garantizan por sí solos independencia, veracidad ni revisión humana. Un dato ausente figura como «No registrado».</p>
-    {commit && (
+    {pinnedCommit && (
       <details class="evidence">
         <summary>Receta de reproducción (fijada a un commit)</summary>
-        <pre class="snapshot"><code>git checkout --detach {commit}
+        <pre class="snapshot"><code>git checkout --detach {pinnedCommit}
 python3 -m pip install -r requirements.txt
+python3 scripts/index.py
 python3 scripts/validate.py
 python3 scripts/build-data.py
 npm --prefix site ci &amp;&amp; npm --prefix site run build</code></pre>

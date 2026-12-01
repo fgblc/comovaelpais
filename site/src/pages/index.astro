@@ -12,6 +12,7 @@ const t = readData<Timeline>('timeline', {
 });
 
 function snapshot(e: TimelineEntry) {
+  if (e._snapshot) return e._snapshot;
   const s = e.source;
   if (!s) return undefined;
   return {
@@ -35,7 +36,7 @@ const corte = t.corte ? new Date(t.corte).toLocaleString('es-ES', { dateStyle: '
 
   <section class="section">
     {t.entradas.length === 0 && !t.votacion ? (
-      <EmptyState title="Todavía no hay datos suficientes" text={t.mensaje_t0} />
+      <EmptyState title="Todavía no hay actuaciones verificadas" text="Cuando existan actos oficiales verificados con fecha completa del hecho aparecerán aquí con su respaldo documental." />
     ) : (
       <ol class="timeline">
         {t.entradas.map((e) => (

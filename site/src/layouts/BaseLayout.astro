@@ -6,12 +6,13 @@ interface Props { title: string; description?: string }
 const { title, description = 'Seguimiento basado en evidencia de España y la UE.' } = Astro.props;
 const primary = [
   ['/', 'Inicio'],
-  ['/hechos/', 'Hechos'],
+  ['/actuaciones/', 'Actuaciones'],
   ['/compromisos/', 'Compromisos'],
   ['/indicadores/', 'Indicadores'],
 ];
 const secondary = [
-  ['/anuncios/', 'Anuncios'],
+  ['/hechos/', 'Hechos'],
+  ['/explicador/', 'Explicador'],
   ['/media/', 'Cobertura mediática'],
   ['/fuentes/', 'Fuentes'],
   ['/metodologia/', 'Metodología'],

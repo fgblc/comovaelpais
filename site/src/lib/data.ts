@@ -14,6 +14,22 @@ export function statusForm(value?: string): 'solid' | 'dashed' | 'half' | 'struc
   return 'solid';
 }
 
+export interface SnapshotPayload {
+  texto?: string;
+  texto_recortado?: boolean;
+  cita?: string;
+  localizador?: string;
+  inicio?: number;
+  fin?: number;
+  url?: string;
+  publicador?: string;
+  nivel?: string;
+  consultado?: string;
+  sha256?: string;
+  instantanea?: string;
+  rol?: string;
+}
+
 export interface TimelineEntry {
   fecha: string;
   titulo: string;
@@ -21,9 +37,11 @@ export interface TimelineEntry {
   estado: string;
   source?: { url?: string; publisher?: string; sha256?: string; snapshot?: string };
   highlight?: { quote?: string; locator?: string; evidence_role?: string };
+  _snapshot?: SnapshotPayload;
   caveats?: string;
   id?: string;
 }
+
 export interface Timeline {
   schema_version: number;
   corte: string;
@@ -40,12 +58,20 @@ export interface EvidenceRecord {
   status?: string;
   claim?: string;
   promise?: string;
+  promise_id?: string;
+  indicator_id?: string;
+  periodo?: string;
+  release_date?: string;
+  vintage?: string;
+  valor?: unknown;
   nombre?: string;
   definicion?: string;
   unidad?: string;
+  date?: string;
   attribution?: { issued_by_actor_id?: string; party_actor_id?: string; executed_by_actor_id?: string | null };
   metric?: string;
-  status_detail?: { current?: string };
+  rule?: { indicator_id?: string; operator?: string; threshold?: unknown; deadline?: string };
+  status_detail?: { current?: string; observation_id?: string };
   status_from?: string;
   status_to?: string;
   target?: { value?: unknown; by?: string };
@@ -63,18 +89,5 @@ export interface EvidenceRecord {
     agente?: string; bead?: string; run?: string; revisor?: string;
     verificado?: string; creado?: string;
   };
-  _snapshot?: {
-    texto?: string;
-    cita?: string;
-    localizador?: string;
-    inicio?: number;
-    fin?: number;
-    url?: string;
-    publicador?: string;
-    nivel?: string;
-    consultado?: string;
-    sha256?: string;
-    instantanea?: string;
-    rol?: string;
-  };
+  _snapshot?: SnapshotPayload;
 }
