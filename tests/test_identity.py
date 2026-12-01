@@ -42,7 +42,7 @@ class IdentityTest(unittest.TestCase):
         ):
             self.assertTrue((REPO / rel).is_file(), f"Falta activo estándar de marca: {rel}")
         html = (REPO / "site/dist/index.html").read_text(encoding="utf-8")
-        for expected in ('href="/mark.svg"', 'href="/icon-180.png"', 'href="/site.webmanifest"', 'content="/og-image.png"'):
+        for expected in ('href="/mark.svg?v=2"', 'src="/mark.svg?v=2"', 'href="/icon-180.png?v=2"', 'href="/site.webmanifest?v=2"', 'content="/og-image.png?v=2"'):
             self.assertIn(expected, html)
 
     def test_sin_borde_ni_degradados_en_marca(self) -> None:
