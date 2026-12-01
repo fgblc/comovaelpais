@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_id": "boe",
+  "run_id": "57edd285fa45",
+  "day": "2026-12-01",
+  "methods": [
+    "manual_official"
+  ],
+  "discovered": 1,
+  "downloaded": 1,
+  "duplicates": 0,
+  "failed": 0,
+  "hashes": [
+    "37346165ecb150315989962ccd1a2fca1da229f4829217b1000ff8f4cef75ebd"
+  ],
+  "coverage_status": "partial",
+  "coverage_note": "descarga_puntual_no_ventana_completa"
+}
