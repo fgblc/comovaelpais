@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Recolector: descarga fuentes verificadas, guarda instantánea + metadata + watermark.
+"""OBSOLETO (legado pre-v1): usar scripts/discover_official.py + scripts/store.py.
 
-Reglas: solo fuentes oficiales verificadas y elegibles; sin endpoint explícito no descarga;
-estado atómico con bloqueo; logs append-only; códigos de salida 0/1/2. Sin bypass de candidatas.
+Este script descargaba endpoints directos en corpus/YYYY-MM-DD/ y scripts/_state/.
+Se conserva solo por compatibilidad histórica; no debe invocarse en la canalización v1.
 """
 from __future__ import annotations
 

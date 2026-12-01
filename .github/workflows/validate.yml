@@ -17,24 +17,41 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 -m pip install -r requirements.txt
+      - name: Construir índice SQLite derivado
+        run: python3 scripts/index.py
       - name: Validar evidencia (consistencia)
         run: python3 scripts/validate.py
-      - name: Generar datos públicos
+      - name: Generar datos públicos desde el índice
         run: python3 scripts/build-data.py
+      - name: Revalidar datos públicos generados
+        run: python3 scripts/validate.py
       - name: Frontera de publicación (solo verified)
         run: |
           python3 - <<'PY'
           import json, pathlib, sys
           bad = []
+          non_ledger = {'summary.json', 'media.json', 'mission.json', 'explainer.json', 'timeline.json'}
           for p in pathlib.Path('site/src/data').glob('*.json'):
-              if p.name == 'summary.json':
+              data = json.loads(p.read_text(encoding='utf-8'))
+              if p.name == 'media.json':
+                  for i, rec in enumerate(data):
+                      if rec.get('evidencia') is not False:
+                          bad.append(f'{p}[{i}] (evidencia!=false)')
+              elif p.name == 'timeline.json':
+                  for i, rec in enumerate(data.get('entradas') or []):
+                      if rec.get('estado') != 'verificada':
+                          bad.append(f'{p}:entradas[{i}]')
+                  if data.get('votacion') and data['votacion'].get('estado') != 'verificada':
+                      bad.append(f'{p}:votacion')
+              elif p.name in non_ledger:
                   continue
-              for i, rec in enumerate(json.loads(p.read_text(encoding='utf-8'))):
-                  if rec.get('status') != 'verified':
-                      bad.append(f'{p}[{i}]')
+              else:
+                  for i, rec in enumerate(data):
+                      if rec.get('status') != 'verified':
+                          bad.append(f'{p}[{i}]')
           if bad:
               sys.exit('Estados no verificados en datos públicos: ' + ', '.join(bad))
-          print('OK: datos públicos solo contienen hechos verificados')
+          print('OK: datos públicos respetan estrictamente la frontera de publicación')
           PY
       - name: Inmutabilidad del corpus y de hechos verificados
         run: |
@@ -68,3 +85,5 @@ jobs:
           node-version: "20"
       - name: Compilar sitio
         run: npm --prefix site ci && npm --prefix site run build
+      - name: Pruebas automatizadas y adversariales
+        run: python3 -m unittest discover -s tests -v

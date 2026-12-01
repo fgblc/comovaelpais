@@ -27,6 +27,11 @@ except ImportError:
     sys.exit("Faltan dependencias: python3 -m pip install -r requirements.txt")
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.validate import host_matches, url_matches_allowlist
+
 SOURCES = ROOT / "config" / "sources.yaml"
 OUT = ROOT / "corpus" / "_discovery"
 ALLOWED_METHODS = {"api", "rss", "sitemap", "html_index", "manual_official"}
@@ -56,10 +61,16 @@ class LinkParser(HTMLParser):
 
 
 def allowed(url: str, source: dict) -> bool:
+    parsed = urllib.parse.urlsplit(url)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        return False
+    official_hosts = source.get("official_hosts") or []
+    if official_hosts and not any(host_matches(parsed.hostname, h) for h in official_hosts):
+        return False
     patterns = (source.get("document") or {}).get("url_allowlist") or []
     if not patterns:
         return True
-    return any(p in url for p in patterns)
+    return url_matches_allowlist(url, patterns)
 
 
 def official_id(url: str) -> str:
@@ -140,20 +151,24 @@ def extract(body: bytes, source: dict) -> list[dict]:
     return []
 
 
-def load_sources() -> list[dict]:
+def load_sources(only_source: str | None = None) -> list[dict]:
     data = yaml.safe_load(SOURCES.read_text(encoding="utf-8")) or {}
-    return [s for s in (data.get("sources") or [])
-            if s.get("official") is True
-            and s.get("evidence_eligible") is True
-            and s.get("tier") == "primary"
-            and s.get("status") == "verified"]
+    return [
+        s for s in (data.get("sources") or [])
+        if s.get("official") is True
+        and s.get("evidence_eligible") is True
+        and s.get("tier") == "primary"
+        and s.get("status") == "verified"
+        and (not only_source or s.get("id") == only_source)
+    ]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
+    ap.add_argument("--source", help="limitar a un source_id oficial verificado")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
-    feeds = load_sources()
+    feeds = load_sources(args.source)
     if not feeds:
         print("No hay fuentes oficiales verificadas con endpoint")
         return 1
@@ -191,8 +206,6 @@ def main() -> int:
             print(f"{source['id']}: parser falló ({str(exc)[:120]})", file=sys.stderr)
             continue
         if not refs and discovery["method"] == "api":
-            # Series estadísticas: la "referencia" es el release consultado,
-            # con identidad derivada del dataset y sus filtros.
             refs = [{
                 "official_id": hashlib.sha256(endpoint.encode()).hexdigest()[:20],
                 "url": endpoint,

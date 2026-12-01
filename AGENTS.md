@@ -49,7 +49,7 @@ Todo el contenido publicado es **español**. Las citas se conservan verbatim en 
 - No inventar URLs. Una fuente se usa solo si está en `config/sources.yaml` con `status: verified`.
 - No inventar fechas. El ancla T0 (`config/government.yaml`) permanece `null` hasta que un agente la cite de una fuente primaria.
 - Todo documento se guarda antes de citarse; la cita debe aparecer literalmente en el contenido guardado.
-- Las fuentes secundarias requieren corroboración de al menos una fuente primaria.
+- Ninguna fuente secundaria ni mediática entra en `ledger/`, ni siquiera acompañada de una fuente primaria.
 - Los datos revisados posteriormente se registran como nueva observación; la congelación T0 no se reescribe.
 
 ## Verificación obligatoria
@@ -57,6 +57,7 @@ Todo el contenido publicado es **español**. Las citas se conservan verbatim en 
 Antes de publicar, ejecutar:
 
 ```sh
+python3 scripts/index.py
 python3 scripts/validate.py
 python3 scripts/build-data.py
 npm --prefix site run build

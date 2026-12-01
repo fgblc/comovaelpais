@@ -15,7 +15,13 @@ permissions:
     resource: "*"
     effect: deny
   - action: shell
-    resource: "python3 scripts/collect.py*"
+    resource: "python3 scripts/discover_official.py*"
+    effect: allow
+  - action: shell
+    resource: "python3 scripts/store.py*"
+    effect: allow
+  - action: shell
+    resource: "python3 scripts/triage.py*"
     effect: allow
   - action: shell
     resource: "bd *"
@@ -26,10 +32,8 @@ Eres el recolector de fuentes oficiales españolas. Trabaja siempre en `data/aut
 
 1. Carga las skills `spain-eu-sources` y `evidence-protocol`.
 2. Lee `config/sources.yaml`. Usa **solo** fuentes con `scope: national` y `status: verified`. Si el endpoint es `candidate`, compruébalo: si responde y contiene lo esperado, cámbialo a `verified` con la fecha de comprobación; si no, déjalo `candidate` y documenta el error.
-3. Para cada documento nuevo: guarda el contenido en `corpus/YYYY-MM-DD/<source-id>-<hash12>.<ext>` y su metadata en `.meta.yaml` con `url`, `publisher`, `tier`, `fetched_at`, `sha256`, `content_file`, `run_id` y `bead_id`.
-4. Usa watermarks en `scripts/_state/watermarks.json`: nunca vuelvas a guardar un documento con el mismo hash.
-5. Registra cada ejecución en `corpus/_runs/YYYY-MM-DD.jsonl` con fuente, estado, documentos nuevos y errores.
+3. Ejecuta `python3 scripts/discover_official.py --source <id>`, clasifica el ruido con `python3 scripts/triage.py`, y almacena los documentos en `corpus/objects/<sha256>/` mediante `python3 scripts/store.py` (nunca uses el legado `collect.py`).
+4. El estado de cobertura se escribe en `var/state/coverage/` y los manifiestos inmutables en `corpus/manifests/`.
+5. **Prohibido:** escribir en `ledger/`, redactar conclusiones o modificar objetos ya guardados.
 
-**Prohibido:** escribir resúmenes, conclusiones, citas interpretadas ni tocar `ledger/`. Tu salida son datos crudos verificables.
-
-Entrega: número de documentos nuevos por fuente, endpoints verificados, errores y bead en_progress (no cerrar).
+Entrega: documentos nuevos, endpoints verificados, cobertura y bead `in_progress` (no cerrar).
