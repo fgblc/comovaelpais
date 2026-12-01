@@ -1,13 +1,18 @@
 #!/usr/bin/env python3
-"""Genera los JSON que consume el sitio a partir de ledger/. Nunca editar la salida a mano.
+"""Genera los JSON públicos que consume el sitio exclusivamente desde el índice SQLite.
 
-Frontera de publicación: solo registros `verified`. Además incrusta la instantánea
-guardada para que el sitio pueda mostrar la cita resaltada sobre el texto capturado.
+Frontera de publicación:
+- Requiere un índice SQLite fresco (`python3 scripts/index.py`); falla si está desactualizado.
+- Solo exporta registros `verified` y no superados (`superseded = 0`).
+- Incrusta el texto canónico (acotado alrededor de la cita si supera 24 KB) para mostrar
+  el resaltado exacto sin inflar los JSON públicos.
+- Regenera también `timeline.json` en el mismo árbol.
 """
 from __future__ import annotations
 
 import hashlib
 import json
+import sqlite3
 import subprocess
 import sys
 from pathlib import Path
@@ -18,182 +23,205 @@ except ImportError:
     sys.exit("Faltan dependencias: python3 -m pip install -r requirements.txt")
 
 ROOT = Path(__file__).resolve().parent.parent
-LEDGER = ROOT / "ledger"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.index import index_freshness
+from scripts.timeline import build_snapshot_payload, generate_timeline
+
 OUT = ROOT / "site" / "src" / "data"
 
-KINDS = ["baseline", "commitments", "indicators", "observations", "events", "updates", "claims"]
+KIND_TO_FILE = {
+    "baseline": "baseline",
+    "commitment": "commitments",
+    "indicator": "indicators",
+    "observation": "observations",
+    "event": "events",
+    "update": "updates",
+    "claim": "claims",
+}
 
 
-def read_snapshot(source: dict) -> dict | None:
-    ref = source.get("snapshot") if isinstance(source, dict) else None
-    if not isinstance(ref, str) or not ref.startswith("corpus/"):
-        return None
-    meta_path = ROOT / ref
-    if not meta_path.is_file():
-        return None
+def git_info_for(root: Path, rel_path: str) -> dict[str, str]:
+    info = {"commit": "", "agente": "No registrado", "bead": "No registrado", "run": "No registrado"}
     try:
-        meta = yaml.safe_load(meta_path.read_text(encoding="utf-8")) or {}
+        r = subprocess.run(
+            ["git", "log", "-1", "--format=%H%n%B", "--", rel_path],
+            cwd=root, capture_output=True, text=True, check=False,
+        )
+        lines = r.stdout.splitlines()
+        if not lines:
+            return info
+        info["commit"] = lines[0].strip()
+        for line in lines[1:]:
+            if line.startswith("Agent:"):
+                val = line.split(":", 1)[1].strip()
+                if val:
+                    info["agente"] = val
+            elif line.startswith("Bead-Id:"):
+                val = line.split(":", 1)[1].strip()
+                if val:
+                    info["bead"] = val
+            elif line.startswith("Run-Id:"):
+                val = line.split(":", 1)[1].strip()
+                if val:
+                    info["run"] = val
     except Exception:
-        return None
-    content = Path(str(meta.get("content_file", "")))
-    text_path = meta_path.parent / content
-    if not text_path.is_file():
-        return None
-    return {
-        "texto": text_path.read_text(encoding="utf-8", errors="replace"),
-        "url": meta.get("url"),
-        "publicador": meta.get("publisher"),
-        "nivel": meta.get("tier"),
-        "consultado": meta.get("fetched_at"),
-        "sha256": meta.get("sha256"),
-        "instantanea": ref,
-    }
+        pass
+    return info
 
 
-def git_commit_for(path: Path) -> str:
+def head_commit(root: Path) -> str:
     try:
-        r = subprocess.run(["git", "log", "-1", "--format=%H", "--", str(path.relative_to(ROOT))],
-                           cwd=ROOT, capture_output=True, text=True)
+        r = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=False)
         return r.stdout.strip()
     except Exception:
         return ""
 
 
-def attach_provenance(record: dict, path: Path) -> dict:
-    data = Path(record.get("_file", ""))
-    raw = (ROOT / data).read_bytes() if data.is_file() else b""
-    meta = (record.get("_snapshot") or {})
+def attach_provenance(root: Path, record: dict, rel_file: str, pub_commit: str) -> dict:
+    full_path = root / rel_file
+    raw = full_path.read_bytes() if full_path.is_file() else b""
+    meta = record.get("_snapshot") or {}
+    ginfo = git_info_for(root, rel_file)
+
+    texto_sha = "No registrado"
+    parser_ver = "No registrado"
+    ref = (record.get("source") or {}).get("snapshot")
+    if ref and (root / ref).is_file():
+        try:
+            m = yaml.safe_load((root / ref).read_text(encoding="utf-8")) or {}
+            texto_sha = m.get("text_sha256") or "No registrado"
+            parser_ver = m.get("parser_version") or "No registrado"
+        except Exception:
+            pass
+
     record["_audit"] = {
-        "registro": str(path.relative_to(ROOT)),
+        "registro": rel_file,
         "registro_sha256": hashlib.sha256(raw).hexdigest() if raw else "No registrado",
         "instantanea_sha256": meta.get("sha256") or "No registrado",
-        "texto_sha256": "No registrado",
-        "parser_version": "No registrado",
-        "commit_artefacto": git_commit_for(path),
-        "commit_publicacion": git_commit_for(ROOT / "site/src/data"),
+        "texto_sha256": texto_sha,
+        "parser_version": parser_ver,
+        "commit_artefacto": ginfo["commit"] or "No registrado",
+        "commit_publicacion": pub_commit or ginfo["commit"] or "No registrado",
         "supersedes": record.get("supersedes"),
         "sucedido_por": record.get("_superseded_by"),
-        "agente": "No registrado",
-        "bead": "No registrado",
-        "run": "No registrado",
+        "agente": ginfo["agente"],
+        "bead": ginfo["bead"],
+        "run": ginfo["run"],
         "revisor": (record.get("verification") or {}).get("reviewer") or "No registrado",
         "verificado": (record.get("verification") or {}).get("checked_at") or "No registrado",
         "creado": record.get("created_at") or "No registrado",
     }
-    # text_sha256 y parser_version viven en el meta.yaml de la instantánea.
-    ref = (record.get("source") or {}).get("snapshot")
-    if ref and (ROOT / ref).is_file():
-        try:
-            m = yaml.safe_load((ROOT / ref).read_text(encoding="utf-8")) or {}
-            record["_audit"]["texto_sha256"] = m.get("text_sha256") or "No registrado"
-            record["_audit"]["parser_version"] = m.get("parser_version") or "No registrado"
-        except Exception:
-            pass
     return record
 
 
-def attach_snapshot(record: dict) -> dict:
-    if record.get("_snapshot"):
-        return record
-    source = record.get("source")
-    snap = read_snapshot(source) if isinstance(source, dict) else None
-    if snap:
-        highlight = record.get("highlight") or {}
-        snap["cita"] = highlight.get("quote")
-        snap["localizador"] = highlight.get("locator")
-        snap["inicio"] = highlight.get("start_char")
-        snap["fin"] = highlight.get("end_char")
-        snap["rol"] = highlight.get("evidence_role")
-        record["_snapshot"] = snap
-    return record
+def build_all(root: Path = ROOT) -> dict:
+    ok, msg = index_freshness(root)
+    if not ok:
+        raise RuntimeError(f"El build no puede continuar porque el índice no está actualizado ({msg})")
 
+    out_dir = root / "site" / "src" / "data"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    db_path = root / "var" / "index" / "espana2030.sqlite"
+    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    con.row_factory = sqlite3.Row
 
-def active_ids() -> set[str]:
-    """IDs de registros verificados que tienen un sucesor también verificado."""
-    superseded = set()
-    if LEDGER.exists():
-        for path in LEDGER.rglob("*.yaml"):
-            try:
-                d = yaml.safe_load(path.read_text(encoding="utf-8"))
-            except Exception:
-                continue
-            if isinstance(d, dict) and d.get("supersedes") and d.get("status") == "verified":
-                superseded.add(d["supersedes"])
-    return superseded
+    pub_commit = head_commit(root)
 
-
-SUPERSEDED = active_ids()
-
-
-def main() -> int:
-    OUT.mkdir(parents=True, exist_ok=True)
     summary: dict = {
-        "generado_desde": "ledger/",
-        "regla": "solo registros verified",
-        "por_tipo": {},
+        "generado_desde": "var/index/espana2030.sqlite",
+        "regla": "solo registros verified y no superados",
+        "por_tipo": {fname: 0 for fname in KIND_TO_FILE.values()},
         "por_estado": {},
         "total": 0,
     }
 
-    for kind in KINDS:
-        records = []
-        folder = LEDGER / kind
-        if folder.exists():
-            for path in sorted(folder.rglob("*.yaml")):
-                try:
-                    data = yaml.safe_load(path.read_text(encoding="utf-8"))
-                except Exception as exc:
-                    print(f"ERROR: {path}: {exc}", file=sys.stderr)
-                    return 1
-                if not isinstance(data, dict):
-                    continue
-                status = str(data.get("status", "desconocido"))
-                summary["por_estado"][status] = summary["por_estado"].get(status, 0) + 1
-                if status != "verified" or data.get("id") in SUPERSEDED:
-                    continue
-                data["_file"] = str(path.relative_to(ROOT))
-                records.append(attach_provenance(attach_snapshot(data), path))
-        summary["por_tipo"][kind] = len(records)
+    for row in con.execute("SELECT status, COUNT(*) AS n FROM records GROUP BY status"):
+        summary["por_estado"][str(row["status"] or "desconocido")] = int(row["n"])
+
+    buckets: dict[str, list[dict]] = {fname: [] for fname in KIND_TO_FILE.values()}
+    for row in con.execute(
+        "SELECT id, kind, data, file FROM records WHERE status='verified' AND superseded=0 ORDER BY id"
+    ):
+        fname = KIND_TO_FILE.get(row["kind"])
+        if not fname:
+            continue
+        data = json.loads(row["data"])
+        rel_file = row["file"] or ""
+        data["_file"] = rel_file
+        snap = build_snapshot_payload(root, data.get("source"), data.get("highlight"))
+        if snap:
+            data["_snapshot"] = snap
+        attach_provenance(root, data, rel_file, pub_commit)
+        buckets[fname].append(data)
+
+    for fname, records in buckets.items():
+        summary["por_tipo"][fname] = len(records)
         summary["total"] += len(records)
-        (OUT / f"{kind}.json").write_text(
+        (out_dir / f"{fname}.json").write_text(
             json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8"
         )
 
-    # Backlog mediático: metadatos separados, nunca se mezclan con el ledger.
+    # Backlog mediático desde SQLite (estrictamente separado, evidencia: false).
     media_records = []
-    media_dir = ROOT / "media"
-    if media_dir.exists():
-        for path in sorted(media_dir.glob("*.jsonl")):
-            for line in path.read_text(encoding="utf-8").splitlines():
-                try:
-                    item = json.loads(line)
-                except json.JSONDecodeError:
-                    continue
-                item["dia"] = path.stem
-                media_records.append(item)
-    (OUT / "media.json").write_text(
+    for row in con.execute("""
+        SELECT m.id, m.feed_id, m.titular, m.publicador, m.url AS enlace,
+               m.last_seen AS fecha, s.dia, s.run_id
+        FROM media_sightings s
+        JOIN media_items m ON m.id = s.item_id
+        ORDER BY s.dia DESC, m.id
+    """):
+        media_records.append({
+            "id": row["id"],
+            "feed_id": row["feed_id"],
+            "titular": row["titular"],
+            "publicador": row["publicador"],
+            "enlace": row["enlace"],
+            "fecha": row["fecha"],
+            "tipo": "backlog_mediatico",
+            "evidencia": False,
+            "run_id": row["run_id"],
+            "dia": row["dia"],
+        })
+    con.close()
+
+    (out_dir / "media.json").write_text(
         json.dumps(media_records, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     summary["backlog_mediatico"] = len(media_records)
 
-    explainer_path = ROOT / "config" / "explainer.yaml"
+    explainer_path = root / "config" / "explainer.yaml"
     if explainer_path.is_file():
         explainer = yaml.safe_load(explainer_path.read_text(encoding="utf-8")) or {}
-        (OUT / "explainer.json").write_text(
+        (out_dir / "explainer.json").write_text(
             json.dumps(explainer, ensure_ascii=False, indent=2), encoding="utf-8"
         )
 
-    mission_path = ROOT / "config" / "mission.yaml"
+    mission_path = root / "config" / "mission.yaml"
     if mission_path.is_file():
         mission = yaml.safe_load(mission_path.read_text(encoding="utf-8")) or {}
-        (OUT / "mission.json").write_text(
+        (out_dir / "mission.json").write_text(
             json.dumps(mission, ensure_ascii=False, indent=2), encoding="utf-8"
         )
 
-    (OUT / "summary.json").write_text(
+    generate_timeline(root)
+
+    (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    print(f"Generados {summary['total']} registros verificados y {len(media_records)} titulares de backlog en {OUT.relative_to(ROOT)}")
+    return summary
+
+
+def main() -> int:
+    try:
+        summary = build_all(ROOT)
+    except RuntimeError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+    print(
+        f"Generados {summary['total']} registros verificados y {summary['backlog_mediatico']} titulares de backlog en {OUT.relative_to(ROOT)}"
+    )
     return 0
 
 

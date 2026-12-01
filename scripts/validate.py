@@ -10,8 +10,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
+import urllib.parse
 from pathlib import Path
 
 try:
@@ -117,6 +119,68 @@ ACTOR_FIELDS = ("issued_by_actor_id", "executed_by_actor_id", "funded_by_actor_i
 DOC_REF_FIELDS = ("observation_id", "promise_id", "supersedes", "baseline_observation_id")
 
 
+def host_matches(hostname: str, allowed_host: str) -> bool:
+    h = hostname.lower().rstrip(".")
+    a = allowed_host.lower().rstrip(".")
+    return h == a or h.endswith("." + a)
+
+
+def url_matches_allowlist(url: str, patterns: list[str]) -> bool:
+    if not patterns:
+        return True
+    parsed = urllib.parse.urlsplit(url)
+    host = (parsed.hostname or "").lower()
+    path = parsed.path or "/"
+    for pat in patterns:
+        p = str(pat).strip()
+        if not p:
+            continue
+        # Patrón con dominio explícito (ej. "boe.es/" o "ec.europa.eu/commission/presscorner/")
+        head = p.split("/", 1)[0]
+        if "." in head:
+            pat_host, rest = (p.split("/", 1) + [""])[:2]
+            pat_path = "/" + rest
+            if host_matches(host, pat_host) and path.startswith(pat_path):
+                return True
+        else:
+            # Fragmento de ruta sin dominio (ej. "bopv2/"): solo se comprueba sobre path, nunca query.
+            if p.lstrip("/") in path.lstrip("/"):
+                return True
+    return False
+
+
+def check_url_for_source(url: str, registered: dict, label: str) -> None:
+    parsed = urllib.parse.urlsplit(str(url or ""))
+    if parsed.scheme not in ("http", "https") or not parsed.hostname:
+        errors.append(f"{label}: URL inválida ({url!r})")
+        return
+    official_hosts = registered.get("official_hosts") or []
+    if official_hosts and not any(host_matches(parsed.hostname, h) for h in official_hosts):
+        errors.append(
+            f"{label}: host '{parsed.hostname}' no pertenece a official_hosts de '{registered.get('id')}'"
+        )
+    patterns = (registered.get("document") or {}).get("url_allowlist") or []
+    if patterns and not url_matches_allowlist(url, patterns):
+        errors.append(
+            f"{label}: URL '{url}' fuera de document.url_allowlist de '{registered.get('id')}'"
+        )
+
+
+def resolve_object_file(meta_path: Path, ref: Path) -> Path | None:
+    candidate = meta_path.parent / ref
+    if candidate.is_file() and str(candidate.resolve()).startswith(str(CORPUS.resolve())):
+        return candidate
+    # Soporte opcional de almacén CAS externo (sin salir del directorio autorizado).
+    ext_root = os.environ.get("CORPUS_OBJECTS_DIR")
+    if ext_root:
+        ext_base = Path(ext_root).resolve()
+        sha_dir = meta_path.parent.name
+        ext_candidate = (ext_base / sha_dir / ref).resolve()
+        if ext_candidate.is_file() and str(ext_candidate).startswith(str(ext_base)):
+            return ext_candidate
+    return None
+
+
 def meta_path_for(source: dict, label: str) -> Path | None:
     ref = source.get("snapshot", "")
     if not isinstance(ref, str) or not ref.startswith("corpus/") or ".." in Path(ref).parts:
@@ -146,12 +210,14 @@ def read_snapshot(meta_path: Path, source: dict, label: str) -> tuple[dict, str]
         if ref.is_absolute() or ".." in ref.parts:
             errors.append(f"{rel(meta_path)}: {name} debe estar dentro de corpus/")
             return None
-    content_path = meta_path.parent / content
-    raw_path = meta_path.parent / raw
-    for name, p in (("content_file", content_path), ("raw_file", raw_path)):
-        if not p.is_file() or not str(p.resolve()).startswith(str(CORPUS.resolve())):
-            errors.append(f"{rel(meta_path)}: {name} no existe o sale de corpus/")
-            return None
+    content_path = resolve_object_file(meta_path, content)
+    raw_path = resolve_object_file(meta_path, raw)
+    if content_path is None:
+        errors.append(f"{rel(meta_path)}: content_file no existe o sale de corpus/")
+        return None
+    if raw_path is None:
+        errors.append(f"{rel(meta_path)}: raw_file no existe o sale de corpus/")
+        return None
 
     # El hash declarado es de los BYTES originales; la cita se comprueba sobre
     # el texto canónico inmutable (content_file).
@@ -179,18 +245,22 @@ def read_snapshot(meta_path: Path, source: dict, label: str) -> tuple[dict, str]
         errors.append(f"{label}: tier declarado no coincide con el registro de fuentes")
     elif registered.get("evidence_eligible", True) is False:
         errors.append(f"{label}: fuente '{source_id}' NO es elegible como evidencia (backlog mediático)")
+    else:
+        check_url_for_source(meta.get("url", ""), registered, label)
+        if meta.get("final_url"):
+            check_url_for_source(meta["final_url"], registered, f"{label}(final_url)")
 
     return meta, content_path.read_text(encoding="utf-8", errors="replace")
 
 
-def check_evidence(source: dict, highlight: dict, verification, label: str, is_verified: bool) -> None:
+def check_evidence(source: dict, highlight: dict, verification, label: str, is_verified: bool) -> dict | None:
     meta_path = meta_path_for(source, label)
     if meta_path is None:
-        return
+        return None
     snap = read_snapshot(meta_path, source, label)
     if snap is None:
-        return
-    _meta, text = snap
+        return None
+    meta, text = snap
     quote = highlight.get("quote", "")
     if quote and quote not in text:
         errors.append(f"{label}: highlight.quote no aparece literalmente en {rel(meta_path)}")
@@ -217,6 +287,7 @@ def check_evidence(source: dict, highlight: dict, verification, label: str, is_v
 
     if source.get("tier") != "primary":
         errors.append(f"{label}: fuente no oficial (tier != primary) en el ledger")
+    return meta
 
 
 def check_financing(item: dict, label: str) -> None:
@@ -300,7 +371,6 @@ def check_supersedes(documents: list[tuple[Path, dict]]) -> None:
         new_created = str(d.get("created_at") or "")
         if old_created and new_created and new_created < old_created:
             errors.append(f"{label}: created_at del sucesor anterior al del predecesor")
-        # ciclo acotado por el número de documentos
         seen, cur = {d.get("id")}, target
         for _ in range(len(by_id) + 1):
             node = by_id.get(cur)
@@ -317,8 +387,6 @@ def check_supersedes(documents: list[tuple[Path, dict]]) -> None:
     for target, succ in successors.items():
         if len(succ) > 1:
             errors.append(f"supersedes: múltiples sucesores verificados para {target}: {succ}")
-    # un candidato con supersedes no retira la versión vigente: solo se comprueba
-    # que el predecesor siga siendo verified y no superado por otro verified.
     for target, succ in successors.items():
         old = by_id[target][1]
         if old.get("status") != "verified":
@@ -338,10 +406,8 @@ def check_ledger() -> None:
         counts[kind] = counts.get(kind, 0) + 1
         validate_schema(data, path)
 
-    # Primera pasada: indexar toda la evidencia (necesario para corroboraciones).
     for path, data in documents:
         walk_evidence(data, data, rel(path), do_check=False)
-    # Segunda pasada: comprobar cada pieza de evidencia.
     for path, data in documents:
         walk_evidence(data, data, rel(path), do_check=True)
 
@@ -473,8 +539,8 @@ def check_corpus_meta() -> None:
             errors.append(f"{rel(meta)}: content_file debe ser relativo y estar en corpus/")
             continue
         raw = Path(str(data.get("raw_file") or content))
-        p = meta.parent / raw
-        if p.is_file() and hashlib.sha256(p.read_bytes()).hexdigest() != data.get("sha256"):
+        p = resolve_object_file(meta, raw)
+        if p is not None and hashlib.sha256(p.read_bytes()).hexdigest() != data.get("sha256"):
             errors.append(f"{rel(meta)}: hash del contenido no coincide con metadata")
 
 
@@ -490,6 +556,23 @@ def check_t0() -> None:
             errors.append(f"{label}: fecha sin source/highlight")
             continue
         check_evidence(anchor["source"], anchor["highlight"], anchor.get("verification"), label, True)
+
+
+def check_elections() -> None:
+    path = ROOT / "config" / "elections.yaml"
+    if not path.is_file():
+        return
+    cfg = load_yaml(path) or {}
+    conv = cfg.get("convocatoria") or {}
+    if not conv.get("fecha"):
+        return
+    label = "config/elections.yaml:convocatoria"
+    if not conv.get("source") or not conv.get("highlight"):
+        errors.append(f"{label}: fecha de votación sin source/highlight verificados")
+        return
+    meta = check_evidence(conv["source"], conv["highlight"], conv.get("verification"), label, True)
+    if meta and meta.get("source_id") != "boe":
+        errors.append(f"{label}: la convocatoria electoral debe proceder de un Real Decreto en el BOE")
 
 
 def check_reports() -> None:
@@ -519,8 +602,28 @@ def check_public_data() -> None:
         for i, record in enumerate(records):
             if isinstance(record, dict) and record.get("evidencia") is not False:
                 errors.append(f"site/src/data/media.json[{i}]: backlog marcado como evidencia")
+
+    timeline = PUBLIC_DATA / "timeline.json"
+    if timeline.is_file():
+        try:
+            dto = json.loads(timeline.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"site/src/data/timeline.json: JSON inválido ({exc})")
+            dto = {}
+        if isinstance(dto, dict):
+            entries = dto.get("entradas") or []
+            for i, entry in enumerate(entries):
+                if not isinstance(entry, dict) or entry.get("estado") != "verificada":
+                    errors.append(f"site/src/data/timeline.json:entradas[{i}]: entrada no verificada")
+                if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(entry.get("fecha", ""))):
+                    errors.append(f"site/src/data/timeline.json:entradas[{i}]: fecha incompleta o ausente")
+            vot = dto.get("votacion")
+            if vot is not None:
+                if not isinstance(vot, dict) or vot.get("estado") != "verificada":
+                    errors.append("site/src/data/timeline.json:votacion: convocatoria no verificada")
+
     for path in PUBLIC_DATA.glob("*.json"):
-        if path.name in ("summary.json", "media.json", "mission.json", "explainer.json"):
+        if path.name in ("summary.json", "media.json", "mission.json", "explainer.json", "timeline.json"):
             continue
         try:
             records = json.loads(path.read_text(encoding="utf-8"))
@@ -577,6 +680,7 @@ def main() -> int:
     check_explainer()
     check_corpus_meta()
     check_t0()
+    check_elections()
     check_reports()
     check_public_data()
     if args.readiness:

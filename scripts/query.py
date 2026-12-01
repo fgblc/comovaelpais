@@ -8,16 +8,20 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import io
 import json
 import sqlite3
 import sys
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.index import index_freshness
+
 DB = ROOT / "var" / "index" / "espana2030.sqlite"
-MANIFEST = ROOT / "var" / "index" / "manifest.json"
 
 
 def connect():
@@ -51,15 +55,8 @@ def emit(rows, fmt: str, columns: list[str]) -> None:
 
 
 def freshness() -> str:
-    if not MANIFEST.is_file():
-        return "sin manifiesto"
-    manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    inputs = manifest.get("inputs", {})
-    for rel, expected in sorted(inputs.items()):
-        p = ROOT / rel
-        if not p.is_file() or hashlib.sha256(p.read_bytes()).hexdigest() != expected:
-            return "DESACTUALIZADO: ejecuta scripts/index.py"
-    return "actual"
+    _, msg = index_freshness(ROOT)
+    return msg
 
 
 def main() -> int:
@@ -88,8 +85,10 @@ def main() -> int:
     m = sub.add_parser("media")
     m.add_argument("--publicador")
     m.add_argument("--desde")
+    b = sub.add_parser("buscar")
+    b.add_argument("texto")
+    b.add_argument("--plano", choices=["oficial", "media"], default="oficial")
 
-    # Permitir --format antes o despues del subcomando.
     for parser in sub.choices.values():
         parser.add_argument("--format", choices=["json", "csv", "table"], default=argparse.SUPPRESS)
 
@@ -119,58 +118,82 @@ def main() -> int:
              ["id", "name", "scope", "tier", "official", "evidence_eligible", "status", "endpoint"])
 
     elif args.cmd == "actuaciones":
-        sql = """SELECT r.id, r.kind, r.status, r.title FROM records r WHERE r.kind IN ('event','claim')"""
+        sql = """SELECT r.id, r.kind, r.status,
+                        COALESCE(json_extract(r.data,'$.date_of_fact'), json_extract(r.data,'$.date')) AS date_of_fact,
+                        r.title
+                 FROM records r WHERE r.kind IN ('event','claim')"""
         params = []
         if not args.include_superseded:
             sql += " AND r.superseded=0 AND r.status='verified'"
         if args.desde:
-            sql += " AND json_extract(r.data,'$.date') >= ?"
+            sql += " AND COALESCE(json_extract(r.data,'$.date_of_fact'), json_extract(r.data,'$.date')) >= ?"
             params.append(args.desde)
         if args.hasta:
-            sql += " AND json_extract(r.data,'$.date') <= ?"
+            sql += " AND COALESCE(json_extract(r.data,'$.date_of_fact'), json_extract(r.data,'$.date')) <= ?"
             params.append(args.hasta)
         if args.actor:
-            sql += " AND json_extract(r.data,'$.attribution.issued_by_actor_id') = ?"
-            params.append(args.actor)
+            sql += " AND (json_extract(r.data,'$.attribution.issued_by_actor_id') = ? OR json_extract(r.data,'$.attribution.executed_by_actor_id') = ? OR EXISTS (SELECT 1 FROM json_each(json_extract(r.data,'$.actor_ids')) WHERE value=?))"
+            params.extend([args.actor, args.actor, args.actor])
         if args.territorio:
-            sql += " AND EXISTS (SELECT 1 FROM json_each(json_extract(r.data,'$.attribution.territory_ids')) WHERE value=?)"
-            params.append(args.territorio)
+            sql += " AND (EXISTS (SELECT 1 FROM json_each(json_extract(r.data,'$.attribution.territory_ids')) WHERE value=?) OR EXISTS (SELECT 1 FROM json_each(json_extract(r.data,'$.territory_ids')) WHERE value=?))"
+            params.extend([args.territorio, args.territorio])
         if args.origen:
             sql += " AND EXISTS (SELECT 1 FROM financing f WHERE f.record_id=r.id AND f.origen=?)"
             params.append(args.origen)
-        sql += " ORDER BY r.id"
-        emit(con.execute(sql, params).fetchall(), args.format, ["id", "kind", "status", "title"])
+        sql += " ORDER BY date_of_fact, r.id"
+        emit(con.execute(sql, params).fetchall(), args.format, ["id", "kind", "status", "date_of_fact", "title"])
 
     elif args.cmd == "financiacion":
         sql = """SELECT f.id, f.record_id, f.origen, f.phase, f.funded_by, f.amount_status,
-                        f.importe, f.moneda, a.territory_id FROM financing f
-                 LEFT JOIN actors a ON a.id=f.funded_by WHERE 1=1"""
+                        f.importe, f.moneda, a.territory_id
+                 FROM financing f
+                 JOIN records r ON r.id = f.record_id
+                 LEFT JOIN actors a ON a.id = f.funded_by
+                 WHERE 1=1"""
         params = []
+        if not args.include_superseded:
+            sql += " AND r.superseded=0 AND r.status='verified'"
         if args.origen:
             sql += " AND f.origen=?"; params.append(args.origen)
         if args.fase:
             sql += " AND f.phase=?"; params.append(args.fase)
         rows = con.execute(sql, params).fetchall()
         if args.group_by:
-            totals: dict[tuple, float] = {}
+            col_map = {"origen": "origen", "territorio": "territory_id", "fase": "phase"}
+            col = col_map[args.group_by]
+            # Sección 6: nunca se suman fases distintas ni monedas distintas.
+            totals: dict[tuple[str, str, str], Decimal] = {}
             for r in rows:
-                key = r[args.group_by] or "(sin dato)"
+                gval = r[col] or "(sin dato)"
+                phase = r["phase"] or "(sin fase)"
+                currency = r["moneda"] or "(sin moneda)"
+                key = (gval, phase, currency)
+                totals.setdefault(key, Decimal("0"))
                 if r["amount_status"] == "documented" and r["importe"]:
-                    totals[key] = totals.get(key, 0) + float(r["importe"])
-                else:
-                    totals.setdefault(key, 0)
-            emit([{args.group_by: k, "total": v} for k, v in sorted(totals.items())],
-                 args.format, [args.group_by, "total"])
+                    try:
+                        totals[key] += Decimal(str(r["importe"]))
+                    except InvalidOperation:
+                        pass
+            out_rows = [
+                {args.group_by: k[0], "phase": k[1], "moneda": k[2], "total": str(v)}
+                for k, v in sorted(totals.items())
+            ]
+            emit(out_rows, args.format, [args.group_by, "phase", "moneda", "total"])
         else:
             emit(rows, args.format, ["id", "record_id", "origen", "phase", "funded_by",
                                      "amount_status", "importe", "moneda", "territory_id"])
 
     elif args.cmd == "indicador":
-        sql = "SELECT id, periodo, release_date, vintage, valor FROM observations WHERE indicator_id=?"
+        sql = """SELECT o.id, o.periodo, o.release_date, o.vintage, o.valor
+                 FROM observations o
+                 JOIN records r ON r.id = o.id
+                 WHERE o.indicator_id=?"""
         params = [args.id]
+        if not args.include_superseded:
+            sql += " AND r.superseded=0 AND r.status='verified'"
         if args.conocido_en:
-            sql += " AND release_date <= ?"; params.append(args.conocido_en)
-        sql += " ORDER BY release_date, vintage"
+            sql += " AND o.release_date <= ?"; params.append(args.conocido_en)
+        sql += " ORDER BY o.release_date, o.vintage, o.id"
         emit(con.execute(sql, params).fetchall(), args.format,
              ["id", "periodo", "release_date", "vintage", "valor"])
 
@@ -184,6 +207,22 @@ def main() -> int:
         sql += " ORDER BY last_seen DESC, id"
         emit(con.execute(sql, params).fetchall(), args.format,
              ["id", "titular", "publicador", "url", "first_seen", "last_seen"])
+
+    elif args.cmd == "buscar":
+        if args.plano == "oficial":
+            rows = con.execute(
+                "SELECT record_id, kind, title, snippet(search_official, 3, '[', ']', '…', 16) AS extracto "
+                "FROM search_official WHERE search_official MATCH ? ORDER BY rank, record_id",
+                (args.texto,),
+            ).fetchall()
+            emit(rows, args.format, ["record_id", "kind", "title", "extracto"])
+        else:
+            rows = con.execute(
+                "SELECT item_id, titular, publicador FROM search_media "
+                "WHERE search_media MATCH ? ORDER BY rank, item_id",
+                (args.texto,),
+            ).fetchall()
+            emit(rows, args.format, ["item_id", "titular", "publicador"])
 
     con.close()
     return 0
