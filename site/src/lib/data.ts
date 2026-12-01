@@ -7,6 +7,23 @@ export function readData<T>(name: string, fallback: T): T {
   return JSON.parse(fs.readFileSync(file, 'utf-8')) as T;
 }
 
+let cachedActors: Record<string, string> | null = null;
+export function actorName(id?: string | null): string {
+  if (!id) return '';
+  if (!cachedActors) cachedActors = readData<Record<string, string>>('actors', {});
+  return cachedActors[id] ?? id;
+}
+
+export function formatEsNumber(value: unknown): string {
+  if (typeof value === 'number' && Number.isFinite(value)) {
+    return new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(value);
+  }
+  if (typeof value === 'string' && value.trim() !== '' && !Number.isNaN(Number(value))) {
+    return new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(Number(value));
+  }
+  return String(value ?? '');
+}
+
 export function statusForm(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
   if (value === 'sin_datos' || value === 'no_evaluable') return 'dashed';
   if (value === 'parcial' || value === 'cumplido_fuera_de_plazo' || value === 'dato_obsoleto') return 'half';

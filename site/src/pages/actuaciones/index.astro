@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import StatementRow from '../../components/StatementRow.astro';
-import { readData, type EvidenceRecord } from '../../lib/data';
+import { actorName, readData, type EvidenceRecord } from '../../lib/data';
 
 const items = readData<EvidenceRecord[]>('events', []).filter((x) => x.status === 'verified');
 const categories = [...new Set(items.flatMap((x) => x.topic ?? []))].sort();
@@ -26,8 +26,8 @@ const categories = [...new Set(items.flatMap((x) => x.topic ?? []))].sort();
             fields={[
               { label: 'Publicador', value: item._snapshot?.publicador ?? '' },
               { label: 'Fecha del hecho', value: String(item.date_of_fact ?? '') },
-              { label: 'Emisor', value: item.attribution?.issued_by_actor_id ?? '' },
-              { label: 'Ejecutor', value: item.attribution?.executed_by_actor_id ?? 'Desconocido (no consta)' },
+              { label: 'Emisor', value: actorName(item.attribution?.issued_by_actor_id) },
+              { label: 'Ejecutor', value: item.attribution?.executed_by_actor_id ? actorName(item.attribution.executed_by_actor_id) : 'Desconocido (no consta)' },
             ]}
             statusLabel="Actuación verificada"
             caveats={item.caveats}

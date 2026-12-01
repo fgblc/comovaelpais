@@ -142,7 +142,7 @@ def generate_timeline(root: Path = ROOT) -> dict:
             "id": d.get("id"),
         })
 
-    entries.sort(key=lambda e: (e["fecha"], e["titulo"], e.get("id", "")))
+    entries.sort(key=lambda e: (e["fecha"], e["titulo"], e.get("id", "")), reverse=True)
 
     convocatoria = load_yaml(root / "config" / "elections.yaml").get("convocatoria") or {}
     votacion = None

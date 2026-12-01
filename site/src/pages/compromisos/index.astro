@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import StatementRow from '../../components/StatementRow.astro';
-import { readData, statusForm, type EvidenceRecord } from '../../lib/data';
+import { actorName, readData, statusForm, type EvidenceRecord } from '../../lib/data';
 
 const items = readData<EvidenceRecord[]>('commitments', []).filter((x) => x.status === 'verified');
 const categories = [...new Set(items.map((x) => x.status_detail?.current ?? 'sin_datos'))].sort();
@@ -24,7 +24,7 @@ const categories = [...new Set(items.map((x) => x.status_detail?.current ?? 'sin
           <StatementRow
             title={item.promise ?? item.id ?? ''}
             fields={[
-              { label: 'Quién lo propuso', value: item.attribution?.party_actor_id ?? item.attribution?.issued_by_actor_id ?? '' },
+              { label: 'Quién lo propuso', value: actorName(item.attribution?.party_actor_id ?? item.attribution?.issued_by_actor_id) },
               { label: 'Fecha del documento', value: String(item.date ?? item.date_of_fact ?? '') },
               { label: 'Meta', value: item.target?.value != null ? String(item.target.value) : '' },
               { label: 'Plazo indicado', value: item.target?.by ?? '' },

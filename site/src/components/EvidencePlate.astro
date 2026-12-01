@@ -1,11 +1,20 @@
 ---
+import Provenance from './Provenance.astro';
+
 interface Snapshot {
   texto?: string; cita?: string; localizador?: string; inicio?: number; fin?: number;
   url?: string; publicador?: string; nivel?: string; consultado?: string;
   sha256?: string; instantanea?: string; rol?: string;
 }
-interface Props { snapshot?: Snapshot }
-const { snapshot } = Astro.props;
+interface Audit {
+  registro?: string; registro_sha256?: string; instantanea_sha256?: string;
+  texto_sha256?: string; parser_version?: string; commit_artefacto?: string;
+  commit_publicacion?: string; supersedes?: string | null; sucedido_por?: string | null;
+  agente?: string; bead?: string; run?: string; revisor?: string;
+  verificado?: string; creado?: string;
+}
+interface Props { snapshot?: Snapshot; audit?: Audit }
+const { snapshot, audit } = Astro.props;
 
 let antes = '', resaltado = '', despues = '';
 if (snapshot?.texto && snapshot.cita) {
@@ -24,12 +33,12 @@ if (snapshot?.texto && snapshot.cita) {
   {resaltado ? (
     <>
       <p class="plate-label">Cita literal</p>
-      <blockquote class="quote"><mark>{resaltado}</mark></blockquote>
+      <blockquote class="quote">{resaltado}</blockquote>
       <p class="plate-label">Texto guardado, con la cita en su contexto</p>
       <pre class="snapshot"><code>{antes}<mark>{resaltado}</mark>{despues}</code></pre>
     </>
   ) : (
-    <blockquote><mark>{snapshot?.cita ?? 'Sin cita disponible'}</mark></blockquote>
+    <blockquote class="quote">{snapshot?.cita ?? 'Sin cita disponible'}</blockquote>
   )}
   <dl class="plate-grid">
     {snapshot?.publicador && <><dt>Publicador</dt><dd>{snapshot.publicador}</dd></>}
@@ -40,6 +49,7 @@ if (snapshot?.texto && snapshot.cita) {
     {snapshot?.instantanea && <><dt>Instantánea</dt><dd>{snapshot.instantanea}</dd></>}
     {snapshot?.sha256 && <><dt>SHA-256</dt><dd>{snapshot.sha256}</dd></>}
   </dl>
+  {audit && <Provenance audit={audit} commit={audit.commit_publicacion || audit.commit_artefacto} />}
 </div>
 
 <script>

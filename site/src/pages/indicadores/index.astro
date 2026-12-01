@@ -3,7 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import EmptyState from '../../components/EmptyState.astro';
 import FilterBar from '../../components/FilterBar.astro';
 import StatementRow from '../../components/StatementRow.astro';
-import { readData, type EvidenceRecord } from '../../lib/data';
+import { formatEsNumber, readData, type EvidenceRecord } from '../../lib/data';
 
 const items = readData<EvidenceRecord[]>('indicators', []).filter((x) => x.status === 'verified');
 const observations = readData<EvidenceRecord[]>('observations', []).filter((x) => x.status === 'verified');
@@ -39,7 +39,7 @@ const categories = [...new Set(items.map((x) => x.unidad ?? 'sin unidad'))].sort
                 { label: 'Unidad', value: item.unidad ?? '' },
                 { label: 'Definición', value: item.definicion ?? '' },
                 ...(latest ? [
-                  { label: 'Última observación', value: `${latest.valor} (${latest.periodo ?? ''})` },
+                  { label: 'Última observación', value: `${formatEsNumber(latest.valor)} ${item.unidad ?? ''} (${latest.periodo ?? ''})`.trim() },
                   { label: 'Publicación / vintage', value: `${latest.release_date ?? ''} · ${latest.vintage ?? ''}` },
                 ] : []),
               ]}

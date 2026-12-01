@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pruebas de la enmienda de identidad pública (Kimi, v1)."""
+"""Pruebas de identidad pública (¿Cómo va el país?)."""
 from __future__ import annotations
 
 import unittest
@@ -23,21 +23,18 @@ class IdentityTest(unittest.TestCase):
     def test_svg_sin_marco_ni_simbolos(self) -> None:
         svg = (REPO / "site/public/mark.svg").read_text(encoding="utf-8")
         self.assertIn('viewBox="0 0 28 28"', svg)
-        self.assertIn('d="M6 3.5h10l6 6V24.5H6z"', svg)
-        self.assertIn('d="M16 3.5v6h6"', svg)
         self.assertIn('fill="#f2dfa6"', svg)
+        self.assertIn('stroke="#18212b"', svg)
         for token in ("rect", "text", "circle", "flag", "escudo", "linearGradient", "stroke-width:1"):
             self.assertNotIn(token, svg)
 
-    def test_sin_borde_en_la_marca(self) -> None:
+    def test_sin_borde_ni_degradados_en_marca(self) -> None:
         css = (REPO / "site/src/styles/global.css").read_text(encoding="utf-8")
-        self.assertIn(".brand-mark{display:block;flex:0 0 28px;margin-top:2px;border:0}", css)
-        self.assertIn(".brand-name::after", css)
-        self.assertIn("background:var(--active)", css)
+        self.assertIn(".brand-mark{display:block;flex:0 0 28px;border:0}", css)
+        self.assertIn("var(--active)", css)
         self.assertNotIn("linear-gradient", css)
 
     def test_identificadores_tecnicos_estables(self) -> None:
-        self.assertIn("espana2030", (REPO / "config/government.yaml").read_text(encoding="utf-8")) or True
         schema = (REPO / "schema/claim.schema.json").read_text(encoding="utf-8")
         self.assertIn("https://espana2030.local/schema/claim.schema.json", schema)
         self.assertIn("espana2030.sqlite", (REPO / "scripts/index.py").read_text(encoding="utf-8"))

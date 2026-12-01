@@ -18,6 +18,7 @@ const secondary = [
   ['/metodologia/', 'Metodología'],
   ['/mision/', 'Misión'],
 ];
+const isHome = Astro.url.pathname === '/';
 ---
 <!doctype html>
 <html lang="es">
@@ -28,15 +29,15 @@ const secondary = [
     <title>{title} · ¿Cómo va el país?</title>
   </head>
   <body>
-    <div class="filing-strip">
-      <div class="filing-strip-inner">
-        <span class="filing-strip-kind">Archivo documental basado en fuentes oficiales</span>
-        <span>No es un canal del Gobierno ni de la UE.</span>
-      </div>
-    </div>
     <header class="masthead">
       <div class="masthead-inner">
-        <a class="brand" href="/"><img class="brand-mark" src="/mark.svg" alt="" aria-hidden="true" width="28" height="28" /><span class="brand-text"><span class="brand-name">¿Cómo va el país?</span><small class="brand-tagline">Promesas, actuaciones y datos, con fuente, cita y fecha.</small></span></a>
+        <a class="brand" href="/">
+          <img class="brand-mark" src="/mark.svg" alt="" aria-hidden="true" width="28" height="28" />
+          <span class="brand-text">
+            <span class="brand-name">¿Cómo va el país?</span>
+            <small class="brand-tagline">Promesas, actuaciones y datos oficiales · No es un canal del Gobierno ni de la UE.</small>
+          </span>
+        </a>
         <nav class="primary-nav" aria-label="Navegación principal">
           {primary.map(([href, label]) => (
             <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
@@ -47,7 +48,7 @@ const secondary = [
     <div class="shell">
       <TopicRail />
       <main class="column">
-        <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <span>{title}</span></nav>
+        {!isHome && <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <span>{title}</span></nav>}
         <h1>{title}</h1>
         <slot />
       </main>
@@ -58,7 +59,7 @@ const secondary = [
           {secondary.map(([href, label]) => <a href={href}>{label}</a>)}
         </nav>
         <p class="footer-name">¿Cómo va el país?</p>
-        <p>Cada afirmación muestra su fuente, su cita literal y la instantánea guardada. Sin evidencia, no se publica.</p>
+        <p>Archivo documental basado en fuentes oficiales. No es un canal del Gobierno ni de la UE. Cada afirmación muestra su fuente, su cita literal y la instantánea guardada.</p>
       </div>
     </footer>
   </body>

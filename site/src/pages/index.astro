@@ -45,7 +45,7 @@ const corte = t.corte ? new Date(t.corte).toLocaleString('es-ES', { dateStyle: '
             <div class="timeline-body">
               <p class="statement-title">{e.titulo}</p>
               <p class="small muted">{e.tipo === 'ancla' ? 'Ancla documental' : 'Actuación documentada'}</p>
-              {e.caveats && <p class="small muted">{e.caveats}</p>}
+              {e.caveats && <p class="small muted caveats">{e.caveats}</p>}
               <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(e)} /></details>
             </div>
           </li>

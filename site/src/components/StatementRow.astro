@@ -1,6 +1,5 @@
 ---
 import EvidencePlate from './EvidencePlate.astro';
-import Provenance from './Provenance.astro';
 
 interface Snapshot {
   texto?: string; cita?: string; localizador?: string; inicio?: number; fin?: number;
@@ -40,10 +39,9 @@ const search = [title, ...fields.map((f) => f.value), caveats ?? ''].join(' ').t
       </>
     )}
   </dl>
-  {caveats && <p class="small muted">{caveats}</p>}
+  {caveats && <p class="small muted caveats">{caveats}</p>}
   <details class="evidence">
     <summary>{evidenceLabel}</summary>
-    <EvidencePlate snapshot={snapshot} />
+    <EvidencePlate snapshot={snapshot} audit={audit} />
   </details>
-  {audit && <Provenance audit={audit} commit={audit.commit_publicacion || audit.commit_artefacto} />}
 </article>

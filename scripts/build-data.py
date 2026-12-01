@@ -184,8 +184,16 @@ def build_all(root: Path = ROOT) -> dict:
             "run_id": row["run_id"],
             "dia": row["dia"],
         })
+    actors_map = {
+        row["id"]: row["name"]
+        for row in con.execute("SELECT id, name FROM actors ORDER BY id")
+        if row["id"] and row["name"]
+    }
     con.close()
 
+    (out_dir / "actors.json").write_text(
+        json.dumps(actors_map, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     (out_dir / "media.json").write_text(
         json.dumps(media_records, ensure_ascii=False, indent=2), encoding="utf-8"
     )
