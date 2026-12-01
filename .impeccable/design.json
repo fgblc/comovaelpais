@@ -1,13 +1,42 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-11-30T14:25:00Z",
+  "generatedAt": "2026-12-01T23:20:00Z",
   "title": "Design System: ¿Cómo va el país?",
   "extensions": {
+    "brandMark": {
+      "standard": "open-v5.2-hemiciclo",
+      "svg": "site/public/mark.svg",
+      "repoIcon": "assets/icon.svg",
+      "lockupPng": "assets/logo.png",
+      "ogImage": "site/public/og-image.png",
+      "appIcons": [
+        "site/public/icon-180.png",
+        "site/public/icon-512.png"
+      ],
+      "manifest": "site/public/site.webmanifest",
+      "hemicicloHues": [
+        "#e6b13c",
+        "#c43c35",
+        "#2662a8",
+        "#4c9455"
+      ],
+      "wordmark": {
+        "layout": "open-unboxed",
+        "separator": "1.5px solid #141b24",
+        "kicker": "Barlow Condensed 700, 0.24em tracking",
+        "title": "Fraunces 800 with descender-breaking #ebba42 underline"
+      }
+    },
     "colorMeta": {
       "paper": {
         "role": "neutral",
-        "displayName": "Cool Paper",
-        "canonical": "#f3f2ed"
+        "displayName": "Warm Paper",
+        "canonical": "#f5f4ef"
+      },
+      "paper-tint": {
+        "role": "neutral",
+        "displayName": "Paper Tint",
+        "canonical": "#ebe9e1"
       },
       "plate": {
         "role": "neutral",
@@ -17,7 +46,7 @@
       "ink": {
         "role": "neutral",
         "displayName": "Filing Ink",
-        "canonical": "#18212b"
+        "canonical": "#141b24"
       },
       "muted": {
         "role": "neutral",
@@ -27,57 +56,71 @@
       "rule": {
         "role": "neutral",
         "displayName": "Hairline Rule",
-        "canonical": "#c8c5ba"
+        "canonical": "#d4d1c7"
       },
       "rule-strong": {
         "role": "neutral",
         "displayName": "Strong Rule",
-        "canonical": "#8f8c82"
+        "canonical": "#9b978c"
       },
       "active": {
         "role": "primary",
         "displayName": "Ink Blue Rule",
         "canonical": "#1b4f72"
       },
-      "mark": {
-        "role": "neutral",
-        "displayName": "Highlight",
-        "canonical": "#f2dfa6"
+      "accent": {
+        "role": "accent",
+        "displayName": "Filed Gold",
+        "canonical": "#f4cc56"
+      },
+      "accent-rule": {
+        "role": "accent",
+        "displayName": "Gold Rule",
+        "canonical": "#ebba42"
+      },
+      "accent-soft": {
+        "role": "accent",
+        "displayName": "Gold Soft",
+        "canonical": "#fcf6df"
       }
     },
     "typographyMeta": {
       "headline": {
         "displayName": "Headline",
-        "purpose": "Page title under the masthead rule."
+        "purpose": "Page titles and 'el país?' lockup in self-hosted Fraunces 800."
+      },
+      "brand-kicker": {
+        "displayName": "Brand Kicker",
+        "purpose": "Masthead '¿CÓMO VA' line in self-hosted Barlow Condensed 700."
       },
       "title": {
         "displayName": "Statement Title",
-        "purpose": "First line of a ruled statement row."
+        "purpose": "First line of a ruled statement row in Archivo 600."
       },
       "body": {
         "displayName": "Reading Prose",
-        "purpose": "Leads and explanatory text at a 62-70ch measure."
+        "purpose": "Leads and explanatory text in Source Serif 4 at a 62-70ch measure."
       },
       "label": {
         "displayName": "Field Label",
-        "purpose": "Field names and small notes."
+        "purpose": "Field names and small notes in Archivo 400."
       },
       "mono": {
         "displayName": "Reference",
-        "purpose": "Hashes, paths, URLs and dates in evidence plates."
+        "purpose": "Source tags, hashes, paths, URLs and dates in evidence plates."
       }
     },
     "shadows": [
       {
         "name": "ambient plate",
-        "value": "0 3px 12px rgba(24,33,43,.05)",
+        "value": "0 2px 10px rgba(20,27,36,.04)",
         "purpose": "Opened evidence plate only."
       }
     ],
     "motion": [
       {
         "name": "plate-in",
-        "value": "clip-path inset 100% to 0, 240ms ease-out",
+        "value": "opacity .35 -> 1 and translateY(-2px -> 0), 180ms ease-out",
         "purpose": "Single authored moment when evidence opens."
       }
     ],
@@ -94,24 +137,24 @@
       "kind": "card",
       "refersTo": "statement-row",
       "description": "A ruled public statement with fields in a fixed order and one evidence disclosure.",
-      "html": "<article class=\"ds-statement\"><p class=\"ds-statement-title\">Un objetivo en palabras claras</p><dl class=\"ds-fields\"><dt>Publicador</dt><dd>BOE</dd><dt>Fecha</dt><dd>2026-11-25</dd><dt>Situación</dt><dd><span class=\"ds-status ds-status-dashed\"><span class=\"ds-status-line\"></span>Todavía no hay datos suficientes</span></dd></dl><details><summary>Ver respaldo</summary></details></article>",
-      "css": ".ds-statement{border-top:1px solid #c8c5ba;padding:18px 0 12px;background:#f3f2ed;color:#18212b;font-family:Archivo,Arial,sans-serif}.ds-statement-title{font-size:1.12rem;font-weight:600;letter-spacing:-.015em;margin:0 0 11px}.ds-fields{display:grid;grid-template-columns:10rem 1fr;gap:2px 20px;margin:0;font-size:.9rem}.ds-fields dt{font-size:.78rem;color:#59616b}.ds-fields dd{margin:0}.ds-status{display:inline-flex;gap:8px;align-items:center}.ds-status-line{display:inline-block;width:26px;border-top:2px solid #18212b}.ds-status-dashed .ds-status-line{border-top-style:dashed}details summary{font-size:.82rem;color:#1b4f72;cursor:pointer}details summary:focus-visible{outline:2px solid #1b4f72;outline-offset:3px}"
+      "html": "<article class=\"ds-statement\"><p class=\"ds-statement-title\">Un objetivo en palabras claras</p><dl class=\"ds-fields\"><dt>Publicador</dt><dd>BOE</dd><dt>Fecha</dt><dd>2026-11-30</dd><dt>Situación</dt><dd><span class=\"ds-status ds-status-dashed\"><span class=\"ds-status-line\"></span>Todavía no hay datos suficientes</span></dd></dl><details><summary>+ Ver respaldo</summary></details></article>",
+      "css": ".ds-statement{border-bottom:1px solid #d4d1c7;padding:20px 0 16px;background:#f5f4ef;color:#141b24;font-family:Archivo,Arial,sans-serif}.ds-statement-title{font-size:1.08rem;font-weight:600;letter-spacing:-.015em;margin:0 0 11px}.ds-fields{display:grid;grid-template-columns:10rem 1fr;gap:4px 20px;margin:0;font-size:.9rem}.ds-fields dt{font-size:.78rem;color:#59616b}.ds-fields dd{margin:0}.ds-status{display:inline-flex;gap:8px;align-items:center}.ds-status-line{display:inline-block;width:22px;border-top:2px solid #141b24}.ds-status-dashed .ds-status-line{border-top-style:dashed}details summary{font-size:.84rem;color:#1b4f72;cursor:pointer}details summary:focus-visible{outline:2px solid #1b4f72;outline-offset:3px}"
     },
     {
       "name": "Evidence Plate",
       "kind": "card",
       "refersTo": "evidence-plate",
-      "description": "Opened evidence surface with verbatim quote and reference line.",
-      "html": "<div class=\"ds-plate\"><blockquote><mark>Texto literal de la fuente</mark></blockquote><dl class=\"ds-plate-grid\"><dt>Publicador</dt><dd>BOE</dd><dt>SHA-256</dt><dd>65fee6693454b2b4…</dd></dl></div>",
-      "css": ".ds-plate{border:1px solid #c8c5ba;background:#fffefb;box-shadow:0 3px 12px rgba(24,33,43,.05);padding:16px 18px;margin-top:12px}.ds-plate blockquote{border-top:1px solid #18212b;padding:11px 0 0;font-family:'Source Serif 4',Georgia,serif}.ds-plate mark{background:#f2dfa6;color:#18212b;padding:0 .1em}.ds-plate-grid{display:grid;grid-template-columns:9rem 1fr;gap:2px 16px;font-size:.82rem}.ds-plate-grid dt{font-family:Archivo,Arial,sans-serif;color:#59616b}.ds-plate-grid dd{margin:0;font-family:ui-monospace,Menlo,monospace;font-size:.76rem;overflow-wrap:anywhere}"
+      "description": "Opened evidence surface with one-click citation copy, verbatim quote, snapshot context, and reference line.",
+      "html": "<div class=\"ds-plate\"><blockquote><mark>Texto literal de la fuente</mark></blockquote><dl class=\"ds-plate-grid\"><dt>Publicador</dt><dd>BOE</dd><dt>SHA-256</dt><dd>37346165a2e38f48…</dd></dl></div>",
+      "css": ".ds-plate{border:1px solid #d4d1c7;border-top:2px solid #ebba42;background:#fffefb;box-shadow:0 2px 10px rgba(20,27,36,.04);padding:16px 18px;margin-top:8px}.ds-plate blockquote{border-left:3px solid #ebba42;background:#fcf6df;padding:11px 15px;font-family:'Source Serif 4',Georgia,serif}.ds-plate mark{background:#f4cc56;color:#141b24;padding:0 .12em}.ds-plate-grid{display:grid;grid-template-columns:9rem 1fr;gap:3px 16px;font-size:.82rem}.ds-plate-grid dt{font-family:Archivo,Arial,sans-serif;color:#59616b}.ds-plate-grid dd{margin:0;font-family:ui-monospace,Menlo,monospace;font-size:.76rem;overflow-wrap:anywhere}"
     },
     {
       "name": "Primary Navigation",
       "kind": "nav",
       "refersTo": "primary-nav",
-      "description": "Hairline-separated text navigation with an inset active rule.",
-      "html": "<nav class=\"ds-nav\"><a href=\"/\" aria-current=\"page\">Inicio</a><a href=\"/hechos/\">Hechos</a><a href=\"/compromisos/\">Compromisos</a></nav>",
-      "css": ".ds-nav{display:flex;gap:0}.ds-nav a{padding:2px 13px;border-left:1px solid #c8c5ba;text-decoration:none;color:#59616b;font:400 .88rem Archivo,Arial,sans-serif}.ds-nav a:first-child{border-left:0;padding-left:0}.ds-nav a[aria-current=page]{color:#18212b;font-weight:600;box-shadow:inset 0 -2px #1b4f72}.ds-nav a:hover{text-decoration-thickness:2px}"
+      "description": "Clean right-aligned links on the masthead hairline with a crisp 2px active rule.",
+      "html": "<nav class=\"ds-nav\"><a href=\"/\" aria-current=\"page\">Inicio</a><a href=\"/actuaciones/\">Actuaciones</a><a href=\"/compromisos/\">Compromisos</a><a href=\"/indicadores/\">Indicadores</a></nav>",
+      "css": ".ds-nav{display:flex;gap:4px}.ds-nav a{padding:9px 13px;border-bottom:2px solid transparent;text-decoration:none;color:#59616b;font:500 .88rem Archivo,Arial,sans-serif}.ds-nav a[aria-current=page]{color:#141b24;font-weight:600;border-bottom-color:#1b4f72}.ds-nav a:hover{color:#141b24;border-bottom-color:#9b978c}"
     },
     {
       "name": "Filter Input",
@@ -119,7 +162,7 @@
       "refersTo": "filter-input",
       "description": "Single bordered search field for statement lists.",
       "html": "<input class=\"ds-input\" type=\"search\" placeholder=\"Filtrar hechos…\" aria-label=\"Filtrar hechos\">",
-      "css": ".ds-input{font:400 .88rem Archivo,Arial,sans-serif;padding:7px 10px;border:1px solid #c8c5ba;background:#fffefb;color:#18212b;min-width:224px}.ds-input:focus-visible{outline:2px solid #1b4f72;outline-offset:2px}.ds-input::placeholder{color:#59616b}"
+      "css": ".ds-input{font:400 .88rem Archivo,Arial,sans-serif;padding:7px 10px;border:1px solid #d4d1c7;background:#fffefb;color:#141b24;min-width:224px}.ds-input:focus-visible{outline:2px solid #1b4f72;outline-offset:2px}.ds-input::placeholder{color:#59616b}"
     },
     {
       "name": "Filter Button",
@@ -127,22 +170,23 @@
       "refersTo": "filter-button",
       "description": "Plain text filter with a hairline underline; selected uses the blue rule.",
       "html": "<button class=\"ds-filter\" aria-pressed=\"true\">energia</button>",
-      "css": ".ds-filter{font:400 .8rem Archivo,Arial,sans-serif;background:none;border:0;border-bottom:1px solid #c8c5ba;padding:6px 3px;color:#59616b;cursor:pointer}.ds-filter[aria-pressed=true]{color:#18212b;font-weight:600;border-bottom-color:#1b4f72}.ds-filter:focus-visible{outline:2px solid #1b4f72;outline-offset:3px}"
+      "css": ".ds-filter{font:400 .8rem Archivo,Arial,sans-serif;background:none;border:0;border-bottom:2px solid transparent;padding:6px 4px;color:#59616b;cursor:pointer}.ds-filter[aria-pressed=true]{color:#141b24;font-weight:600;border-bottom-color:#1b4f72}.ds-filter:focus-visible{outline:2px solid #1b4f72;outline-offset:3px}"
     }
   ],
   "narrative": {
     "northStar": "The Filed Statement",
-    "overview": "The interface is a public document, not a product dashboard. Its authority comes from ruled rows, exact references and a visible chain of evidence. The visitor meets a calm paper ground, a topic rail, and one statement at a time; detail is always one disclosure away. Colour is rare and structural: a single ink-blue active rule marks where the reader is. Nothing performs behind the text.",
+    "overview": "The interface is a public document, not a product dashboard. Its authority comes from ruled rows, exact references and a visible chain of evidence. The visitor meets a warm paper ground, the open V5.2 proportional Hemiciclo masthead, a topic rail, and one statement at a time; detail is always one disclosure away.",
     "keyCharacteristics": [
+      "Open V5.2 proportional 4-ring Hemiciclo lockup with Barlow Condensed 700 kicker and Fraunces 800 title.",
       "Ruled statement rows replace cards as the primary unit.",
       "Status is line form plus words, never a colour badge.",
-      "Evidence opens into a plate containing the verbatim quote and its reference line.",
-      "Self-hosted Archivo for labels and statements; Source Serif 4 for reading prose."
+      "Evidence opens into a plate containing the verbatim quote, one-click citation copy, and its reference line.",
+      "Self-hosted Fraunces, Barlow Condensed, Archivo, and Source Serif 4."
     ],
     "rules": [
       {
-        "name": "The Single Accent Rule",
-        "body": "Ink blue marks position and action only. It is never used to signal good, bad, complete or failed.",
+        "name": "The Accent & Brand-Mark Rule",
+        "body": "Ink blue marks position and action only. Butter gold marks quoted evidence and quiet editorial rules. Parliamentary seat hues live strictly inside the Hemiciclo brand emblem and never enter UI statuses, facts, or evaluations.",
         "section": "colors"
       },
       {
@@ -157,15 +201,15 @@
       }
     ],
     "dos": [
+      "Do use the open V5.2 Hemiciclo lockup across site masthead, icons, OG card, and docs.",
       "Do use ruled rows and a fixed field order for every claim.",
       "Do show status as a rule form plus its plain-language label.",
-      "Do self-host Archivo and Source Serif 4; keep mono for references.",
-      "Do keep the evidence plate flat with one ambient shadow."
+      "Do self-host all fonts and keep mono for references."
     ],
     "donts": [
-      "Don't use colour to encode status or party.",
-      "Don't add kickers, section numbers, pills, equal-size icon cards or a hero-metric row.",
-      "Don't use a system display face, gradient text, glyph icons or hard offset shadows.",
+      "Don't use colour to encode status or party in content rows.",
+      "Don't use gold highlight on anything that is not a literal quote.",
+      "Don't add an outer box around the masthead logo.",
       "Don't let the visual world supply reading order or generate factual prose."
     ]
   }

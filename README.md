@@ -1,6 +1,6 @@
-<img src="assets/icon.svg" width="64" height="64" alt="">
+<img src="assets/logo.png" width="420" alt="¿Cómo va el país?">
 
-# españa2030
+# ¿Cómo va el país? (`espana2030`)
 
 Seguimiento **basado en evidencia** de la acción del Gobierno de España y de la UE: compromisos, indicadores económicos, anuncios oficiales, inversiones y proyectos. Con un backlog mediático separado que **nunca** se usa como prueba.
 

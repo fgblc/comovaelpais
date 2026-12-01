@@ -28,6 +28,23 @@ class IdentityTest(unittest.TestCase):
         for token in ("rect", "text", "circle", "flag", "escudo", "linearGradient", "stroke-width:1"):
             self.assertNotIn(token, svg)
 
+    def test_estandar_marca_completo(self) -> None:
+        icon_svg = (REPO / "assets/icon.svg").read_text(encoding="utf-8")
+        for color in ("#e6b13c", "#c43c35", "#2662a8", "#4c9455"):
+            self.assertIn(color, icon_svg)
+        self.assertNotIn(">E<", icon_svg)
+        for rel in (
+            "assets/logo.png",
+            "site/public/icon-180.png",
+            "site/public/icon-512.png",
+            "site/public/og-image.png",
+            "site/public/site.webmanifest",
+        ):
+            self.assertTrue((REPO / rel).is_file(), f"Falta activo estándar de marca: {rel}")
+        html = (REPO / "site/dist/index.html").read_text(encoding="utf-8")
+        for expected in ('href="/mark.svg"', 'href="/icon-180.png"', 'href="/site.webmanifest"', 'content="/og-image.png"'):
+            self.assertIn(expected, html)
+
     def test_sin_borde_ni_degradados_en_marca(self) -> None:
         css = (REPO / "site/src/styles/global.css").read_text(encoding="utf-8")
         self.assertIn(".brand-mark{display:block;width:84px;height:auto;flex:0 0 auto;border:0}", css)

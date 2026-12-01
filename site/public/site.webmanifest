@@ -1,0 +1,26 @@
+{
+  "name": "¿Cómo va el país?",
+  "short_name": "¿Cómo va?",
+  "description": "Promesas, actuaciones y datos oficiales, con fuente, cita literal e instantánea verificada.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f5f4ef",
+  "theme_color": "#f5f4ef",
+  "icons": [
+    {
+      "src": "/mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

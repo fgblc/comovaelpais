@@ -39,7 +39,12 @@ This is an evidence ledger with a public interface, not a news site or a politic
 
 ## Brand Commitments
 
-Name: "¿Cómo va el país?". Voice: descriptive, restrained, sourced. The masthead subtitle is "Promesas, actuaciones y datos, con fuente, cita y fecha." The short notice is "No es un canal del Gobierno ni de la UE." "Evidencia, no opinión" remains an internal editorial shorthand, not a masthead slogan. No party colours are used as status or decoration.
+Name: "¿Cómo va el país?". Voice: descriptive, restrained, sourced. The masthead subtitle is "Promesas, actuaciones y datos oficiales · No es un canal del Gobierno ni de la UE." "Evidencia, no opinión" remains an internal editorial shorthand, not a masthead slogan.
+
+**Canonical Logo Standard (Open V5.2 Lockup):**
+- **Emblem (`site/public/mark.svg` and `assets/icon.svg`)**: 4 smooth concentric proportional semicircular arcs representing the Congreso Hemiciclo (`#e6b13c` amber, `#c43c35` crimson, `#2662a8` cobalt, `#4c9455` green; zero radial gaps, zero dots, zero flags, zero coats of arms).
+- **Horizontal Lockup (`assets/logo.png`, `site/public/og-image.png`, site masthead)**: open, unboxed layout on warm paper (`#f5f4ef`) — Hemiciclo mark on the left, vertical Filing Ink (`#141b24`) separator bar, stacked wordmark on the right (`¿CÓMO VA` in self-hosted Barlow Condensed 700 over `el país?` in self-hosted Fraunces 800 with a descender-breaking butter-gold `#ebba42` underline).
+- **Strict Colour Carve-out**: The four parliamentary seat hues live strictly inside the Hemiciclo brand emblem/icons and are never used on statuses, rows, badges, actors, or evaluations anywhere in the interface.
 
 ## Evidence on Hand
 
