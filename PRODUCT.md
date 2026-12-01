@@ -39,7 +39,7 @@ This is an evidence ledger with a public interface, not a news site or a politic
 
 ## Brand Commitments
 
-Name: "¿Cómo va el país?". Voice: descriptive, restrained, sourced. The masthead subtitle is "Promesas, actuaciones y datos oficiales · No es un canal del Gobierno ni de la UE." "Evidencia, no opinión" remains an internal editorial shorthand, not a masthead slogan.
+Name: "¿Cómo va el país?". Voice: descriptive, restrained, sourced. The masthead carries only the clean open V5.2 lockup with no tagline clutter; the non-official disclaimer ("No es un canal del Gobierno ni de la UE.") lives in the footer. "Evidencia, no opinión" remains an internal editorial shorthand, not a masthead slogan.
 
 **Canonical Logo Standard (Open V5.2 Lockup):**
 - **Emblem (`site/public/mark.svg` and `assets/icon.svg`)**: 4 smooth concentric proportional semicircular arcs representing the Congreso Hemiciclo (`#e6b13c` amber, `#c43c35` crimson, `#2662a8` cobalt, `#4c9455` green; zero radial gaps, zero dots, zero flags, zero coats of arms).

@@ -30,8 +30,8 @@ input{caret-color:var(--active)}
 .num{font-variant-numeric:tabular-nums}
 
 .masthead{border-bottom:1px solid var(--rule);background:var(--paper)}
-.masthead-inner{max-width:66rem;margin:0 auto;padding:1.15rem 1.5rem 0;display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem 1.5rem;flex-wrap:wrap}
-.brand-block{padding-bottom:.9rem;min-width:0}
+.masthead-inner{max-width:66rem;margin:0 auto;padding:1rem 1.5rem 0;display:flex;align-items:flex-end;justify-content:space-between;gap:.75rem 1.5rem;flex-wrap:wrap}
+.brand-block{padding-bottom:.85rem;min-width:0}
 .brand{display:inline-flex;align-items:center;gap:.85rem;color:var(--ink);text-decoration:none}
 .brand-mark{display:block;width:84px;height:auto;flex:0 0 auto;border:0}
 .brand-sep{display:block;width:1.5px;height:42px;background:var(--ink);flex:0 0 auto}
@@ -40,7 +40,6 @@ input{caret-color:var(--active)}
 .brand-pais{position:relative;display:inline-block;font-family:var(--display);font-weight:800;font-variation-settings:"opsz" 72,"SOFT" 20;font-size:1.68rem;line-height:.94;letter-spacing:-.025em;color:var(--ink);padding-bottom:4px;white-space:nowrap}
 .brand-pais::after{content:"";position:absolute;left:0;right:2px;bottom:0;height:3px;background:var(--accent-rule);z-index:0}
 .brand-pais-text{position:relative;z-index:1;text-shadow:2px 0 0 var(--paper),-2px 0 0 var(--paper),0 2px 0 var(--paper)}
-.brand-tagline{margin:.42rem 0 0;font-family:var(--sans);font-size:.76rem;color:var(--muted);line-height:1.35}
 .primary-nav{display:flex;gap:.2rem;margin-bottom:-1px}
 .primary-nav a{display:flex;align-items:center;min-height:44px;padding:.55rem .85rem;border-bottom:2px solid transparent;text-decoration:none;color:var(--muted);font-size:.88rem;font-weight:500}
 .primary-nav a:hover{color:var(--ink);border-bottom-color:var(--rule-strong)}
@@ -166,7 +165,6 @@ details.evidence[open] > .plate{animation:plate-in .18s ease-out both}
   .brand-sep{height:34px}
   .brand-kicker{font-size:.84rem;letter-spacing:.22em}
   .brand-pais{font-size:1.42rem}
-  .brand-tagline{font-size:.72rem;margin-top:.35rem}
   .primary-nav{width:100%;justify-content:space-between;gap:0}
   .primary-nav a{padding:.5rem .3rem;font-size:.82rem;white-space:nowrap}
   .shell{grid-template-columns:1fr;gap:1rem;padding:1rem 1rem 3rem}
