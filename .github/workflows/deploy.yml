@@ -1,0 +1,42 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  digitalocean-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Disparar despliegue en DigitalOcean App Platform
+        env:
+          DO_TOKEN: ${{ secrets.DIGITALOCEAN_ACCESS_TOKEN }}
+          APP_ID: 3dd36031-8734-445d-811e-092fffd354fe
+        run: |
+          set -euo pipefail
+          resp="$(curl -sS -X POST "https://api.digitalocean.com/v2/apps/${APP_ID}/deployments" \
+            -H "Authorization: Bearer ${DO_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d '{"force_build":true}')"
+          dep_id="$(printf '%s' "$resp" | python3 -c 'import json,sys; d=json.load(sys.stdin); print((d.get("deployment") or {}).get("id",""))')"
+          if [ -z "$dep_id" ]; then
+            echo "Error creando despliegue: $resp" >&2
+            exit 1
+          fi
+          echo "Despliegue iniciado: ${dep_id}"
+          for i in $(seq 1 40); do
+            sleep 10
+            phase="$(curl -sS "https://api.digitalocean.com/v2/apps/${APP_ID}/deployments/${dep_id}" \
+              -H "Authorization: Bearer ${DO_TOKEN}" | python3 -c 'import json,sys; d=json.load(sys.stdin); print((d.get("deployment") or {}).get("phase",""))')"
+            echo "[$i] phase=${phase}"
+            if [ "$phase" = "ACTIVE" ]; then
+              echo "Despliegue activo en https://comovaelpais.es"
+              exit 0
+            elif [ "$phase" = "ERROR" ] || [ "$phase" = "CANCELED" ]; then
+              echo "Despliegue fallido (${phase})" >&2
+              exit 1
+            fi
+          done
+          echo "Timeout esperando despliegue ${dep_id}" >&2
+          exit 1
