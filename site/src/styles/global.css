@@ -45,15 +45,8 @@ input{caret-color:var(--active)}
 .primary-nav a:hover{color:var(--ink);border-bottom-color:var(--rule-strong)}
 .primary-nav a[aria-current=page]{color:var(--ink);font-weight:600;border-bottom-color:var(--active)}
 
-.shell{max-width:66rem;margin:0 auto;padding:2rem 1.5rem 4.5rem;display:grid;grid-template-columns:minmax(9.5rem,11.5rem) minmax(0,1fr);gap:2.75rem}
-.shell-wide{display:block;max-width:66rem}
-.rail{border-right:1px solid var(--rule);padding-right:1.15rem;align-self:start;position:sticky;top:1.5rem}
-.rail h2{font-size:.74rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 .7rem}
-.rail a{display:block;padding:.45rem .5rem .45rem .7rem;border-left:2px solid transparent;text-decoration:none;color:var(--muted);font-size:.88rem}
-.rail a:hover{color:var(--ink);border-left-color:var(--rule-strong)}
-.rail a[aria-current=page]{border-left-color:var(--active);color:var(--ink);font-weight:600;background:var(--active-tint)}
-.column{min-width:0;max-width:46rem}
-.column-wide{max-width:60rem}
+.shell{max-width:66rem;margin:0 auto;padding:2rem 1.5rem 4.5rem}
+.column{min-width:0;max-width:60rem}
 h1{font-family:var(--display);font-size:clamp(1.65rem,3.4vw,2.25rem);font-variation-settings:"opsz" 72,"SOFT" 15;line-height:1.1;letter-spacing:-.025em;margin:0 0 .55rem;font-weight:800}
 h2{font-family:var(--sans);font-size:1rem;font-weight:600;margin:2rem 0 .7rem;letter-spacing:-.01em}
 .section h2{padding-bottom:.35rem;border-bottom:1px solid var(--rule)}
@@ -289,7 +282,7 @@ details.evidence[open] > .plate{animation:plate-in .18s ease-out both}
   .brand-pais{font-size:1.42rem}
   .primary-nav{width:100%;justify-content:space-between;gap:0}
   .primary-nav a{padding:.5rem .3rem;font-size:.82rem;white-space:nowrap}
-  .shell{grid-template-columns:1fr;gap:1rem;padding:1rem 1rem 3rem}
+  .shell{padding:1rem 1rem 3rem}
   .crumbs{display:none}
   h1{font-size:1.5rem;margin-bottom:.35rem}
   .question{padding:0 0 .95rem}
@@ -298,10 +291,6 @@ details.evidence[open] > .plate{animation:plate-in .18s ease-out both}
   h2{margin:1.3rem 0 .45rem}
   .statement{padding:.9rem 0}
   .statement-title{font-size:1rem;margin-bottom:.45rem}
-  .rail{position:static;border-right:0;border-bottom:1px solid var(--rule);padding:0 0 .55rem;overflow-x:auto;white-space:nowrap;-webkit-overflow-scrolling:touch}
-  .rail h2{display:none}
-  .rail a{display:inline-block;border-left:0;border-bottom:2px solid transparent;margin-right:.75rem;padding:.35rem .15rem;font-size:.84rem}
-  .rail a[aria-current=page]{border-bottom-color:var(--active);background:transparent}
   .fields,.plate-grid{grid-template-columns:1fr}
   .timeline-entry{grid-template-columns:1fr;gap:.2rem;padding:.95rem 0}
   .timeline-date{font-weight:600;color:var(--ink);padding-top:0}
