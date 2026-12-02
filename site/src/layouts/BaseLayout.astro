@@ -18,12 +18,15 @@ const secondary = [
   ['/mision/', 'Misión'],
 ];
 const isHome = Astro.url.pathname === '/';
+// Vista previa privada: vaciar ('') cuando el sitio se abra al público.
+const PREVIEW_GATE_HASH = '22adb997b0925d7e26c67428c4eef255022f93f5d432712dfa5fce1c26fa5909';
 ---
 <!doctype html>
 <html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {PREVIEW_GATE_HASH && <meta name="robots" content="noindex, nofollow, noarchive" />}
     <meta name="description" content={description} />
     <meta name="theme-color" content="#f5f4ef" />
     <link rel="icon" type="image/svg+xml" href="/mark.svg?v=2" />
@@ -39,8 +42,73 @@ const isHome = Astro.url.pathname === '/';
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="/og-image.png?v=2" />
     <title>{title} · ¿Cómo va el país?</title>
+    {PREVIEW_GATE_HASH && (
+      <script is:inline define:vars={{ PREVIEW_GATE_HASH }}>
+        try {
+          if (localStorage.getItem('cvp_preview_ok') !== PREVIEW_GATE_HASH) {
+            document.documentElement.classList.add('preview-locked');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('preview-locked');
+        }
+      </script>
+    )}
   </head>
   <body>
+    {PREVIEW_GATE_HASH && (
+      <div id="preview-gate" class="preview-gate" role="dialog" aria-modal="true" aria-labelledby="preview-gate-title">
+        <div class="preview-gate-card">
+          <div class="preview-gate-brand">
+            <img class="brand-mark" src="/mark.svg?v=2" alt="" aria-hidden="true" width="76" height="39" />
+            <span class="brand-sep" aria-hidden="true"></span>
+            <span class="brand-wordmark">
+              <span class="brand-kicker">¿CÓMO VA</span>
+              <span class="brand-pais"><span class="brand-pais-text">el país?</span></span>
+            </span>
+          </div>
+          <h2 id="preview-gate-title">Vista previa privada</h2>
+          <p class="muted small">Introduce la clave de acceso para consultar la versión en preparación.</p>
+          <form id="preview-gate-form" class="preview-gate-form">
+            <input id="preview-gate-input" type="password" autocomplete="current-password" placeholder="Clave de acceso" aria-label="Clave de acceso" required />
+            <button type="submit">Entrar</button>
+          </form>
+          <p id="preview-gate-err" class="preview-gate-err" hidden>Clave incorrecta.</p>
+        </div>
+        <script is:inline define:vars={{ PREVIEW_GATE_HASH }}>
+          (function () {
+            const form = document.getElementById('preview-gate-form');
+            const input = document.getElementById('preview-gate-input');
+            const err = document.getElementById('preview-gate-err');
+            if (!form || !input) return;
+            async function sha256Hex(str) {
+              const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+              return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+            }
+            form.addEventListener('submit', async (ev) => {
+              ev.preventDefault();
+              if (err) err.hidden = true;
+              const val = (input.value || '').trim();
+              try {
+                const digest = await sha256Hex(val);
+                if (digest === PREVIEW_GATE_HASH) {
+                  try { localStorage.setItem('cvp_preview_ok', PREVIEW_GATE_HASH); } catch (e) {}
+                  document.documentElement.classList.remove('preview-locked');
+                  input.value = '';
+                } else if (err) {
+                  err.hidden = false;
+                  input.select();
+                }
+              } catch (e) {
+                if (err) {
+                  err.textContent = 'Se requiere HTTPS para verificar la clave.';
+                  err.hidden = false;
+                }
+              }
+            });
+          })();
+        </script>
+      </div>
+    )}
     <header class="masthead">
       <div class="masthead-inner">
         <div class="brand-block">

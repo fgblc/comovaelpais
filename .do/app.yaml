@@ -1,5 +1,14 @@
 name: comovaelpais
 region: fra
+domains:
+  - domain: comovaelpais.es
+    type: PRIMARY
+  - domain: www.comovaelpais.es
+    type: ALIAS
+  - domain: comovaelpais.com
+    type: ALIAS
+  - domain: www.comovaelpais.com
+    type: ALIAS
 static_sites:
   - name: web
     git:
