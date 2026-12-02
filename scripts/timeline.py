@@ -31,7 +31,7 @@ if str(ROOT) not in sys.path:
 from scripts.index import index_freshness
 
 DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-MAX_INLINE_TEXT = 24000
+MAX_INLINE_TEXT = 1800
 
 
 def load_yaml(path: Path) -> dict:
