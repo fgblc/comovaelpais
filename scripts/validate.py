@@ -33,6 +33,7 @@ PUBLIC_DATA = ROOT / "site" / "src" / "data"
 SCHEMA_BY_KIND = {
     "claim": "claim.schema.json",
     "event": "event.schema.json",
+    "vote": "vote.schema.json",
     "update": "update.schema.json",
     "baseline": "baseline.schema.json",
     "commitment": "commitment.schema.json",
@@ -338,6 +339,9 @@ def check_references(node, label: str, known_ids: set[str], known_indicators: se
             value = node.get(field)
             if value and value not in known_ids:
                 errors.append(f"{label}: {field} '{value}' no existe en el ledger")
+        for cid in node.get("related_commitments") or []:
+            if cid not in known_ids:
+                errors.append(f"{label}: related_commitments '{cid}' no existe en el ledger")
         rule = node.get("rule")
         if isinstance(rule, dict) and rule.get("indicator_id") not in known_indicators:
             errors.append(f"{label}: rule.indicator_id '{rule.get('indicator_id')}' no existe")
@@ -623,7 +627,7 @@ def check_public_data() -> None:
                     errors.append("site/src/data/timeline.json:votacion: convocatoria no verificada")
 
     for path in PUBLIC_DATA.glob("*.json"):
-        if path.name in ("summary.json", "media.json", "mission.json", "explainer.json", "timeline.json", "actors.json"):
+        if path.name in ("summary.json", "media.json", "mission.json", "explainer.json", "timeline.json", "actors.json", "parties.json"):
             continue
         try:
             records = json.loads(path.read_text(encoding="utf-8"))

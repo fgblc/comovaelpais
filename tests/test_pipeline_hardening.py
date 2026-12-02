@@ -238,6 +238,69 @@ class PipelineHardeningTest(unittest.TestCase):
         cat4, _ = classify("Anuncio de formalización de contratos de: TGSS-Dirección provincial de Badajoz.", "boe")
         self.assertEqual(cat4, "ruido_administrativo")
 
+    def test_voto_parlamentario_valida_actores_y_exporta(self) -> None:
+        (self.tmp / "ledger/votes").mkdir(parents=True, exist_ok=True)
+        (self.tmp / "config/actors.yaml").write_text(
+            yaml.safe_dump({"schema_version": 1, "actors": [
+                {"id": "gobierno-central", "name": "Gobierno", "jurisdiction": "estatal", "territory_id": "ES"},
+                {"id": "congreso", "name": "Congreso de los Diputados", "jurisdiction": "estatal", "territory_id": "ES"},
+                {"id": "boe", "name": "BOE", "jurisdiction": "estatal", "territory_id": "ES"},
+                {"id": "pp", "name": "Partido Popular", "short": "PP", "type": "political_party", "jurisdiction": "estatal", "territory_id": "ES"},
+                {"id": "vox", "name": "Vox", "short": "Vox", "type": "political_party", "jurisdiction": "estatal", "territory_id": "ES"},
+                {"id": "psoe", "name": "PSOE", "short": "PSOE", "type": "political_party", "jurisdiction": "estatal", "territory_id": "ES"},
+            ]}, allow_unicode=True),
+            encoding="utf-8",
+        )
+        vote_doc = {
+            "id": "voto-test-1",
+            "schema_version": 1,
+            "kind": "vote",
+            "status": "verified",
+            "chamber": "congreso",
+            "expediente": "121/000001",
+            "date_of_fact": "2026-12-01",
+            "claim": "Votación plenaria sobre el proyecto de ley de prueba.",
+            "topic": ["vivienda"],
+            "attribution": {
+                "issued_by_actor_id": "congreso",
+                "executed_by_actor_id": "congreso",
+                "territory_ids": ["ES"],
+            },
+            "resultado": "aprobado",
+            "totales": {"si": 184, "no": 160, "abstencion": 6, "no_vota": 0},
+            "por_partido": [
+                {"party_actor_id": "pp", "grupo": "GP Popular", "si": 132, "no": 0, "abstencion": 0, "no_vota": 0, "sentido": "a_favor"},
+                {"party_actor_id": "vox", "grupo": "GP VOX", "si": 52, "no": 0, "abstencion": 0, "no_vota": 0, "sentido": "a_favor"},
+                {"party_actor_id": "psoe", "grupo": "GP Socialista", "si": 0, "no": 116, "abstencion": 0, "no_vota": 0, "sentido": "en_contra"},
+            ],
+            "created_at": "2026-12-01T12:00:00Z",
+            "source": self.source,
+            "highlight": self.highlight,
+            "verification": self.verification,
+        }
+        vote_file = self.tmp / "ledger/votes/v1.yaml"
+        vote_file.write_text(yaml.safe_dump(vote_doc, allow_unicode=True), encoding="utf-8")
+
+        self.assertEqual(self.run_py("scripts/index.py").returncode, 0)
+        r_val = self.run_py("scripts/validate.py")
+        self.assertEqual(r_val.returncode, 0, r_val.stdout + r_val.stderr)
+        r_bld = self.run_py("scripts/build-data.py")
+        self.assertEqual(r_bld.returncode, 0, r_bld.stdout + r_bld.stderr)
+
+        votes = json.loads((self.tmp / "site/src/data/votes.json").read_text(encoding="utf-8"))
+        self.assertEqual([v["id"] for v in votes], ["voto-test-1"])
+        tl = json.loads((self.tmp / "site/src/data/timeline.json").read_text(encoding="utf-8"))
+        self.assertEqual(tl["entradas"][0]["tipo"], "votacion_parlamentaria")
+        parties = json.loads((self.tmp / "site/src/data/parties.json").read_text(encoding="utf-8"))
+        self.assertEqual([p["id"] for p in parties], ["pp", "vox", "psoe"])
+
+        # Partido inexistente en por_partido debe fallar validate.py.
+        vote_doc["por_partido"][0]["party_actor_id"] = "partido-inventado"
+        vote_file.write_text(yaml.safe_dump(vote_doc, allow_unicode=True), encoding="utf-8")
+        r_bad = self.run_py("scripts/validate.py")
+        self.assertNotEqual(r_bad.returncode, 0)
+        self.assertIn("partido-inventado", r_bad.stdout + r_bad.stderr)
+
 
 if __name__ == "__main__":
     unittest.main()

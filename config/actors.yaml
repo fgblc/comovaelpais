@@ -48,6 +48,16 @@ actors:
   - { id: doce, name: "Diario Oficial de la Unión Europea", type: publisher, jurisdiction: ue, territory_id: EU, parent: null }
 
   # --- Partidos: atribución política, separada de la ejecución institucional ---
-  - { id: pp, name: "Partido Popular", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
-  - { id: vox, name: "Vox", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
-  - { id: psoe, name: "Partido Socialista Obrero Español", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: pp, name: "Partido Popular", short: "PP", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: psoe, name: "Partido Socialista Obrero Español", short: "PSOE", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: vox, name: "Vox", short: "Vox", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: erc, name: "Esquerra Republicana de Catalunya", short: "ERC", type: political_party, jurisdiction: autonomica, territory_id: ES-CT, parent: null }
+  - { id: frente-amplio, name: "Frente Amplio", short: "FA", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: eh-bildu, name: "Euskal Herria Bildu", short: "EH Bildu", type: political_party, jurisdiction: autonomica, territory_id: ES-PV, parent: null }
+  - { id: junts, name: "Junts per Catalunya", short: "Junts", type: political_party, jurisdiction: autonomica, territory_id: ES-CT, parent: null }
+  - { id: adelante-andalucia, name: "Adelante Andalucía", short: "AA", type: political_party, jurisdiction: autonomica, territory_id: ES-AN, parent: null }
+  - { id: compromis, name: "Compromís", short: "Compromís", type: political_party, jurisdiction: autonomica, territory_id: ES-VC, parent: null }
+  - { id: bng, name: "Bloque Nacionalista Galego", short: "BNG", type: political_party, jurisdiction: autonomica, territory_id: ES-GA, parent: null }
+  - { id: pnv, name: "Partido Nacionalista Vasco", short: "PNV", type: political_party, jurisdiction: autonomica, territory_id: ES-PV, parent: null }
+  - { id: cc, name: "Coalición Canaria", short: "CC", type: political_party, jurisdiction: autonomica, territory_id: ES-CN, parent: null }
+  - { id: upn, name: "Unión del Pueblo Navarro", short: "UPN", type: political_party, jurisdiction: autonomica, territory_id: ES-NA, parent: null }

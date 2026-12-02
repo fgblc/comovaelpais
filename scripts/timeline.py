@@ -121,26 +121,36 @@ def generate_timeline(root: Path = ROOT) -> dict:
     db_path = root / "var" / "index" / "espana2030.sqlite"
     con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     rows = con.execute(
-        "SELECT data FROM records WHERE kind='event' AND status='verified' AND superseded=0 ORDER BY id"
+        "SELECT kind, data FROM records WHERE kind IN ('event', 'vote') AND status='verified' AND superseded=0 ORDER BY id"
     ).fetchall()
     con.close()
 
-    for (raw_json,) in rows:
+    for kind, raw_json in rows:
         d = json.loads(raw_json)
         fecha = str(d.get("date_of_fact") or "")
         if not DATE_RE.fullmatch(fecha):
             continue
-        entries.append({
+        entry = {
             "fecha": fecha,
             "titulo": d.get("claim") or d.get("id"),
-            "tipo": "actuacion",
+            "tipo": "votacion_parlamentaria" if kind == "vote" else "actuacion",
             "estado": "verificada",
+            "topic": d.get("topic") or [],
+            "attribution": d.get("attribution") or {},
             "source": d.get("source"),
             "highlight": d.get("highlight"),
             "_snapshot": build_snapshot_payload(root, d.get("source"), d.get("highlight")),
             "caveats": d.get("caveats"),
             "id": d.get("id"),
-        })
+        }
+        if kind == "vote":
+            entry["chamber"] = d.get("chamber")
+            entry["expediente"] = d.get("expediente")
+            entry["resultado"] = d.get("resultado")
+            entry["totales"] = d.get("totales")
+            entry["por_partido"] = d.get("por_partido") or []
+            entry["related_commitments"] = d.get("related_commitments") or []
+        entries.append(entry)
 
     entries.sort(key=lambda e: (e["fecha"], e["titulo"], e.get("id", "")), reverse=True)
 

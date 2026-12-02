@@ -47,11 +47,36 @@ export interface SnapshotPayload {
   rol?: string;
 }
 
+export interface PartyActor {
+  id: string;
+  name: string;
+  short: string;
+  territory_id: string;
+}
+
+export interface PartyVoteRow {
+  party_actor_id: string;
+  grupo: string;
+  si: number;
+  no: number;
+  abstencion: number;
+  no_vota: number;
+  sentido: 'a_favor' | 'en_contra' | 'abstencion' | 'dividido' | 'ausente';
+}
+
 export interface TimelineEntry {
   fecha: string;
   titulo: string;
   tipo: string;
   estado: string;
+  topic?: string[];
+  attribution?: { issued_by_actor_id?: string; party_actor_id?: string; executed_by_actor_id?: string | null };
+  chamber?: string;
+  expediente?: string;
+  resultado?: string;
+  totales?: { si: number; no: number; abstencion: number; no_vota: number };
+  por_partido?: PartyVoteRow[];
+  related_commitments?: string[];
   source?: { url?: string; publisher?: string; sha256?: string; snapshot?: string };
   highlight?: { quote?: string; locator?: string; evidence_role?: string };
   _snapshot?: SnapshotPayload;

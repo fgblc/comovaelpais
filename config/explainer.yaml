@@ -45,12 +45,16 @@ temas:
   - infraestructuras
   - digitalizacion
   - ciencia
+- id: instituciones
+  titulo: Instituciones
+  descripcion: Gobierno, Cortes Generales, regulación y funcionamiento institucional.
+  topics:
+  - regulacion
 - id: ue
   titulo: Unión Europea
-  descripcion: Fondos europeos, normativa comunitaria y regulación.
+  descripcion: Fondos europeos, normativa comunitaria y acuerdos de la UE.
   topics:
   - UE
-  - regulacion
 programas:
   habilitado: false
   motivo: Sin cobertura completa de extracción y revisión para PP y Vox en ningún

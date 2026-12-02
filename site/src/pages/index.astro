@@ -1,14 +1,33 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import EmptyState from '../components/EmptyState.astro';
 import EvidencePlate from '../components/EvidencePlate.astro';
-import { readData, type Timeline, type TimelineEntry } from '../lib/data';
+import {
+  readData,
+  type EvidenceRecord,
+  type PartyActor,
+  type Timeline,
+  type TimelineEntry,
+} from '../lib/data';
 
-interface Tema { id: string; titulo: string }
+interface Tema {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  topics: string[];
+}
+
 const explainer = readData<{ temas: Tema[] }>('explainer', { temas: [] });
+const parties = readData<PartyActor[]>('parties', []);
+const commitments = readData<EvidenceRecord[]>('commitments', []).filter((x) => x.status === 'verified');
+const indicators = readData<EvidenceRecord[]>('indicators', []).filter((x) => x.status === 'verified');
+const votes = readData<EvidenceRecord[]>('votes', []).filter((x) => x.status === 'verified');
 
 const t = readData<Timeline>('timeline', {
-  schema_version: 1, corte: '', t0_verificada: false, entradas: [], votacion: null,
+  schema_version: 1,
+  corte: '',
+  t0_verificada: false,
+  entradas: [],
+  votacion: null,
   mensaje_t0: 'T0 pendiente de verificación',
   mensaje_votacion: 'Todavía no hay una fecha de votación verificada en este archivo',
   nota: '',
@@ -29,60 +48,315 @@ function snapshot(e: TimelineEntry) {
     rol: e.highlight?.evidence_role,
   };
 }
-const corte = t.corte ? new Date(t.corte).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC' : '';
+
+function tileTone(status?: string): 'met' | 'boe' | 'open' | 'miss' {
+  if (status === 'cumplido' || status === 'cumplido_fuera_de_plazo') return 'met';
+  if (status === 'en_curso' || status === 'parcial') return 'boe';
+  if (status === 'incumplido' || status === 'retirado') return 'miss';
+  return 'open';
+}
+
+function shortQuote(text?: string, limit = 180): string {
+  if (!text) return '';
+  const clean = text.replace(/\s+/g, ' ').trim();
+  return clean.length > limit ? `${clean.slice(0, limit).trim()}…` : clean;
+}
+
+const topicToSection = new Map<string, Tema>();
+for (const tema of explainer.temas) {
+  for (const tp of tema.topics ?? []) {
+    if (!topicToSection.has(tp)) topicToSection.set(tp, tema);
+  }
+}
+
+function sectionsForTopics(topics?: string[]): Tema[] {
+  const seen = new Set<string>();
+  const out: Tema[] = [];
+  for (const tp of topics ?? []) {
+    const sec = topicToSection.get(tp);
+    if (sec && !seen.has(sec.id)) {
+      seen.add(sec.id);
+      out.push(sec);
+    }
+  }
+  return out;
+}
+
+function actorIdsForEntry(e: TimelineEntry): string[] {
+  const ids = new Set<string>();
+  const a = e.attribution ?? {};
+  if (a.party_actor_id) ids.add(a.party_actor_id);
+  if (a.issued_by_actor_id) ids.add(a.issued_by_actor_id);
+  if (a.executed_by_actor_id) ids.add(a.executed_by_actor_id);
+  for (const row of e.por_partido ?? []) {
+    if (row.party_actor_id) ids.add(row.party_actor_id);
+  }
+  return [...ids];
+}
+
+const sectionCards = explainer.temas.map((tema) => {
+  const tset = new Set(tema.topics ?? []);
+  const secCommitments = commitments.filter((c) => (c.topic ?? []).some((tp) => tset.has(tp)));
+  const secEvents = t.entradas.filter(
+    (e) => e.tipo === 'actuacion' && (e.topic ?? []).some((tp) => tset.has(tp)),
+  );
+  const secVotes = votes.filter((v) => (v.topic ?? []).some((tp) => tset.has(tp)));
+  const secIndicators = indicators.filter((ind) => (ind.topic ?? []).some((tp) => tset.has(tp)));
+  return {
+    tema,
+    commitments: secCommitments,
+    eventsCount: secEvents.length,
+    votesCount: secVotes.length,
+    indicatorsCount: secIndicators.length,
+  };
+});
+
+const corte = t.corte
+  ? new Date(t.corte).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC'
+  : '';
+const corteCorto = t.corte
+  ? new Date(t.corte).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
+  : 'Sin corte';
+const t0Entry = t.entradas.find((e) => e.tipo === 'ancla' && e.titulo === 'Toma de posesión');
 ---
 <BaseLayout title="Cronología documental">
   <section class="question">
-    <p class="lead">Qué consta, cuándo consta y qué documento oficial lo acredita.</p>
-    <p class="small muted">Corte de esta edición: {corte}. Esta página contiene los documentos verificados incluidos en esta generación; puede no incluir publicaciones posteriores.</p>
-    {explainer.temas.length > 0 && (
-      <nav class="topic-chips" aria-label="Explorar por sección">
-        {explainer.temas.map((tema) => (
-          <a class="topic-chip" href={`/explicador/${tema.id}/`}>{tema.titulo}</a>
+    <p class="lead">Qué se prometió, cómo votó cada partido en el Congreso, qué salió en el BOE y qué muestran los datos oficiales.</p>
+    <p class="small muted">Corte de esta edición: {corte}. Esta página contiene únicamente los documentos oficiales verificados incluidos en esta generación.</p>
+
+    <div class="horizon-strip" aria-label="Hitos temporales de la legislatura">
+      <div class="horizon-rail">
+        <div class="h-node">
+          <span class="h-dot h-dot-active" aria-hidden="true"></span>
+          <strong class="num">{corteCorto}</strong>
+          <span>Corte oficial · {t.entradas.length} actos · {indicators.length} serie</span>
+        </div>
+        <div class="h-node">
+          <span class:list={['h-dot', t.t0_verificada ? 'h-dot-solid' : 'h-dot-pending']} aria-hidden="true"></span>
+          <strong class="num">{t0Entry ? t0Entry.fecha : 'T0 pendiente'}</strong>
+          <span>{t.t0_verificada ? 'Toma de posesión verificada' : t.mensaje_t0}</span>
+        </div>
+        <div class="h-node">
+          <span class:list={['h-dot', t.votacion ? 'h-dot-solid' : 'h-dot-pending']} aria-hidden="true"></span>
+          <strong class="num">{t.votacion ? t.votacion.fecha : 'Sin convocatoria'}</strong>
+          <span>{t.votacion ? 'Votación convocada en BOE' : 'Sin fecha electoral oficial'}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Mapa de compromisos por partido y sección">
+    <div class="party-head">
+      <h2>Mapa por partido y sección</h2>
+      <span class="small muted num" id="party-summary">
+        {commitments.length} compromisos · {votes.length} votaciones · {t.entradas.length} actos BOE
+      </span>
+    </div>
+
+    <div class="party-bar" role="toolbar" aria-label="Filtrar por actor o partido">
+      <button type="button" class="party-btn" data-party="all" aria-pressed="true">Todos</button>
+      <button type="button" class="party-btn" data-party="gobierno-central" aria-pressed="false">Gobierno</button>
+      {parties.map((p) => (
+        <button type="button" class="party-btn" data-party={p.id} aria-pressed="false" title={p.name}>
+          {p.short}
+        </button>
+      ))}
+    </div>
+
+    <div class="section-map-box">
+      <div class="section-map-head">
+        <span>1 casilla = 1 compromiso verificado con regla explícita</span>
+        <button type="button" class="clear-sec-btn hidden" id="clear-section">Ver todas las secciones ×</button>
+      </div>
+
+      <div class="section-grid">
+        {sectionCards.map(({ tema, commitments: secC, eventsCount, votesCount, indicatorsCount }) => (
+          <div
+            class="sec-card"
+            data-section={tema.id}
+            data-events={eventsCount}
+            data-votes={votesCount}
+            data-indicators={indicatorsCount}
+          >
+            <div class="sec-card-top">
+              <button type="button" class="sec-filter-link" data-section-btn={tema.id}>{tema.titulo}</button>
+              <a class="sec-open-link" href={`/explicador/${tema.id}/`} aria-label={`Abrir sección ${tema.titulo}`}>→</a>
+            </div>
+
+            {secC.length > 0 ? (
+              <div class="tile-grid" aria-label={`${secC.length} compromisos en ${tema.titulo}`}>
+                {secC.map((c, idx) => (
+                  <button
+                    type="button"
+                    class:list={['tile', `t-${tileTone(c.status_detail?.current)}`]}
+                    data-tile-party={c.attribution?.party_actor_id ?? ''}
+                    data-tile-title={c.promise ?? c.claim ?? c.id ?? ''}
+                    data-tile-section={tema.titulo}
+                    data-tile-status={c.status_detail?.current ?? 'sin_datos'}
+                    data-tile-quote={shortQuote(c.highlight?.quote, 220)}
+                    data-tile-href={`/explicador/${tema.id}/`}
+                    aria-label={`${tema.titulo} · Compromiso ${idx + 1}: ${c.promise ?? c.id}`}
+                    title={c.promise ?? c.id}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div class="tile-empty" aria-label={`Sin compromisos verificados en ${tema.titulo}`}>
+                <span class="tile t-open" aria-hidden="true"></span>
+                <span>0 promesas verificadas</span>
+              </div>
+            )}
+
+            <div class="sec-card-foot">
+              {eventsCount > 0 && <span class="mini-pill mini-pill-boe">{eventsCount} BOE</span>}
+              {votesCount > 0 && <span class="mini-pill mini-pill-vote">{votesCount} voto{votesCount === 1 ? '' : 's'}</span>}
+              {indicatorsCount > 0 && <span class="mini-pill mini-pill-data">{indicatorsCount} serie</span>}
+              {eventsCount === 0 && votesCount === 0 && indicatorsCount === 0 && secC.length === 0 && (
+                <span class="mini-pill-muted">En espera de archivo</span>
+              )}
+            </div>
+          </div>
         ))}
-      </nav>
-    )}
+      </div>
+
+      <div class="tile-inspector hidden" id="tile-inspector" aria-live="polite">
+        <div class="tile-inspector-body">
+          <div class="tile-inspector-meta" id="ti-meta"></div>
+          <strong id="ti-title"></strong>
+          <p id="ti-quote"></p>
+        </div>
+        <a class="copy-btn" id="ti-link" href="/compromisos/">Ver expediente →</a>
+      </div>
+
+      <div class="tile-legend" aria-label="Leyenda de estados verificables">
+        <span><i class="swatch t-met"></i>Regla cumplida + dato</span>
+        <span><i class="swatch t-boe"></i>En curso / acto BOE</span>
+        <span><i class="swatch t-open"></i>Sin datos todavía</span>
+        <span><i class="swatch t-miss"></i>No cumplido / retirado</span>
+      </div>
+    </div>
+
+    <div class="party-notice hidden" id="party-notice" aria-live="polite"></div>
   </section>
 
   <section class="section">
-    {t.entradas.length === 0 && !t.votacion ? (
-      <EmptyState title="Todavía no hay actuaciones verificadas" text="Cuando existan actos oficiales verificados con fecha completa del hecho aparecerán aquí con su respaldo documental." />
-    ) : (
-      <ol class="timeline">
-        {t.entradas.map((e) => (
-          <li class="timeline-entry">
-            <div class="timeline-date num">{e.fecha}</div>
-            <div class="timeline-body">
-              <div class="timeline-meta">
+    <div class="party-head">
+      <h2>Eje cronológico verificado</h2>
+      <span class="small muted" id="timeline-filter-label">Mostrando todos los registros</span>
+    </div>
+
+    <div class="vtl">
+      {!t.t0_verificada && (
+        <div class="vtl-milestone" data-keep-milestone="true">
+          <span class="vtl-dot vtl-dot-pending" aria-hidden="true"></span>
+          <div class="vtl-milestone-body">
+            <strong>Ancla T0 · Toma de posesión</strong>
+            <span>{t.mensaje_t0}. El archivo solo fija T0 cuando el nombramiento conste en el BOE.</span>
+          </div>
+        </div>
+      )}
+
+      {t.entradas.length === 0 && !t.votacion ? (
+        <div class="vtl-milestone">
+          <span class="vtl-dot vtl-dot-pending" aria-hidden="true"></span>
+          <div class="vtl-milestone-body">
+            <strong>Todavía no hay actuaciones verificadas</strong>
+            <span>Cuando existan actos o votaciones verificadas con fecha completa aparecerán aquí con su respaldo documental.</span>
+          </div>
+        </div>
+      ) : (
+        t.entradas.map((e) => {
+          const secs = sectionsForTopics(e.topic);
+          const secIds = secs.map((s) => s.id).join(',');
+          const actorIds = actorIdsForEntry(e).join(',');
+          const dotClass =
+            e.tipo === 'ancla'
+              ? 'vtl-dot-gold'
+              : e.tipo === 'votacion_parlamentaria'
+                ? 'vtl-dot-blue'
+                : 'vtl-dot-ink';
+          const quotePreview = shortQuote(e.highlight?.quote ?? e._snapshot?.cita);
+          return (
+            <article class="vtl-item" data-vtl-sections={secIds} data-vtl-actors={actorIds}>
+              <span class:list={['vtl-dot', dotClass]} aria-hidden="true"></span>
+              <div class="vtl-meta">
+                <time class="vtl-date num">{e.fecha}</time>
                 <span class="source-tag">{e.source?.publisher ?? 'Fuente oficial'}</span>
-                <span class="small muted">{e.tipo === 'ancla' ? 'Ancla documental' : 'Actuación documentada'}</span>
+                <span class="small muted">
+                  {e.tipo === 'ancla'
+                    ? 'Ancla documental'
+                    : e.tipo === 'votacion_parlamentaria'
+                      ? 'Votación en el Congreso'
+                      : 'Actuación documentada'}
+                </span>
+                {secs.map((sec) => (
+                  <a class="sec-tag" href={`/explicador/${sec.id}/`}>{sec.titulo}</a>
+                ))}
               </div>
               <p class="statement-title">{e.titulo}</p>
-              {e.caveats && <p class="small muted caveats">{e.caveats}</p>}
-              <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(e)} /></details>
-            </div>
-          </li>
-        ))}
-        {t.votacion && (
-          <li class="timeline-entry cut">
-            <div class="timeline-date num">{t.votacion.fecha}</div>
-            <div class="timeline-body">
-              <p class="statement-title">Votación convocada para {t.votacion.fecha}</p>
-              <p class="small muted">Convocatoria documentada; no prueba que el acto se haya celebrado.</p>
-              <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(t.votacion)} /></details>
-            </div>
-          </li>
-        )}
-      </ol>
-    )}
-  </section>
 
-  <section class="section">
-    <h2>Fechas pendientes</h2>
-    <div class="empty">
-      {!t.t0_verificada && <p>{t.mensaje_t0}</p>}
-      {!t.votacion && <p>{t.mensaje_votacion}</p>}
-      {t.t0_verificada && t.votacion && <p>Sin fechas pendientes en esta edición.</p>}
+              {quotePreview && (
+                <p class="vtl-quote">«{quotePreview}»</p>
+              )}
+
+              {e.tipo === 'votacion_parlamentaria' && e.totales && (
+                <div class="vote-box">
+                  <div class="vote-totals num">
+                    <strong>Resultado: {e.resultado}</strong>
+                    <span>Sí {e.totales.si} · No {e.totales.no} · Abst. {e.totales.abstencion} · No vota {e.totales.no_vota}</span>
+                  </div>
+                  {e.por_partido && e.por_partido.length > 0 && (
+                    <div class="vote-parties">
+                      {e.por_partido.map((pv) => (
+                        <span class="vote-chip" data-vote-party={pv.party_actor_id}>
+                          <strong>{pv.grupo}</strong>: {pv.sentido.replace('_', ' ')} ({pv.si}/{pv.no}/{pv.abstencion})
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {e.caveats && <p class="small muted caveats">{e.caveats}</p>}
+
+              <div class="chain-ticks" aria-label="Cadena documental">
+                <span class="ctick ctick-ok">{e.tipo === 'votacion_parlamentaria' ? 'Acta Congreso ✓' : 'Documento BOE ✓'}</span>
+                <span class="ctick ctick-ok">Cita literal ✓</span>
+                <span class="ctick ctick-wait">Promesa vinculada …</span>
+              </div>
+
+              <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(e)} /></details>
+            </article>
+          );
+        })
+      )}
+
+      {t.votacion ? (
+        <article class="vtl-item vtl-item-cut" data-vtl-sections="" data-vtl-actors="gobierno-central">
+          <span class="vtl-dot vtl-dot-blue" aria-hidden="true"></span>
+          <div class="vtl-meta">
+            <time class="vtl-date num">{t.votacion.fecha}</time>
+            <span class="source-tag">{t.votacion.source?.publisher ?? 'BOE'}</span>
+            <span class="small muted">Convocatoria electoral</span>
+          </div>
+          <p class="statement-title">Votación convocada para {t.votacion.fecha}</p>
+          <p class="small muted">Convocatoria documentada; no prueba que el acto se haya celebrado.</p>
+          <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(t.votacion)} /></details>
+        </article>
+      ) : (
+        <div class="vtl-milestone" data-keep-milestone="true">
+          <span class="vtl-dot vtl-dot-pending" aria-hidden="true"></span>
+          <div class="vtl-milestone-body">
+            <strong>Próxima votación electoral</strong>
+            <span>{t.mensaje_votacion}.</span>
+          </div>
+        </div>
+      )}
+    </div>
+
+    <div class="empty hidden" id="vtl-empty">
+      <p class="empty-title">Sin documentos verificados para este filtro</p>
+      <p>Todavía no hay actuaciones, compromisos ni votaciones nominales archivadas para la selección actual. Las fuentes candidatas (programas 29N y datos abiertos del Congreso) permanecen en cola de verificación.</p>
     </div>
   </section>
 
@@ -90,3 +364,115 @@ const corte = t.corte ? new Date(t.corte).toLocaleString('es-ES', { dateStyle: '
     <p>{t.nota} <a href="/metodologia/">Cómo funciona esto</a></p>
   </section>
 </BaseLayout>
+
+<script>
+  (() => {
+    let activeParty = 'all';
+    let activeSection = '';
+
+    const partyBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.party-btn'));
+    const secCards = Array.from(document.querySelectorAll<HTMLElement>('.sec-card'));
+    const secBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-section-btn]'));
+    const clearSecBtn = document.getElementById('clear-section');
+    const items = Array.from(document.querySelectorAll<HTMLElement>('.vtl-item'));
+    const vtlEmpty = document.getElementById('vtl-empty');
+    const filterLabel = document.getElementById('timeline-filter-label');
+    const partyNotice = document.getElementById('party-notice');
+
+    const inspector = document.getElementById('tile-inspector');
+    const tiMeta = document.getElementById('ti-meta');
+    const tiTitle = document.getElementById('ti-title');
+    const tiQuote = document.getElementById('ti-quote');
+    const tiLink = document.getElementById('ti-link') as HTMLAnchorElement | null;
+    const tiles = Array.from(document.querySelectorAll<HTMLButtonElement>('.tile[data-tile-title]'));
+
+    function applyFilters() {
+      let visibleCount = 0;
+      for (const item of items) {
+        const secs = (item.dataset.vtlSections || '').split(',').filter(Boolean);
+        const actors = (item.dataset.vtlActors || '').split(',').filter(Boolean);
+        const matchSec = !activeSection || secs.includes(activeSection);
+        const matchParty =
+          activeParty === 'all' ||
+          actors.includes(activeParty) ||
+          (activeParty === 'gobierno-central' && (actors.includes('gobierno-central') || actors.includes('miteco') || actors.includes('moncloa') || actors.includes('hacienda')));
+        const show = matchSec && matchParty;
+        item.classList.toggle('hidden', !show);
+        if (show) visibleCount += 1;
+      }
+
+      for (const card of secCards) {
+        const secId = card.dataset.section || '';
+        card.classList.toggle('sec-card-active', activeSection === secId);
+        const cardTiles = card.querySelectorAll<HTMLElement>('.tile[data-tile-party]');
+        cardTiles.forEach((tEl) => {
+          const tp = tEl.dataset.tileParty || '';
+          const match = activeParty === 'all' || tp === activeParty;
+          tEl.classList.toggle('tile-dim', !match);
+        });
+      }
+
+      if (clearSecBtn) clearSecBtn.classList.toggle('hidden', !activeSection);
+      if (vtlEmpty) vtlEmpty.classList.toggle('hidden', visibleCount > 0 || items.length === 0);
+
+      const parts: string[] = [];
+      if (activeParty !== 'all') {
+        const btn = partyBtns.find((b) => b.dataset.party === activeParty);
+        parts.push(`Actor: ${btn?.textContent?.trim() ?? activeParty}`);
+      }
+      if (activeSection) {
+        const btn = secBtns.find((b) => b.dataset.sectionBtn === activeSection);
+        parts.push(`Sección: ${btn?.textContent?.trim() ?? activeSection}`);
+      }
+      if (filterLabel) {
+        filterLabel.textContent = parts.length ? `${parts.join(' · ')} (${visibleCount})` : 'Mostrando todos los registros';
+      }
+
+      if (partyNotice) {
+        if (activeParty !== 'all' && activeParty !== 'gobierno-central') {
+          const btn = partyBtns.find((b) => b.dataset.party === activeParty);
+          const name = btn?.title || btn?.textContent?.trim() || activeParty;
+          partyNotice.textContent = `${name}: 0 compromisos de programa y 0 votaciones nominales archivadas todavía. Las fuentes oficiales del programa 29N y de Datos Abiertos del Congreso se incorporarán al verificarse en corpus/.`;
+          partyNotice.classList.remove('hidden');
+        } else {
+          partyNotice.classList.add('hidden');
+        }
+      }
+    }
+
+    partyBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        activeParty = btn.dataset.party || 'all';
+        partyBtns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        applyFilters();
+      });
+    });
+
+    secBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const secId = btn.dataset.sectionBtn || '';
+        activeSection = activeSection === secId ? '' : secId;
+        applyFilters();
+      });
+    });
+
+    clearSecBtn?.addEventListener('click', () => {
+      activeSection = '';
+      applyFilters();
+    });
+
+    tiles.forEach((tile) => {
+      tile.addEventListener('click', () => {
+        tiles.forEach((tEl) => tEl.classList.remove('tile-selected'));
+        tile.classList.add('tile-selected');
+        if (inspector && tiMeta && tiTitle && tiQuote && tiLink) {
+          tiMeta.textContent = `${tile.dataset.tileSection || ''} · Estado: ${tile.dataset.tileStatus || 'sin_datos'}`;
+          tiTitle.textContent = tile.dataset.tileTitle || '';
+          tiQuote.textContent = tile.dataset.tileQuote ? `«${tile.dataset.tileQuote}»` : '';
+          tiLink.href = tile.dataset.tileHref || '/compromisos/';
+          inspector.classList.remove('hidden');
+        }
+      });
+    });
+  })();
+</script>

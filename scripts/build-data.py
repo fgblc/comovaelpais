@@ -37,6 +37,7 @@ KIND_TO_FILE = {
     "indicator": "indicators",
     "observation": "observations",
     "event": "events",
+    "vote": "votes",
     "update": "updates",
     "claim": "claims",
 }
@@ -193,6 +194,20 @@ def build_all(root: Path = ROOT) -> dict:
 
     (out_dir / "actors.json").write_text(
         json.dumps(actors_map, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    actors_yaml = yaml.safe_load((root / "config" / "actors.yaml").read_text(encoding="utf-8")) or {}
+    parties = [
+        {
+            "id": a["id"],
+            "name": a["name"],
+            "short": a.get("short") or a["name"],
+            "territory_id": a.get("territory_id") or "ES",
+        }
+        for a in (actors_yaml.get("actors") or [])
+        if isinstance(a, dict) and a.get("type") == "political_party" and a.get("id")
+    ]
+    (out_dir / "parties.json").write_text(
+        json.dumps(parties, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     (out_dir / "media.json").write_text(
         json.dumps(media_records, ensure_ascii=False, indent=2), encoding="utf-8"

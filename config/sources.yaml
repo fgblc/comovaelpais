@@ -70,6 +70,46 @@ sources:
     official_hosts: ["congreso.es", "www.congreso.es"]
     publisher_actor_id: congreso
 
+  - <<: *api
+    id: congreso-votaciones
+    name: "Congreso de los Diputados · Datos Abiertos (Votaciones)"
+    scope: national
+    url: "https://www.congreso.es/es/opendata/votaciones"
+    official_hosts: ["congreso.es", "www.congreso.es"]
+    publisher_actor_id: congreso
+    document: { url_allowlist: ["congreso.es/"], content_types: [application/json, application/xml, text/xml] }
+    notas: "Votaciones nominales por pleno y grupo parlamentario; pendiente de verificación de descarga directa sin bloqueo WAF."
+
+  - <<: *oficial
+    id: programa-pp-2026
+    name: "Programa electoral PP (29N 2026)"
+    scope: national
+    url: "https://www.pp.es/"
+    official_hosts: ["pp.es", "www.pp.es"]
+    publisher_actor_id: pp
+    document: { url_allowlist: ["pp.es/"], content_types: [application/pdf, text/html] }
+    notas: "Fuente primaria de promesas del partido; pendiente de archivar el PDF oficial en corpus/."
+
+  - <<: *oficial
+    id: programa-psoe-2026
+    name: "Programa electoral PSOE (29N 2026)"
+    scope: national
+    url: "https://www.psoe.es/transparencia/programas-electorales/"
+    official_hosts: ["psoe.es", "www.psoe.es"]
+    publisher_actor_id: psoe
+    document: { url_allowlist: ["psoe.es/"], content_types: [application/pdf, text/html] }
+    notas: "Fuente primaria de promesas del partido; pendiente de archivar el PDF oficial en corpus/."
+
+  - <<: *oficial
+    id: programa-vox-2026
+    name: "Programa electoral Vox (29N 2026)"
+    scope: national
+    url: "https://www.voxespana.es/"
+    official_hosts: ["voxespana.es", "www.voxespana.es"]
+    publisher_actor_id: vox
+    document: { url_allowlist: ["voxespana.es/"], content_types: [application/pdf, text/html] }
+    notas: "Fuente primaria de promesas del partido; pendiente de archivar el PDF oficial en corpus/."
+
   - <<: *rss
     id: senado
     name: "Senado"

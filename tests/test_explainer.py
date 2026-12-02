@@ -73,7 +73,7 @@ class ExplainerTest(unittest.TestCase):
         self.assertTrue((dist / "index.html").is_file())
         for tema in (
             "vivienda", "sanidad", "educacion", "impuestos",
-            "empleo", "economia", "energia", "infraestructuras", "ue",
+            "empleo", "economia", "energia", "infraestructuras", "instituciones", "ue",
         ):
             self.assertTrue((dist / tema / "index.html").is_file(), tema)
 
