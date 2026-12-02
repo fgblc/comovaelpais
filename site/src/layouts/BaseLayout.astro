@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 
-interface Props { title: string; description?: string }
-const { title, description = 'Seguimiento basado en evidencia de España y la UE.' } = Astro.props;
+interface Props { title: string; description?: string; hideTitle?: boolean }
+const { title, description = 'Seguimiento basado en evidencia de España y la UE.', hideTitle = false } = Astro.props;
 const primary = [
   ['/', 'Inicio'],
   ['/actuaciones/', 'Actuaciones'],
@@ -131,7 +131,7 @@ const PREVIEW_GATE_HASH = 'a32b3e45c4d361df0b13b90a2d892e5e5c00a548a07a8cb7c6259
     <div class="shell">
       <main class="column">
         {!isHome && <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <span>{title}</span></nav>}
-        <h1>{title}</h1>
+        {!hideTitle && <h1>{title}</h1>}
         <slot />
       </main>
     </div>

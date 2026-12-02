@@ -173,37 +173,40 @@ const sectionCards = explainer.temas.map((tema) => {
   };
 });
 
-const corte = t.corte
-  ? new Date(t.corte).toLocaleString('es-ES', { dateStyle: 'long', timeStyle: 'short', timeZone: 'UTC' }) + ' UTC'
-  : '';
 const corteCorto = t.corte
   ? new Date(t.corte).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
   : 'Sin corte';
 const t0Entry = t.entradas.find((e) => e.tipo === 'ancla' && e.titulo === 'Toma de posesión');
+const commitmentsFmt = commitments.length.toLocaleString('es-ES');
 ---
-<BaseLayout title="Cronología documental">
-  <section class="question">
-    <p class="lead">Qué se prometió, cómo votó cada partido en el Congreso, qué salió en el BOE y qué muestran los datos oficiales.</p>
-    <p class="small muted">Corte de esta edición: {corte}. Esta página contiene únicamente los documentos oficiales verificados incluidos en esta generación.</p>
+<BaseLayout title="Lo que prometieron, lo que votan, lo que cambia" hideTitle={true}>
+  <section class="hero">
+    <p class="hero-kicker"><span class="hero-kicker-bar" aria-hidden="true"></span>ESPAÑA · LEGISLATURA 29N · FUENTES OFICIALES</p>
+    <h1 class="hero-title"><span class="hero-phrase">Lo que prometieron.</span> <span class="hero-phrase">Lo que votan.</span> <span class="hero-accent">Lo que cambia.</span></h1>
+    <p class="hero-lead">
+      Los programas del 29N, las votaciones del Congreso, el BOE y los datos oficiales — sin opiniones y con la fuente original.
+    </p>
 
-    <div class="horizon-strip" aria-label="Hitos temporales de la legislatura">
-      <div class="horizon-rail">
-        <div class="h-node">
-          <span class="h-dot h-dot-active" aria-hidden="true"></span>
-          <strong class="num">{corteCorto}</strong>
-          <span>Corte oficial · {commitments.length} promesas · {t.entradas.length} actos · {indicators.length} serie</span>
-        </div>
-        <div class="h-node">
-          <span class:list={['h-dot', t.t0_verificada ? 'h-dot-solid' : 'h-dot-pending']} aria-hidden="true"></span>
-          <strong class="num">{t0Entry ? t0Entry.fecha : 'T0 pendiente'}</strong>
-          <span>{t.t0_verificada ? 'Toma de posesión verificada' : t.mensaje_t0}</span>
-        </div>
-        <div class="h-node">
-          <span class:list={['h-dot', t.votacion ? 'h-dot-solid' : 'h-dot-pending']} aria-hidden="true"></span>
-          <strong class="num">{t.votacion ? t.votacion.fecha : 'Sin convocatoria'}</strong>
-          <span>{t.votacion ? 'Votación convocada en BOE' : 'Sin fecha electoral oficial'}</span>
-        </div>
+    <div class="hero-metrics" aria-label="Resumen del archivo verificado">
+      <div class="hm-item">
+        <strong class="hm-num num">{commitmentsFmt}</strong>
+        <span class="hm-label">promesas de los {archivedParties.length} programas del 29N</span>
       </div>
+      <div class="hm-item">
+        <strong class="hm-num num">{parties.length}</strong>
+        <span class="hm-label">partidos en el Congreso</span>
+      </div>
+      <div class="hm-item">
+        <strong class="hm-num num">100 %</strong>
+        <span class="hm-label">verificado con la fuente original</span>
+      </div>
+    </div>
+
+    <div class="hero-meta" aria-label="Estado temporal del archivo">
+      <span class="hm-dot hm-dot-live" aria-hidden="true"></span>
+      <span>Corte de esta edición: <strong class="num">{corteCorto}</strong></span>
+      <span class="hm-sep" aria-hidden="true">·</span>
+      <span>{t.t0_verificada && t0Entry ? `Investidura: ${t0Entry.fecha}` : 'Investidura pendiente'}</span>
     </div>
   </section>
 
