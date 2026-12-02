@@ -2,6 +2,7 @@
 """Pruebas de identidad pública (¿Cómo va el país?)."""
 from __future__ import annotations
 
+import re
 import unittest
 from pathlib import Path
 
@@ -16,9 +17,13 @@ class IdentityTest(unittest.TestCase):
         self.assertIn("No es un canal del Gobierno ni de la UE.", html)
 
     def test_sin_eslogan_de_campana(self) -> None:
-        html = (REPO / "site/dist/index.html").read_text(encoding="utf-8").lower()
+        html = (REPO / "site/dist/index.html").read_text(encoding="utf-8")
+        # Excluir citas literales y datos JSON de programas archivados al revisar eslóganes de la interfaz.
+        ui_only = re.sub(r'<script type="application/json" id="tile-data">.*?</script>', "", html, flags=re.S)
+        ui_only = re.sub(r'<pre class="snapshot">.*?</pre>', "", ui_only, flags=re.S)
+        ui_only = re.sub(r'<blockquote class="quote">.*?</blockquote>', "", ui_only, flags=re.S)
         for frase in ("evidencia, no opinión", "vota ", "participa", "valora al gobierno", "tu opinión"):
-            self.assertNotIn(frase, html)
+            self.assertNotIn(frase, ui_only.lower())
 
     def test_svg_sin_marco_ni_simbolos(self) -> None:
         svg = (REPO / "site/public/mark.svg").read_text(encoding="utf-8")

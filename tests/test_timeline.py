@@ -33,8 +33,9 @@ class TimelineTest(unittest.TestCase):
 
     def test_sin_cuenta_atras_ni_progreso_en_html(self) -> None:
         html = (REPO / "site/dist/index.html").read_text(encoding="utf-8")
-        # Excluir citas literales y texto canónico de instantáneas oficiales antes de comprobar la interfaz.
-        ui_only = re.sub(r"<pre class=\"snapshot\">.*?</pre>", "", html, flags=re.S)
+        # Excluir citas literales, JSON de casillas de programas y texto canónico de instantáneas oficiales.
+        ui_only = re.sub(r'<script type="application/json" id="tile-data">.*?</script>', "", html, flags=re.S)
+        ui_only = re.sub(r"<pre class=\"snapshot\">.*?</pre>", "", ui_only, flags=re.S)
         ui_only = re.sub(r"<blockquote class=\"quote\">.*?</blockquote>", "", ui_only, flags=re.S)
         for frase in ("días para", "días restantes", "progreso", "cumplimiento", "semáforo"):
             self.assertNotIn(frase, ui_only.lower())

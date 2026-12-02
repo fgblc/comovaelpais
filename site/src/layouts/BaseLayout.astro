@@ -2,8 +2,8 @@
 import '../styles/global.css';
 import TopicRail from '../components/TopicRail.astro';
 
-interface Props { title: string; description?: string }
-const { title, description = 'Seguimiento basado en evidencia de España y la UE.' } = Astro.props;
+interface Props { title: string; description?: string; hideRail?: boolean }
+const { title, description = 'Seguimiento basado en evidencia de España y la UE.', hideRail = false } = Astro.props;
 const primary = [
   ['/', 'Inicio'],
   ['/actuaciones/', 'Actuaciones'],
@@ -61,9 +61,9 @@ const isHome = Astro.url.pathname === '/';
         </nav>
       </div>
     </header>
-    <div class="shell">
-      <TopicRail />
-      <main class="column">
+    <div class:list={['shell', hideRail && 'shell-wide']}>
+      {!hideRail && <TopicRail />}
+      <main class:list={['column', hideRail && 'column-wide']}>
         {!isHome && <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <span>{title}</span></nav>}
         <h1>{title}</h1>
         <slot />
