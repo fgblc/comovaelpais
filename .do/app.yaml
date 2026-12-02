@@ -1,0 +1,18 @@
+name: comovaelpais
+region: fra
+static_sites:
+  - name: web
+    git:
+      repo_clone_url: https://github.com/fgblc/comovaelpais.git
+      branch: main
+    source_dir: /
+    build_command: >-
+      (python3 -c "import yaml, jsonschema" 2>/dev/null || python3 -m pip install --user -r requirements.txt) &&
+      python3 scripts/index.py &&
+      python3 scripts/validate.py &&
+      python3 scripts/build-data.py &&
+      npm --prefix site ci &&
+      npm --prefix site run build
+    output_dir: site/dist
+    index_document: index.html
+    error_document: 404.html
