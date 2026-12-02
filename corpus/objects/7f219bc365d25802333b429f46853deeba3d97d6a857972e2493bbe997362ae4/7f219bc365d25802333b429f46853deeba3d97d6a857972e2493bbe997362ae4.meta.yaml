@@ -1,0 +1,24 @@
+schema_version: 1
+id: 7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4
+url: https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf
+final_url: https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf
+host: www.tualcentre.cat
+title: Programa electoral 29N — Junts per Catalunya (2026)
+publisher: Junts per Catalunya
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: 7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4
+text_sha256: 7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4
+pdf_sha256: cde2c5f3f30b66c72dd4f4bae3d22e9f6bc3e0ee4362da72f9e32e85129374b6
+pdf_bytes: 1355756
+pdf_pages: 90
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-junts-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (junts-2026.pdf, 90
+  págs., pdf_sha256=cde2c5f3f30b66c72dd4f4bae3d22e9f6bc3e0ee4362da72f9e32e85129374b6).

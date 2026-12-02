@@ -1,0 +1,24 @@
+schema_version: 1
+id: 0bb642153ba32214a8627e1101338bb8ca850047972342c182846633b4f15a89
+url: https://xerais2026.bng.gal/wp-content/uploads/2026/11/bng-xerais-2026-programa-electoral.pdf
+final_url: https://xerais2026.bng.gal/wp-content/uploads/2026/11/bng-xerais-2026-programa-electoral.pdf
+host: xerais2026.bng.gal
+title: Programa electoral 29N Xerais 2026 — BNG
+publisher: Bloque Nacionalista Galego
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: 0bb642153ba32214a8627e1101338bb8ca850047972342c182846633b4f15a89
+text_sha256: 0bb642153ba32214a8627e1101338bb8ca850047972342c182846633b4f15a89
+pdf_sha256: 59135bc98292c5e256380c4cf5c203d4406f5dc61354d6928b950c01d1c5d0b6
+pdf_bytes: 1489501
+pdf_pages: 94
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-bng-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (bng-2026.pdf, 94 págs.,
+  pdf_sha256=59135bc98292c5e256380c4cf5c203d4406f5dc61354d6928b950c01d1c5d0b6).

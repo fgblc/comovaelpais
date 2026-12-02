@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="gl" class="no-js">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11">
+	<script>document.documentElement.classList.remove('no-js')</script>
+<title>Programa electoral do BNG · Xerais 29N</title>
+<meta name='robots' content='max-image-preview:large' />
+<meta name="theme-color" content="#28348a">
+<link rel="preconnect" href="https://use.typekit.net" crossorigin>
+<link rel="preconnect" href="https://p.typekit.net" crossorigin>
+<link rel='dns-prefetch' href='//use.typekit.net' />
+<link rel="alternate" type="application/rss+xml" title="BNG · Eleccións xerais 29N 2026 &raquo; Feed" href="https://xerais2026.bng.gal/feed/" />
+<link rel="alternate" type="application/rss+xml" title="BNG · Eleccións xerais 29N 2026 &raquo; Feed de los comentarios" href="https://xerais2026.bng.gal/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://xerais2026.bng.gal/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fxerais2026.bng.gal%2Fideas%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://xerais2026.bng.gal/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fxerais2026.bng.gal%2Fideas%2F&#038;format=xml" />
+<meta name="description" content="Descarga o programa electoral do BNG para as eleccións xerais do 29 de novembro de 2026.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="gl_ES">
+<meta property="og:site_name" content="BNG · Xerais 29N">
+<meta property="og:title" content="Programa electoral do BNG · Xerais 29N">
+<meta property="og:description" content="Descarga o programa electoral do BNG para as eleccións xerais do 29 de novembro de 2026.">
+<meta property="og:url" content="https://xerais2026.bng.gal/ideas/">
+<meta property="og:image" content="https://xerais2026.bng.gal/wp-content/themes/bng-xerais/assets/img/og-bng-xerais-2026.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="wp-emoji-styles-inline-css">
+
+	img.wp-smiley, img.emoji {
+		display: inline !important;
+		border: none !important;
+		box-shadow: none !important;
+		height: 1em !important;
+		width: 1em !important;
+		margin: 0 0.07em !important;
+		vertical-align: -0.1em !important;
+		background: none !important;
+		padding: 0 !important;
+	}
+/*# sourceURL=wp-emoji-styles-inline-css */
+</style>
+<style id="global-styles-inline-css">
+:root{--wp--preset--aspect-ratio--square: 1;--wp--preset--aspect-ratio--4-3: 4/3;--wp--preset--aspect-ratio--3-4: 3/4;--wp--preset--aspect-ratio--3-2: 3/2;--wp--preset--aspect-ratio--2-3: 2/3;--wp--preset--aspect-ratio--16-9: 16/9;--wp--preset--aspect-ratio--9-16: 9/16;--wp--preset--color--black: #000000;--wp--preset--color--cyan-bluish-gray: #abb8c3;--wp--preset--color--white: #ffffff;--wp--preset--color--pale-pink: #f78da7;--wp--preset--color--vivid-red: #cf2e2e;--wp--preset--color--luminous-vivid-orange: #ff6900;--wp--preset--color--luminous-vivid-amber: #fcb900;--wp--preset--color--light-green-cyan: #7bdcb5;--wp--preset--color--vivid-green-cyan: #00d084;--wp--preset--color--pale-cyan-blue: #8ed1fc;--wp--preset--color--vivid-cyan-blue: #0693e3;--wp--preset--color--vivid-purple: #9b51e0;--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple: linear-gradient(135deg,rgb(6,147,227) 0%,rgb(155,81,224) 100%);--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan: linear-gradient(135deg,rgb(122,220,180) 0%,rgb(0,208,130) 100%);--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange: linear-gradient(135deg,rgb(252,185,0) 0%,rgb(255,105,0) 100%);--wp--preset--gradient--luminous-vivid-orange-to-vivid-red: linear-gradient(135deg,rgb(255,105,0) 0%,rgb(207,46,46) 100%);--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray: linear-gradient(135deg,rgb(238,238,238) 0%,rgb(169,184,195) 100%);--wp--preset--gradient--cool-to-warm-spectrum: linear-gradient(135deg,rgb(74,234,220) 0%,rgb(151,120,209) 20%,rgb(207,42,186) 40%,rgb(238,44,130) 60%,rgb(251,105,98) 80%,rgb(254,248,76) 100%);--wp--preset--gradient--blush-light-purple: linear-gradient(135deg,rgb(255,206,236) 0%,rgb(152,150,240) 100%);--wp--preset--gradient--blush-bordeaux: linear-gradient(135deg,rgb(254,205,165) 0%,rgb(254,45,45) 50%,rgb(107,0,62) 100%);--wp--preset--gradient--luminous-dusk: linear-gradient(135deg,rgb(255,203,112) 0%,rgb(199,81,192) 50%,rgb(65,88,208) 100%);--wp--preset--gradient--pale-ocean: linear-gradient(135deg,rgb(255,245,203) 0%,rgb(182,227,212) 50%,rgb(51,167,181) 100%);--wp--preset--gradient--electric-grass: linear-gradient(135deg,rgb(202,248,128) 0%,rgb(113,206,126) 100%);--wp--preset--gradient--midnight: linear-gradient(135deg,rgb(2,3,129) 0%,rgb(40,116,252) 100%);--wp--preset--font-size--small: 13px;--wp--preset--font-size--medium: 20px;--wp--preset--font-size--large: 36px;--wp--preset--font-size--x-large: 42px;--wp--preset--spacing--20: 0.44rem;--wp--preset--spacing--30: 0.67rem;--wp--preset--spacing--40: 1rem;--wp--preset--spacing--50: 1.5rem;--wp--preset--spacing--60: 2.25rem;--wp--preset--spacing--70: 3.38rem;--wp--preset--spacing--80: 5.06rem;--wp--preset--shadow--natural: 6px 6px 9px rgba(0, 0, 0, 0.2);--wp--preset--shadow--deep: 12px 12px 50px rgba(0, 0, 0, 0.4);--wp--preset--shadow--sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);--wp--preset--shadow--outlined: 6px 6px 0px -3px rgb(255, 255, 255), 6px 6px rgb(0, 0, 0);--wp--preset--shadow--crisp: 6px 6px 0px rgb(0, 0, 0);}.wp-block-button{--wp--preset--dimension--25: 25%;--wp--preset--dimension--50: 50%;--wp--preset--dimension--75: 75%;--wp--preset--dimension--100: 100%;}:root { --wp--style--global--content-size: 800px;--wp--style--global--wide-size: 1200px; }:where(body) { margin: 0; }.wp-site-blocks > .alignleft { float: left; margin-right: 2em; }.wp-site-blocks > .alignright { float: right; margin-left: 2em; }.wp-site-blocks > .aligncenter { justify-content: center; margin-left: auto; margin-right: auto; }:where(.wp-site-blocks) > * { margin-block-start: 24px; margin-block-end: 0; }:where(.wp-site-blocks) > :first-child { margin-block-start: 0; }:where(.wp-site-blocks) > :last-child { margin-block-end: 0; }:root { --wp--style--block-gap: 24px; }:root :where(.is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.is-layout-flow) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.is-layout-constrained) > *{margin-block-start: 24px;margin-block-end: 0;}:root :where(.is-layout-flex){gap: 24px;}:root :where(.is-layout-grid){gap: 24px;}.is-layout-flow > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-flow > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-flow > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignleft{float: left;margin-inline-start: 0;margin-inline-end: 2em;}.is-layout-constrained > .alignright{float: right;margin-inline-start: 2em;margin-inline-end: 0;}.is-layout-constrained > .aligncenter{margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width: var(--wp--style--global--content-size);margin-left: auto !important;margin-right: auto !important;}.is-layout-constrained > .alignwide{max-width: var(--wp--style--global--wide-size);}body .is-layout-flex{display: flex;}.is-layout-flex{flex-wrap: wrap;align-items: center;}.is-layout-flex > :is(*, div){margin: 0;}body .is-layout-grid{display: grid;}.is-layout-grid > :is(*, div){margin: 0;}body{padding-top: 0px;padding-right: 0px;padding-bottom: 0px;padding-left: 0px;}:root :where(.wp-element-button, .wp-block-button__link){background-color: #32373c;border-width: 0;color: #fff;font-family: inherit;font-size: inherit;font-style: inherit;font-weight: inherit;letter-spacing: inherit;line-height: inherit;padding-top: calc(0.667em + 2px);padding-right: calc(1.333em + 2px);padding-bottom: calc(0.667em + 2px);padding-left: calc(1.333em + 2px);text-decoration: none;text-transform: inherit;}.has-black-color{color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-color{color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-color{color: var(--wp--preset--color--white) !important;}.has-pale-pink-color{color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-color{color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-color{color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-color{color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-color{color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-color{color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-color{color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-color{color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-color{color: var(--wp--preset--color--vivid-purple) !important;}.has-black-background-color{background-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-background-color{background-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-background-color{background-color: var(--wp--preset--color--white) !important;}.has-pale-pink-background-color{background-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-background-color{background-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-background-color{background-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-background-color{background-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-background-color{background-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-background-color{background-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-background-color{background-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-background-color{background-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-background-color{background-color: var(--wp--preset--color--vivid-purple) !important;}.has-black-border-color{border-color: var(--wp--preset--color--black) !important;}.has-cyan-bluish-gray-border-color{border-color: var(--wp--preset--color--cyan-bluish-gray) !important;}.has-white-border-color{border-color: var(--wp--preset--color--white) !important;}.has-pale-pink-border-color{border-color: var(--wp--preset--color--pale-pink) !important;}.has-vivid-red-border-color{border-color: var(--wp--preset--color--vivid-red) !important;}.has-luminous-vivid-orange-border-color{border-color: var(--wp--preset--color--luminous-vivid-orange) !important;}.has-luminous-vivid-amber-border-color{border-color: var(--wp--preset--color--luminous-vivid-amber) !important;}.has-light-green-cyan-border-color{border-color: var(--wp--preset--color--light-green-cyan) !important;}.has-vivid-green-cyan-border-color{border-color: var(--wp--preset--color--vivid-green-cyan) !important;}.has-pale-cyan-blue-border-color{border-color: var(--wp--preset--color--pale-cyan-blue) !important;}.has-vivid-cyan-blue-border-color{border-color: var(--wp--preset--color--vivid-cyan-blue) !important;}.has-vivid-purple-border-color{border-color: var(--wp--preset--color--vivid-purple) !important;}.has-vivid-cyan-blue-to-vivid-purple-gradient-background{background: var(--wp--preset--gradient--vivid-cyan-blue-to-vivid-purple) !important;}.has-light-green-cyan-to-vivid-green-cyan-gradient-background{background: var(--wp--preset--gradient--light-green-cyan-to-vivid-green-cyan) !important;}.has-luminous-vivid-amber-to-luminous-vivid-orange-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-amber-to-luminous-vivid-orange) !important;}.has-luminous-vivid-orange-to-vivid-red-gradient-background{background: var(--wp--preset--gradient--luminous-vivid-orange-to-vivid-red) !important;}.has-very-light-gray-to-cyan-bluish-gray-gradient-background{background: var(--wp--preset--gradient--very-light-gray-to-cyan-bluish-gray) !important;}.has-cool-to-warm-spectrum-gradient-background{background: var(--wp--preset--gradient--cool-to-warm-spectrum) !important;}.has-blush-light-purple-gradient-background{background: var(--wp--preset--gradient--blush-light-purple) !important;}.has-blush-bordeaux-gradient-background{background: var(--wp--preset--gradient--blush-bordeaux) !important;}.has-luminous-dusk-gradient-background{background: var(--wp--preset--gradient--luminous-dusk) !important;}.has-pale-ocean-gradient-background{background: var(--wp--preset--gradient--pale-ocean) !important;}.has-electric-grass-gradient-background{background: var(--wp--preset--gradient--electric-grass) !important;}.has-midnight-gradient-background{background: var(--wp--preset--gradient--midnight) !important;}.has-small-font-size{font-size: var(--wp--preset--font-size--small) !important;}.has-medium-font-size{font-size: var(--wp--preset--font-size--medium) !important;}.has-large-font-size{font-size: var(--wp--preset--font-size--large) !important;}.has-x-large-font-size{font-size: var(--wp--preset--font-size--x-large) !important;}
+:root :where(.wp-block-icon svg){width: 24px;}
+:root :where(.wp-block-pullquote){font-size: 1.5em;line-height: 1.6;}
+/*# sourceURL=global-styles-inline-css */
+</style>
+<link rel='stylesheet' id='bng-fuentes-css' href='https://xerais2026.bng.gal/wp-content/themes/bng-xerais/assets/css/fuentes.css?ver=1.0.11' media='all' />
+<link rel='stylesheet' id='bng-base-css' href='https://xerais2026.bng.gal/wp-content/themes/bng-xerais/assets/css/base.css?ver=1.0.11' media='all' />
+<link rel='stylesheet' id='bng-diseno-css' href='https://xerais2026.bng.gal/wp-content/themes/bng-xerais/assets/css/diseno.css?ver=1.0.11' media='all' />
+<link rel='stylesheet' id='bng-elementor-css' href='https://xerais2026.bng.gal/wp-content/themes/bng-xerais/assets/css/elementor.css?ver=1.0.11' media='all' />
+<style id="bng-elementor-inline-css">
+:root { --ff-display: "trade-gothic-next-condensed", "Barlow Condensed", "Arial Narrow", sans-serif; --ff-texto: "trade-gothic-next-condensed", "Barlow Condensed", "Arial Narrow", sans-serif; }
+body.elementor-kit-6 { --e-global-typography-primary-font-family: "trade-gothic-next-condensed", "Barlow Condensed";--e-global-typography-secondary-font-family: "trade-gothic-next-condensed", "Barlow Condensed";--e-global-typography-text-font-family: "trade-gothic-next-condensed", "Barlow Condensed";--e-global-typography-accent-font-family: "trade-gothic-next-condensed", "Barlow Condensed"; }
+
+/*# sourceURL=bng-elementor-inline-css */
+</style>
+<link rel='stylesheet' id='elementor-frontend-css' href='https://xerais2026.bng.gal/wp-content/plugins/elementor/assets/css/frontend.min.css?ver=4.4.0' media='all' />
+<style id="elementor-frontend-inline-css">
+.e-heading-base a, .e-paragraph-base a { all: unset; cursor: pointer; }.elementor :where(.e-svg-base) { width: var(--e-svg-width, 65px); height: var(--e-svg-height, 65px); }form[data-element_type="e-form"].form-state-success [data-element_type="e-form-success-message"],form[data-element_type="e-form"].form-state-error [data-element_type="e-form-error-message"]{ display: block; }.elementor-edit-mode [data-element_type="e-form-success-message"]:is(.elementor-element-editable, :has(.elementor-element-editable), :has(> .elementor-empty-view)),.elementor-edit-mode [data-element_type="e-form-error-message"]:is(.elementor-element-editable, :has(.elementor-element-editable), :has(> .elementor-empty-view)){ display: block; }.e-background-video { position: relative; overflow: hidden; }.e-background-video__media { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; z-index: 0; }.e-background-video__content { position: relative; z-index: 1; flex: 1 1 auto; }.elementor-edit-mode .e-background-video__content.e-atomic-element:has(> .elementor-empty-view) { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; }.elementor-edit-mode .e-background-video__content.e-atomic-element:has(> .elementor-empty-view) > .elementor-empty-view.elementor-empty-view { position: relative; flex: 1 1 auto; min-height: 120px; height: auto; width: 100%; }.elementor-edit-mode .e-background-video__content.e-atomic-element:has(> .elementor-empty-view) > .elementor-empty-view > .elementor-first-add { position: absolute; inset: 0; width: 100%; height: 100%; }.e-background-video__controls { z-index: 2; }.e-background-video__play, .e-background-video__pause { appearance: none; -webkit-appearance: none; }.e-background-video.e-background-video--playing .e-background-video__play { display: none; }.e-background-video.e-background-video--paused .e-background-video__pause { display: none; }.e-background-video:not(.e-background-video--playing):not(.e-background-video--paused) .e-background-video__controls,.e-background-video:not(.e-background-video--playing):not(.e-background-video--paused) .e-background-video__play,.e-background-video:not(.e-background-video--playing):not(.e-background-video--paused) .e-background-video__pause { display: none; }.e-accordion-item-header-base { list-style: none; }.e-accordion-item-header-base::-webkit-details-marker { display: none; }.e-accordion-item-base { interpolate-size: allow-keywords; }.e-accordion-item-base::details-content {block-size: 0; overflow: hidden;transition: block-size .3s ease, content-visibility .3s ease allow-discrete;}.e-accordion-item-base[open]::details-content { block-size: auto; }.e-accordion-item-icon-base, .e-accordion-item-icon-open-base { --e-svg-width: auto; --e-svg-height: 100%; }:where(.e-accordion-item-icon-base, .e-accordion-item-icon-open-base) .e-svg-base { max-width: 100%; }.e-accordion-item-icon-base.e-accordion-item-icon-base .e-svg-base svg, .e-accordion-item-icon-open-base.e-accordion-item-icon-open-base .e-svg-base svg { width: auto !important; }.e-accordion-item-icon-base svg, .e-accordion-item-icon-open-base svg { transition: transform .3s ease; }.e-accordion-item-base:not([open]) > summary :is(.e-accordion-item-icon-base, .e-accordion-item-icon-open-base) svg { transform: rotate(var(--e-accordion-icon-rotation-closed)); }.e-accordion-item-base[open] > summary :is(.e-accordion-item-icon-base, .e-accordion-item-icon-open-base) svg { transform: rotate(var(--e-accordion-icon-rotation, 180deg)); }.e-accordion-item-header-base.e-accordion-item-header-base:has(> .e-accordion-item-icon-open-base) { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }.e-accordion-item-header-base:has(> .e-accordion-item-icon-open-base) > .e-accordion-item-title-base { grid-column: 1; grid-row: 1; }.e-accordion-item-header-base:has(> .e-accordion-item-icon-open-base) > :is(.e-accordion-item-icon-base, .e-accordion-item-icon-open-base) { grid-column: 2; grid-row: 1; }.e-accordion-item-base .e-accordion-item-icon-open-base.e-accordion-item-icon-open-base { visibility: hidden; }.e-accordion-item-base[open] > summary .e-accordion-item-icon-open-base { visibility: visible; }.e-accordion-item-base[open] > summary:has(.e-accordion-item-icon-open-base) .e-accordion-item-icon-base { visibility: hidden; }.e-list-item-marker-base { --e-svg-width: 0.6em; --e-svg-height: 0.6em; }:where(.e-list-item-marker-base) .e-svg-base { flex-shrink: 0; }.e-list-item-marker-base .e-svg-base svg { display: block; }
+.e-form-textarea-base:not([data-resizable]) { resize: none; } .e-form-submit-button-base { cursor: pointer; box-sizing: border-box; } .e-d436370 { display: none !important; } .elementor-editor-active .e-form-recaptcha-score-base { display: none !important; }
+/*# sourceURL=elementor-frontend-inline-css */
+</style>
+<link rel='stylesheet' id='elementor-post-6-css' href='https://xerais2026.bng.gal/wp-content/uploads/elementor/css/post-6.css?ver=1795175490' media='all' />
+<link rel='stylesheet' id='widget-image-css' href='https://xerais2026.bng.gal/wp-content/plugins/elementor/assets/css/widget-image.min.css?ver=4.4.0' media='all' />
+<link rel='stylesheet' id='widget-heading-css' href='https://xerais2026.bng.gal/wp-content/plugins/elementor/assets/css/widget-heading.min.css?ver=4.4.0' media='all' />
+<link rel='stylesheet' id='elementor-post-21-css' href='https://xerais2026.bng.gal/wp-content/uploads/elementor/css/post-21.css?ver=1795179094' media='all' />
+<link rel='stylesheet' id='base-desktop-css' href='https://xerais2026.bng.gal/wp-content/uploads/elementor/css/base-desktop.css?ver=6b003442a95e7' media='all' />
+<link rel='stylesheet' id='base-mobile-css' href='https://xerais2026.bng.gal/wp-content/uploads/elementor/css/base-mobile.css?ver=6b003442a95e7' media='(max-width:767px)' />
+<link rel='stylesheet' id='bng-adobe-fonts-css' href='https://use.typekit.net/pwn6qby.css' media='all' />
+<script id="jquery-core-js" src="https://xerais2026.bng.gal/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://xerais2026.bng.gal/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<link rel="https://api.w.org/" href="https://xerais2026.bng.gal/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://xerais2026.bng.gal/wp-json/wp/v2/pages/21" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://xerais2026.bng.gal/xmlrpc.php?rsd" />
+<link rel="canonical" href="https://xerais2026.bng.gal/ideas/" />
+<link rel='shortlink' href='https://xerais2026.bng.gal/?p=21' />
+<meta name="generator" content="Elementor 4.4.0; features: e_font_icon_svg, additional_custom_breakpoints; settings: css_print_method-external, google_font-enabled, font_display-swap">
+			<style>
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload),
+				.e-con.e-parent:nth-of-type(n+4):not(.e-lazyloaded):not(.e-no-lazyload) * {
+					background-image: none !important;
+				}
+				@media screen and (max-height: 1024px) {
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+3):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+				@media screen and (max-height: 640px) {
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload),
+					.e-con.e-parent:nth-of-type(n+2):not(.e-lazyloaded):not(.e-no-lazyload) * {
+						background-image: none !important;
+					}
+				}
+			</style>
+			<link rel="icon" href="https://xerais2026.bng.gal/wp-content/uploads/2026/11/favicon-bng.png" sizes="32x32" />
+<link rel="icon" href="https://xerais2026.bng.gal/wp-content/uploads/2026/11/favicon-bng.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://xerais2026.bng.gal/wp-content/uploads/2026/11/favicon-bng.png" />
+<meta name="msapplication-TileImage" content="https://xerais2026.bng.gal/wp-content/uploads/2026/11/favicon-bng.png" />
+</head>
+<body class="wp-singular page-template page-template-elementor_header_footer page page-id-21 wp-embed-responsive wp-theme-hello-elementor wp-child-theme-bng-xerais hello-elementor-default elementor-default elementor-template-full-width elementor-kit-6 elementor-page elementor-page-21">
+
+<a class="salto" href="#contido">Saltar ao contido</a>
+
+		<div data-elementor-type="wp-page" data-elementor-id="21" class="elementor elementor-21" data-elementor-post-type="page">
+				<header class="elementor-element elementor-element-c01ff32 e-con-full bng-bloque e-flex e-con e-parent" data-id="c01ff32" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-830b46a elementor-widget elementor-widget-shortcode" data-id="830b46a" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">
+							<div class="elementor-shortcode">	<div class="cab-clara">
+		<a class="cab-clara__logo" href="https://xerais2026.bng.gal/"><img decoding="async" src="https://xerais2026.bng.gal/wp-content/themes/bng-xerais/assets/img/bng-logo-celeste.svg" width="130" height="139" alt="BNG – Bloque Nacionalista Galego. Ir á portada"></a>
+		<p class="cab-clara__lema"><img fetchpriority="high" decoding="async" src="https://xerais2026.bng.gal/wp-content/themes/bng-xerais/assets/img/lema-celeste.svg" width="360" height="317" alt="Galiza, dereitos, vida digna. Agora con máis forza!"></p>
+		<div class="contenedor"><h1 class="titular-xigante"><span>Programa</span> <span>electoral</span></h1></div>
+	</div>
+	</div>
+						</div>
+				</header>
+		<div class="elementor-element elementor-element-d1999ef e-con-full bng-bloque bng-nav-contedor e-flex e-con e-parent" data-id="d1999ef" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-38487fe elementor-widget elementor-widget-shortcode" data-id="38487fe" data-element_type="widget" data-e-type="widget" data-widget_type="shortcode.default">
+							<div class="elementor-shortcode"><nav class="nav" aria-label="Principal"><ul role="list"><li id="menu-item-27" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-21 current_page_item menu-item-27"><a href="https://xerais2026.bng.gal/ideas/" aria-current="page">Ideas</a></li>
+<li id="menu-item-28" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-28"><a href="https://xerais2026.bng.gal/compromisos/">Compromisos</a></li>
+<li id="menu-item-29" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-29"><a href="https://xerais2026.bng.gal/candidaturas/">Candidaturas</a></li>
+<li id="menu-item-30" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-30"><a href="https://xerais2026.bng.gal/voto-por-correo/">Voto por correo</a></li>
+<li id="menu-item-31" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-31"><a href="https://xerais2026.bng.gal/audiovisual/">Audiovisual</a></li>
+<li id="menu-item-32" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-32"><a target="_blank" rel="noopener" href="https://www.bng.gal/tags/xerais-2026/">Novas<span class="visualmente-oculto"> (abre bng.gal nunha nova xanela)</span></a></li>
+</ul></nav></div>
+						</div>
+				</div>
+		<main class="elementor-element elementor-element-c1b9aec e-con-full bng-main e-flex e-con e-parent" data-id="c1b9aec" data-element_type="container" data-e-type="container" id="contido">
+		<section class="elementor-element elementor-element-c0983b6 e-con-full descarga e-flex e-con e-child" data-id="c0983b6" data-element_type="container" data-e-type="container">
+		<div class="elementor-element elementor-element-24c8316 e-con-full contenedor descarga__reticula e-flex e-con e-child" data-id="24c8316" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-692734d descarga__portada elementor-widget elementor-widget-image" data-id="692734d" data-element_type="widget" data-e-type="widget" data-widget_type="image.default">
+																<a href="https://xerais2026.bng.gal/wp-content/uploads/2026/11/bng-xerais-2026-programa-electoral.pdf" download="">
+							<img decoding="async" width="900" height="1272" src="https://xerais2026.bng.gal/wp-content/uploads/2026/11/portada-programa.webp" class="attachment-full size-full wp-image-13" alt="Portada do programa electoral do BNG para as xerais do 29N" srcset="https://xerais2026.bng.gal/wp-content/uploads/2026/11/portada-programa.webp 900w, https://xerais2026.bng.gal/wp-content/uploads/2026/11/portada-programa-212x300.webp 212w, https://xerais2026.bng.gal/wp-content/uploads/2026/11/portada-programa-725x1024.webp 725w, https://xerais2026.bng.gal/wp-content/uploads/2026/11/portada-programa-768x1085.webp 768w" sizes="(max-width: 900px) 100vw, 900px" />								</a>
+															</div>
+		<div class="elementor-element elementor-element-84052a9 e-con-full bng-bloque e-flex e-con e-child" data-id="84052a9" data-element_type="container" data-e-type="container">
+				<div class="elementor-element elementor-element-f568863 elementor-widget elementor-widget-heading" data-id="f568863" data-element_type="widget" data-e-type="widget" data-widget_type="heading.default">
+					<h2 class="elementor-heading-title elementor-size-default">O programa do BNG<br>para as xerais do 29N</h2>				</div>
+				<div class="elementor-element elementor-element-c93eb5e elementor-widget elementor-widget-text-editor" data-id="c93eb5e" data-element_type="widget" data-e-type="widget" data-widget_type="text-editor.default">
+									<p>Estamos nun momento decisivo para Galiza. O programa electoral recolle as propostas do BNG para defender os intereses do país en Madrid: vida digna, servizos públicos, unha economía ao servizo da maioría social, infraestruturas, lingua e cultura, e máis autogoberno.</p><p>Que Galiza teña capacidade para actuar no Estado como suxeito político, de forma libre e non condicionada.</p>								</div>
+				<div class="elementor-element elementor-element-78f588b elementor-widget elementor-widget-html" data-id="78f588b" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+					<a class="boton-descarga" href="https://xerais2026.bng.gal/wp-content/uploads/2026/11/bng-xerais-2026-programa-electoral.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="square"><path d="M12 3v13M5 10l7 7 7-7M3 22h18"/></svg><span>Descargar o programa <small>PDF</small></span></a>				</div>
+				</div>
+				</div>
+				</section>
+				<div class="elementor-element elementor-element-4e9d2c5 elementor-widget elementor-widget-html" data-id="4e9d2c5" data-element_type="widget" data-e-type="widget" data-widget_type="html.default">
+					<section class="indice" aria-labelledby="t-indice">
+      <div class="contenedor">
+        <h2 id="t-indice">Índice</h2>
+        <ol role="list">
+          <li><b>—</b><span>Introdución</span><small>páx. 04</small></li>
+          <li><b>01.</b><span>Máis forza para Galiza</span><small>páx. 08</small></li>
+          <li><b>02.</b><span>Dereito a unha vida digna</span><small>páx. 11</small></li>
+          <li><b>03.</b><span>Dereito a uns servizos públicos de calidade</span><small>páx. 33</small></li>
+          <li><b>04.</b><span>A economía ao servizo das maiorías sociais</span><small>páx. 43</small></li>
+          <li><b>05.</b><span>Infraestruturas públicas e ordenación territorial</span><small>páx. 60</small></li>
+          <li><b>06.</b><span>Fronte á crise ambiental e a emerxencia climática</span><small>páx. 65</small></li>
+          <li><b>07.</b><span>Lingua e cultura</span><small>páx. 71</small></li>
+          <li><b>08.</b><span>Democracia e soberanía dixital</span><small>páx. 75</small></li>
+          <li><b>09.</b><span>Políticas para a mocidade</span><small>páx. 84</small></li>
+          <li><b>10.</b><span>Deportes</span><small>páx. 88</small></li>
+          <li><b>11.</b><span>Galiza pola paz</span><small>páx. 89</small></li>
+          <li><b>—</b><span>Anexo. Xustiza</span><small>páx. 92</small></li>
+        </ol>
+      </div>
+    </section>				</div>
+				</main>
+				</div>
+			<footer class="pe">
+		<div class="contenedor">
+			<div class="pe__reticula">
+				<a class="pe__logo" href="https://xerais2026.bng.gal/"><img src="https://xerais2026.bng.gal/wp-content/themes/bng-xerais/assets/img/bng-logo-celeste.svg" width="130" height="139" alt="BNG – Bloque Nacionalista Galego. Ir á portada"></a>
+				<div class="pe__contacto">
+					<a class="pe__contacta" href="mailto:sedenacional@bng.gal">Contacta co BNG</a>
+					<p class="pe__datos"><a href="mailto:sedenacional@bng.gal">sedenacional@bng.gal</a> · <a href="tel:+34981555850">981 555 850</a></p>
+				</div>
+				<ul class="redes" role="list" aria-label="Redes sociais do BNG"><li><a href="https://www.facebook.com/obloque/" target="_blank" rel="noopener" aria-label="BNG en Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6H17V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H8V14h2.6v8z"/></svg></a></li><li><a href="https://twitter.com/obloque" target="_blank" rel="noopener" aria-label="BNG en X (Twitter)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a></li><li><a href="https://www.youtube.com/user/TELEBNG" target="_blank" rel="noopener" aria-label="BNG en YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a></li><li><a href="https://whatsapp.com/channel/0029Va84lfy0wajvPNPdOz0T" target="_blank" rel="noopener" aria-label="BNG en WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2.5a9.5 9.5 0 0 0-8.2 14.3L2.5 21.5l4.8-1.3A9.5 9.5 0 1 0 12 2.5zM9 7.5c.3 0 .5 0 .7.5l.8 1.9c.1.3 0 .5-.1.7l-.6.7c-.1.2-.2.4 0 .6.6 1.1 1.6 2.1 2.8 2.7.2.1.4.1.6-.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .9-.6 1.8-1.5 2-1 .2-2.7 0-4.9-1.8-1.8-1.5-2.9-3.3-3.2-4.4-.3-1.4.4-2.4.9-3 .2-.2.5-.3.8-.3z"/></svg></a></li><li><a href="https://t.me/bloquenacionalistagalego" target="_blank" rel="noopener" aria-label="BNG en Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-.9.4-.9 1.2 0 1.5l4.6 1.4 1.8 5.6c.2.6.6.7 1.1.3l2.6-2.1 4.9 3.6c.6.4 1.1.2 1.3-.6l3.2-15.3c.2-1-.3-1.5-1.1-1.1zM9.6 14.2l8.8-7.9-7 8.6-.4 3.3z"/></svg></a></li><li><a href="https://www.instagram.com/o_bloque/" target="_blank" rel="noopener" aria-label="BNG en Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2zm0 2A3.5 3.5 0 0 0 4 7.5v9A3.5 3.5 0 0 0 7.5 20h9a3.5 3.5 0 0 0 3.5-3.5v-9A3.5 3.5 0 0 0 16.5 4zM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zm5.3-3.6a1.3 1.3 0 1 1 0 2.6 1.3 1.3 0 0 1 0-2.6z"/></svg></a></li><li><a href="https://www.tiktok.com/@obloque" target="_blank" rel="noopener" aria-label="BNG en TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.2a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.3 6.3 0 1 0 5.3 6.2V8.6a7.6 7.6 0 0 0 4.4 1.4V6.7A4.4 4.4 0 0 1 16.6 2z"/></svg></a></li></ul>
+			</div>
+			<div class="pe__legal">
+				<p>BNG – Bloque Nacionalista Galego · Avda. Rodríguez de Viguri, 16 baixo · 15703 Santiago de Compostela</p>
+				<ul class="pe__legais" role="list" aria-label="Información legal"><li><a href="https://www.bng.gal/estaticas/aviso-legal.html" target="_blank" rel="noopener">Aviso legal<span class="visualmente-oculto"> (abre bng.gal nunha nova xanela)</span></a></li><li><a href="https://www.bng.gal/estaticas/politica-privacidade.html" target="_blank" rel="noopener">Política de privacidade<span class="visualmente-oculto"> (abre bng.gal nunha nova xanela)</span></a></li><li><a href="https://www.bng.gal/estaticas/politica-de-cookies.html" target="_blank" rel="noopener">Política de cookies<span class="visualmente-oculto"> (abre bng.gal nunha nova xanela)</span></a></li><li><a href="https://centinela.lefebvre.es/public/concept/2315227?access=hwTYZvLOz5nJBYtRqYxdC3XkoAoIN2c0%2fGzYGn5Tg2A%3d" target="_blank" rel="noopener">Canle de denuncias<span class="visualmente-oculto"> (abre centinela.lefebvre.es nunha nova xanela)</span></a></li></ul>
+			</div>
+		</div>
+	</footer>
+	<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/bng-xerais/*","/wp-content/themes/hello-elementor/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+			<script>
+				( () => {
+					const lazyloadRunObserver = () => {
+						const lazyloadBackgrounds = document.querySelectorAll( `.e-con.e-parent:not(.e-lazyloaded)` );
+						const lazyloadBackgroundObserver = new IntersectionObserver( ( entries ) => {
+							entries.forEach( ( entry ) => {
+								if ( entry.isIntersecting ) {
+									let lazyloadBackground = entry.target;
+									if( lazyloadBackground ) {
+										lazyloadBackground.classList.add( 'e-lazyloaded' );
+									}
+									lazyloadBackgroundObserver.unobserve( entry.target );
+								}
+							});
+						}, { rootMargin: '200px 0px 200px 0px' } );
+						lazyloadBackgrounds.forEach( ( lazyloadBackground ) => {
+							lazyloadBackgroundObserver.observe( lazyloadBackground );
+						} );
+					};
+					const events = [
+						'DOMContentLoaded',
+						'elementor/lazyload/observe',
+					];
+					events.forEach( ( event ) => {
+						document.addEventListener( event, lazyloadRunObserver );
+					} );
+				} )();
+			</script>
+			<script data-wp-strategy="defer" defer id="bng-main-js" src="https://xerais2026.bng.gal/wp-content/themes/bng-xerais/assets/js/main.js?ver=1.0.11"></script>
+<script id="elementor-webpack-runtime-js" src="https://xerais2026.bng.gal/wp-content/plugins/elementor/assets/js/webpack.runtime.min.js?ver=4.4.0"></script>
+<script id="elementor-frontend-modules-js" src="https://xerais2026.bng.gal/wp-content/plugins/elementor/assets/js/frontend-modules.min.js?ver=4.4.0"></script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://xerais2026.bng.gal/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="elementor-frontend-js-before">
+var elementorFrontendConfig = {"environmentMode":{"edit":false,"wpPreview":false,"isScriptDebug":false},"i18n":{"shareOnFacebook":"Compartir en Facebook","shareOnX":"Compartir en X","pinIt":"Pinear","download":"Descargar","downloadImage":"Descargar imagen","fullscreen":"Pantalla completa","zoom":"Zoom","share":"Compartir","playVideo":"Reproducir v\u00eddeo","previous":"Anterior","next":"Siguiente","close":"Cerrar","a11yCarouselPrevSlideMessage":"Diapositiva anterior","a11yCarouselNextSlideMessage":"Diapositiva siguiente","a11yCarouselFirstSlideMessage":"Esta es la primera diapositiva","a11yCarouselLastSlideMessage":"Esta es la \u00faltima diapositiva","a11yCarouselPaginationBulletMessage":"Ir a la diapositiva"},"is_rtl":false,"breakpoints":{"xs":0,"sm":480,"md":768,"lg":1025,"xl":1440,"xxl":1600},"responsive":{"breakpoints":{"mobile":{"label":"M\u00f3vil vertical","value":767,"default_value":767,"direction":"max","is_enabled":true},"mobile_extra":{"label":"M\u00f3vil horizontal","value":880,"default_value":880,"direction":"max","is_enabled":false},"tablet":{"label":"Tableta vertical","value":1024,"default_value":1024,"direction":"max","is_enabled":true},"tablet_extra":{"label":"Tableta horizontal","value":1200,"default_value":1200,"direction":"max","is_enabled":false},"laptop":{"label":"Port\u00e1til","value":1366,"default_value":1366,"direction":"max","is_enabled":false},"widescreen":{"label":"Pantalla grande","value":2400,"default_value":2400,"direction":"min","is_enabled":false}},"hasCustomBreakpoints":false},"version":"4.4.0","is_static":false,"experimentalFeatures":{"e_font_icon_svg":true,"additional_custom_breakpoints":true,"container":true,"e_optimized_markup":true,"theme_builder_v2":true,"hello-theme-header-footer":true,"e_mcp_revision_snapshots":true,"nested-elements":true,"e_atomic_elements":true,"e_opt_in_v4":true,"import-export-customization":true,"e_pro_atomic_form":true,"e_pro_collection_loop":true,"mega-menu":true},"urls":{"assets":"https:\/\/xerais2026.bng.gal\/wp-content\/plugins\/elementor\/assets\/","ajaxurl":"https:\/\/xerais2026.bng.gal\/wp-admin\/admin-ajax.php","uploadUrl":"https:\/\/xerais2026.bng.gal\/wp-content\/uploads"},"nonces":{"floatingButtonsClickTracking":"9f41644850","atomicFormsSendForm":"e3f67f2b3b"},"swiperClass":"swiper","settings":{"page":[],"editorPreferences":[]},"kit":{"active_breakpoints":["viewport_mobile","viewport_tablet"],"global_image_lightbox":"yes","lightbox_enable_counter":"yes","lightbox_enable_fullscreen":"yes","lightbox_enable_zoom":"yes","lightbox_enable_share":"yes","lightbox_title_src":"title","lightbox_description_src":"description"},"post":{"id":21,"title":"Programa%20electoral%20do%20BNG%20%C2%B7%20Xerais%2029N","excerpt":"","featuredImage":false}};
+//# sourceURL=elementor-frontend-js-before
+</script>
+<script id="elementor-frontend-js" src="https://xerais2026.bng.gal/wp-content/plugins/elementor/assets/js/frontend.min.js?ver=4.4.0"></script>
+<script id="wp-hooks-js" src="https://xerais2026.bng.gal/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="https://xerais2026.bng.gal/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="elementor-pro-frontend-js-before">
+var ElementorProFrontendConfig = {"ajaxurl":"https:\/\/xerais2026.bng.gal\/wp-admin\/admin-ajax.php","nonce":"4b3def97ab","urls":{"assets":"https:\/\/xerais2026.bng.gal\/wp-content\/plugins\/elementor-pro\/assets\/","rest":"https:\/\/xerais2026.bng.gal\/wp-json\/"},"settings":{"lazy_load_background_images":true},"popup":{"hasPopUps":false},"shareButtonsNetworks":{"facebook":{"title":"Facebook","has_counter":true},"twitter":{"title":"Twitter"},"linkedin":{"title":"LinkedIn","has_counter":true},"pinterest":{"title":"Pinterest","has_counter":true},"reddit":{"title":"Reddit","has_counter":true},"vk":{"title":"VK","has_counter":true},"odnoklassniki":{"title":"OK","has_counter":true},"tumblr":{"title":"Tumblr"},"digg":{"title":"Digg"},"skype":{"title":"Skype"},"stumbleupon":{"title":"StumbleUpon","has_counter":true},"mix":{"title":"Mix"},"telegram":{"title":"Telegram"},"pocket":{"title":"Pocket","has_counter":true},"xing":{"title":"XING","has_counter":true},"whatsapp":{"title":"WhatsApp"},"email":{"title":"Email"},"print":{"title":"Print"},"x-twitter":{"title":"X"},"threads":{"title":"Threads"}},"facebook_sdk":{"lang":"es_ES","app_id":""},"lottie":{"defaultAnimationUrl":"https:\/\/xerais2026.bng.gal\/wp-content\/plugins\/elementor-pro\/modules\/lottie\/assets\/animations\/default.json"}};
+//# sourceURL=elementor-pro-frontend-js-before
+</script>
+<script id="elementor-pro-frontend-js" src="https://xerais2026.bng.gal/wp-content/plugins/elementor-pro/assets/js/frontend.min.js?ver=4.4.0"></script>
+<script id="pro-elements-handlers-js" src="https://xerais2026.bng.gal/wp-content/plugins/elementor-pro/assets/js/elements-handlers.min.js?ver=4.4.0"></script>
+<script id="wp-emoji-settings" type="application/json">
+{"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"https://xerais2026.bng.gal/wp-includes/js/wp-emoji-release.min.js?ver=7.1.5"}}
+</script>
+<script type="module">
+/*! This file is auto-generated */
+var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof HTMLScriptElement))throw new Error("Element missing: "+e);const r=JSON.parse(t.text),s=(window._wpemojiSettings=r,"wpEmojiSettingsSupports"),o=["flag","emoji"];function i(e){try{var t={supportTests:e,timestamp:(new Date).valueOf()};sessionStorage.setItem(s,JSON.stringify(t))}catch(e){}}function c(e,t,n){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);t=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(n,0,0);const r=new Uint32Array(e.getImageData(0,0,e.canvas.width,e.canvas.height).data);return t.every((e,t)=>e===r[t])}function p(e,t){e.clearRect(0,0,e.canvas.width,e.canvas.height),e.fillText(t,0,0);var n=e.getImageData(16,16,1,1);for(let e=0;e<n.data.length;e++)if(0!==n.data[e])return!1;return!0}function u(e,t,n,r){switch(t){case"flag":return n(e,"\ud83c\udff3\ufe0f\u200d\u26a7\ufe0f","\ud83c\udff3\ufe0f\u200b\u26a7\ufe0f")?!1:!n(e,"\ud83c\udde8\ud83c\uddf6","\ud83c\udde8\u200b\ud83c\uddf6")&&!n(e,"\ud83c\udff4\udb40\udc67\udb40\udc62\udb40\udc65\udb40\udc6e\udb40\udc67\udb40\udc7f","\ud83c\udff4\u200b\udb40\udc67\u200b\udb40\udc62\u200b\udb40\udc65\u200b\udb40\udc6e\u200b\udb40\udc67\u200b\udb40\udc7f");case"emoji":return!r(e,"\ud83e\u1fac8")}return!1}function f(e,t,n,r){let a;const s=(a="undefined"!=typeof WorkerGlobalScope&&self instanceof WorkerGlobalScope?new OffscreenCanvas(300,150):document.createElement("canvas")).getContext("2d",{willReadFrequently:!0}),o=(s.textBaseline="top",s.font="600 32px Arial",{});return e.forEach(e=>{o[e]=t(s,e,n,r)}),o}function a(e){var t=document.createElement("script");t.src=e,t.defer=!0,document.head.appendChild(t)}r.supports={everything:!0,everythingExceptFlag:!0},new Promise(t=>{let n=function(){try{var e=JSON.parse(sessionStorage.getItem(s));if("object"==typeof e&&"number"==typeof e.timestamp&&(new Date).valueOf()<e.timestamp+604800&&"object"==typeof e.supportTests)return e.supportTests}catch(e){}return null}();if(!n){if("undefined"!=typeof Worker&&"undefined"!=typeof OffscreenCanvas&&"undefined"!=typeof URL&&URL.createObjectURL&&"undefined"!=typeof Blob)try{var e="postMessage("+f.toString()+"("+[JSON.stringify(o),u.toString(),c.toString(),p.toString()].join(",")+"));",r=new Blob([e],{type:"text/javascript"});const a=new Worker(URL.createObjectURL(r),{name:"wpTestEmojiSupports"});return void(a.onmessage=e=>{i(n=e.data),a.terminate(),t(n)})}catch(e){}i(n=f(o,u,c,p))}t(n)}).then(e=>{for(const n in e)r.supports[n]=e[n],r.supports.everything=r.supports.everything&&r.supports[n],"flag"!==n&&(r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&r.supports[n]);var t;r.supports.everythingExceptFlag=r.supports.everythingExceptFlag&&!r.supports.flag,r.supports.everything||((t=r.source||{}).concatemoji?a(t.concatemoji):t.wpemoji&&t.twemoji&&(a(t.twemoji),a(t.wpemoji)))});
+//# sourceURL=https://xerais2026.bng.gal/wp-includes/js/wp-emoji-loader.min.js
+</script>
+</body>
+</html>

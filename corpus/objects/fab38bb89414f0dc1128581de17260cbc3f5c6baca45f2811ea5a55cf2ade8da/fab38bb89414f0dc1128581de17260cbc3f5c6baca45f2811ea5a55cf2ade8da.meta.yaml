@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-bng-2026-fab38bb89414
+url: https://xerais2026.bng.gal/ideas/
+final_url: https://xerais2026.bng.gal/ideas/
+host: xerais2026.bng.gal
+title: Ideas e programa electoral do BNG · Xerais 29N
+publisher: Programa electoral BNG (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T15:11:15.195372+00:00'
+sha256: fab38bb89414f0dc1128581de17260cbc3f5c6baca45f2811ea5a55cf2ade8da
+content_file: text
+raw_file: raw
+content_type: text/html; charset=UTF-8
+source_id: programa-bng-2026
+parser_version: html_text:v1
+text_sha256: 2670c45ab4924618e9c8f1cfc1b781928f4f0c7e75af66745ce3903a61642487
+official_id: ''
+ref_id: 2a79a41ff79a9507e0f1
+run_id: 7f1124b0a480

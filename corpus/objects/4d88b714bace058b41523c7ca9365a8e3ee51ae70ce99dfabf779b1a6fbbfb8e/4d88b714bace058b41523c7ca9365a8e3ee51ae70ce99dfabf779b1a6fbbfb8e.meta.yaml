@@ -1,0 +1,24 @@
+schema_version: 1
+id: 4d88b714bace058b41523c7ca9365a8e3ee51ae70ce99dfabf779b1a6fbbfb8e
+url: https://www.eaj-pnv.eus/es/adjuntos-documentos/21765/pdf/programa-electoral-29n
+final_url: https://www.eaj-pnv.eus/es/adjuntos-documentos/21765/pdf/programa-electoral-29n
+host: www.eaj-pnv.eus
+title: Programa Elecciones Generales 2026 — EAJ-PNV
+publisher: Partido Nacionalista Vasco
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: 4d88b714bace058b41523c7ca9365a8e3ee51ae70ce99dfabf779b1a6fbbfb8e
+text_sha256: 4d88b714bace058b41523c7ca9365a8e3ee51ae70ce99dfabf779b1a6fbbfb8e
+pdf_sha256: 5af7a5b6f67c26bad87ef6c3ca01ae38aa1f1d7d9029efb32fc52482de0c1314
+pdf_bytes: 509986
+pdf_pages: 43
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-pnv-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (pnv-2026.pdf, 43 págs.,
+  pdf_sha256=5af7a5b6f67c26bad87ef6c3ca01ae38aa1f1d7d9029efb32fc52482de0c1314).

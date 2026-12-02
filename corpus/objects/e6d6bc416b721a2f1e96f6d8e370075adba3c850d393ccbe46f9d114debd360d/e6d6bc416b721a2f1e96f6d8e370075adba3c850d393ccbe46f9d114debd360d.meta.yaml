@@ -1,0 +1,24 @@
+schema_version: 1
+id: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+url: https://programaelectoralpp.com/programa-electoral.pdf
+final_url: https://programaelectoralpp.com/programa-electoral.pdf
+host: programaelectoralpp.com
+title: La Reconstrucción Nacional — Programa electoral del Partido Popular (29N 2026)
+publisher: Partido Popular
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+text_sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+pdf_sha256: ae0c35d7ef3faf540acaa79d47abbe3ae2bf56a3a755c4e78a8f5bf3ea49789c
+pdf_bytes: 12304990
+pdf_pages: 64
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-pp-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (pp-2026.pdf, 64 págs.,
+  pdf_sha256=ae0c35d7ef3faf540acaa79d47abbe3ae2bf56a3a755c4e78a8f5bf3ea49789c).
