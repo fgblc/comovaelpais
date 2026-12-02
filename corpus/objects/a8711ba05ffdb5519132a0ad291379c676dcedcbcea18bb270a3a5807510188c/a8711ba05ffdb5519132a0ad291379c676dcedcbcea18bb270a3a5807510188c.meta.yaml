@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-pp-2026-a8711ba05ffd
+url: https://programaelectoralpp.com/dinamico/
+final_url: https://programaelectoralpp.com/dinamico/
+host: programaelectoralpp.com
+title: Programa electoral PP 29N 2026 (portal oficial dinámico)
+publisher: Programa electoral PP (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T09:04:33.249042+00:00'
+sha256: a8711ba05ffdb5519132a0ad291379c676dcedcbcea18bb270a3a5807510188c
+content_file: text
+raw_file: raw
+content_type: text/html; charset=utf-8
+source_id: programa-pp-2026
+parser_version: html_text:v1
+text_sha256: 797246fc34b25bc7dba3fd6ba972becf0c0262fa7b5e79b8f4c0eccb7d4f1ce2
+official_id: ''
+ref_id: 5ee53dd080496c94e609
+run_id: 570030738baa
