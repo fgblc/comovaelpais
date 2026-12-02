@@ -1,19 +1,29 @@
 #!/usr/bin/env python3
 """Genera recortes visuales verificados con resaltado sobre los PDF oficiales.
 
-Lee únicamente los registros `verified` de `ledger/` y los PDF oficiales en
-`var/cache/pdfs/`, invoca el binario nativo Swift PDFKit (`render_proofs.swift`)
-y escribe:
-  - `site/public/proofs/<id>.jpg` (recorte Retina 2x con resaltado dorado)
-  - `site/src/data/proofs.json` (metadatos: imagen, página, pdf_url, pdf_sha256)
+Multiplataforma (Linux/Docker/servidor y macOS):
+  - Backend preferido (Linux y macOS): PyMuPDF (`pip install -r requirements-proofs.txt`)
+  - Backend de respaldo en macOS sin pip extra: Swift + PDFKit (`scripts/render_proofs.swift`)
+
+Uso:
+  python3 scripts/build_proofs.py           # usa PDFs ya cacheados en var/cache/pdfs/
+  python3 scripts/build_proofs.py --fetch   # descarga primero los PDFs oficiales que falten
+
+Escribe:
+  - `site/public/proofs/<id>.jpg` (recorte con resaltado dorado sobre el PDF real)
+  - `site/public/proofs/manifest.json` (versionado junto a los recortes)
+  - `site/src/data/proofs.json` (copia consumida por Astro)
 """
 from __future__ import annotations
 
+import argparse
 import hashlib
 import json
 import re
+import shutil
 import subprocess
 import sys
+import urllib.request
 from pathlib import Path
 
 try:
@@ -61,9 +71,7 @@ def split_queries(text: str) -> list[str]:
     if not clean:
         return []
     out: list[str] = []
-    # Strip trailing merged measure numbers from PSOE scraped snippets (e.g. " 38 38. Movilizar...")
     trimmed = re.split(r"\s+\d{1,3}\s+\d{1,3}\.\s+", clean)[0].strip()
-    # Keep full first sentence (up to 260 chars) so multi-line sentences highlight completely
     sentences = [s.strip() for s in re.split(r"(?<=[.;])\s+", trimmed) if len(s.strip()) >= 18]
     if sentences:
         out.append(sentences[0][:260])
@@ -71,17 +79,14 @@ def split_queries(text: str) -> list[str]:
             out.append(sentences[0][:140])
     out.append(trimmed[:220])
     out.append(trimmed[:110])
-    # Also strip leading measure number like "37. "
     no_num = re.sub(r"^\d{1,3}\.\s+", "", trimmed)
     if no_num != trimmed:
         out.append(no_num[:120])
         out.append(no_num[:65])
-    # Shorter reliable prefixes (helps when PDF hyphenates across lines)
     words = no_num.split()
     for n in (10, 7, 5):
         if len(words) >= n:
             out.append(" ".join(words[:n]))
-    # Deduplicate preserving order
     seen: set[str] = set()
     uniq: list[str] = []
     for q in out:
@@ -92,20 +97,161 @@ def split_queries(text: str) -> list[str]:
     return uniq
 
 
-def compile_swift() -> None:
+def fetch_missing_pdfs() -> None:
+    PDF_DIR.mkdir(parents=True, exist_ok=True)
+    for fname, url in PDF_URLS.items():
+        dest = PDF_DIR / fname
+        if dest.is_file() and dest.stat().st_size > 0:
+            continue
+        req = urllib.request.Request(url, headers={"User-Agent": "espana2030-monitor/0.1 (+https://comovaelpais.es)"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            dest.write_bytes(resp.read())
+        print(f"Descargado {fname} ({dest.stat().st_size // 1024} KB)")
+
+
+def render_with_pymupdf(jobs: list[dict]) -> list[dict]:
+    import fitz  # type: ignore
+
+    doc_cache: dict[str, fitz.Document] = {}
+    results: list[dict] = []
+
+    for job in jobs:
+        pdf_path = job["pdf"]
+        doc = doc_cache.get(pdf_path)
+        if doc is None:
+            try:
+                doc = fitz.open(pdf_path)
+                doc_cache[pdf_path] = doc
+            except Exception as exc:
+                results.append({"id": job["id"], "ok": False, "error": f"No se pudo abrir PDF: {exc}"})
+                continue
+
+        hint = job.get("page_hint")
+        page_order = list(range(len(doc)))
+        if isinstance(hint, int) and 1 <= hint <= len(doc):
+            nearby = [p for p in range(max(0, hint - 3), min(len(doc), hint + 2))]
+            rest = [p for p in page_order if p not in nearby]
+            page_order = nearby + rest
+
+        matched_page = None
+        matched_rects = None
+        matched_query = None
+
+        for raw_q in job["queries"]:
+            q = re.sub(r"\s+", " ", raw_q).strip()
+            if len(q) < 8:
+                continue
+            for pidx in page_order:
+                page = doc[pidx]
+                rects = page.search_for(q)
+                if rects:
+                    matched_page = pidx
+                    matched_rects = rects
+                    matched_query = q
+                    break
+            if matched_page is not None:
+                break
+
+        if matched_page is None or not matched_rects:
+            results.append({"id": job["id"], "ok": False, "error": "Text not found in PDF"})
+            continue
+
+        page = doc[matched_page]
+        pr = page.rect  # PyMuPDF origin: top-left (y increases downward)
+        union = fitz.Rect(matched_rects[0])
+        for r in matched_rects[1:]:
+            union |= r
+
+        pad_top, pad_bottom = 115.0, 105.0
+        min_h, max_h = 250.0, 460.0
+        y0 = max(pr.y0 + 18.0, union.y0 - pad_top)
+        y1 = min(pr.y1 - 18.0, union.y1 + pad_bottom)
+        if y1 - y0 < min_h:
+            extra = (min_h - (y1 - y0)) / 2.0
+            y0 = max(pr.y0 + 18.0, y0 - extra)
+            y1 = min(pr.y1 - 18.0, y1 + extra)
+        if y1 - y0 > max_h:
+            y0 = max(pr.y0 + 18.0, union.y0 - 85.0)
+            y1 = min(pr.y1 - 18.0, y0 + max_h)
+
+        margin_x = min(28.0, pr.width * 0.045)
+        x0 = max(pr.x0, min(pr.x0 + margin_x, union.x0 - 24.0))
+        x1 = min(pr.x1, max(pr.x1 - margin_x, union.x1 + 24.0))
+        clip = fitz.Rect(x0, y0, x1, y1)
+
+        # Draw translucent butter-gold highlighter annotations temporarily, render, then remove
+        annots = []
+        for r in matched_rects:
+            padded = fitz.Rect(r.x0 - 2.0, r.y0 - 1.2, r.x1 + 2.0, r.y1 + 1.2)
+            a = page.add_highlight_annot(padded)
+            a.set_colors(stroke=(0.96, 0.80, 0.34))
+            a.set_opacity(0.72)
+            a.update()
+            annots.append(a)
+
+        pix = page.get_pixmap(matrix=fitz.Matrix(1.6, 1.6), clip=clip, alpha=False)
+        out_path = Path(job["out"])
+        out_path.parent.mkdir(parents=True, exist_ok=True)
+        pix.save(str(out_path), jpg_quality=82)
+
+        for a in annots:
+            page.delete_annot(a)
+
+        results.append({
+            "id": job["id"],
+            "ok": True,
+            "page": matched_page + 1,
+            "width": pix.width,
+            "height": pix.height,
+            "matched": matched_query,
+        })
+
+    for doc in doc_cache.values():
+        doc.close()
+    return results
+
+
+def render_with_swift(jobs: list[dict]) -> list[dict]:
     SWIFT_BIN.parent.mkdir(parents=True, exist_ok=True)
-    if SWIFT_BIN.is_file() and SWIFT_BIN.stat().st_mtime >= SWIFT_SRC.stat().st_mtime:
-        return
-    r = subprocess.run(
-        ["swiftc", "-O", str(SWIFT_SRC), "-o", str(SWIFT_BIN)],
-        capture_output=True, text=True,
-    )
+    if not (SWIFT_BIN.is_file() and SWIFT_BIN.stat().st_mtime >= SWIFT_SRC.stat().st_mtime):
+        r = subprocess.run(["swiftc", "-O", str(SWIFT_SRC), "-o", str(SWIFT_BIN)], capture_output=True, text=True)
+        if r.returncode != 0:
+            sys.exit(f"Error compilando render_proofs.swift:\n{r.stderr}")
+    jobs_file = ROOT / "var" / "cache" / "proof_jobs.json"
+    jobs_file.write_text(json.dumps(jobs, ensure_ascii=False, indent=2), encoding="utf-8")
+    r = subprocess.run([str(SWIFT_BIN), str(jobs_file)], capture_output=True, text=True)
     if r.returncode != 0:
-        sys.exit(f"Error compilando render_proofs.swift:\n{r.stderr}")
+        sys.exit(f"Error ejecutando render_proofs:\n{r.stderr}")
+    return json.loads(r.stdout)
+
+
+def select_backend(forced: str | None) -> str:
+    if forced in ("pymupdf", "swift"):
+        return forced
+    try:
+        import fitz  # noqa: F401
+        return "pymupdf"
+    except ImportError:
+        pass
+    if sys.platform == "darwin" and shutil.which("swiftc") and SWIFT_SRC.is_file():
+        return "swift"
+    sys.exit(
+        "No hay motor de renderizado PDF disponible.\n"
+        "En Linux/servidor instala: python3 -m pip install -r requirements-proofs.txt\n"
+        "(En macOS también funciona sin instalar nada mediante swiftc/PDFKit.)"
+    )
 
 
 def main() -> int:
-    compile_swift()
+    ap = argparse.ArgumentParser(description="Generar recortes visuales PDF resaltados (Linux/macOS).")
+    ap.add_argument("--fetch", action="store_true", help="Descargar PDFs oficiales faltantes a var/cache/pdfs/")
+    ap.add_argument("--backend", choices=["pymupdf", "swift"], default=None, help="Forzar motor de renderizado")
+    args = ap.parse_args()
+
+    if args.fetch:
+        fetch_missing_pdfs()
+
+    backend = select_backend(args.backend)
     pp_lookup = load_pp_programme_lookup()
     PROOFS_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -132,7 +278,6 @@ def main() -> int:
         page_hint: int | None = None
         queries: list[str] = []
 
-        # BOE documents
         m_boe = re.search(r"id=(BOE-A-\d{4}-\d+)", url)
         if m_boe:
             cand = f"{m_boe.group(1)}.pdf"
@@ -140,8 +285,6 @@ def main() -> int:
                 pdf_name = cand
                 page_hint = 1
                 queries = split_queries(quote)
-
-        # PP 29N programme commitments
         elif "programaelectoralpp.com" in url and (PDF_DIR / "pp-2026.pdf").is_file():
             pdf_name = "pp-2026.pdf"
             meas = pp_lookup.get(rid) or {}
@@ -160,8 +303,6 @@ def main() -> int:
             queries.extend(split_queries(quote))
             if meas.get("label"):
                 queries.extend(split_queries(str(meas["label"])))
-
-        # PSOE 29N programme commitments
         elif "lafuerzadelagente.es" in url and (PDF_DIR / "psoe-2026.pdf").is_file():
             pdf_name = "psoe-2026.pdf"
             queries = split_queries(quote)
@@ -184,14 +325,8 @@ def main() -> int:
             "pdf_file": pdf_name,
         }
 
-    jobs_file = ROOT / "var" / "cache" / "proof_jobs.json"
-    jobs_file.write_text(json.dumps(jobs, ensure_ascii=False, indent=2), encoding="utf-8")
+    results = render_with_pymupdf(jobs) if backend == "pymupdf" else render_with_swift(jobs)
 
-    r = subprocess.run([str(SWIFT_BIN), str(jobs_file)], capture_output=True, text=True)
-    if r.returncode != 0:
-        sys.exit(f"Error ejecutando render_proofs:\n{r.stderr}")
-
-    results = json.loads(r.stdout)
     manifest: dict[str, dict] = {}
     ok_count = 0
     miss: list[str] = []
@@ -211,7 +346,7 @@ def main() -> int:
     MANIFEST_OUT.parent.mkdir(parents=True, exist_ok=True)
     MANIFEST_OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     (PROOFS_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"Generados {ok_count}/{len(jobs)} recortes visuales en site/public/proofs/ ({len(miss)} sin localizar)")
+    print(f"[{backend}] Generados {ok_count}/{len(jobs)} recortes visuales en site/public/proofs/ ({len(miss)} sin localizar)")
     for m in miss[:15]:
         print("  MISS:", m)
     return 0
