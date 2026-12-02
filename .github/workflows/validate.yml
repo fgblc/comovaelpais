@@ -55,7 +55,7 @@ jobs:
           PY
       - name: Inmutabilidad del corpus y de hechos verificados
         run: |
-          git fetch origin main --depth=1 || true
+          git fetch origin main || true
           base=$(git rev-parse origin/main 2>/dev/null || echo "")
           if [ -n "$base" ]; then
             # Las altas son legítimas; prohibir modificaciones y borrados de inmutables.
