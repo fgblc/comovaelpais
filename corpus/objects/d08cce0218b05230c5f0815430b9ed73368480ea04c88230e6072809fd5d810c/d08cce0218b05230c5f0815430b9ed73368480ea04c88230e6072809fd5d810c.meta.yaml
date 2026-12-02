@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-d08cce0218b0
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25122
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25122
+host: www.boe.es
+title: Resolución de 17 de noviembre de 2026, de la Subsecretaría, por la que se publica
+  la relación de personas aprobadas en las fases de oposición y concurso del proceso
+  selectivo para ingreso, por promoción interna, en el Cuerpo de Diplomados en Meteorología
+  del Estado, convocado por Resolución de 30 de diciembre de 2025.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:19.777407+00:00'
+sha256: d08cce0218b05230c5f0815430b9ed73368480ea04c88230e6072809fd5d810c
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 62ceccc1da5169426f105c0008f2dcefdbd8d93a5c9f88304b939b16cc90117b
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25122.pdf
+ref_id: 523128c027a577804052
+run_id: '177988213505'
+raw_file: raw

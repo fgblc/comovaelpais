@@ -1,0 +1,36 @@
+id: 2026-11-30-es-cese-gobierno-funciones
+schema_version: 1
+kind: event
+status: verified
+claim: "El Real Decreto 1084/2026 declara el cese de don Pedro Sánchez Pérez-Castejón como Presidente del Gobierno, que continuará en funciones hasta la toma de posesión del nuevo Presidente del Gobierno."
+topic: [regulacion]
+date_of_fact: "2026-11-30"
+published_at: "2026-12-01T00:00:00Z"
+created_at: "2026-12-01T18:05:00Z"
+execution_status: ejecutado
+attribution:
+  issued_by_actor_id: gobierno-central
+  executed_by_actor_id: null
+  territory_ids: [ES]
+source:
+  url: "https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25185"
+  title: "Real Decreto 1084/2026, de 30 de noviembre, por el que se declara el cese de don Pedro Sánchez Pérez-Castejón como Presidente del Gobierno."
+  publisher: "Boletín Oficial del Estado"
+  tier: primary
+  fetched_at: "2026-12-01T18:04:15.150710+00:00"
+  sha256: 37346165ecb150315989962ccd1a2fca1da229f4829217b1000ff8f4cef75ebd
+  snapshot: corpus/objects/37346165ecb150315989962ccd1a2fca1da229f4829217b1000ff8f4cef75ebd/37346165ecb150315989962ccd1a2fca1da229f4829217b1000ff8f4cef75ebd.meta.yaml
+highlight:
+  quote: "Vengo en declarar el cese de don Pedro Sánchez Pérez-Castejón como Presidente del Gobierno, que continuará en funciones hasta la toma de posesión del nuevo Presidente del Gobierno."
+  locator: "Texto original, parte dispositiva"
+  evidence_role: documenta
+  start_char: 1352
+  end_char: 1532
+verification:
+  method: "lectura directa de instantánea canónica BOE"
+  checked_at: "2026-12-01T18:06:00Z"
+  reviewer: "verificador-adversarial"
+  attempted_refutation: true
+  entailment: supported
+  notes: "Real Decreto 1084/2026 dado el 30 de noviembre de 2026 y publicado en el BOE núm. 298 de 1 de diciembre de 2026. Confirma que no ha tomado posesión un nuevo Presidente del Gobierno (T0 sigue pendiente)."
+caveats: "Documenta el cese y paso a funciones tras las elecciones generales conforme a los artículos 62 y 101 de la Constitución; no constituye toma de posesión de un nuevo Ejecutivo."

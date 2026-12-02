@@ -1,0 +1,52 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatementRow from '../../components/StatementRow.astro';
+import { readData } from '../../lib/data';
+
+interface Respaldo { path: string; quote: string; sha256: string; commit: string }
+interface Block { id: string; titulo: string; texto: string; dinamico?: boolean; comandos?: string[]; respaldo?: Respaldo }
+interface Mission { pagina: { titulo: string; resumen: string }; sugerencias?: { habilitado?: boolean; motivo?: string }; bloques: Block[] }
+interface Summary { total: number; backlog_mediatico?: number }
+const mission = readData<Mission>('mission', { pagina: { titulo: 'Misión', resumen: '' }, bloques: [] });
+const summary = readData<Summary>('summary', { total: 0 });
+---
+<BaseLayout title={mission.pagina.titulo} description={mission.pagina.resumen}>
+  <section class="question">
+    <h2>Reglas y límites</h2>
+    <p class="lead">Este proyecto no es un canal oficial del Gobierno de España ni de la Unión Europea. Es un registro de reglas y límites; cada afirmación muestra su respaldo.</p>
+  </section>
+
+  <section class="section">
+    {mission.bloques.map((block) => {
+      const fields = block.id === 'estado_actual' ? [
+        { label: 'Hechos verificados', value: String(summary.total) },
+        { label: 'Titulares de contexto', value: String(summary.backlog_mediatico ?? 0) },
+        { label: 'Comprobación', value: (block.comandos ?? []).join(' · ') },
+      ] : [];
+      return (
+        <StatementRow
+          title={block.titulo}
+          fields={fields}
+          statusLabel={block.respaldo ? 'Respaldo interno' : 'Estado generado'}
+          statusForm={block.respaldo ? 'solid' : 'dashed'}
+          caveats={block.texto}
+          snapshot={block.respaldo ? {
+            texto: block.respaldo.quote,
+            cita: block.respaldo.quote,
+            publicador: block.respaldo.path,
+            instantanea: `commit ${block.respaldo.commit}`,
+            sha256: block.respaldo.sha256,
+          } : undefined}
+          evidenceLabel="Ver respaldo"
+        />
+      );
+    })}
+  </section>
+
+  {mission.sugerencias?.habilitado === false && (
+    <section class="reading-note">
+      <h2>Participación</h2>
+      <p>{mission.sugerencias?.motivo ?? 'Canal de sugerencias no configurado.'}</p>
+    </section>
+  )}
+</BaseLayout>

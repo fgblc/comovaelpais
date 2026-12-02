@@ -1,0 +1,21 @@
+schema_version: 1
+id: bopv-6a2b5096fa52
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605114a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605114a.shtml
+host: www.euskadi.eus
+title: ANUNCIO por el que se emplaza a las personas interesadas en el procedimiento
+  abreviado 564/2026, que se sigue ante la Sección de lo Contencioso-Administrativo
+  del Tribunal de Instancia de Vitoria-Gasteiz. Plaza n.º 4.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:31.764157+00:00'
+sha256: 6a2b5096fa52c1ddaf01434ae71399668d08a0a90cb88b216dccfe7664b1b9bf
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: 798791ff8e65b66fdbc044ed175230ef046de00ee0a27cce3341b3562b192efc
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605114a.shtml
+ref_id: 99931f1396d7c9490fd4
+run_id: 841bdcee76d7
+raw_file: raw

@@ -1,0 +1,24 @@
+schema_version: 1
+id: boe-acda83dd06d6
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39624
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39624
+host: www.boe.es
+title: 'Anuncio de la Delegación Territorial de Economía, Hacienda y Fondos Europeos
+  y de Universidad, Industria, Energía e Innovación en Jaén, por el que se convoca
+  el levantamiento de actas previas a la ocupación de bienes y derechos afectados
+  por el proyecto de instalación fotovoltaica denominada Zumajo II de 49,99 mwp, línea
+  de media tensión 30kv CS Zumajo II- set Zumajo I" en los términos municipales de
+  Marmolejo, Lopera y Arjona (Jaén). EXPTE.: PRETOR 2480.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:46.774316+00:00'
+sha256: acda83dd06d6948e3a522fd12835bfd64eb01596826482be2cb865c5f800fc20
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: e72adb4e80594136aa136cec5d8728d4f05a65f2fc9708550d143200599e18bf
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39624.pdf
+ref_id: a6c1fbd6d520f87414a2
+run_id: '177988213505'
+raw_file: raw

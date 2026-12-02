@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-c36639be9163
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39627
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39627
+host: www.boe.es
+title: AYUNTAMIENTO DE OVIEDO
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:47.133494+00:00'
+sha256: c36639be91637991fb132de3960848b14b89fddf826c77c8457a6d1c20337176
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 0f11f482ca10a185d357fba297747dba33e1afb39d69bb8876f6768c544045ac
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39627.pdf
+ref_id: df6c7ae264fb7356c074
+run_id: '177988213505'
+raw_file: raw

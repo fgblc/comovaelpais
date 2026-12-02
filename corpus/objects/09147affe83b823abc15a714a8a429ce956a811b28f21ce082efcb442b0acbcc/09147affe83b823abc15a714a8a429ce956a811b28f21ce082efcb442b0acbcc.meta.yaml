@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-09147affe83b
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25107
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25107
+host: www.boe.es
+title: Resolución de 18 de noviembre de 2026, de la Universidad de Sevilla, por la
+  que se nombran Profesoras y Profesores Titulares de Universidad.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:17.807806+00:00'
+sha256: 09147affe83b823abc15a714a8a429ce956a811b28f21ce082efcb442b0acbcc
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 710fe57b24ae743ff66f510336d2d93b64917a18b368f2c171e9f567c70c07e0
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25107.pdf
+ref_id: 35fd7768545f3e1af7c4
+run_id: '177988213505'
+raw_file: raw

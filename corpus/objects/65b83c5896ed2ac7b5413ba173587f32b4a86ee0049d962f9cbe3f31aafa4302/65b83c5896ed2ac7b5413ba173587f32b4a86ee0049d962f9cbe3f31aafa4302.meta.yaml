@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-psoe-2026-65b83c5896ed
+url: https://lafuerzadelagente.es/programa/espana-en-el-mundo
+final_url: https://lafuerzadelagente.es/programa/espana-en-el-mundo
+host: lafuerzadelagente.es
+title: Programa electoral PSOE 29N 2026 · espana-en-el-mundo
+publisher: Programa electoral PSOE (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T09:04:36.443040+00:00'
+sha256: 65b83c5896ed2ac7b5413ba173587f32b4a86ee0049d962f9cbe3f31aafa4302
+content_file: text
+raw_file: raw
+content_type: text/html; charset=utf-8
+source_id: programa-psoe-2026
+parser_version: html_text:v1
+text_sha256: 5df21d9eab036a112e393078771dca15670190d1b680be49e5ac7dbb7c71a57c
+official_id: espana-en-el-mundo
+ref_id: f0dfc014c2375aefca4c
+run_id: 15af2fcf1aeb

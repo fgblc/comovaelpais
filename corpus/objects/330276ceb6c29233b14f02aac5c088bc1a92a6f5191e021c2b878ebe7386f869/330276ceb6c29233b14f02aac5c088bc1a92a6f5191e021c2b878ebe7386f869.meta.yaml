@@ -1,0 +1,23 @@
+schema_version: 1
+id: bopv-330276ceb6c2
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605102a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605102a.shtml
+host: www.euskadi.eus
+title: RESOLUCIÓN 5113/2026, de 17 de noviembre, del director gerente de la Organización
+  Sanitaria Integrada Araba, por la que, a petición propia, se dispone el cese de
+  la encargada de equipo de Servicios Generales (Hostelería) del Hospital Universitario
+  Araba (sede Txagorritxu) en la Organización Sanitaria Integrada Araba, de Osakidetza-Servicio
+  vasco de salud.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:26.351182+00:00'
+sha256: 330276ceb6c29233b14f02aac5c088bc1a92a6f5191e021c2b878ebe7386f869
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: a3d813f301fde56ebfed98d5241ff79f31058e5844f6a2e2568f8e7bf46897e2
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605102a.shtml
+ref_id: b0659d3f52ce12fd3c48
+run_id: 841bdcee76d7
+raw_file: raw

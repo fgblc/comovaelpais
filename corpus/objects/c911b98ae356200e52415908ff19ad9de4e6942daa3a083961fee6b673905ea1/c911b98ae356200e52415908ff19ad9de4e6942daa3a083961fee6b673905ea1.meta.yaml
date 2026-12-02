@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-c911b98ae356
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25084
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25084
+host: www.boe.es
+title: Orden PJC/1280/2026, de 23 de noviembre, por la que se otorga destino y se
+  modifica la Orden PJC/21/2025, de 9 de enero, por la que se nombra personal funcionario
+  de carrera del Cuerpo Especial de Facultativos del Instituto Nacional de Toxicología
+  y Ciencias Forenses.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:14.714400+00:00'
+sha256: c911b98ae356200e52415908ff19ad9de4e6942daa3a083961fee6b673905ea1
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: a7b3cff3c9f65a65b4e84e6f512809ab400caf2f56892859b5e56bc349e273dd
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25084.pdf
+ref_id: 4f76bca8a9bf9e85b10b
+run_id: '177988213505'
+raw_file: raw

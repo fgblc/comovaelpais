@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-eb00102401d3
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39538
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39538
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Jefatura de la Sección Económico
+  Administrativa 23 de la Base Aérea de Albacete. Objeto: Servicio de limpieza de
+  la Base Aérea de Albacete, Destacamento la Losilla y Pabellones de Cargo. Expediente:
+  2026/EA23/00001627E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:36.238994+00:00'
+sha256: eb00102401d387bd0bea519cf057d729457b8324279b4fa6b60bc70167a0a690
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: a419a2a391f005d992dc86178cc904486abb1b5189fec67dfc7a2f6e107ed2d2
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39538.pdf
+ref_id: 520961a1c6f2dca8b3a3
+run_id: '177988213505'
+raw_file: raw

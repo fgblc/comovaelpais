@@ -1,0 +1,113 @@
+schema_version: 1
+temas:
+- id: vivienda
+  titulo: Vivienda
+  descripcion: Acceso a la vivienda, alquiler, parque público, suelo y ocupación.
+  topics:
+  - vivienda
+  - alquiler
+- id: sanidad
+  titulo: Sanidad
+  descripcion: Sistema Nacional de Salud, atención primaria, listas de espera y salud
+    pública.
+  topics:
+  - sanidad
+- id: educacion
+  titulo: Educación y cultura
+  descripcion: Enseñanza, becas, formación profesional, universidad, cultura y deporte.
+  topics:
+  - educacion
+  - cultura
+- id: igualdad
+  titulo: Igualdad y derechos
+  descripcion: Derechos de las mujeres, violencia machista y de género, derechos LGTBI,
+    conciliación y familia.
+  topics:
+  - igualdad
+  - derechos_sociales
+- id: proteccion-social
+  titulo: Protección social y pensiones
+  descripcion: Pensiones, dependencia, ingreso mínimo vital, infancia, discapacidad
+    y servicios sociales.
+  topics:
+  - pensiones
+  - proteccion_social
+- id: empleo
+  titulo: Empleo
+  descripcion: Mercado laboral, salarios, jornada de trabajo, contratación y autónomos.
+  topics:
+  - empleo
+- id: impuestos-economia
+  titulo: Impuestos y economía
+  descripcion: Fiscalidad, IRPF, IVA, presupuestos, crecimiento, industria y productividad.
+  topics:
+  - impuestos
+  - economia
+  - industria
+- id: energia-campo
+  titulo: Energía, campo y clima
+  descripcion: Electricidad, transición energética, agricultura, ganadería, agua y
+    medio ambiente.
+  topics:
+  - energia
+  - campo
+  - medio_ambiente
+- id: inmigracion
+  titulo: Inmigración
+  descripcion: Fronteras, visados, asilo, regularización e integración.
+  topics:
+  - inmigracion
+- id: justicia-seguridad
+  titulo: Justicia y seguridad
+  descripcion: Poder Judicial, Código Penal, lucha contra la corrupción, seguridad
+    ciudadana y Defensa.
+  topics:
+  - justicia
+  - seguridad
+  - defensa
+- id: infraestructuras
+  titulo: Infraestructuras y ciencia
+  descripcion: Transporte, ferrocarril, obra pública, digitalización, IA e investigación
+    científica.
+  topics:
+  - infraestructuras
+  - digitalizacion
+  - ciencia
+- id: instituciones-ue
+  titulo: Instituciones, territorios y UE
+  descripcion: Gobierno, Cortes Generales, financiación autonómica, competencias,
+    lenguas, fondos y normativa europea.
+  topics:
+  - regulacion
+  - territorios
+  - UE
+programas:
+  habilitado: false
+  motivo: Sin cobertura completa de extracción y revisión de los programas electorales
+    29N en ninguna sección.
+  convocatoria: null
+  orden:
+  - PP
+  - PSOE
+  - Vox
+  documentos: []
+etiquetas_estado:
+  sin_datos: Todavía no hay datos suficientes
+  no_iniciado: No consta inicio según la regla
+  en_curso: En curso
+  parcial: Avance parcial según la regla
+  cumplido: Objetivo cumplido según la regla
+  cumplido_fuera_de_plazo: Objetivo cumplido después del plazo
+  incumplido: Objetivo no cumplido en el plazo según la regla
+  retirado: Retirado por el emisor, según el documento citado
+  no_evaluable: No se puede medir con la regla disponible
+  dato_obsoleto: El dato disponible está desactualizado
+notas:
+  propuesta: Lo que alguien dijo que haría.
+  actuacion: Lo que una institución hizo o anunció.
+  resultado: Lo que muestra un dato. No demuestra por sí solo quién lo causó.
+  programa: Propuesta de programa. No es una actuación del Gobierno.
+  sin_identificar: No identificado en la versión revisada
+  aviso_programas: Son propuestas publicadas por cada partido. No son actuaciones
+    del Gobierno ni resultados. Esta vista no compara los programas completos ni incluye
+    a todos los partidos.

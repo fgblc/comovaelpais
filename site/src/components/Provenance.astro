@@ -1,0 +1,58 @@
+---
+interface Audit {
+  registro?: string; registro_sha256?: string; instantanea_sha256?: string;
+  texto_sha256?: string; parser_version?: string; commit_artefacto?: string;
+  commit_publicacion?: string; supersedes?: string | null; sucedido_por?: string | null;
+  agente?: string; bead?: string; run?: string; revisor?: string;
+  verificado?: string; creado?: string;
+}
+interface Props { audit?: Audit; commit?: string }
+const { audit, commit } = Astro.props;
+const pares: [string, string][] = [];
+if (audit) {
+  const fijos: [string, string | null | undefined][] = [
+    ['Registro', audit.registro],
+    ['SHA-256 del registro', audit.registro_sha256],
+    ['SHA-256 de bytes', audit.instantanea_sha256],
+    ['SHA-256 del texto', audit.texto_sha256],
+    ['Versión del parser', audit.parser_version],
+    ['Creado', audit.creado],
+    ['Verificado', audit.verificado],
+    ['Revisor', audit.revisor],
+    ['Agente', audit.agente],
+    ['Bead', audit.bead],
+    ['Run', audit.run],
+    ['Commit del artefacto', audit.commit_artefacto],
+    ['Commit de publicación', audit.commit_publicacion],
+  ];
+  for (const [k, v] of fijos) {
+    pares.push([k, v && v.trim() ? v : 'No registrado']);
+  }
+  if (audit.supersedes) pares.push(['Supera', audit.supersedes]);
+  if (audit.sucedido_por) pares.push(['Sucedido por', audit.sucedido_por]);
+}
+const pinnedCommit = commit && commit !== 'No registrado' ? commit : undefined;
+---
+<details class="evidence provenance">
+  <summary>Procedencia técnica</summary>
+  <div class="plate">
+    {pares.length > 0 ? (
+      <dl class="plate-grid">
+        {pares.map(([k, v]) => <><dt>{k}</dt><dd>{v}</dd></>)}
+      </dl>
+    ) : <p class="muted small">Sin metadatos de procedencia registrados.</p>}
+    <p class="small muted">Los nombres de agentes y revisores describen ejecuciones registradas; no garantizan por sí solos independencia, veracidad ni revisión humana. Un dato ausente figura como «No registrado».</p>
+    {pinnedCommit && (
+      <details class="evidence">
+        <summary>Receta de reproducción (fijada a un commit)</summary>
+        <pre class="snapshot"><code>git checkout --detach {pinnedCommit}
+python3 -m pip install -r requirements.txt
+python3 scripts/index.py
+python3 scripts/validate.py
+python3 scripts/build-data.py
+npm --prefix site ci &amp;&amp; npm --prefix site run build</code></pre>
+        <p class="small muted">Instrucción fijada al commit mostrado; no afirma que haya sido ejecutada ni que el resultado sea idéntico byte a byte.</p>
+      </details>
+    )}
+  </div>
+</details>

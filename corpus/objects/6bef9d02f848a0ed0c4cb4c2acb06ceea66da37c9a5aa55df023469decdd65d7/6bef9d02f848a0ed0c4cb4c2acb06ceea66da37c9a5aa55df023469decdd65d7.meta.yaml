@@ -1,0 +1,23 @@
+schema_version: 1
+id: boe-6bef9d02f848
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25172
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25172
+host: www.boe.es
+title: Resolución de 20 de noviembre de 2026, del Centro de Investigaciones Energéticas,
+  Medioambientales y Tecnológicas, O.A., M.P., por la que se publica el Convenio con
+  el Instituto Santa María de los Apóstoles, para la realización de la fase de formación
+  en empresa u organismo equiparado de los alumnos de los grados D y E de Formación
+  Profesional.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:27.219286+00:00'
+sha256: 6bef9d02f848a0ed0c4cb4c2acb06ceea66da37c9a5aa55df023469decdd65d7
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 2e4587e8cfce98bb79188173171d228d3ce298e1e16ca690b34d24f7d4c8f5de
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25172.pdf
+ref_id: 2ffad5753477ef5d401d
+run_id: '177988213505'
+raw_file: raw

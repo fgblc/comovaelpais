@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://espana2030.local/schema/commitment.schema.json",
+  "title": "Commitment v1",
+  "type": "object",
+  "required": ["id", "schema_version", "kind", "status", "promise", "date", "attribution", "created_at", "source", "highlight", "status_detail"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "kind": { "const": "commitment" },
+    "status": { "enum": ["candidate", "verified", "rejected"] },
+    "promise": { "type": "string", "minLength": 5 },
+    "topic": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "source_section": { "type": "string", "minLength": 1 },
+    "date": { "type": "string", "format": "date" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "caveats": { "type": "string" },
+    "supersedes": { "type": "string" },
+    "attribution": { "$ref": "common.schema.json#/$defs/attribution" },
+    "financiacion": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/financiacionItem" } },
+    "source": { "$ref": "common.schema.json#/$defs/source" },
+    "highlight": { "$ref": "common.schema.json#/$defs/highlight" },
+    "verification": { "$ref": "common.schema.json#/$defs/verification" },
+    "target": {
+      "type": ["object", "null"],
+      "required": ["value", "by", "source", "highlight"],
+      "properties": {
+        "value": {},
+        "by": { "type": "string", "format": "date" },
+        "source": { "$ref": "common.schema.json#/$defs/source" },
+        "highlight": { "$ref": "common.schema.json#/$defs/highlight" }
+      }
+    },
+    "rule": {
+      "oneOf": [
+        { "$ref": "common.schema.json#/$defs/commitmentRule" },
+        { "type": "null" }
+      ]
+    },
+    "status_detail": {
+      "type": "object",
+      "required": ["current", "source", "highlight", "verification"],
+      "properties": {
+        "current": { "$ref": "common.schema.json#/$defs/estadoCompromiso" },
+        "observation_id": { "type": ["string", "null"], "minLength": 1 },
+        "source": { "$ref": "common.schema.json#/$defs/source" },
+        "highlight": { "$ref": "common.schema.json#/$defs/highlight" },
+        "verification": { "$ref": "common.schema.json#/$defs/verification" }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "verified" } } },
+      "then": { "required": ["verification"] }
+    },
+    {
+      "if": { "properties": { "status_detail": { "properties": { "current": { "enum": ["cumplido", "cumplido_fuera_de_plazo", "incumplido"] } } } } },
+      "then": {
+        "required": ["target", "rule"],
+        "properties": {
+          "target": { "type": "object" },
+          "rule": { "type": "object" },
+          "status_detail": {
+            "required": ["observation_id"],
+            "properties": { "observation_id": { "type": "string", "minLength": 1 } }
+          }
+        }
+      }
+    }
+  ],
+  "additionalProperties": true
+}

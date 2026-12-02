@@ -1,0 +1,35 @@
+id: pib-nominal-es-eurostat-2025-20261127
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: pib-nominal-es-eurostat
+periodo: "2025"
+valor: 1690012.0
+moneda: EUR
+release_date: "2026-11-27"
+vintage: "2026-11-27"
+revision: false
+created_at: "2026-12-01T18:07:30Z"
+source:
+  url: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=ES&unit=CP_MEUR&na_item=B1GQ&format=JSON"
+  title: "Eurostat nama_10_gdp (ES, B1GQ, CP_MEUR)"
+  publisher: "Eurostat"
+  tier: primary
+  fetched_at: "2026-11-30T10:21:25.310633+00:00"
+  release_date: "2026-11-27"
+  sha256: e47c7b521d01dbdec74e7d21fcc8fbf1a813217d882e3ecc41de5bedc966f2df
+  snapshot: corpus/objects/e47c7b521d01dbdec74e7d21fcc8fbf1a813217d882e3ecc41de5bedc966f2df/e47c7b521d01dbdec74e7d21fcc8fbf1a813217d882e3ecc41de5bedc966f2df.meta.yaml
+highlight:
+  quote: '"50":1690012.0'
+  locator: "JSON value['50'] (dimension.time.category.index['2025'] = 50, updated 2026-11-27T23:00:00+0100)"
+  evidence_role: mide
+  start_char: 643
+  end_char: 657
+verification:
+  method: "comprobación directa de JSON Eurostat y mapa de índices temporales"
+  checked_at: "2026-12-01T18:08:00Z"
+  reviewer: "verificador-adversarial"
+  attempted_refutation: true
+  entailment: supported
+  notes: "Verificado que index 50 corresponde al año 2025 en dimension.time.category.index, con unidad CP_MEUR (precios corrientes, millones de euros) y marca status['50']='p' (provisional)."
+caveats: "Dato provisional ('p') según el campo status de Eurostat en la entrega del 2026-11-27; sujeto a revisiones posteriores que se registrarán como nuevas observaciones."

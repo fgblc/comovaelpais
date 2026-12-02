@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-7a97659757ff
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39605
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39605
+host: www.boe.es
+title: Anuncio de la Comisaría de Aguas de la Confederación Hidrográfica del Guadalquivir
+  de información pública de procedimiento de extinción del derecho de una concesión
+  de aguas públicas para riego y un volumen de 15.000 m³/año a captar de aguas subterráneas
+  en el término municipal de Torredelcampo (Jaén). Expediente X-6/2023-ing.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:44.318984+00:00'
+sha256: 7a97659757ffce816cc1313541fa7d6f4ce0e61afe339157c71beab656ce11e0
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 1a4ac6381088eae8e401199e10c0172f6110c4571abd45f3240aa80af77dbd4f
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39605.pdf
+ref_id: d7f4c5f2269ffa0b2b63
+run_id: '177988213505'
+raw_file: raw

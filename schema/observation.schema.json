@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://espana2030.local/schema/observation.schema.json",
+  "title": "Observation v1",
+  "type": "object",
+  "required": ["id", "schema_version", "kind", "status", "indicator_id", "periodo", "valor", "release_date", "vintage", "created_at", "source", "highlight", "verification"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "kind": { "const": "observation" },
+    "status": { "enum": ["candidate", "verified", "rejected"] },
+    "indicator_id": { "type": "string", "minLength": 1 },
+    "periodo": { "type": "string", "minLength": 1 },
+    "valor": {},
+    "moneda": { "type": "string", "pattern": "^[A-Z]{3}$" },
+    "release_date": { "type": "string", "format": "date" },
+    "vintage": { "type": "string", "minLength": 1 },
+    "revision": { "type": "boolean" },
+    "supersedes": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "caveats": { "type": "string" },
+    "source": { "$ref": "common.schema.json#/$defs/source" },
+    "highlight": { "$ref": "common.schema.json#/$defs/highlight" },
+    "verification": { "$ref": "common.schema.json#/$defs/verification" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "status": { "const": "verified" } } },
+      "then": { "required": ["verification"] }
+    }
+  ],
+  "additionalProperties": true
+}

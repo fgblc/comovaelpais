@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-6e2535fbdfa7
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39570
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39570
+host: www.boe.es
+title: 'Anuncio de corrección de errores de: ADIF - Presidencia. Objeto: Servicios
+  para la realización de la evaluación ambiental y la redacción del proyecto de construcción
+  del nuevo puente de la L300 sobre el río Jarama (p.k. 45+800), Aranjuez (Madrid).
+  Expediente: 3.26/27507.0141.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:40.005079+00:00'
+sha256: 6e2535fbdfa7bf2754bc6578a5429a9cf75c8eead967d9ef293332d58513438f
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: b8bdcd5719844f3352e7e6203f3780728d7d8a5153578b525bb71cd2ab4a8913
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39570.pdf
+ref_id: af997c5b9ed7bf41549d
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-2ba705e6f3cd
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25174
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25174
+host: www.boe.es
+title: Orden CNU/1284/2026, de 24 de noviembre, por la que se modifica la Orden CNU/1144/2026,
+  de 23 de octubre, sobre delegación de competencias.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:27.477911+00:00'
+sha256: 2ba705e6f3cded76b06dbcf81395d864929326357105e475a28ceed9d4283556
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: b0edcbf82a2a0931f9e99927572012bd0f2e77157a127008d7900d64deec2eee
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25174.pdf
+ref_id: ac11d439903a9bff34c5
+run_id: '177988213505'
+raw_file: raw

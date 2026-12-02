@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import StatementRow from '../../components/StatementRow.astro';
+import { formatEsNumber, readData, type EvidenceRecord } from '../../lib/data';
+
+const items = readData<EvidenceRecord[]>('indicators', []).filter((x) => x.status === 'verified');
+const observations = readData<EvidenceRecord[]>('observations', []).filter((x) => x.status === 'verified');
+const obsByIndicator = new Map<string, EvidenceRecord[]>();
+for (const obs of observations) {
+  const key = obs.indicator_id ?? '';
+  if (!key) continue;
+  const list = obsByIndicator.get(key) ?? [];
+  list.push(obs);
+  obsByIndicator.set(key, list);
+}
+const categories = [...new Set(items.map((x) => x.unidad ?? 'sin unidad'))].sort();
+---
+<BaseLayout title="Indicadores">
+  <section class="question">
+    <h2>Definiciones de series oficiales</h2>
+    <p class="lead">Un indicador es una regla para obtener un dato, no una cifra suelta. Una revisión crea otra observación; nunca reescribe la anterior.</p>
+  </section>
+
+  {items.length === 0 ? (
+    <EmptyState title="Todavía no hay datos suficientes" text="Las definiciones y sus valores T0 se publicarán cuando puedan citarse en una fuente oficial." />
+  ) : (
+    <>
+      <FilterBar categories={categories} placeholder="Filtrar indicadores…" />
+      <div>
+        {items.map((item) => {
+          const obsList = obsByIndicator.get(item.id ?? '') ?? [];
+          const latest = obsList[obsList.length - 1];
+          return (
+            <StatementRow
+              title={item.nombre ?? item.id ?? ''}
+              fields={[
+                { label: 'Unidad', value: item.unidad ?? '' },
+                { label: 'Definición', value: item.definicion ?? '' },
+                ...(latest ? [
+                  { label: 'Última observación', value: `${formatEsNumber(latest.valor)} ${item.unidad ?? ''} (${latest.periodo ?? ''})`.trim() },
+                  { label: 'Publicación / vintage', value: `${latest.release_date ?? ''} · ${latest.vintage ?? ''}` },
+                ] : []),
+              ]}
+              statusLabel={latest ? 'Serie verificada con observación' : 'Definición verificada'}
+              caveats={item.caveats ?? latest?.caveats}
+              snapshot={latest?._snapshot ?? item._snapshot}
+              audit={latest?._audit ?? item._audit}
+              category={item.unidad ?? ''}
+              evidenceLabel="Ver dato y fuente oficial"
+            >
+              {latest && (
+                <div slot="hero" class="indicator-hero">
+                  <span class="indicator-value">{formatEsNumber(latest.valor)}</span>
+                  <span class="indicator-unit">{item.unidad ?? ''}</span>
+                  <span class="indicator-meta">{latest.periodo ?? ''} · {latest._snapshot?.publicador ?? item.fuente_id ?? ''} · entrega {latest.release_date ?? ''}</span>
+                </div>
+              )}
+            </StatementRow>
+          );
+        })}
+      </div>
+    </>
+  )}
+</BaseLayout>

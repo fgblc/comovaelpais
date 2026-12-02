@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-4f8ff6b6374a
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39607
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39607
+host: www.boe.es
+title: 'Anuncio de la Confederación Hidrográfica del Duero, O.A, de la modificación
+  de características de concesión de un aprovechamiento de aguas subterráneas, con
+  destino a riego, en el término municipal de Tamariz de Campos (Valladolid). Ref.
+  exp.: MC-0163/2026 (INTEGRA-AYE) VA.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:44.580664+00:00'
+sha256: 4f8ff6b6374a51024629d41a1b162e399fbd75832f5bfaec83898ec56061257d
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 6e8bae9717db32458580ceed9fdbb522ce5c344a44e69e7af6e9afc967af59d0
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39607.pdf
+ref_id: c101e2119ca7a5dca31d
+run_id: '177988213505'
+raw_file: raw

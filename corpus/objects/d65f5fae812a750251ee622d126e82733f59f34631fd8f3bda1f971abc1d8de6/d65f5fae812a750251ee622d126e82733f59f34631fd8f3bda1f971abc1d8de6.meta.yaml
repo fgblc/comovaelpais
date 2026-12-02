@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-d65f5fae812a
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39515
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39515
+host: www.boe.es
+title: CHICLANA DE LA FRONTERA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:33.567901+00:00'
+sha256: d65f5fae812a750251ee622d126e82733f59f34631fd8f3bda1f971abc1d8de6
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: e35002b6345463d28f9573fb3c5614a98b02e452a66dc8433701a3e8352da27b
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39515.pdf
+ref_id: 73ccd92526dd8f307962
+run_id: '177988213505'
+raw_file: raw

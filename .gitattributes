@@ -1,0 +1,6 @@
+*.pdf binary
+*.png binary
+*.jpg binary
+.beads/issues.jsonl linguist-generated=true
+site/src/data/** linguist-generated=true
+corpus/**/*.raw -diff

@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-da9b004ff09c
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39557
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39557
+host: www.boe.es
+title: 'Anuncio de licitación de: 15ª Zona Guardia Civil Galicia. Objeto: Servicio
+  integral de ambulancias en ejercicios de tiro a realizar por unidades de la 15 Zona.
+  Expediente: P9995/11/A/26/2.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:38.475987+00:00'
+sha256: da9b004ff09cec187b641427fe3ea0780a9c4e573cb61ad9a8260df22949acb2
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: c38cf7a7b32b0b4037628d188078513cd2355650a734847157b3bfdcfc06650c
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39557.pdf
+ref_id: 9fe53273dfd62ca80baa
+run_id: '177988213505'
+raw_file: raw

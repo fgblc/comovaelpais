@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-767cd39f7666
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39498
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39498
+host: www.boe.es
+title: PALMA DE MALLORCA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:31.505036+00:00'
+sha256: 767cd39f766616d8527eb4a48838dc025d38482212724f52ff12251da721abc7
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 5f264cc719ee62e647005f9d80ef720bc4e719bb807e4c8a497d1cc62c53ef45
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39498.pdf
+ref_id: ee970a58bd99d34ecd2c
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-54a94b1e76ff
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25176
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25176
+host: www.boe.es
+title: Resolución de 10 de noviembre de 2026, de la Universidad de Valladolid, por
+  la que se publica la modificación del plan de estudios de Graduado o Graduada en
+  Enología.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:27.759106+00:00'
+sha256: 54a94b1e76ff05a887f9169518117d9a13724b63a8ca56a553ef845212fcb300
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 7d6e60a66e5f425cf224808d303bc7d44a2ef5e5dd09cccfe958d1d0908b1d86
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25176.pdf
+ref_id: d2c37baf57f42e50c548
+run_id: '177988213505'
+raw_file: raw

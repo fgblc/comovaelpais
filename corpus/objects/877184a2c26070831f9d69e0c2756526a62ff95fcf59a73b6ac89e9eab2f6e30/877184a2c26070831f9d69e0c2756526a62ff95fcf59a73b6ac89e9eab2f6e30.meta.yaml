@@ -1,0 +1,23 @@
+schema_version: 1
+id: bopv-877184a2c260
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605103a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605103a.shtml
+host: www.euskadi.eus
+title: RESOLUCIÓN 2997/2026, de 18 de noviembre, de la directora gerente de la Organización
+  Sanitaria Integrada Barrualde-Galdakao, por la que se revoca, a petición propia,
+  la asignación de funciones de jefe de la Unidad de Atención Primaria de Arrigorriaga
+  en la Organización Sanitaria Integrada Barrualde-Galdakao de Osakidetza-Servicio
+  vasco de salud.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:26.684702+00:00'
+sha256: 877184a2c26070831f9d69e0c2756526a62ff95fcf59a73b6ac89e9eab2f6e30
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: 21abd0dd60532af2ec3d2b436c95524a804eef192f5260ba690fc6a39a8cd90c
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605103a.shtml
+ref_id: 78733cf67c75c489b31b
+run_id: 841bdcee76d7
+raw_file: raw

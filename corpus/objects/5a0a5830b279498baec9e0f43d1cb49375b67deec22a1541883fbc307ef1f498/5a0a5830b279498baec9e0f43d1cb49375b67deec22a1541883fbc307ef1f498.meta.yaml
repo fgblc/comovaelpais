@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-5a0a5830b279
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25156
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25156
+host: www.boe.es
+title: Resolución de 24 de noviembre de 2026, de la Universidad de León, por la que
+  se convoca concurso de acceso a plazas de cuerpos docentes universitarios.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:24.541116+00:00'
+sha256: 5a0a5830b279498baec9e0f43d1cb49375b67deec22a1541883fbc307ef1f498
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: d9caffc1d6c84c6b9f530a2e50dfb58d34bae6f2ce6ea792320a13104214fe7b
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25156.pdf
+ref_id: 4945f302b4eb1cb1c2e8
+run_id: '177988213505'
+raw_file: raw

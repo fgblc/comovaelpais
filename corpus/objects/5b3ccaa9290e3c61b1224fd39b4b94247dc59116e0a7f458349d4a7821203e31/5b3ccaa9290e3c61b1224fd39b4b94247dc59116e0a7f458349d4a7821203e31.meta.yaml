@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-5b3ccaa9290e
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39588
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39588
+host: www.boe.es
+title: Anuncio de la Delegación Especial de Economía y Hacienda de la Comunidad Valenciana-Valencia
+  (Unidad de Patrimonio del Estado), en relación con el expediente de venta de un
+  inmueble patrimonial de la Administración General del Estado.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:42.089020+00:00'
+sha256: 5b3ccaa9290e3c61b1224fd39b4b94247dc59116e0a7f458349d4a7821203e31
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 3e39150d637ccb1e8e826c19ab5e0e2f757f6a561d941382a5529e3afe1839c1
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39588.pdf
+ref_id: 346f4665b8fb6b61aea8
+run_id: '177988213505'
+raw_file: raw

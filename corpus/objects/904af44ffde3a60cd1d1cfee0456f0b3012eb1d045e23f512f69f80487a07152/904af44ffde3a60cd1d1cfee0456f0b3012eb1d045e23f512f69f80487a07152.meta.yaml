@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-904af44ffde3
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39537
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39537
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Jefatura de la Sección Económico
+  Administrativa 23 de la Base Aérea de Albacete. Objeto: Contrato específico de suministro
+  de alimentación categoría 4 frutas y hortalizas para la Base Aérea de Albacete.
+  Expediente: 2025/EA23/00001551E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:36.134665+00:00'
+sha256: 904af44ffde3a60cd1d1cfee0456f0b3012eb1d045e23f512f69f80487a07152
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: e669391bf0fd5816e39c779bf7a955d88ca885d0a31ccfbf2d8dbede6593f4ce
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39537.pdf
+ref_id: 528e15dd018840bf8bcb
+run_id: '177988213505'
+raw_file: raw

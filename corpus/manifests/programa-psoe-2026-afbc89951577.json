@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_id": "programa-psoe-2026",
+  "run_id": "afbc89951577",
+  "day": "2026-12-02",
+  "methods": [
+    "manual_official"
+  ],
+  "discovered": 1,
+  "downloaded": 1,
+  "duplicates": 0,
+  "failed": 0,
+  "hashes": [
+    "0a8b71c423455d697758ed50a425a633d2a7c52d74804115b840328657177cf1"
+  ],
+  "coverage_status": "partial",
+  "coverage_note": "descarga_puntual_no_ventana_completa"
+}

@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-0ab8f1320ecf
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39492
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39492
+host: www.boe.es
+title: MADRID
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:30.729350+00:00'
+sha256: 0ab8f1320ecf55808d18a67afe6f060d3fac0b9a1d32569e210f2edc3c4c8b26
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 08684eece80c6c638eb7f161d90a4906780b919239f7da6ddb906322deb38f27
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39492.pdf
+ref_id: c5eab5af82c471703fa5
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-81d63f0b5bdf
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25108
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25108
+host: www.boe.es
+title: Resolución de 19 de noviembre de 2026, de la Universidad Autónoma de Madrid,
+  por la que se nombran Profesoras y Profesores Titulares de Universidad.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:17.970130+00:00'
+sha256: 81d63f0b5bdf39b6087d943facd0c203e84998cde7999eea5406aca57dbfe98c
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: abe9557e4c60fb4dd06205957a300813eb033bae16b6834beb02a53e7e1de802
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25108.pdf
+ref_id: 749ef3def91627f4a035
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,25 @@
+schema_version: 1
+id: bopv-113fdfd279ec
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605104a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605104a.shtml
+host: www.euskadi.eus
+title: RESOLUCIÓN 113/2026, de 24 de noviembre, del director de la Secretaría del
+  Gobierno y de Relaciones con el Parlamento, por la que se dispone la publicación
+  del Acuerdo por el que se aprueba la Oferta de Empleo Público, para el año 2026,
+  de la Administración General de la Comunidad Autónoma de Euskadi y sus organismos
+  autónomos, de la Administración educativa de la Comunidad Autónoma de Euskadi, del
+  cuerpo de la Ertzaintza y de los servicios auxiliares de la Administración de seguridad
+  de la Comu
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:27.112531+00:00'
+sha256: 113fdfd279ecdb3c4a6a3ce3724e2442cf1ca680e8ed26d27ead3ed97c40b2fb
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: 34c572616089baf4f6dbd71572e8243751dc17252f4506967fd84a5dcf65f29b
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605104a.shtml
+ref_id: 57aed9247605e48a17ee
+run_id: 841bdcee76d7
+raw_file: raw

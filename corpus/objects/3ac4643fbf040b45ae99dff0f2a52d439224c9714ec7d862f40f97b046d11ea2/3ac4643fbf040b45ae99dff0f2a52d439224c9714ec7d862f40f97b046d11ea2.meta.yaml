@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-3ac4643fbf04
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39609
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39609
+host: www.boe.es
+title: Anuncio de la Demarcación de Costas del País Vasco sobre otorgamiento de concesión
+  para ocupación y aprovechamiento del dominio público marítimo-terrestre en el término
+  municipal de Murueta (Bizkaia).
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:44.824407+00:00'
+sha256: 3ac4643fbf040b45ae99dff0f2a52d439224c9714ec7d862f40f97b046d11ea2
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 0357e634a4ab3ea18b337cac7ce7d11aceb53d14916fdaa5eb08fea20bc934cb
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39609.pdf
+ref_id: 644a319a6190de9af51c
+run_id: '177988213505'
+raw_file: raw

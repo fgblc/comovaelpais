@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-f9d1a152f9e2
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39509
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39509
+host: www.boe.es
+title: ZARAGOZA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:32.842683+00:00'
+sha256: f9d1a152f9e2745e8f3365606ed280b48ac0f29d21866884293740978c570710
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 351b0375cdea22381275418017ab3c034b4c4c7e90aab9687827c1c840804412
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39509.pdf
+ref_id: da5179b2c545d0b3bd9b
+run_id: '177988213505'
+raw_file: raw

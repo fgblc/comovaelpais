@@ -1,0 +1,89 @@
+name: validate
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [data/auto]
+
+jobs:
+  evidence-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 -m pip install -r requirements.txt
+      - name: Construir índice SQLite derivado
+        run: python3 scripts/index.py
+      - name: Validar evidencia (consistencia)
+        run: python3 scripts/validate.py
+      - name: Generar datos públicos desde el índice
+        run: python3 scripts/build-data.py
+      - name: Revalidar datos públicos generados
+        run: python3 scripts/validate.py
+      - name: Frontera de publicación (solo verified)
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          bad = []
+          non_ledger = {'summary.json', 'media.json', 'mission.json', 'explainer.json', 'timeline.json', 'actors.json', 'parties.json', 'proofs.json'}
+          for p in pathlib.Path('site/src/data').glob('*.json'):
+              data = json.loads(p.read_text(encoding='utf-8'))
+              if p.name == 'media.json':
+                  for i, rec in enumerate(data):
+                      if rec.get('evidencia') is not False:
+                          bad.append(f'{p}[{i}] (evidencia!=false)')
+              elif p.name == 'timeline.json':
+                  for i, rec in enumerate(data.get('entradas') or []):
+                      if rec.get('estado') != 'verificada':
+                          bad.append(f'{p}:entradas[{i}]')
+                  if data.get('votacion') and data['votacion'].get('estado') != 'verificada':
+                      bad.append(f'{p}:votacion')
+              elif p.name in non_ledger:
+                  continue
+              else:
+                  for i, rec in enumerate(data):
+                      if rec.get('status') != 'verified':
+                          bad.append(f'{p}[{i}]')
+          if bad:
+              sys.exit('Estados no verificados en datos públicos: ' + ', '.join(bad))
+          print('OK: datos públicos respetan estrictamente la frontera de publicación')
+          PY
+      - name: Inmutabilidad del corpus y de hechos verificados
+        run: |
+          git fetch origin main --depth=1 || true
+          base=$(git rev-parse origin/main 2>/dev/null || echo "")
+          if [ -n "$base" ]; then
+            # Las altas son legítimas; prohibir modificaciones y borrados de inmutables.
+            changed=$(git diff --diff-filter=MD --name-only "$base"...HEAD -- corpus ledger)
+            if [ -n "$changed" ]; then
+              echo "Cambios en almacenamiento inmutable: $changed" >&2
+              exit 1
+            fi
+          fi
+      - name: Trailers de trazabilidad
+        run: |
+          base=$(git rev-parse origin/main 2>/dev/null || echo "")
+          if [ -n "$base" ]; then
+            git log --no-merges --format='%H%n%B%n---END---' "$base"..HEAD | python3 -c '
+          import sys
+          blocks = sys.stdin.read().split("---END---")
+          bad = []
+          for b in blocks:
+              if b.strip() and "Bead-Id:" not in b:
+                  bad.append(b.strip().splitlines()[0])
+          if bad:
+              sys.exit("Commits sin Bead-Id: " + ", ".join(bad))
+          print("OK: todos los commits llevan Bead-Id")'
+          fi
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Compilar sitio
+        run: npm --prefix site ci && npm --prefix site run build
+      - name: Pruebas automatizadas y adversariales
+        run: python3 -m unittest discover -s tests -v

@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-37346165ecb1
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25185
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25185
+host: www.boe.es
+title: Real Decreto 1084/2026, de 30 de noviembre, por el que se declara el cese de
+  don Pedro Sánchez Pérez-Castejón como Presidente del Gobierno.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-01T18:04:15.150710+00:00'
+sha256: 37346165ecb150315989962ccd1a2fca1da229f4829217b1000ff8f4cef75ebd
+content_file: text
+raw_file: raw
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 70674352ea33ca25043485b5ab579804eafd770d688097f7ab24e2f6ccbdd4c2
+official_id: BOE-A-2026-25185
+ref_id: 7cd73b2418d32e59c070
+run_id: 57edd285fa45

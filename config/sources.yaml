@@ -1,0 +1,449 @@
+# Universo de fuentes v1. Una fuente NO es una URL: declara identidad oficial,
+# método de descubrimiento, parser, autenticación, coste y jurisdicción del publicador.
+# `endpoint: null` + `status: candidate` = no verificado; ningún script lo usa.
+schema_version: 1
+
+oficial_base: &oficial
+  official: true
+  evidence_eligible: true
+  tier: primary
+  status: candidate
+  verified_at: null
+  adapter: html
+  cadence: "1d"
+  discovery:
+    method: html_index
+    endpoint: null
+    parser: html_index:v1
+    pagination: por_fecha
+    auth: none
+    cost: free
+  document:
+    url_allowlist: []
+    content_types: [text/html, application/pdf]
+
+gazette_base: &gazette
+  <<: *oficial
+  adapter: html
+  cadence: "1d"
+  discovery: { method: html_index, endpoint: null, parser: gazette_index:v1, pagination: por_fecha, auth: none, cost: free }
+
+api_base: &api
+  <<: *oficial
+  adapter: api
+  cadence: "1d"
+  discovery: { method: api, endpoint: null, parser: official_api:v1, pagination: por_serie, auth: none, cost: free }
+
+rss_base: &rss
+  <<: *oficial
+  adapter: rss
+  cadence: "6h"
+  discovery: { method: rss, endpoint: null, parser: official_rss:v1, pagination: none, auth: none, cost: free }
+
+sources:
+  # --- España: boletines y poder legislativo ---
+  - <<: *gazette
+    id: boe
+    name: "Boletín Oficial del Estado"
+    scope: national
+    url: "https://www.boe.es/"
+    official_hosts: ["boe.es", "www.boe.es"]
+    publisher_actor_id: boe
+    discovery: { method: rss, endpoint: "https://www.boe.es/rss/boe.php", parser: boe_rss:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: ["boe.es/"], content_types: [text/html, application/pdf] }
+    status: verified
+    verified_at: 2026-11-30
+
+  - <<: *gazette
+    id: borme
+    name: "Boletín Oficial del Registro Mercantil"
+    scope: national
+    url: "https://www.boe.es/borme/"
+    official_hosts: ["boe.es", "www.boe.es"]
+    publisher_actor_id: borme
+
+  - <<: *rss
+    id: congreso
+    name: "Congreso de los Diputados"
+    scope: national
+    url: "https://www.congreso.es/"
+    official_hosts: ["congreso.es", "www.congreso.es"]
+    publisher_actor_id: congreso
+
+  - <<: *api
+    id: congreso-votaciones
+    name: "Congreso de los Diputados · Datos Abiertos (Votaciones)"
+    scope: national
+    url: "https://www.congreso.es/es/opendata/votaciones"
+    official_hosts: ["congreso.es", "www.congreso.es"]
+    publisher_actor_id: congreso
+    document: { url_allowlist: ["congreso.es/"], content_types: [application/json, application/xml, text/xml] }
+    notas: "Votaciones nominales por pleno y grupo parlamentario; pendiente de verificación de descarga directa sin bloqueo WAF."
+
+  - <<: *oficial
+    id: programa-pp-2026
+    name: "Programa electoral PP (29N 2026)"
+    scope: national
+    url: "https://programaelectoralpp.com/"
+    official_hosts: ["programaelectoralpp.com", "www.programaelectoralpp.com", "pp.es", "www.pp.es"]
+    publisher_actor_id: pp
+    discovery: { method: html_index, endpoint: "https://programaelectoralpp.com/dinamico/", parser: html_index:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: ["programaelectoralpp.com/", "pp.es/"], content_types: [text/html, application/pdf] }
+    status: verified
+    verified_at: 2026-12-02
+    notas: "Portal oficial del programa electoral 29N 2026 del Partido Popular («La Reconstrucción Nacional»)."
+
+  - <<: *oficial
+    id: programa-psoe-2026
+    name: "Programa electoral PSOE (29N 2026)"
+    scope: national
+    url: "https://lafuerzadelagente.es/programa"
+    official_hosts: ["lafuerzadelagente.es", "www.lafuerzadelagente.es", "psoe.es", "www.psoe.es"]
+    publisher_actor_id: psoe
+    discovery: { method: html_index, endpoint: "https://lafuerzadelagente.es/programa", parser: html_index:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: ["lafuerzadelagente.es/programa", "psoe.es/"], content_types: [text/html, application/pdf] }
+    status: verified
+    verified_at: 2026-12-02
+    notas: "Portal oficial del programa electoral 29N 2026 del PSOE («La fuerza de seguir avanzando»)."
+
+  - <<: *oficial
+    id: programa-vox-2026
+    name: "Programa electoral Vox (29N 2026)"
+    scope: national
+    url: "https://www.voxespana.es/"
+    official_hosts: ["voxespana.es", "www.voxespana.es"]
+    publisher_actor_id: vox
+    document: { url_allowlist: ["voxespana.es/"], content_types: [application/pdf, text/html] }
+    notas: "Fuente primaria de promesas del partido; pendiente de archivar el PDF oficial en corpus/."
+
+  - <<: *rss
+    id: senado
+    name: "Senado"
+    scope: national
+    url: "https://www.senado.es/"
+    official_hosts: ["senado.es", "www.senado.es"]
+    publisher_actor_id: senado
+
+  - <<: *rss
+    id: moncloa
+    name: "La Moncloa"
+    scope: national
+    url: "https://www.lamoncloa.gob.es/"
+    official_hosts: ["lamoncloa.gob.es", "www.lamoncloa.gob.es"]
+    publisher_actor_id: moncloa
+
+  # --- España: datos económicos y regulatorios ---
+  - <<: *api
+    id: ine
+    name: "Instituto Nacional de Estadística"
+    scope: national
+    url: "https://www.ine.es/"
+    official_hosts: ["ine.es", "www.ine.es", "servicios.ine.es"]
+    publisher_actor_id: ine
+
+  - <<: *api
+    id: bde
+    name: "Banco de España"
+    scope: national
+    url: "https://www.bde.es/"
+    official_hosts: ["bde.es", "www.bde.es"]
+    publisher_actor_id: bde
+
+  - <<: *rss
+    id: cnmv
+    name: "Comisión Nacional del Mercado de Valores"
+    scope: national
+    url: "https://www.cnmv.es/"
+    official_hosts: ["cnmv.es", "www.cnmv.es"]
+    publisher_actor_id: cnmv
+
+  - <<: *rss
+    id: hacienda
+    name: "Ministerio de Hacienda"
+    scope: national
+    url: "https://www.hacienda.gob.es/"
+    official_hosts: ["hacienda.gob.es", "www.hacienda.gob.es"]
+    publisher_actor_id: hacienda
+
+  - <<: *rss
+    id: miteco
+    name: "Ministerio para la Transición Ecológica y el Reto Demográfico"
+    scope: national
+    url: "https://www.miteco.gob.es/"
+    official_hosts: ["miteco.gob.es", "www.miteco.gob.es"]
+    publisher_actor_id: miteco
+
+  # --- Unión Europea ---
+  - <<: *api
+    id: eurlex
+    name: "EUR-Lex"
+    scope: eu
+    url: "https://eur-lex.europa.eu/"
+    official_hosts: ["eur-lex.europa.eu"]
+    publisher_actor_id: eurlex
+
+  - <<: *gazette
+    id: doce
+    name: "Diario Oficial de la Unión Europea"
+    scope: eu
+    url: "https://eur-lex.europa.eu/oj/direct-access.html"
+    official_hosts: ["eur-lex.europa.eu"]
+    publisher_actor_id: doce
+
+  - <<: *rss
+    id: comision-eu
+    name: "Comisión Europea"
+    scope: eu
+    url: "https://commission.europa.eu/"
+    official_hosts: ["commission.europa.eu", "ec.europa.eu"]
+    publisher_actor_id: comision-eu
+    discovery: { method: rss, endpoint: "https://ec.europa.eu/commission/presscorner/api/rss?language=es", parser: comision_rss:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: ["ec.europa.eu/commission/presscorner/"], content_types: [text/html, application/pdf] }
+    status: verified
+    verified_at: 2026-11-30
+
+  - <<: *rss
+    id: consejo-eu
+    name: "Consejo de la Unión Europea"
+    scope: eu
+    url: "https://www.consilium.europa.eu/"
+    official_hosts: ["consilium.europa.eu", "www.consilium.europa.eu"]
+    publisher_actor_id: consejo-eu
+
+  - <<: *rss
+    id: parlamento-eu
+    name: "Parlamento Europeo"
+    scope: eu
+    url: "https://www.europarl.europa.eu/"
+    official_hosts: ["europarl.europa.eu", "www.europarl.europa.eu"]
+    publisher_actor_id: parlamento-eu
+
+  - <<: *api
+    id: eurostat
+    name: "Eurostat"
+    scope: eu
+    url: "https://ec.europa.eu/eurostat/"
+    official_hosts: ["ec.europa.eu"]
+    publisher_actor_id: eurostat
+    discovery: { method: api, endpoint: "https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=ES&unit=CP_MEUR&na_item=B1GQ&format=JSON", parser: eurostat_api:v1, pagination: por_serie, auth: none, cost: free }
+    document: { url_allowlist: [], content_types: [application/json] }
+    status: verified
+    verified_at: 2026-11-30
+
+  - <<: *api
+    id: bce
+    name: "Banco Central Europeo"
+    scope: eu
+    url: "https://www.ecb.europa.eu/"
+    official_hosts: ["ecb.europa.eu", "www.ecb.europa.eu"]
+    publisher_actor_id: bce
+
+  # --- Comunidades Autónomas y ciudades autónomas ---
+  - <<: *gazette
+    id: boja
+    name: "Boletín Oficial de la Junta de Andalucía"
+    scope: autonomica
+    url: "https://juntadeandalucia.es/boja/"
+    official_hosts: ["juntadeandalucia.es", "www.juntadeandalucia.es"]
+    publisher_actor_id: gov-andalucia
+
+  - <<: *gazette
+    id: boa
+    name: "Boletín Oficial de Aragón"
+    scope: autonomica
+    url: "https://boa.aragon.es/"
+    official_hosts: ["boa.aragon.es", "aragon.es"]
+    publisher_actor_id: gov-aragon
+
+  - <<: *gazette
+    id: bopa
+    name: "Boletín Oficial del Principado de Asturias"
+    scope: autonomica
+    url: "https://sede.asturias.es/bopa/"
+    official_hosts: ["asturias.es", "sede.asturias.es"]
+    publisher_actor_id: gov-asturias
+
+  - <<: *gazette
+    id: boib
+    name: "Butlletí Oficial de les Illes Balears"
+    scope: autonomica
+    url: "https://boib.caib.es/"
+    official_hosts: ["caib.es", "boib.caib.es"]
+    publisher_actor_id: gov-baleares
+
+  - <<: *gazette
+    id: boc-can
+    name: "Boletín Oficial de Canarias"
+    scope: autonomica
+    url: "https://www.gobiernodecanarias.org/boc/"
+    official_hosts: ["gobiernodecanarias.org", "www.gobiernodecanarias.org"]
+    publisher_actor_id: gov-canarias
+
+  - <<: *gazette
+    id: boc-cant
+    name: "Boletín Oficial de Cantabria"
+    scope: autonomica
+    url: "https://boc.cantabria.es/"
+    official_hosts: ["cantabria.es", "boc.cantabria.es"]
+    publisher_actor_id: gov-cantabria
+
+  - <<: *gazette
+    id: docm
+    name: "Diario Oficial de Castilla-La Mancha"
+    scope: autonomica
+    url: "https://docm.jccm.es/"
+    official_hosts: ["jccm.es", "docm.jccm.es"]
+    publisher_actor_id: gov-castilla-lm
+
+  - <<: *gazette
+    id: bocyl
+    name: "Boletín Oficial de Castilla y León"
+    scope: autonomica
+    url: "https://bocyl.jcyl.es/"
+    official_hosts: ["jcyl.es", "bocyl.jcyl.es"]
+    publisher_actor_id: gov-castilla-yl
+
+  - <<: *gazette
+    id: dogc
+    name: "Diari Oficial de la Generalitat de Catalunya"
+    scope: autonomica
+    url: "https://dogc.gencat.cat/"
+    official_hosts: ["gencat.cat", "dogc.gencat.cat"]
+    publisher_actor_id: gov-cataluna
+
+  - <<: *gazette
+    id: dogv
+    name: "Diari Oficial de la Generalitat Valenciana"
+    scope: autonomica
+    url: "https://dogv.gva.es/"
+    official_hosts: ["gva.es", "dogv.gva.es"]
+    publisher_actor_id: gov-valenciana
+
+  - <<: *gazette
+    id: doe
+    name: "Diario Oficial de Extremadura"
+    scope: autonomica
+    url: "https://doe.juntaex.es/"
+    official_hosts: ["juntaex.es", "doe.juntaex.es"]
+    publisher_actor_id: gov-extremadura
+
+  - <<: *gazette
+    id: dog
+    name: "Diario Oficial de Galicia"
+    scope: autonomica
+    url: "https://www.xunta.gal/dog/"
+    official_hosts: ["xunta.gal", "www.xunta.gal"]
+    publisher_actor_id: gov-galicia
+
+  - <<: *gazette
+    id: bor
+    name: "Boletín Oficial de La Rioja"
+    scope: autonomica
+    url: "https://web.larioja.org/bor-portada"
+    official_hosts: ["larioja.org", "web.larioja.org"]
+    publisher_actor_id: gov-rioja
+
+  - <<: *gazette
+    id: bocm
+    name: "Boletín Oficial de la Comunidad de Madrid"
+    scope: autonomica
+    url: "https://www.bocm.es/"
+    official_hosts: ["bocm.es", "www.bocm.es", "comunidad.madrid"]
+    publisher_actor_id: gov-madrid
+
+  - <<: *gazette
+    id: borm-mu
+    name: "Boletín Oficial de la Región de Murcia"
+    scope: autonomica
+    url: "https://borm.arm.es/"
+    official_hosts: ["arm.es", "borm.arm.es"]
+    publisher_actor_id: gov-murcia
+
+  - <<: *gazette
+    id: bon
+    name: "Boletín Oficial de Navarra"
+    scope: autonomica
+    url: "https://bon.navarra.es/"
+    official_hosts: ["navarra.es", "bon.navarra.es"]
+    publisher_actor_id: gov-navarra
+
+  - <<: *gazette
+    id: bopv
+    name: "Boletín Oficial del País Vasco"
+    scope: autonomica
+    url: "https://www.euskadi.eus/web01-bopv/es/bopv2/datos/Ultimo.shtml"
+    official_hosts: ["euskadi.eus", "www.euskadi.eus"]
+    publisher_actor_id: gov-pais-vasco
+    discovery: { method: rss, endpoint: "https://www.euskadi.eus/bopv2/datos/Ultimo.xml", parser: bopv_rss:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: ["bopv2/"], content_types: [text/html, application/pdf] }
+    status: verified
+    verified_at: 2026-11-30
+
+  - <<: *gazette
+    id: bocce
+    name: "Boletín Oficial de la Ciudad de Ceuta"
+    scope: autonomica
+    url: "https://www.ceuta.es/ceuta/bocce"
+    official_hosts: ["ceuta.es", "www.ceuta.es", "sede.ceuta.es"]
+    publisher_actor_id: gov-ceuta
+
+  - <<: *gazette
+    id: bome
+    name: "Boletín Oficial de la Ciudad Autónoma de Melilla"
+    scope: autonomica
+    url: "https://bomemelilla.es/"
+    official_hosts: ["bomemelilla.es", "melilla.es", "www.melilla.es"]
+    publisher_actor_id: gov-melilla
+
+  # --- Backlog mediático: nunca evidencia ---
+  - id: google-news-es
+    name: "Google News España (backlog de titulares)"
+    official: false
+    evidence_eligible: false
+    purpose: media_backlog
+    tier: secondary
+    scope: national
+    status: verified
+    verified_at: 2026-11-29
+    adapter: rss
+    cadence: "1h"
+    url: "https://news.google.com/"
+    official_hosts: []
+    publisher_actor_id: null
+    discovery: { method: rss, endpoint: "https://news.google.com/rss/search?q=Espa%C3%B1a&hl=es-419&gl=ES&ceid=ES:es", parser: rss_media:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: [], content_types: [] }
+    notas: "Solo metadatos. No citar como fuente de un hecho; no republicar texto."
+
+  - id: google-news-economia
+    name: "Google News economía (backlog de titulares)"
+    official: false
+    evidence_eligible: false
+    purpose: media_backlog
+    tier: secondary
+    scope: national
+    status: candidate
+    verified_at: null
+    adapter: rss
+    cadence: "1h"
+    url: "https://news.google.com/"
+    official_hosts: []
+    publisher_actor_id: null
+    discovery: { method: rss, endpoint: "https://news.google.com/rss/search?q=Espa%C3%B1a+econom%C3%ADa+inversiones&hl=es-419&gl=ES&ceid=ES:es", parser: rss_media:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: [], content_types: [] }
+
+  - id: google-news-ue
+    name: "Google News UE (backlog de titulares)"
+    official: false
+    evidence_eligible: false
+    purpose: media_backlog
+    tier: secondary
+    scope: eu
+    status: candidate
+    verified_at: null
+    adapter: rss
+    cadence: "6h"
+    url: "https://news.google.com/"
+    official_hosts: []
+    publisher_actor_id: null
+    discovery: { method: rss, endpoint: "https://news.google.com/rss/search?q=Uni%C3%B3n+Europea+Espa%C3%B1a&hl=es-419&gl=ES&ceid=ES:es", parser: rss_media:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: [], content_types: [] }

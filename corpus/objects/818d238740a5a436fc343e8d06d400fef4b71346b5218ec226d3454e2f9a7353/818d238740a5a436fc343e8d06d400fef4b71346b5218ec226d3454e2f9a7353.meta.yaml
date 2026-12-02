@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-818d238740a5
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25106
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25106
+host: www.boe.es
+title: Resolución de 18 de noviembre de 2026, de la Universidad Pública de Navarra,
+  por la que se nombra Profesor Titular de Universidad a don Alberto Rodríguez Lorenzana.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:17.676351+00:00'
+sha256: 818d238740a5a436fc343e8d06d400fef4b71346b5218ec226d3454e2f9a7353
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 989e2daa41208c732f91b364101ac87a625b8f5dcc05f8e5956685b19e4ecf4b
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25106.pdf
+ref_id: 4d46fe0d841009d856f1
+run_id: '177988213505'
+raw_file: raw

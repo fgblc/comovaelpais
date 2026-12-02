@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-b8aee531b6ef
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39581
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39581
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Dirección General del Instituto
+  Nacional de las Artes Escénicas y de la Música. Objeto: CDN - Servicio artístico
+  de dirección de escena del espectáculo Los fugaces. Expediente: 2026NAC00033.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:41.172861+00:00'
+sha256: b8aee531b6ef2907ecda6ed11d2f3254ea9da27e5af8dbbcd6b6fe9cbcdb3e4b
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: e6db55e31773965f2a5ab71485f30d30caf3cefdfcfd086f16bb812c8cdc396b
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39581.pdf
+ref_id: b9a7022223e97317a9d5
+run_id: '177988213505'
+raw_file: raw

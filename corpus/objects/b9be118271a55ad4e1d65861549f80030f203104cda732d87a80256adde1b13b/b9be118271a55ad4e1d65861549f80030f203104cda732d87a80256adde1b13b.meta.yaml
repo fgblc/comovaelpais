@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-b9be118271a5
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39574
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39574
+host: www.boe.es
+title: 'Anuncio de licitación de: Junta de Contratación del Ministerio de Agricultura,
+  Pesca y Alimentación. Objeto: Realización de trabajos de desarrollo de la estrategia
+  nacional de conservación y utilización de parientes silvestres de especies cultivadas
+  y plantas silvestres de uso alimentario 2027-30. Expediente: 202605000267.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:40.440702+00:00'
+sha256: b9be118271a55ad4e1d65861549f80030f203104cda732d87a80256adde1b13b
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: daa50a753407400f621631a0f2bac5b7088528b9d5034e6bde97b9db73ab78d2
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39574.pdf
+ref_id: 7f61f528195ebfdfe149
+run_id: '177988213505'
+raw_file: raw

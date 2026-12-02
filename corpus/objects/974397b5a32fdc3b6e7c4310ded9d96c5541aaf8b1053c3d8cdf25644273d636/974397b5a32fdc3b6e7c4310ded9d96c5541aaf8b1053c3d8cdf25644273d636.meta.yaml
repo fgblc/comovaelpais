@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-974397b5a32f
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39534
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39534
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Jefatura de Asuntos Económicos del
+  Mando de Apoyo Logístico. Objeto: Mantenimiento Vehículos URO. Expediente: 2026/ETSAE0906/00004904E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:35.817413+00:00'
+sha256: 974397b5a32fdc3b6e7c4310ded9d96c5541aaf8b1053c3d8cdf25644273d636
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 82e73aa8074df388c56b649eeaae6647f7724fb5e6cf41378da6a037c710965c
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39534.pdf
+ref_id: eae1317ad498efe7ab91
+run_id: '177988213505'
+raw_file: raw

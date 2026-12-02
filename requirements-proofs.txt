@@ -1,0 +1,3 @@
+# Dependencias opcionales para generar recortes visuales PDF en Linux/servidores.
+# En macOS, scripts/build_proofs.py usa PyMuPDF si está instalado y recurre a PDFKit (Swift) si no.
+PyMuPDF>=1.24.0

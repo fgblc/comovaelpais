@@ -1,0 +1,20 @@
+schema_version: 1
+id: bopv-a66f4247c7df
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605101a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605101a.shtml
+host: www.euskadi.eus
+title: DECRETO 200/2026, de 24 de noviembre, por el que se nombra directora general
+  de SPRI-Agencia Vasca de Desarrollo Empresarial.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:25.706855+00:00'
+sha256: a66f4247c7dfc257abe2211b05a4341d382fe1923ac475ebc8ed11c86bc79a61
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: 5380a4a5130998551f1fecf0294230fb3df26ad2f4f1627d763c63c6a028108f
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605101a.shtml
+ref_id: 6f8f1383ea3253881c0d
+run_id: 841bdcee76d7
+raw_file: raw

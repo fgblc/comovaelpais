@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-e653543cdea0
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25117
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25117
+host: www.boe.es
+title: Resolución de 20 de noviembre de 2026, de la Universidad de Alcalá, por la
+  que se nombra Profesor Titular de Universidad a don Joaquín Álvarez Horcajo.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:19.094865+00:00'
+sha256: e653543cdea0a9de7c4965bfa2bbba1466887d9a0747d4516ec9feef6a38463f
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 78a3cd2ae123b450973dfaf4b2025dae1ecba5c965a9f41845801c7eedeb398b
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25117.pdf
+ref_id: d882cb53efee1c4880fe
+run_id: '177988213505'
+raw_file: raw

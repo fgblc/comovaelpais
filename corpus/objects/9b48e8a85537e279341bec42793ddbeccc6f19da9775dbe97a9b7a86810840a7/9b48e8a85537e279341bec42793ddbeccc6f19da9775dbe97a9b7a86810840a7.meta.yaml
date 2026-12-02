@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-9b48e8a85537
+url: https://www.boe.es/boe/dias/2026/11/30/
+final_url: https://www.boe.es/boe/dias/2026/11/30/
+host: www.boe.es
+title: Sumario
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:14.271226+00:00'
+sha256: 9b48e8a85537e279341bec42793ddbeccc6f19da9775dbe97a9b7a86810840a7
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 57be9794296940fc85cdaf95ff5e199192b7ac40653f1f1d04869ca78cecee30
+official_id: https://www.boe.es/boe/dias/2026/11/30/
+ref_id: 93c296e0c3cd839224de
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-6b5befda98e1
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39483
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39483
+host: www.boe.es
+title: VERA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:29.585038+00:00'
+sha256: 6b5befda98e1ef77f177f63b5e3681556fc8c995fef7aff0690d81466017c35c
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 74f808147eb730127cc181e69cc230fe0cd538f0c14e094c79720c375843e762
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39483.pdf
+ref_id: 426b056fbb32d24fde71
+run_id: '177988213505'
+raw_file: raw

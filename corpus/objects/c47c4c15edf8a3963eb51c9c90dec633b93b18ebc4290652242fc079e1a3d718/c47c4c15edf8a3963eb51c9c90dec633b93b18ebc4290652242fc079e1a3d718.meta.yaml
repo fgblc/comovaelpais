@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-c47c4c15edf8
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39542
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39542
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Jefatura de la Sección Económico
+  Administrativa 23 de la Base Aérea de Albacete. Objeto: Suministro gasóleo C para
+  el TLP. Expediente: 2026/EA23/00001733E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:36.680266+00:00'
+sha256: c47c4c15edf8a3963eb51c9c90dec633b93b18ebc4290652242fc079e1a3d718
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: ccb4e45f42a348eefed1c8f8a6b8a9e1e88b71f7fe707655c733c88d7fe6887d
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39542.pdf
+ref_id: ac2cf0552b06a826ba13
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-5affb9f3ff32
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39571
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39571
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Secretaría de Estado de Educación.
+  Objeto: servicio de vigilancia y cuidadodel alumnado que así lo precise, dentro
+  de las dependencias de los institutos de secundaria. Expediente: 2026rB40043.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:40.112233+00:00'
+sha256: 5affb9f3ff320f16165896ccff7d589db04e838f25aae24036f6b2d3fe24cc47
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: b6a9d23a2db076b26da9a7d9a7f7fd94959b7edb19b0e806a0b2534bf3a2f892
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39571.pdf
+ref_id: 5e415af0bc252dedcba8
+run_id: '177988213505'
+raw_file: raw

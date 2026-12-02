@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-6bec5612aa1d
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25137
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25137
+host: www.boe.es
+title: Resolución de 24 de noviembre de 2026, de la Diputación Provincial de Badajoz,
+  referente a la convocatoria para proveer puesto de trabajo por el sistema de concurso.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:22.028047+00:00'
+sha256: 6bec5612aa1d647aeef107800b8d2c85267599b505b23f5f072c9817ebc3810f
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 1c77e968c58edce46d60bf2b86590b72ac293308f2cd053523f8a7d9ae031c88
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25137.pdf
+ref_id: 6ab2987fe27735d750a5
+run_id: '177988213505'
+raw_file: raw

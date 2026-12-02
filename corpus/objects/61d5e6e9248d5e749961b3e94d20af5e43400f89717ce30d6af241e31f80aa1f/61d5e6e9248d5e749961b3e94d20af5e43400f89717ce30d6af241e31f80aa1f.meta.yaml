@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-61d5e6e9248d
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39566
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39566
+host: www.boe.es
+title: 'Anuncio de licitación de: Dirección General de Carreteras. Objeto: OC-P-26003;
+  54.643/26 Rehabilitación estructural del firme de la autovía A-67, Cantabria-Meseta,
+  entre los pp.kk. 52+700 al 67+520, ambas calzadas. Provincia de Palencia.32-P-3360.
+  Expediente: C54263426003.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:39.556057+00:00'
+sha256: 61d5e6e9248d5e749961b3e94d20af5e43400f89717ce30d6af241e31f80aa1f
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 2a1bc386232db04afea016a77d92dff4e544858b3a93ea72bb34ca5142e09e9b
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39566.pdf
+ref_id: 96d68233160f3d466291
+run_id: '177988213505'
+raw_file: raw

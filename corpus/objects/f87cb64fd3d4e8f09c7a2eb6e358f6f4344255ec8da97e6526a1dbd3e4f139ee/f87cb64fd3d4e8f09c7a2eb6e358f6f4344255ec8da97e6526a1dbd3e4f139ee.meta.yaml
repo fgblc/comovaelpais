@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-f87cb64fd3d4
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39637
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39637
+host: www.boe.es
+title: Anuncio de la Comunidad de Regantes de la Puebla del Río sobre convocatoria
+  de Junta.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:48.372806+00:00'
+sha256: f87cb64fd3d4e8f09c7a2eb6e358f6f4344255ec8da97e6526a1dbd3e4f139ee
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: b525ca75285b2bf921555d984bd6283eeec97d482a203636449e80550e069109
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39637.pdf
+ref_id: cc07d2dce6474e981836
+run_id: '177988213505'
+raw_file: raw

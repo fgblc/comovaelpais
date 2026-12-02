@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-245b4547d0fc
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39594
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39594
+host: www.boe.es
+title: Anuncio de la Demarcación de Costas del País Vasco de rectificación de deslinde
+  por ampliación 200 metros de la servidumbre de protección, en el término municipal
+  de Lemoiz (Bizkaia).
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:42.813996+00:00'
+sha256: 245b4547d0fce6518eed14502f47219680376cfc53d96277e54db8ae5d6c9fc9
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 8bc9a5072451ea250baa39c2898b6ddaa9f94c28df3cdb6581b9e82791bab8d7
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39594.pdf
+ref_id: a106e7a3f2f526844e7c
+run_id: '177988213505'
+raw_file: raw

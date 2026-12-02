@@ -1,0 +1,11 @@
+---
+interface Props {
+  title: string;
+  text: string;
+}
+const { title, text } = Astro.props;
+---
+<div class="empty">
+  <p class="empty-title">{title}</p>
+  <p>{text}</p>
+</div>

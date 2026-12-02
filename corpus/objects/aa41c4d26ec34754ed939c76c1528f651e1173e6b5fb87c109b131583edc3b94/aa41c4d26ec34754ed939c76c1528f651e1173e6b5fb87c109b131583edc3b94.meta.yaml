@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-aa41c4d26ec3
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39602
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39602
+host: www.boe.es
+title: 'Anuncio de la Confederación Hidrográfica del Duero, O.A, de resolución de
+  la concesión de un aprovechamiento de aguas subterráneas, con destino a uso ganadero,
+  en el término municipal de Bayubas de Arriba (Soria). Ref. exp.: C-0136/2026 (INTEGRA-AYE)
+  SO.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:43.854001+00:00'
+sha256: aa41c4d26ec34754ed939c76c1528f651e1173e6b5fb87c109b131583edc3b94
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: c0eec782f2c2020054296ff8b85716cd4d2869eac93071b495df5bd807d27462
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39602.pdf
+ref_id: 9c3a62536db74691d322
+run_id: '177988213505'
+raw_file: raw

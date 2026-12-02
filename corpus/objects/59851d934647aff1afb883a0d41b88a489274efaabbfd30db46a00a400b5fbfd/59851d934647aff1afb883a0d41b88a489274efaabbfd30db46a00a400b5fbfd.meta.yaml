@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-59851d934647
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39626
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39626
+host: www.boe.es
+title: AYUNTAMIENTO DE SAN CRISTÓBAL DE ENTREVIÑAS
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:47.007122+00:00'
+sha256: 59851d934647aff1afb883a0d41b88a489274efaabbfd30db46a00a400b5fbfd
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 521dbbfba05f99ff58b2823df73554aa8cdccdbb7ebe334d74d083154e2969cf
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39626.pdf
+ref_id: c289ed5efe9ef6cb8054
+run_id: '177988213505'
+raw_file: raw

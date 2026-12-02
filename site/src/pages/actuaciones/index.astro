@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import StatementRow from '../../components/StatementRow.astro';
+import { actorName, readData, type EvidenceRecord } from '../../lib/data';
+
+const items = readData<EvidenceRecord[]>('events', []).filter((x) => x.status === 'verified');
+const categories = [...new Set(items.flatMap((x) => x.topic ?? []))].sort();
+---
+<BaseLayout title="Actuaciones oficiales">
+  <section class="question">
+    <h2>Actos y disposiciones verificadas</h2>
+    <p class="lead">Solo aparecen aquí los actos oficiales verificados, con su emisor, su fecha del hecho, su cita literal y su instantánea.</p>
+  </section>
+
+  {items.length === 0 ? (
+    <EmptyState title="Todavía no hay datos suficientes" text="Cuando un acto oficial se verifique aparecerá aquí con su cita." />
+  ) : (
+    <>
+      <FilterBar categories={categories} placeholder="Filtrar actuaciones…" />
+      <div>
+        {items.map((item) => (
+          <StatementRow
+            recordId={item.id}
+            title={item.claim ?? item.id ?? ''}
+            fields={[
+              { label: 'Publicador', value: item._snapshot?.publicador ?? '' },
+              { label: 'Fecha del hecho', value: String(item.date_of_fact ?? '') },
+              { label: 'Emisor', value: actorName(item.attribution?.issued_by_actor_id) },
+              { label: 'Ejecutor', value: item.attribution?.executed_by_actor_id ? actorName(item.attribution.executed_by_actor_id) : 'Desconocido (no consta)' },
+            ]}
+            statusLabel="Actuación verificada"
+            caveats={item.caveats}
+            snapshot={item._snapshot}
+            audit={item._audit}
+            category={(item.topic ?? [])[0] ?? ''}
+          />
+        ))}
+      </div>
+    </>
+  )}
+</BaseLayout>

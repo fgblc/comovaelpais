@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-632fec742301
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39523
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39523
+host: www.boe.es
+title: VALENCIA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:34.486109+00:00'
+sha256: 632fec74230170d42dafcc2398592bf6ad2f0cc7e927dd294599193e66fb48b7
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 2d70a862c1ee6a56fb2b13a49c75654e66e33e6cabbd4c90cc2ba9cddc51ea38
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39523.pdf
+ref_id: fdc9cae5772a4b591fc4
+run_id: '177988213505'
+raw_file: raw

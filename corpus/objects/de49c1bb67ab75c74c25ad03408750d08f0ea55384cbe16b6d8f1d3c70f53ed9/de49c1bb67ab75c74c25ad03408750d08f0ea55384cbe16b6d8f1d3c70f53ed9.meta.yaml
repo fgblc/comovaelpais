@@ -1,0 +1,24 @@
+schema_version: 1
+id: boe-de49c1bb67ab
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39618
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39618
+host: www.boe.es
+title: Anuncio de la Delegación Territorial de Economía, Hacienda y Fondos Europeos
+  y de Universidad, Industria, Energía e Innovación, por el que se somete a información
+  pública la solicitud de autorización administrativa previa y declaración en concreto
+  de utilidad pública del proyecto de ejecución "línea aéreo-subterránea alta tensión
+  66 kV doble circuito Jerez-Mirabal / Mirabal-Abiertas", en el término municipal
+  de Jerez de la Frontera.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:45.953173+00:00'
+sha256: de49c1bb67ab75c74c25ad03408750d08f0ea55384cbe16b6d8f1d3c70f53ed9
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 3a232ba9e3e8c8dd4ce460d37f8386a635f9fdf2f3fd0e8b1b2dd66fe6eae965
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39618.pdf
+ref_id: 33631016b6a74f7320ae
+run_id: '177988213505'
+raw_file: raw

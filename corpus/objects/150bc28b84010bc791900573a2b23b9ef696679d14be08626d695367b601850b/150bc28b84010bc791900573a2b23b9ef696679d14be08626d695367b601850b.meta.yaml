@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-150bc28b8401
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25131
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25131
+host: www.boe.es
+title: Resolución de 20 de noviembre de 2026, de la Presidencia del Tribunal de Cuentas,
+  por la que se convoca concurso específico para la provisión de puestos de trabajo.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:21.134022+00:00'
+sha256: 150bc28b84010bc791900573a2b23b9ef696679d14be08626d695367b601850b
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 4c9c4cf38e28b23472f1fb5f8715e2ece85a210921e524fa15abcc0f4ad5e2eb
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25131.pdf
+ref_id: 2fc1d7764a96613e5113
+run_id: '177988213505'
+raw_file: raw

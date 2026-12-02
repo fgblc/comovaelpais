@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-0fc69935356b
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25129
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25129
+host: www.boe.es
+title: Resolución de 20 de noviembre de 2026, de la Dirección General de la Función
+  Pública, por la que se publica la convocatoria para la provisión de puesto de trabajo
+  reservado al personal funcionario de administración local con habilitación de carácter
+  nacional, por el sistema de libre designación.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:20.823718+00:00'
+sha256: 0fc69935356b01aa9617836a2dedba9aedad40e552c6b75f0a0672ff0afe4568
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 00601726e06e46a8154bbb4b4a9c98bac2c3f5849c2aff02684701aae0768ca0
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25129.pdf
+ref_id: 6c3b982b9cb1ad9ae450
+run_id: '177988213505'
+raw_file: raw

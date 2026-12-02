@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://espana2030.local/schema/indicator.schema.json",
+  "title": "Indicator definition v1",
+  "type": "object",
+  "required": ["id", "schema_version", "kind", "status", "nombre", "unidad", "definicion", "fuente_id", "created_at"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9-]+(\\.[a-z0-9-]+)*$" },
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "kind": { "const": "indicator" },
+    "status": { "enum": ["candidate", "verified", "rejected"] },
+    "nombre": { "type": "string", "minLength": 1 },
+    "unidad": { "type": "string", "minLength": 1 },
+    "definicion": { "type": "string", "minLength": 10 },
+    "fuente_id": { "type": "string", "minLength": 1 },
+    "serie": { "type": "string" },
+    "ajuste_estacional": { "type": "string" },
+    "frecuencia": { "type": "string" },
+    "periodo": { "type": "string" },
+    "vintage_policy": { "type": "string" },
+    "created_at": { "type": "string", "format": "date-time" },
+    "baseline_observation_id": { "type": "string" },
+    "supersedes": { "type": "string" },
+    "caveats": { "type": "string" },
+    "territory_ids": { "type": "array", "items": { "$ref": "common.schema.json#/$defs/territoryId" } }
+  },
+  "additionalProperties": true
+}

@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-b48548f4e78c
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25113
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25113
+host: www.boe.es
+title: Resolución de 19 de noviembre de 2026, de la Universidad de Girona, por la
+  que se nombra Catedrático de Universidad a don Luis Bañeras Vives.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:18.613473+00:00'
+sha256: b48548f4e78c3e2c2910a0b622ed8db8d1bb7ae7fe939071ea92a0e6bd2228e8
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: aa0ea8cb70b96f4e9db9a6f94b7de3cf34b05b2401a211565a785abe2a68b419
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25113.pdf
+ref_id: 7a1929abf9c0c4e1e15b
+run_id: '177988213505'
+raw_file: raw

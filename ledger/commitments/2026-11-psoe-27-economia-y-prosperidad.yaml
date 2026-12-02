@@ -1,0 +1,52 @@
+id: 2026-11-psoe-27-economia-y-prosperidad
+schema_version: 1
+kind: commitment
+status: verified
+promise: Transformar España en una potencia tecnológica europea para reducir dependencias
+  externas y fortalecer nuestra competitividad y autonomía tecnológica.…
+topic:
+- digitalizacion
+- industria
+source_section: Economía y prosperidad · Tecnología
+date: '2026-11-29'
+created_at: '2026-12-02T09:05:00Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source: &id001
+  url: https://lafuerzadelagente.es/programa/economia-y-prosperidad
+  publisher: Programa electoral PSOE (29N 2026)
+  tier: primary
+  fetched_at: '2026-12-02T09:04:35.400574+00:00'
+  sha256: 28f35942247ca3b62df125176d395e0fbc4ee0cc18f8ad631ba35a1feb3e34ff
+  snapshot: corpus/objects/28f35942247ca3b62df125176d395e0fbc4ee0cc18f8ad631ba35a1feb3e34ff/28f35942247ca3b62df125176d395e0fbc4ee0cc18f8ad631ba35a1feb3e34ff.meta.yaml
+highlight: &id002
+  quote: 15. Transformar España en una potencia tecnológica europea para reducir dependencias
+    externas y fortalecer nuestra competitividad y autonomía tecnológica. Reforzaremos
+    las capacidades españolas y europeas en inteligencia artificial, superco
+  locator: Programa PSOE 29N 2026 · Economía y prosperidad · Tecnología
+  start_char: 18618
+  end_char: 18858
+  evidence_role: promete
+verification: &id003
+  method: lectura directa de instantánea archivada del portal oficial del programa
+    29N 2026
+  checked_at: '2026-12-02T09:10:00Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Propuesta de programa electoral verificada literalmente en la instantánea;
+    no constituye acto del Gobierno ni resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source: *id001
+  highlight: *id002
+  verification: *id003
+caveats: Propuesta del programa electoral del PSOE para el 29N 2026; sin ancla T0
+  ni evaluación de resultado todavía.

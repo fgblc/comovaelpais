@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-899af20c61d3
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25120
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25120
+host: www.boe.es
+title: Resolución de 25 de noviembre de 2026, de la Subsecretaría, por la que se convoca
+  la provisión de puesto de trabajo por el sistema de libre designación.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:19.447065+00:00'
+sha256: 899af20c61d3806f314561104a1ffeaa88f47bb59f34ce1bd3aeba709296228b
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 9d9ca78cb658797aaad570a4a3e462d831553773c441cbcd1480ee1ea82a74de
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25120.pdf
+ref_id: 3a6c1416aecef58339f0
+run_id: '177988213505'
+raw_file: raw

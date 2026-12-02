@@ -1,0 +1,22 @@
+# Ancla temporal. NINGÚN valor se rellena sin fuente primaria + highlight + instantánea.
+# Ver bead espana2030-10m.1
+government:
+  pais: España
+  legislatura: null            # pendiente de verificar
+  partidos: null               # pendiente de confirmar en fuente primaria
+  toma_de_posesion:
+    date: null                 # YYYY-MM-DD, NUNCA inventar
+    source: null
+    highlight: null
+    snapshot: null
+  investidura:
+    date: null
+    source: null
+    highlight: null
+    snapshot: null
+  status: pending_verification
+
+reglas:
+  - "La fecha de T0 debe citarse de BOE, La Moncloa o Congreso."
+  - "Los KPIs se congelan con el vintage de publicación vigente en T0."
+  - "Una revisión posterior del dato se guarda como nueva observación; nunca se reescribe T0."

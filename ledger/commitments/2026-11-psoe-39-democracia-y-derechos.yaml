@@ -1,0 +1,53 @@
+id: 2026-11-psoe-39-democracia-y-derechos
+schema_version: 1
+kind: commitment
+status: verified
+promise: Desarrollar plenamente la Ley Zerolo, poniendo en funcionamiento la Autoridad
+  Independiente para la Igualdad de Trato y la No Discriminación. 393.…
+topic:
+- igualdad
+- justicia
+source_section: Democracia y derechos · Igualdad de trato
+date: '2026-11-29'
+created_at: '2026-12-02T09:05:00Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source: &id001
+  url: https://lafuerzadelagente.es/programa/democracia-y-derechos
+  publisher: Programa electoral PSOE (29N 2026)
+  tier: primary
+  fetched_at: '2026-12-02T09:04:36.095829+00:00'
+  sha256: baf319d23d0d71513109fad9b3c46445781202dc9d454f13ac23a51c7e7c0f3e
+  snapshot: corpus/objects/baf319d23d0d71513109fad9b3c46445781202dc9d454f13ac23a51c7e7c0f3e/baf319d23d0d71513109fad9b3c46445781202dc9d454f13ac23a51c7e7c0f3e.meta.yaml
+highlight: &id002
+  quote: 392. Desarrollar plenamente la Ley Zerolo, poniendo en funcionamiento la
+    Autoridad Independiente para la Igualdad de Trato y la No Discriminación. 393.
+    Impulsar la aprobación de la Estrategia Estatal para la Igualdad de Trato y la
+    No Discri
+  locator: Programa PSOE 29N 2026 · Democracia y derechos · Igualdad de trato
+  start_char: 15152
+  end_char: 15392
+  evidence_role: promete
+verification: &id003
+  method: lectura directa de instantánea archivada del portal oficial del programa
+    29N 2026
+  checked_at: '2026-12-02T09:10:00Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Propuesta de programa electoral verificada literalmente en la instantánea;
+    no constituye acto del Gobierno ni resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source: *id001
+  highlight: *id002
+  verification: *id003
+caveats: Propuesta del programa electoral del PSOE para el 29N 2026; sin ancla T0
+  ni evaluación de resultado todavía.

@@ -1,0 +1,23 @@
+schema_version: 1
+id: boe-8f4a22a86de7
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25123
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25123
+host: www.boe.es
+title: Resolución de 19 de noviembre de 2026, de la Subsecretaría, por la que se publica
+  la relación de personas aprobadas en las fases de oposición y concurso del proceso
+  selectivo para ingreso, por el sistema general de acceso libre y promoción interna,
+  en el Cuerpo Superior de Meteorólogos del Estado, convocado por Resolución de 30
+  de diciembre de 2025.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:19.909649+00:00'
+sha256: 8f4a22a86de757757ff6adca2e2ade32f424435b744bcd7ade54677eefbc26f0
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 3907b389a79749da933a3830590ecdd0cbf76292cf3317aa863df03173b35c83
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25123.pdf
+ref_id: b930bf6f48fc9041940a
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,23 @@
+schema_version: 1
+id: boe-d88343f62335
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39616
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39616
+host: www.boe.es
+title: 'Anuncio de la Demarcación de Costas en Cantabria sobre solicitud de vertido
+  de materiales depositados en tanque de decantación previo a la distribución del
+  agua captada del mar en la planta de cultivos marinos del Centro Oceanográfico de
+  Santander situada en El Bocal, en el término municipal de Santander. Referencia:
+  AUT02/26/39/0091.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:45.657643+00:00'
+sha256: d88343f623354e5f506480e891ad62808e0159f9c1d2fa960a5999f3d4a4130c
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 30d8794141b26a17d9eaa19a5d6fd32a1cafe1f5012e286bfd2f4fe4f20861ac
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39616.pdf
+ref_id: deac1e1be80138ead159
+run_id: '177988213505'
+raw_file: raw

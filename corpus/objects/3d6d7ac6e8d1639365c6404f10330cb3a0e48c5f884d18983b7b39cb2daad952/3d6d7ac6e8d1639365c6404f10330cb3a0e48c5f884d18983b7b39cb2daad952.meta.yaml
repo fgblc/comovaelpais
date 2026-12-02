@@ -1,0 +1,22 @@
+schema_version: 1
+id: bopv-3d6d7ac6e8d1
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605110a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605110a.shtml
+host: www.euskadi.eus
+title: RESOLUCIÓN de 21 de octubre de 2026, de la viceconsejera de Políticas Educativas,
+  por la que se hace pública la relación de entidades beneficiarias y las cuantías
+  de las subvenciones concedidas de las subvenciones para la contratación de servicios
+  de interpretación consecutiva en centros concertados durante el curso 2025-2026.
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:30.013370+00:00'
+sha256: 3d6d7ac6e8d1639365c6404f10330cb3a0e48c5f884d18983b7b39cb2daad952
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: 08c7b374771b14bea975ef47e45bf9d08f500e6ed901a67ac0fc5ca5b6e95a8c
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605110a.shtml
+ref_id: 5558a9f7a506486682f4
+run_id: 841bdcee76d7
+raw_file: raw

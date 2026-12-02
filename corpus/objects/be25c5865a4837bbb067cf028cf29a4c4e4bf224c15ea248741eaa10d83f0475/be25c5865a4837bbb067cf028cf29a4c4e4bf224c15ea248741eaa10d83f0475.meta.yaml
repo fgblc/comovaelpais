@@ -1,0 +1,24 @@
+schema_version: 1
+id: boe-be25c5865a48
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39621
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39621
+host: www.boe.es
+title: 'Anuncio de la Delegación Territorial de Economía, Hacienda y Fondos Europeos
+  y de Universidad, Industria, Energía e Innovación en Jaén, por el que se convoca
+  el levantamiento de actas previas a la ocupación de bienes y derechos afectados
+  por el proyecto de instalación fotovoltaica denominada Zumajo I de 49,99 mwp, línea
+  alta tensión 132kv set Zumajo I – SET Promotores Guadame y subestación set Zumajo
+  I, en el término municipal de Marmolejo (Jaén). EXPTE.: PRETOR 2479.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:46.336695+00:00'
+sha256: be25c5865a4837bbb067cf028cf29a4c4e4bf224c15ea248741eaa10d83f0475
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: a986177ac15375592a4759dc6bc20fc50190cf952fa5a6ca1ae0298fc696680f
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39621.pdf
+ref_id: 846806d5d18d4e5d2f3a
+run_id: '177988213505'
+raw_file: raw

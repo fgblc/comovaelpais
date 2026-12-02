@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-90bb858c0611
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39513
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39513
+host: www.boe.es
+title: PAMPLONA/IRUÑA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:33.337900+00:00'
+sha256: 90bb858c06112e357f9734e0faea65f3c1373ba8296c78dd62d5ebbd8c830e38
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 352ea0f5a8680ff7652acd25a6dde2161dec128747e175cd9f0a280147be4713
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39513.pdf
+ref_id: 6df3be87c65539ddb7eb
+run_id: '177988213505'
+raw_file: raw

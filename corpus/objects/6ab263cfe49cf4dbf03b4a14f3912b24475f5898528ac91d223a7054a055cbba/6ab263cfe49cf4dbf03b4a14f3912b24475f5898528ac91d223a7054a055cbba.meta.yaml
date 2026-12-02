@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-6ab263cfe49c
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25153
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25153
+host: www.boe.es
+title: Resolución de 24 de noviembre de 2026, del Ayuntamiento de Villaquilambre (León),
+  referente a la convocatoria para proveer varias plazas.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:24.092633+00:00'
+sha256: 6ab263cfe49cf4dbf03b4a14f3912b24475f5898528ac91d223a7054a055cbba
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 82b0adad42bc1b24e34ac5cfd9e37fd3038b744d2a28a6a427b6df446d5ea579
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25153.pdf
+ref_id: 173499d397ff078df419
+run_id: '177988213505'
+raw_file: raw

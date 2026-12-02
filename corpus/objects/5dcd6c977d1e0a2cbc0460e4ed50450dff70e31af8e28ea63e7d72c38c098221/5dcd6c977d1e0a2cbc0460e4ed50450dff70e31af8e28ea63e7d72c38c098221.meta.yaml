@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-5dcd6c977d1e
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39595
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39595
+host: www.boe.es
+title: Anuncio de la Comisaría de Aguas de la Confederación Hidrográfica del Ebro
+  sobre la resolución del expediente de concesión de un aprovechamiento de aguas públicas,
+  de referencia 2024-A-78 en el término municipal de Sorauren - Ezcabarte (Navarra).
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:42.948268+00:00'
+sha256: 5dcd6c977d1e0a2cbc0460e4ed50450dff70e31af8e28ea63e7d72c38c098221
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: a5548fd628bcc506f794718e97e1dea26fd82cbe5d46fded9120dac71a034aa7
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39595.pdf
+ref_id: 02a818df30118bb4446f
+run_id: '177988213505'
+raw_file: raw

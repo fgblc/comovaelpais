@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-fd855357f49a
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39600
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39600
+host: www.boe.es
+title: Anuncio de la Confederación Hidrográfica del Duero, O.A., de información pública
+  de revisión de autorización de vertido de aguas residuales, en el término municipal
+  de Cardeñosa (Ávila).
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:43.588585+00:00'
+sha256: fd855357f49a86a9f922f5c3ac496bde2b1f5c1a26e7405cb74ed4ed37339a5b
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 9b8d89f4ac4f758d315d1594ebb3ece228792b882549bf37096d48f6d1432fc8
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39600.pdf
+ref_id: 89d18607fbb3767ca1ac
+run_id: '177988213505'
+raw_file: raw

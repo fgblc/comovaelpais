@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-f403d60a6c4b
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39484
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39484
+host: www.boe.es
+title: VILANOVA I LA GELTRU
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:29.690774+00:00'
+sha256: f403d60a6c4b90fae9d173d8a546f1a024f75015f907d51a5a2aed0cf79c9e15
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: f7f029fb9a6a26d6257d3ee3b65e66de67e22ae57d784c17b024ed94ca05ad95
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39484.pdf
+ref_id: 30540b7857e4cb6ada9c
+run_id: '177988213505'
+raw_file: raw

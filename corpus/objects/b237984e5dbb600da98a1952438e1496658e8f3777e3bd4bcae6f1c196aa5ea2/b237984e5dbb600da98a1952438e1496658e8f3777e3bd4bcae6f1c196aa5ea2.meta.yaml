@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-psoe-2026-b237984e5dbb
+url: https://lafuerzadelagente.es/programa/estado-del-bienestar
+final_url: https://lafuerzadelagente.es/programa/estado-del-bienestar
+host: lafuerzadelagente.es
+title: Programa electoral PSOE 29N 2026 · estado-del-bienestar
+publisher: Programa electoral PSOE (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T09:04:35.052088+00:00'
+sha256: b237984e5dbb600da98a1952438e1496658e8f3777e3bd4bcae6f1c196aa5ea2
+content_file: text
+raw_file: raw
+content_type: text/html; charset=utf-8
+source_id: programa-psoe-2026
+parser_version: html_text:v1
+text_sha256: 87a147e14ccd7da8edf3055b0ec2d2157c7bbcf1c55292e820ca85c975ef7087
+official_id: estado-del-bienestar
+ref_id: b2f4f249a351832340fb
+run_id: 44e7cbd161de

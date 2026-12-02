@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-59dee756e087
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39628
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39628
+host: www.boe.es
+title: ORGANISMO AUTÓNOMO DE GESTIÓN TRIBUTARIA DEL AYUNTAMIENTO DE MÁLAGA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:47.248215+00:00'
+sha256: 59dee756e08729753ae5ceb31fc94f72290f53824b4f2bef006ef20a7da548e2
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 121a2f76963bb89c671bf0162637ed71e497576611ee5ec49bb1a7a7d84188e7
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39628.pdf
+ref_id: 89baca3bf2dcb236217a
+run_id: '177988213505'
+raw_file: raw

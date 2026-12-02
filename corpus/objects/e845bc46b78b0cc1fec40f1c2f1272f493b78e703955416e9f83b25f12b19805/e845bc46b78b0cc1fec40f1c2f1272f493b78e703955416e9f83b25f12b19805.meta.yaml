@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-e845bc46b78b
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39479
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39479
+host: www.boe.es
+title: AVILES
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:29.081628+00:00'
+sha256: e845bc46b78b0cc1fec40f1c2f1272f493b78e703955416e9f83b25f12b19805
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 3a2dfec94e04ebf84a90b52a00643a7f5fa068aa328df48efd0f0bb8b5cae7e5
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39479.pdf
+ref_id: 6ff14b1c727cfc3ba9e9
+run_id: '177988213505'
+raw_file: raw

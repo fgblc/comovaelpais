@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://espana2030.local/schema/snapshot.schema.json",
+  "title": "Snapshot metadata v1",
+  "type": "object",
+  "required": ["schema_version", "id", "url", "publisher", "tier", "fetched_at", "sha256", "content_file", "content_type"],
+  "properties": {
+    "schema_version": { "$ref": "common.schema.json#/$defs/schemaVersion" },
+    "id": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "format": "uri", "minLength": 1 },
+    "final_url": { "type": "string", "format": "uri" },
+    "host": { "type": "string" },
+    "title": { "type": "string" },
+    "publisher": { "type": "string", "minLength": 1 },
+    "tier": { "const": "primary" },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "content_file": { "type": "string", "minLength": 1 },
+    "raw_file": { "type": "string", "minLength": 1 },
+    "content_type": { "type": "string", "minLength": 1 },
+    "source_id": { "type": "string" },
+    "parser_version": { "type": "string" },
+    "run_id": { "type": "string" },
+    "bead_id": { "type": "string" },
+    "release_date": { "type": "string", "format": "date" },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": true
+}

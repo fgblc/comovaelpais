@@ -1,0 +1,20 @@
+---
+interface Props {
+  value: string | number;
+  label: string;
+  note?: string;
+  href?: string;
+}
+const { value, label, note, href } = Astro.props;
+---
+{href ? (
+  <a class="stat" href={href}>
+    <b>{value}</b><span>{label}</span>
+    {note && <span class="small">{note}</span>}
+  </a>
+) : (
+  <div class="stat">
+    <b>{value}</b><span>{label}</span>
+    {note && <span class="small">{note}</span>}
+  </div>
+)}

@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-ec95ae7fa37b
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25150
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25150
+host: www.boe.es
+title: Resolución de 24 de noviembre de 2026, del Ayuntamiento de Utiel (Valencia/València),
+  referente a la convocatoria para proveer una plaza.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:23.678345+00:00'
+sha256: ec95ae7fa37b74eff37172dc979920d3486a93270eb3e380a15656a819aa28de
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: c3c1ff731fb2c560edec05dff74c0e9a2f7a6ef3ea987713c76b3f5aaadd6902
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25150.pdf
+ref_id: bc7ea1f56e3ddcff71fe
+run_id: '177988213505'
+raw_file: raw

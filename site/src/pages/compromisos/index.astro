@@ -1,0 +1,47 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import StatementRow from '../../components/StatementRow.astro';
+import { actorName, readData, statusForm, type EvidenceRecord } from '../../lib/data';
+
+const items = readData<EvidenceRecord[]>('commitments', []).filter((x) => x.status === 'verified');
+const categories = [...new Set(items.map((x) => x.status_detail?.current ?? 'sin_datos'))].sort();
+---
+<BaseLayout title="Compromisos">
+  <section class="question">
+    <h2>Qué se prometió y cómo se mide</h2>
+    <p class="lead">La situación se describe con la regla y el dato disponible. No es una valoración del Gobierno ni de un partido.</p>
+  </section>
+
+  {items.length === 0 ? (
+    <EmptyState title="Todavía no hay datos suficientes" text="Cuando una promesa pueda vincularse a una fuente oficial y a una regla verificable aparecerá aquí." />
+  ) : (
+    <>
+      <FilterBar categories={categories} placeholder="Filtrar compromisos…" />
+      <div>
+        {items.map((item) => (
+          <StatementRow
+            recordId={item.id}
+            title={item.promise ?? item.id ?? ''}
+            fields={[
+              { label: 'Quién lo propuso', value: actorName(item.attribution?.party_actor_id ?? item.attribution?.issued_by_actor_id) },
+              ...(item.source_section ? [{ label: 'Epígrafe del programa', value: item.source_section }] : []),
+              { label: 'Fecha del documento', value: String(item.date ?? item.date_of_fact ?? '') },
+              { label: 'Meta', value: item.target?.value != null ? String(item.target.value) : '' },
+              { label: 'Plazo indicado', value: item.target?.by ?? '' },
+              { label: 'Cómo se mide', value: item.rule?.indicator_id ?? item.metric ?? '' },
+            ]}
+            statusLabel={item.status_detail?.current?.replace(/_/g, ' ') ?? 'sin datos'}
+            statusForm={statusForm(item.status_detail?.current)}
+            caveats={item.caveats}
+            snapshot={item._snapshot}
+            audit={item._audit}
+            category={item.status_detail?.current ?? ''}
+            evidenceLabel="Ver la promesa original"
+          />
+        ))}
+      </div>
+    </>
+  )}
+</BaseLayout>

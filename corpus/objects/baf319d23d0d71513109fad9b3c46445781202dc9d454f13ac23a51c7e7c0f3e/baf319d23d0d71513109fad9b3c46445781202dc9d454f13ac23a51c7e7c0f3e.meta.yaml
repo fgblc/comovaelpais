@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-psoe-2026-baf319d23d0d
+url: https://lafuerzadelagente.es/programa/democracia-y-derechos
+final_url: https://lafuerzadelagente.es/programa/democracia-y-derechos
+host: lafuerzadelagente.es
+title: Programa electoral PSOE 29N 2026 · democracia-y-derechos
+publisher: Programa electoral PSOE (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T09:04:36.095829+00:00'
+sha256: baf319d23d0d71513109fad9b3c46445781202dc9d454f13ac23a51c7e7c0f3e
+content_file: text
+raw_file: raw
+content_type: text/html; charset=utf-8
+source_id: programa-psoe-2026
+parser_version: html_text:v1
+text_sha256: b4ec62a466092e5982a3552c9c20b733393cba88e157f4fc146e6e52b3ba35a7
+official_id: democracia-y-derechos
+ref_id: 2ca36c4b92ac23a011e9
+run_id: 7205f14cf470

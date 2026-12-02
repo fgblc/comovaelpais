@@ -1,0 +1,19 @@
+schema_version: 1
+id: eurostat-e47c7b521d01
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=ES&unit=CP_MEUR&na_item=B1GQ&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=ES&unit=CP_MEUR&na_item=B1GQ&format=JSON
+host: ec.europa.eu
+title: release eurostat
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-11-30T10:21:25.310633+00:00'
+sha256: e47c7b521d01dbdec74e7d21fcc8fbf1a813217d882e3ecc41de5bedc966f2df
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: e47c7b521d01dbdec74e7d21fcc8fbf1a813217d882e3ecc41de5bedc966f2df
+official_id: 9364f38a2472c7143802
+ref_id: 371a3be9f7794a9e49d5
+run_id: 841bdcee76d7
+raw_file: raw

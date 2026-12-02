@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-psoe-2026-8019d67f26f2
+url: https://lafuerzadelagente.es/programa/destacadas
+final_url: https://lafuerzadelagente.es/programa/destacadas
+host: lafuerzadelagente.es
+title: Programa electoral PSOE 29N 2026 · destacadas
+publisher: Programa electoral PSOE (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T09:04:33.634195+00:00'
+sha256: 8019d67f26f2a7209ed8a464cc754f23f1b17374b2e2666508f16541ab86ca7e
+content_file: text
+raw_file: raw
+content_type: text/html; charset=utf-8
+source_id: programa-psoe-2026
+parser_version: html_text:v1
+text_sha256: 92bd7632f279d018b4bf6d06bb96baff0d832f62a4e707b73176c3c4814c9b1a
+official_id: destacadas
+ref_id: f6a29e642d1cbd9145ed
+run_id: '902849594456'

@@ -1,0 +1,30 @@
+---
+import EvidencePanel from './EvidencePanel.astro';
+
+interface Snapshot {
+  texto?: string; cita?: string; localizador?: string; inicio?: number; fin?: number;
+  url?: string; publicador?: string; sha256?: string; instantanea?: string; rol?: string;
+}
+interface Props {
+  title: string;
+  meta?: string[];
+  status?: string;
+  caveats?: string;
+  snapshot?: Snapshot;
+  category?: string;
+  evidenceLabel?: string;
+}
+const { title, meta = [], status = 'verified', caveats, snapshot, category = '', evidenceLabel } = Astro.props;
+const search = [title, ...meta, caveats ?? ''].join(' ').toLowerCase();
+---
+<article class="fact filter-item" data-text={search} data-categoria={category}>
+  <div class="fact-head">
+    <div>
+      <p class="fact-title">{title}</p>
+      {meta.length > 0 && <p class="fact-meta">{meta.join(' · ')}</p>}
+    </div>
+    {status && <span class:list={['badge', status === 'verified' && 'ok']}>{status}</span>}
+  </div>
+  {caveats && <p class="small muted" style="margin-top:.6rem">{caveats}</p>}
+  <EvidencePanel snapshot={snapshot} label={evidenceLabel ?? 'Ver respaldo'} />
+</article>

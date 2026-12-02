@@ -1,0 +1,63 @@
+# Registro canónico de instituciones y órganos.
+# La jurisdicción se deriva de aquí; no se copia como texto en los hechos.
+# executed_by: null en un hecho significa "desconocido", nunca "Gobierno central".
+schema_version: 1
+
+actors:
+  # --- Administración General del Estado ---
+  - { id: gobierno-central, name: "Gobierno de España", type: government, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: congreso, name: "Congreso de los Diputados", type: legislature, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: senado, name: "Senado", type: legislature, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: boe, name: "Boletín Oficial del Estado", type: publisher, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: borme, name: "Boletín Oficial del Registro Mercantil", type: publisher, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: moncloa, name: "Presidencia del Gobierno", type: government_body, jurisdiction: estatal, territory_id: ES, parent: gobierno-central }
+  - { id: hacienda, name: "Ministerio de Hacienda", type: ministry, jurisdiction: estatal, territory_id: ES, parent: gobierno-central }
+  - { id: miteco, name: "Ministerio para la Transición Ecológica y el Reto Demográfico", type: ministry, jurisdiction: estatal, territory_id: ES, parent: gobierno-central }
+  - { id: ine, name: "Instituto Nacional de Estadística", type: statistical_office, jurisdiction: estatal, territory_id: ES, parent: gobierno-central }
+  - { id: bde, name: "Banco de España", type: central_bank, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: cnmv, name: "Comisión Nacional del Mercado de Valores", type: regulator, jurisdiction: estatal, territory_id: ES, parent: null }
+
+  # --- Comunidades Autónomas y ciudades autónomas ---
+  - { id: gov-andalucia, name: "Junta de Andalucía", type: regional_government, jurisdiction: autonomica, territory_id: ES-AN, parent: null }
+  - { id: gov-aragon, name: "Gobierno de Aragón", type: regional_government, jurisdiction: autonomica, territory_id: ES-AR, parent: null }
+  - { id: gov-asturias, name: "Principado de Asturias", type: regional_government, jurisdiction: autonomica, territory_id: ES-AS, parent: null }
+  - { id: gov-baleares, name: "Govern de les Illes Balears", type: regional_government, jurisdiction: autonomica, territory_id: ES-IB, parent: null }
+  - { id: gov-canarias, name: "Gobierno de Canarias", type: regional_government, jurisdiction: autonomica, territory_id: ES-CN, parent: null }
+  - { id: gov-cantabria, name: "Gobierno de Cantabria", type: regional_government, jurisdiction: autonomica, territory_id: ES-CB, parent: null }
+  - { id: gov-castilla-lm, name: "Junta de Comunidades de Castilla-La Mancha", type: regional_government, jurisdiction: autonomica, territory_id: ES-CM, parent: null }
+  - { id: gov-castilla-yl, name: "Junta de Castilla y León", type: regional_government, jurisdiction: autonomica, territory_id: ES-CL, parent: null }
+  - { id: gov-cataluna, name: "Generalitat de Catalunya", type: regional_government, jurisdiction: autonomica, territory_id: ES-CT, parent: null }
+  - { id: gov-valenciana, name: "Generalitat Valenciana", type: regional_government, jurisdiction: autonomica, territory_id: ES-VC, parent: null }
+  - { id: gov-extremadura, name: "Junta de Extremadura", type: regional_government, jurisdiction: autonomica, territory_id: ES-EX, parent: null }
+  - { id: gov-galicia, name: "Xunta de Galicia", type: regional_government, jurisdiction: autonomica, territory_id: ES-GA, parent: null }
+  - { id: gov-rioja, name: "Gobierno de La Rioja", type: regional_government, jurisdiction: autonomica, territory_id: ES-RI, parent: null }
+  - { id: gov-madrid, name: "Comunidad de Madrid", type: regional_government, jurisdiction: autonomica, territory_id: ES-MD, parent: null }
+  - { id: gov-murcia, name: "Región de Murcia", type: regional_government, jurisdiction: autonomica, territory_id: ES-MU, parent: null }
+  - { id: gov-navarra, name: "Gobierno de Navarra", type: regional_government, jurisdiction: autonomica, territory_id: ES-NA, parent: null }
+  - { id: gov-pais-vasco, name: "Eusko Jaurlaritza", type: regional_government, jurisdiction: autonomica, territory_id: ES-PV, parent: null }
+  - { id: gov-ceuta, name: "Ciudad Autónoma de Ceuta", type: regional_government, jurisdiction: autonomica, territory_id: ES-CE, parent: null }
+  - { id: gov-melilla, name: "Ciudad Autónoma de Melilla", type: regional_government, jurisdiction: autonomica, territory_id: ES-ML, parent: null }
+
+  # --- Unión Europea ---
+  - { id: comision-eu, name: "Comisión Europea", type: eu_institution, jurisdiction: ue, territory_id: EU, parent: null }
+  - { id: consejo-eu, name: "Consejo de la Unión Europea", type: eu_institution, jurisdiction: ue, territory_id: EU, parent: null }
+  - { id: parlamento-eu, name: "Parlamento Europeo", type: eu_institution, jurisdiction: ue, territory_id: EU, parent: null }
+  - { id: eurostat, name: "Eurostat", type: statistical_office, jurisdiction: ue, territory_id: EU, parent: comision-eu }
+  - { id: bce, name: "Banco Central Europeo", type: central_bank, jurisdiction: ue, territory_id: EU, parent: null }
+  - { id: eurlex, name: "EUR-Lex", type: publisher, jurisdiction: ue, territory_id: EU, parent: null }
+  - { id: doce, name: "Diario Oficial de la Unión Europea", type: publisher, jurisdiction: ue, territory_id: EU, parent: null }
+
+  # --- Partidos: atribución política, separada de la ejecución institucional ---
+  - { id: pp, name: "Partido Popular", short: "PP", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: psoe, name: "Partido Socialista Obrero Español", short: "PSOE", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: vox, name: "Vox", short: "Vox", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: erc, name: "Esquerra Republicana de Catalunya", short: "ERC", type: political_party, jurisdiction: autonomica, territory_id: ES-CT, parent: null }
+  - { id: frente-amplio, name: "Frente Amplio", short: "FA", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
+  - { id: eh-bildu, name: "Euskal Herria Bildu", short: "EH Bildu", type: political_party, jurisdiction: autonomica, territory_id: ES-PV, parent: null }
+  - { id: junts, name: "Junts per Catalunya", short: "Junts", type: political_party, jurisdiction: autonomica, territory_id: ES-CT, parent: null }
+  - { id: adelante-andalucia, name: "Adelante Andalucía", short: "AA", type: political_party, jurisdiction: autonomica, territory_id: ES-AN, parent: null }
+  - { id: compromis, name: "Compromís", short: "Compromís", type: political_party, jurisdiction: autonomica, territory_id: ES-VC, parent: null }
+  - { id: bng, name: "Bloque Nacionalista Galego", short: "BNG", type: political_party, jurisdiction: autonomica, territory_id: ES-GA, parent: null }
+  - { id: pnv, name: "Partido Nacionalista Vasco", short: "PNV", type: political_party, jurisdiction: autonomica, territory_id: ES-PV, parent: null }
+  - { id: cc, name: "Coalición Canaria", short: "CC", type: political_party, jurisdiction: autonomica, territory_id: ES-CN, parent: null }
+  - { id: upn, name: "Unión del Pueblo Navarro", short: "UPN", type: political_party, jurisdiction: autonomica, territory_id: ES-NA, parent: null }

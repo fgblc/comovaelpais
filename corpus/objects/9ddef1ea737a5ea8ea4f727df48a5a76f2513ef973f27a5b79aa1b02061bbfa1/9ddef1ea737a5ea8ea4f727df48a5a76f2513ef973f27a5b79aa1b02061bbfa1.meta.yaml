@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-9ddef1ea737a
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25175
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25175
+host: www.boe.es
+title: Resolución de 18 de noviembre de 2026, de la Presidencia de la Autoridad Independiente
+  para la Igualdad de Trato y la No Discriminación, A.A.I., por la que se publica
+  el Convenio con el Ministerio Fiscal, en materia de igualdad de trato y no discriminación.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:27.613606+00:00'
+sha256: 9ddef1ea737a5ea8ea4f727df48a5a76f2513ef973f27a5b79aa1b02061bbfa1
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 5e76652d84bedb63a7a3819558d4a39651af577aaa2846e7c7911f86709bc78d
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25175.pdf
+ref_id: b5a55e92b2946c1fd66e
+run_id: '177988213505'
+raw_file: raw

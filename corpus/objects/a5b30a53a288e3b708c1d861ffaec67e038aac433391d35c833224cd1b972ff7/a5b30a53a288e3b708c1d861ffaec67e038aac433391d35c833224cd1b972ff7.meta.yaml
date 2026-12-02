@@ -1,0 +1,24 @@
+schema_version: 1
+id: boe-a5b30a53a288
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25083
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25083
+host: www.boe.es
+title: Orden TED/1279/2026, de 26 de noviembre, por la que se modifica la Orden TED/1315/2022,
+  de 23 de diciembre, por la que en ejecución de la sentencia del Tribunal Supremo
+  de 16 de noviembre de 2021, recaída en el recurso contencioso-administrativo 301/2020,
+  se regulan las subastas para el suministro de combustible y determinación del precio
+  de combustible, se autorizan nuevos combustibles, se establecen los valores unitarios
+  de referencia, aplicable a las instalaciones de producción de energía elé
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:14.583862+00:00'
+sha256: a5b30a53a288e3b708c1d861ffaec67e038aac433391d35c833224cd1b972ff7
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: cf38b1ae73b2e11fe068e2ce35a93845c5e71134f583ab60c2484dfcd37b2491
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25083.pdf
+ref_id: c19eb16d10cbf92c6edc
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-00adbc1f2692
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25098
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25098
+host: www.boe.es
+title: Resolución de 20 de noviembre de 2026, de la Secretaría de Estado de Función
+  Pública, por la que se nombra personal funcionario de carrera, por promoción interna,
+  del Cuerpo de Ingenieros Técnicos de Arsenales de la Armada.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:16.602585+00:00'
+sha256: 00adbc1f2692d202e9c68c48ad5a64aa2c1aa4e7f1313b4e1ec6362edc39e6d5
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: d5f94cded0eaebb636823f87b51b1db591af496aab5de085ebb85524db902916
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25098.pdf
+ref_id: 0c3705390bae37d83c0e
+run_id: '177988213505'
+raw_file: raw

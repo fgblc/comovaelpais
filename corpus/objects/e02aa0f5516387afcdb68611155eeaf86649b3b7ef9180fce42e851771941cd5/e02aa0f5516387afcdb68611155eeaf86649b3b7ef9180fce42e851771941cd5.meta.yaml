@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-e02aa0f55163
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25154
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25154
+host: www.boe.es
+title: Resolución de 21 de noviembre de 2026, de la Universidad de Alcalá, por la
+  que se convoca concurso de acceso a plazas de cuerpos docentes universitarios.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:24.249284+00:00'
+sha256: e02aa0f5516387afcdb68611155eeaf86649b3b7ef9180fce42e851771941cd5
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: d9abd37256584fe29a2743ca803a57965995f1a697c46f2c5744ac8b5ae05cbc
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25154.pdf
+ref_id: 4042679f123dd9c06c93
+run_id: '177988213505'
+raw_file: raw

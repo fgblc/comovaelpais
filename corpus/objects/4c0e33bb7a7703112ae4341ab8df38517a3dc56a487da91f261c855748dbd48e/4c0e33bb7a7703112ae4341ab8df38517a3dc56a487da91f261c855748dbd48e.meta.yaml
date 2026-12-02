@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-4c0e33bb7a77
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25162
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25162
+host: www.boe.es
+title: Resolución de 27 de noviembre de 2026, de la Entidad Pública Empresarial ADIF-Alta
+  Velocidad, por la que se publica el Acuerdo del Consejo de Administración de 26
+  de noviembre de 2026, por el que se aprueba el Reglamento de determinación de los
+  cánones ferroviarios de ADIF-Alta Velocidad.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:25.570552+00:00'
+sha256: 4c0e33bb7a7703112ae4341ab8df38517a3dc56a487da91f261c855748dbd48e
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 263163ed3cc62f3b4f8e971f6dcd10f312c19246b74bbabf26e1b12328b1cc0f
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25162.pdf
+ref_id: 03e1773ddc8bb6a1d493
+run_id: '177988213505'
+raw_file: raw

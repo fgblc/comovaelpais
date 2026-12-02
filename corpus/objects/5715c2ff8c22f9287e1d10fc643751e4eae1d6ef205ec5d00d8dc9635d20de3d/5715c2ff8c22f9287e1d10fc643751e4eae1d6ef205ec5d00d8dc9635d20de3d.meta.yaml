@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-5715c2ff8c22
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39485
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39485
+host: www.boe.es
+title: VINAROS
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:29.797447+00:00'
+sha256: 5715c2ff8c22f9287e1d10fc643751e4eae1d6ef205ec5d00d8dc9635d20de3d
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 31762ffea9f9dcf26ca3ae482b8427ac3ada3ba5848e529ec47375a82881d4d9
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39485.pdf
+ref_id: d6f33ee4600f861c85de
+run_id: '177988213505'
+raw_file: raw

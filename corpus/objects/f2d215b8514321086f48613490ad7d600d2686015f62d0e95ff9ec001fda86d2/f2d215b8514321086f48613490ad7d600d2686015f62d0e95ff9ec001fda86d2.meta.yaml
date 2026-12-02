@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-f2d215b85143
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39586
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39586
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: TGSS-Dirección provincial de Badajoz.
+  Objeto: Contrato Basado para el suministro de energía eléctrica para la DP de la
+  TGSS de Badajoz, Agrupación 8443. Expediente: 2026/27-06CBE01.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:41.786288+00:00'
+sha256: f2d215b8514321086f48613490ad7d600d2686015f62d0e95ff9ec001fda86d2
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 40867cde3df7144d8f70d28ed3db03c5ac216a8e309c6c0f05b100d2cc540c7c
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39586.pdf
+ref_id: 16dccc10476f9f8bd907
+run_id: '177988213505'
+raw_file: raw

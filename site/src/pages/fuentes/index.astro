@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import StatementRow from '../../components/StatementRow.astro';
+import { readData } from '../../lib/data';
+
+interface Summary { por_tipo?: Record<string, number>; backlog_mediatico?: number }
+const summary = readData<Summary>('summary', {});
+const rows = [
+  { title: 'Fuentes oficiales', fields: [
+    { label: 'Uso', value: 'Sostienen hechos verificados' },
+    { label: 'Registro', value: 'config/sources.yaml' },
+  ], status: 'Evidencia' },
+  { title: 'Backlog mediático', fields: [
+    { label: 'Uso', value: 'Contexto, nunca prueba' },
+    { label: 'Titulares', value: String(summary.backlog_mediatico ?? 0) },
+  ], status: 'No evidencia' },
+  { title: 'Comprobación de endpoints', fields: [
+    { label: 'Regla', value: 'Solo fuentes verificadas producen datos' },
+  ], status: 'Sin dato no publicado' },
+];
+---
+<BaseLayout title="Fuentes">
+  <section class="question">
+    <h2>Dos planos separados</h2>
+    <p class="lead">Las fuentes oficiales producen evidencia. El registro mediático solo aporta contexto. El registro completo está en <code>config/sources.yaml</code>, versionado en git.</p>
+  </section>
+  <section class="section">
+    {rows.map((r) => (
+      <StatementRow title={r.title} fields={r.fields} statusLabel={r.status} statusForm={r.status === 'No evidencia' ? 'dashed' : 'solid'} />
+    ))}
+  </section>
+</BaseLayout>

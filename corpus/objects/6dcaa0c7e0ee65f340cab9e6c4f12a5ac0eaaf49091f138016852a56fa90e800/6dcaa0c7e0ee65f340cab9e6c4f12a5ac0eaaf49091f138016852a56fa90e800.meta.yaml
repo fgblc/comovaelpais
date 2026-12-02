@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-psoe-2026-6dcaa0c7e0ee
+url: https://lafuerzadelagente.es/programa/vivienda
+final_url: https://lafuerzadelagente.es/programa/vivienda
+host: lafuerzadelagente.es
+title: Programa electoral PSOE 29N 2026 · vivienda
+publisher: Programa electoral PSOE (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T09:04:33.969260+00:00'
+sha256: 6dcaa0c7e0ee65f340cab9e6c4f12a5ac0eaaf49091f138016852a56fa90e800
+content_file: text
+raw_file: raw
+content_type: text/html; charset=utf-8
+source_id: programa-psoe-2026
+parser_version: html_text:v1
+text_sha256: 339830564d066e639c18c314793361415ae5797ee7d1bbfaf63f0109cb3a89de
+official_id: vivienda
+ref_id: 7df2e664fa8bf3438a4f
+run_id: 5d17a8fe6651

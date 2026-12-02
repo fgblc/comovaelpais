@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-psoe-2026-0a8b71c42345
+url: https://lafuerzadelagente.es/programa/salarios-y-trabajo
+final_url: https://lafuerzadelagente.es/programa/salarios-y-trabajo
+host: lafuerzadelagente.es
+title: Programa electoral PSOE 29N 2026 · salarios-y-trabajo
+publisher: Programa electoral PSOE (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T09:04:34.700875+00:00'
+sha256: 0a8b71c423455d697758ed50a425a633d2a7c52d74804115b840328657177cf1
+content_file: text
+raw_file: raw
+content_type: text/html; charset=utf-8
+source_id: programa-psoe-2026
+parser_version: html_text:v1
+text_sha256: ac42dd9590a39506ea68dda7021245d6b6b3b7ad9e3f52cf68c59dd8fd585c77
+official_id: salarios-y-trabajo
+ref_id: 718a13f6097370f05553
+run_id: afbc89951577

@@ -1,0 +1,45 @@
+temas:
+- economia
+- empleo
+- impuestos
+- vivienda
+- alquiler
+- energia
+- sanidad
+- igualdad
+- derechos_sociales
+- pensiones
+- proteccion_social
+- educacion
+- cultura
+- campo
+- medio_ambiente
+- inmigracion
+- justicia
+- seguridad
+- defensa
+- regulacion
+- territorios
+- industria
+- infraestructuras
+- digitalizacion
+- ciencia
+- UE
+estados_compromiso:
+- sin_datos
+- no_iniciado
+- en_curso
+- parcial
+- cumplido
+- cumplido_fuera_de_plazo
+- incumplido
+- retirado
+- no_evaluable
+- dato_obsoleto
+reglas_estado:
+- 'sin_datos no significa duda interpretativa: esa es ''no_evaluable''.'
+- cumplido/incumplido solo con target y regla ejecutable con version.
+- Los compromisos de outcome se etiquetan como observados, nunca como causalidad atribuida.
+niveles_fuente:
+- primary
+- secondary

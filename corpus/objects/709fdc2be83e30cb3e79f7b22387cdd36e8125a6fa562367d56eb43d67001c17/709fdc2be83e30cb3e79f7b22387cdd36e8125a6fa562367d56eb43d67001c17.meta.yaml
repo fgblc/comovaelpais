@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-709fdc2be83e
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25105
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25105
+host: www.boe.es
+title: Resolución de 18 de noviembre de 2026, de la Universidad Pública de Navarra,
+  por la que se nombra Catedrática de Universidad a doña Lorena María Fuentes Broto.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:17.540958+00:00'
+sha256: 709fdc2be83e30cb3e79f7b22387cdd36e8125a6fa562367d56eb43d67001c17
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 8aee835fdc3900df17677c4ddb76b26f81d3711f3b0da67e0fa416ee2847117e
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25105.pdf
+ref_id: 85bbe320aab8a866ca31
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,25 @@
+schema_version: 1
+id: boe-fae24abbc65f
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39593
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39593
+host: www.boe.es
+title: Anuncio del Área de Industria y Energía de la Subdelegación del Gobierno en
+  Zaragoza por el que se somete a información pública la solicitud de Autorización
+  Administrativa Previa y de Autorización Administrativa de Construcción del proyecto
+  PFot-ALM-159 AC módulos por baterías SAN MIGUEL A HIBRIDACIÓN, SAN MIGUEL B HIBRIDACIÓN,
+  VALDOMPERE I HIBRIDACIÓN, VALDOMPERE II HIBRIDACIÓN y VALDOMPERE III HIBRIDACIÓN,
+  de 44 MW de potencia instalada cada uno, y sus infraestructuras de evacuación, en
+  el tér
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:42.677928+00:00'
+sha256: fae24abbc65f5f27e57eb277f27f4fac04fc720791eb4db9ee5563db260994b9
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: e4fc9a20afb176f0e6d6f84a69fd8e54e9ab4460ceb9d745361b76e1e7b4dec8
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39593.pdf
+ref_id: b8f11684999bdcec1056
+run_id: '177988213505'
+raw_file: raw

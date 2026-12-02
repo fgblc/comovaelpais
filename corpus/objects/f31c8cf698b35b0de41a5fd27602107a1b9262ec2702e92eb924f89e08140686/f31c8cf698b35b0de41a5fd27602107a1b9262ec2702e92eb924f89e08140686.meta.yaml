@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-f31c8cf698b3
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39499
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39499
+host: www.boe.es
+title: SALAMANCA
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:31.622397+00:00'
+sha256: f31c8cf698b35b0de41a5fd27602107a1b9262ec2702e92eb924f89e08140686
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: c8fd9fe369de6ded42b2a7fee0b6f0d92a7ee7d7af75245d0349eed20fe7fdd6
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39499.pdf
+ref_id: ff786e3cba8f81aced24
+run_id: '177988213505'
+raw_file: raw

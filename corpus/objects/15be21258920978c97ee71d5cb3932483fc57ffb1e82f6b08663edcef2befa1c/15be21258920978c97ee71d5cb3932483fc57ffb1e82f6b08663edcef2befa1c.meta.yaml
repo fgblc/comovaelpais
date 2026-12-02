@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-15be21258920
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39601
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39601
+host: www.boe.es
+title: Anuncio de la Confederación Hidrográfica del Duero, O.A., de información pública
+  de autorización de vertido de aguas residuales, en el término municipal de Zarzuela
+  del Pinar (Segovia).
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:43.718878+00:00'
+sha256: 15be21258920978c97ee71d5cb3932483fc57ffb1e82f6b08663edcef2befa1c
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 53fb39063a8684de1bb2a6803d53f8f83da161ba0fa177eee6046878ef0ffd01
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39601.pdf
+ref_id: 814811bcdd92a4e20590
+run_id: '177988213505'
+raw_file: raw

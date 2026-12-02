@@ -1,0 +1,84 @@
+# Contenido canónico de /mision/. Cada afirmación lleva un respaldo interno verificable.
+# Regla: no se afirma imparcialidad, seguridad, corrección ni auditabilidad absoluta.
+schema_version: 1
+
+pagina:
+  titulo: "Misión y límites"
+  resumen: "Qué hace este proyecto, con qué reglas y qué no puede garantizar."
+
+sugerencias:
+  habilitado: false
+  motivo: "No hay canal público configurado y verificado; el bloque no se publica."
+
+bloques:
+  - id: proposito
+    titulo: "Propósito y alcance"
+    texto: "¿Cómo va el país? sigue con evidencia la acción del Gobierno de España y de la Unión Europea: compromisos, indicadores, anuncios, inversiones y proyectos. Es un archivo documental basado en fuentes oficiales; no es un canal oficial del Gobierno de España ni de la Unión Europea. No realiza encuestas ni campañas electorales."
+    respaldo:
+      path: AGENTS.md
+      quote: "¿Cómo va el país? sigue con evidencia la acción del Gobierno de España y de la Unión Europea: compromisos, indicadores, anuncios, inversiones y proyectos. Es un archivo documental basado en fuentes oficiales; no es un canal oficial del Gobierno de España ni de la Unión Europea. No realiza encuestas ni campañas electorales."
+      sha256: c0eb79fbe0e25cdd729414025c4b4baa49e029ab438c33548fc2e585a155a115
+      commit: 20b8515
+
+  - id: regla_evidencia
+    titulo: "Regla de evidencia"
+    texto: "Ninguna afirmación factual se publica sin fuente, cita literal resaltada e instantánea guardada."
+    respaldo:
+      path: AGENTS.md
+      quote: "Ninguna afirmación factual se publica sin tres cosas:"
+      sha256: c0eb79fbe0e25cdd729414025c4b4baa49e029ab438c33548fc2e585a155a115
+      commit: 20b8515
+
+  - id: neutralidad
+    titulo: "Neutralidad procedural y límites"
+    texto: "Describimos qué se prometió, qué dice el dato y qué dice la fuente. Los estados se asignan por una regla declarada, no por opinión del agente. No garantizamos imparcialidad ni exhaustividad."
+    respaldo:
+      path: AGENTS.md
+      quote: "El sitio **muestra evidencia, no emite juicios**."
+      sha256: c0eb79fbe0e25cdd729414025c4b4baa49e029ab438c33548fc2e585a155a115
+      commit: 20b8515
+
+  - id: uso_ia
+    titulo: "Uso de IA"
+    texto: "Los agentes recogen y proponen; no escriben conclusiones ni publican por sí mismos. El editor solo lee hechos verificados."
+    respaldo:
+      path: AGENTS.md
+      quote: "Los collectors escriben **solo** `corpus/` y el estado de ejecución. Nunca escriben conclusiones."
+      sha256: c0eb79fbe0e25cdd729414025c4b4baa49e029ab438c33548fc2e585a155a115
+      commit: 20b8515
+
+  - id: auditoria
+    titulo: "Auditoría y reproducción"
+    texto: "Cada artefacto es un commit atómico con identificador de fuente, hash y tarea; el historial permite reconstruir qué se supo y cuándo."
+    respaldo:
+      path: docs/git-policy.md
+      quote: "Un artefacto = un commit. Nunca mezclar recolección de varias fuentes ni varios hechos en un mismo commit."
+      sha256: dd6bb99d43f8abc251dcaeb1949003e7942bc37b953796365a5abfceffba7822
+      commit: 20b8515
+
+  - id: estado_actual
+    titulo: "Estado actual"
+    texto: "Los contadores y el resultado de readiness se generan en cada build; una ejecución vacía no certifica preparación."
+    dinamico: true
+    comandos:
+      - "python3 scripts/index.py"
+      - "python3 scripts/validate.py"
+      - "python3 scripts/validate.py --readiness"
+
+  - id: limitaciones
+    titulo: "Limitaciones y correcciones"
+    texto: "La procedencia no equivale a verdad material, ni un anuncio equivale a ejecución. Las correcciones crean registros nuevos con `supersedes` sin reescribir el pasado. La sección 15 del contrato prevé un modelo auxiliar TLA+/TLC (`LAWS.tla` y `LAWS.cfg`) todavía no implementado ni ejecutado en CI; cuando se incorpore, sus comprobaciones se limitarán a la semántica del modelo TLA+ y a las constantes finitas declaradas, sin probar Python, Astro, parsers, archivos, fuentes, citas, veracidad ni cumplimiento normativo."
+    respaldo:
+      path: docs/architecture-v1.md
+      quote: "Las comprobaciones se limitan a la semántica del modelo TLA+ y a las constantes finitas declaradas en `LAWS.cfg`."
+      sha256: 0f9752174b402f8b92d88108e5791ffe2d36686213dd9a97820ed329827374f3
+      commit: 20b8515
+
+  - id: participacion
+    titulo: "Participación"
+    texto: "En v1 no hay peticiones públicas con votos ni prioridades derivadas de apoyos."
+    respaldo:
+      path: docs/architecture-v1.md
+      quote: "En v1 no existen peticiones publicadas por usuarios, votos, contadores de apoyos ni prioridades editoriales derivadas de participación."
+      sha256: 0f9752174b402f8b92d88108e5791ffe2d36686213dd9a97820ed329827374f3
+      commit: 20b8515

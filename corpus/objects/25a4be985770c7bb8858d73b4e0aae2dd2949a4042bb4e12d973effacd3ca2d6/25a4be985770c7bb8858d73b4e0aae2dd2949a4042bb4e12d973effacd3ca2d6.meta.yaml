@@ -1,0 +1,23 @@
+schema_version: 1
+id: bopv-25a4be985770
+url: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605107a.shtml
+final_url: https://www.euskadi.eus/web01-bopv/es/bopv2/datos/2026/11/2605107a.shtml
+host: www.euskadi.eus
+title: RESOLUCIÓN de 9 de noviembre de 2026, del viceconsejero de Cultura, por la
+  que se incoa y se somete a información pública y audiencia a los interesados el
+  expediente para la declaración de Bien Cultural de Protección Media, con la categoría
+  de Monumento, a favor del edificio ubicado en la avenida Altos Hornos de Vizcaya
+  33 de Barakaldo, Bizkaia (Pabellón Ilgner).
+publisher: Boletín Oficial del País Vasco
+tier: primary
+fetched_at: '2026-11-30T10:21:28.621489+00:00'
+sha256: 25a4be985770c7bb8858d73b4e0aae2dd2949a4042bb4e12d973effacd3ca2d6
+content_file: text
+content_type: text/html; charset=ISO-8859-1
+source_id: bopv
+parser_version: html_text:v1
+text_sha256: f352ab4bc9cbc0e3b6a635f2df52bee03c6438e9bbab3e700041b5c28e0b47ec
+official_id: https://www.euskadi.eus/y22-bopv/es/bopv2/datos/2026/11/2605107a.shtml
+ref_id: 53ab6c4c7e6e3f264bc8
+run_id: 841bdcee76d7
+raw_file: raw

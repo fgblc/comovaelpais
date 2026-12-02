@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-9bb8fb191109
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39585
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39585
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Secretaría General de la Agencia
+  Estatal Consejo Superior de Investigaciones Científicas. Objeto: Servicio de mantenimiento
+  preventivo de la crioplataforma de un espectrómetro de Resonancia Magnética Nuclear
+  de 500 MHz para el Instituto de Química Avanzada de Cataluña. Expediente: 35640/27.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:41.669178+00:00'
+sha256: 9bb8fb191109b1c7fde396bacfba7e64ee1cee52ccf4c3f3ff2014ad5d29d3c2
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 2d83553b8ad8cee739cccc63de9fc0258b6f5ebda575594e50ff330292d63bba
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39585.pdf
+ref_id: 9c28d990e551430de683
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,27 @@
+# Registro canónico de territorios. IDs estables; nunca usar nombres libres como clave.
+# La jurisdicción de un hecho se deriva del actor, no de una etiqueta copiada.
+schema_version: 1
+
+territories:
+  - { id: ES, name: "España", type: state, parent: null }
+  - { id: EU, name: "Unión Europea", type: union, parent: null }
+
+  - { id: ES-AN, name: "Andalucía", type: autonomous_community, parent: ES }
+  - { id: ES-AR, name: "Aragón", type: autonomous_community, parent: ES }
+  - { id: ES-AS, name: "Asturias", type: autonomous_community, parent: ES }
+  - { id: ES-IB, name: "Illes Balears", type: autonomous_community, parent: ES }
+  - { id: ES-CN, name: "Canarias", type: autonomous_community, parent: ES }
+  - { id: ES-CB, name: "Cantabria", type: autonomous_community, parent: ES }
+  - { id: ES-CM, name: "Castilla-La Mancha", type: autonomous_community, parent: ES }
+  - { id: ES-CL, name: "Castilla y León", type: autonomous_community, parent: ES }
+  - { id: ES-CT, name: "Cataluña", type: autonomous_community, parent: ES }
+  - { id: ES-VC, name: "Comunitat Valenciana", type: autonomous_community, parent: ES }
+  - { id: ES-EX, name: "Extremadura", type: autonomous_community, parent: ES }
+  - { id: ES-GA, name: "Galicia", type: autonomous_community, parent: ES }
+  - { id: ES-RI, name: "La Rioja", type: autonomous_community, parent: ES }
+  - { id: ES-MD, name: "Comunidad de Madrid", type: autonomous_community, parent: ES }
+  - { id: ES-MU, name: "Región de Murcia", type: autonomous_community, parent: ES }
+  - { id: ES-NA, name: "Navarra", type: autonomous_community, parent: ES }
+  - { id: ES-PV, name: "País Vasco", type: autonomous_community, parent: ES }
+  - { id: ES-CE, name: "Ceuta", type: autonomous_city, parent: ES }
+  - { id: ES-ML, name: "Melilla", type: autonomous_city, parent: ES }

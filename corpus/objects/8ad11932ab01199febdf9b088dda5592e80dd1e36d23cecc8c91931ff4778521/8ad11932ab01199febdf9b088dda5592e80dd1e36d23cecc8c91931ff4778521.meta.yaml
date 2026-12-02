@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-8ad11932ab01
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39573
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39573
+host: www.boe.es
+title: 'Anuncio de formalización de contratos de: Secretaría de Estado de Educación.
+  Objeto: Servicio de intervención psicológica especializada para la comunidad educativa
+  de los centros educativos sostenidos con fondos del Ministerio de Educación, Formación
+  Profesional y Deportes en la ciudad de Ceuta. Expediente: 2026rB400056.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:40.328778+00:00'
+sha256: 8ad11932ab01199febdf9b088dda5592e80dd1e36d23cecc8c91931ff4778521
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 7b9a7e4614a79260d1a945116f6d425054ac192c2276c74f4be352688b0266e4
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39573.pdf
+ref_id: 736917b21aaf8ee2a759
+run_id: '177988213505'
+raw_file: raw

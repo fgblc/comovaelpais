@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 112" fill="none" aria-hidden="true" focusable="false">
+  <!-- Hemiciclo proporcional de 4 anillos (escaños del Congreso) -->
+  <path d="M 14.00 108.00 A 96 96 0 0 1 23.72 65.92" stroke="#e6b13c" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 23.72 65.92 A 96 96 0 0 1 101.63 12.37" stroke="#c43c35" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 101.63 12.37 A 96 96 0 0 1 193.14 60.00" stroke="#2662a8" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 193.14 60.00 A 96 96 0 0 1 206.00 108.00" stroke="#4c9455" stroke-width="13.6" stroke-linecap="butt"/>
+
+  <path d="M 33.00 108.00 A 77 77 0 0 1 40.79 74.25" stroke="#e6b13c" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 40.79 74.25 A 77 77 0 0 1 103.29 31.29" stroke="#c43c35" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 103.29 31.29 A 77 77 0 0 1 176.68 69.50" stroke="#2662a8" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 176.68 69.50 A 77 77 0 0 1 187.00 108.00" stroke="#4c9455" stroke-width="13.6" stroke-linecap="butt"/>
+
+  <path d="M 52.00 108.00 A 58 58 0 0 1 57.87 82.57" stroke="#e6b13c" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 57.87 82.57 A 58 58 0 0 1 104.94 50.22" stroke="#c43c35" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 104.94 50.22 A 58 58 0 0 1 160.23 79.00" stroke="#2662a8" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 160.23 79.00 A 58 58 0 0 1 168.00 108.00" stroke="#4c9455" stroke-width="13.6" stroke-linecap="butt"/>
+
+  <path d="M 71.00 108.00 A 39 39 0 0 1 74.95 90.90" stroke="#e6b13c" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 74.95 90.90 A 39 39 0 0 1 106.60 69.15" stroke="#c43c35" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 106.60 69.15 A 39 39 0 0 1 143.77 88.50" stroke="#2662a8" stroke-width="13.6" stroke-linecap="butt"/>
+  <path d="M 143.77 88.50 A 39 39 0 0 1 149.00 108.00" stroke="#4c9455" stroke-width="13.6" stroke-linecap="butt"/>
+</svg>

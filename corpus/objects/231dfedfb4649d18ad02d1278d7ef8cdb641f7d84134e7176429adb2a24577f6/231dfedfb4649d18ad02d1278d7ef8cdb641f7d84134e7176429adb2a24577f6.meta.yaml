@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-231dfedfb464
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25177
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25177
+host: www.boe.es
+title: 'Resolución de 10 de noviembre de 2026, de la Universidad de Valladolid, por
+  la que se publica la modificación del plan de estudios de Graduado o Graduada en
+  Español: Lengua y Literatura.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:27.974269+00:00'
+sha256: 231dfedfb4649d18ad02d1278d7ef8cdb641f7d84134e7176429adb2a24577f6
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: f143108c4170789d7f7fa554e8a958393111181f4a75b3658f7ed8b9da524259
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25177.pdf
+ref_id: 6e7ad1852ac61e7faef6
+run_id: '177988213505'
+raw_file: raw

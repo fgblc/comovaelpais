@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-6f48f81e310d
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39541
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39541
+host: www.boe.es
+title: 'Anuncio de licitación de: Jefatura de la Sección Económico-Administrativa
+  26 - Base Aérea de Zaragoza (Agrupación BASE). Objeto: Mantenimiento jardinería
+  en la RMD "EL PRAT". Expediente: 2026/EA26/00002775E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:36.570103+00:00'
+sha256: 6f48f81e310de16e6836f71b4177c62c287ffac48507702ca7cf5d8654efd211
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 6d9a6ab30ad08ef96a1c33e6d6fbd62511ad62b4444a38ee5a33c631c72c83c7
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39541.pdf
+ref_id: 7d85ecc555c46a1f7508
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-d10aa9886688
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39532
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39532
+host: www.boe.es
+title: 'Anuncio de licitación de: Jefatura de Asuntos Económicos del Estado Mayor
+  de la Defensa. Objeto: Suministro de material y servicio de mantenimiento de vehículos
+  del Estado Mayor de la Defensa. Expediente: 2026/SP02002001/00002318E.'
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:35.556828+00:00'
+sha256: d10aa98866887594dc51410e2d5930d15b7416e9a8d4742b57e4c8c200fb9475
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: c0492d462fc7ab3dcf7bde0d9bc5fc91f6aea41df4385653b838e012b687e9dd
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39532.pdf
+ref_id: 25f594fb152860e3d4db
+run_id: '177988213505'
+raw_file: raw

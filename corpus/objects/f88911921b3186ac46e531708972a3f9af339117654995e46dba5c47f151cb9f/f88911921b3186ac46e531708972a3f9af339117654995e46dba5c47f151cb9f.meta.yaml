@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-f88911921b31
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39507
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39507
+host: www.boe.es
+title: TORREMOLINOS
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:32.634970+00:00'
+sha256: f88911921b3186ac46e531708972a3f9af339117654995e46dba5c47f151cb9f
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: cb9abfdb48a025c9e321285e874e904db5fad105e7cda2c8ae8233d778b5bc00
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39507.pdf
+ref_id: d43952f6a863b4dbe8d8
+run_id: '177988213505'
+raw_file: raw

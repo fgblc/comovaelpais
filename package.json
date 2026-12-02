@@ -1,0 +1,10 @@
+{
+  "name": "comovaelpais",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "python3 scripts/index.py && python3 scripts/validate.py && python3 scripts/build-data.py && npm --prefix site ci && npm --prefix site run build"
+  }
+}

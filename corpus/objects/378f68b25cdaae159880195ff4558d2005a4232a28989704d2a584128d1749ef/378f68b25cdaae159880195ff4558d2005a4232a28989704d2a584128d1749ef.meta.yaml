@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-378f68b25cda
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39517
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39517
+host: www.boe.es
+title: MADRID
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:33.783963+00:00'
+sha256: 378f68b25cdaae159880195ff4558d2005a4232a28989704d2a584128d1749ef
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: c83b13f4754464f58e880aff97d5d453af51a9a15d01ed142038aa504ce0c1d3
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39517.pdf
+ref_id: f2a57e5e3b416b5d6915
+run_id: '177988213505'
+raw_file: raw

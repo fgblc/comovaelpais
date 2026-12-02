@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-a1be5a4843da
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25160
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25160
+host: www.boe.es
+title: Resolución de 13 de noviembre de 2026, de la Autoridad Portuaria de Valencia,
+  sobre delegación de competencias.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:25.145516+00:00'
+sha256: a1be5a4843da08f5d0b8c5e99a05ba8de8af0b7dd03ca87eccc7854fa875183c
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 280737129e01e736c9c2dcadb29e4e62203b372cb06a135fdfab762fee8d3a3d
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25160.pdf
+ref_id: ea34f076b74d83cc0928
+run_id: '177988213505'
+raw_file: raw

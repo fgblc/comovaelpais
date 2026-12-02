@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import StatementRow from '../../components/StatementRow.astro';
+import { readData, type EvidenceRecord } from '../../lib/data';
+
+const items = readData<EvidenceRecord[]>('claims', []).filter((x) => x.status === 'verified');
+const categories = [...new Set(items.flatMap((x) => x.topic ?? []))].sort();
+---
+<BaseLayout title="Hechos verificados">
+  <section class="question">
+    <h2>Hechos con respaldo</h2>
+    <p class="lead">Cada línea es una afirmación verificada. Abre «Ver respaldo» para leer la cita sobre el texto guardado.</p>
+  </section>
+
+  {items.length === 0 ? (
+    <EmptyState title="Todavía no hay datos suficientes" text="No hay ningún hecho que haya pasado la verificación." />
+  ) : (
+    <>
+      <FilterBar categories={categories} placeholder="Filtrar hechos…" />
+      <div>
+        {items.map((item) => (
+          <StatementRow
+            recordId={item.id}
+            title={item.claim ?? item.id}
+            fields={[
+              { label: 'Publicador', value: item._snapshot?.publicador ?? '' },
+              { label: 'Fecha del documento', value: String(item.date_of_fact ?? item.published_at ?? '') },
+            ]}
+            statusLabel="Hecho verificado"
+            caveats={item.caveats}
+            snapshot={item._snapshot}
+            audit={item._audit}
+            category={(item.topic ?? [])[0] ?? ''}
+          />
+        ))}
+      </div>
+    </>
+  )}
+</BaseLayout>

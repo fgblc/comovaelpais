@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-c1bd0e280f0c
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25093
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-25093
+host: www.boe.es
+title: Resolución de 23 de noviembre de 2026, de la Subsecretaría, por la que se resuelve
+  la convocatoria de libre designación, efectuada por Resolución de 9 de octubre de
+  2026.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:15.926413+00:00'
+sha256: c1bd0e280f0cc44ee4ff2051d6c4284758117a99cdecef290d5283211501e5dd
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 441bf82e4ee1df9b2730d9554f9089bc2d117de1aa00288665cbf343fcbd1184
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25093.pdf
+ref_id: 4f30bc7a64ed37218c53
+run_id: '177988213505'
+raw_file: raw

@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-79ee8837ae0b
+url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39493
+final_url: https://www.boe.es/diario_boe/txt.php?id=BOE-B-2026-39493
+host: www.boe.es
+title: MADRID
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-11-30T10:19:30.844632+00:00'
+sha256: 79ee8837ae0bfb96cc0fb3306db373e33e836744bf3cc26c74f8c9e80b93cc13
+content_file: text
+content_type: text/html; charset=UTF-8
+source_id: boe
+parser_version: html_text:v1
+text_sha256: 30c16e0612ecd9d4ad9c18b41cc422029adb6ea7e5f6491d203df49cf767ffbe
+official_id: https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-B-2026-39493.pdf
+ref_id: f1e959469b4da14578a8
+run_id: '177988213505'
+raw_file: raw
