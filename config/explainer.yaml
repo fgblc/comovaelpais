@@ -1,31 +1,56 @@
 schema_version: 1
 temas:
-- id: trabajo
-  titulo: Mi trabajo
-  descripcion: Empleo, salarios y condiciones de trabajo.
-  topics:
-  - empleo
-- id: alquiler
-  titulo: Mi alquiler
-  descripcion: Alquiler de vivienda; no toda la política de vivienda.
+- id: vivienda
+  titulo: Vivienda
+  descripcion: Acceso a la vivienda, alquiler y parque público.
   topics:
   - vivienda
   - alquiler
-- id: luz
-  titulo: Mi luz
-  descripcion: Precio de la electricidad; no cualquier compromiso genérico de energía.
-  topics:
-  - energia
-- id: impuestos
-  titulo: Mis impuestos
-  descripcion: Impuestos y contribuciones.
-  topics:
-  - impuestos
 - id: sanidad
-  titulo: Mi sanidad
-  descripcion: Sanidad y salud pública.
+  titulo: Sanidad
+  descripcion: Sistema Nacional de Salud, atención primaria y salud pública.
   topics:
   - sanidad
+- id: educacion
+  titulo: Educación
+  descripcion: Enseñanza, becas, formación profesional y universidad.
+  topics:
+  - educacion
+- id: impuestos
+  titulo: Impuestos
+  descripcion: Fiscalidad, IRPF, IVA, cotizaciones e incentivos.
+  topics:
+  - impuestos
+- id: empleo
+  titulo: Empleo
+  descripcion: Mercado laboral, salarios y condiciones de trabajo.
+  topics:
+  - empleo
+- id: economia
+  titulo: Economía
+  descripcion: Crecimiento, presupuestos, industria y productividad.
+  topics:
+  - economia
+  - industria
+- id: energia
+  titulo: Energía
+  descripcion: Electricidad, transición energética y medio ambiente.
+  topics:
+  - energia
+  - medio_ambiente
+- id: infraestructuras
+  titulo: Infraestructuras
+  descripcion: Transporte, obra pública, digitalización y ciencia.
+  topics:
+  - infraestructuras
+  - digitalizacion
+  - ciencia
+- id: ue
+  titulo: Unión Europea
+  descripcion: Fondos europeos, normativa comunitaria y regulación.
+  topics:
+  - UE
+  - regulacion
 programas:
   habilitado: false
   motivo: Sin cobertura completa de extracción y revisión para PP y Vox en ningún

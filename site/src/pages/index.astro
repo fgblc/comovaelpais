@@ -36,7 +36,7 @@ const corte = t.corte ? new Date(t.corte).toLocaleString('es-ES', { dateStyle: '
     <p class="lead">Qué consta, cuándo consta y qué documento oficial lo acredita.</p>
     <p class="small muted">Corte de esta edición: {corte}. Esta página contiene los documentos verificados incluidos en esta generación; puede no incluir publicaciones posteriores.</p>
     {explainer.temas.length > 0 && (
-      <nav class="topic-chips" aria-label="Explorar por tema cotidiano">
+      <nav class="topic-chips" aria-label="Explorar por sección">
         {explainer.temas.map((tema) => (
           <a class="topic-chip" href={`/explicador/${tema.id}/`}>{tema.titulo}</a>
         ))}

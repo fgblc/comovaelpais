@@ -71,7 +71,10 @@ class ExplainerTest(unittest.TestCase):
     def test_paginas_explicador_generadas(self) -> None:
         dist = REPO / "site/dist/explicador"
         self.assertTrue((dist / "index.html").is_file())
-        for tema in ("trabajo", "alquiler", "luz", "impuestos", "sanidad"):
+        for tema in (
+            "vivienda", "sanidad", "educacion", "impuestos",
+            "empleo", "economia", "energia", "infraestructuras", "ue",
+        ):
             self.assertTrue((dist / tema / "index.html").is_file(), tema)
 
     def test_sin_codificacion_valorativa_en_css(self) -> None:
