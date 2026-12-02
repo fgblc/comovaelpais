@@ -84,21 +84,27 @@ sources:
     id: programa-pp-2026
     name: "Programa electoral PP (29N 2026)"
     scope: national
-    url: "https://www.pp.es/"
-    official_hosts: ["pp.es", "www.pp.es"]
+    url: "https://programaelectoralpp.com/"
+    official_hosts: ["programaelectoralpp.com", "www.programaelectoralpp.com", "pp.es", "www.pp.es"]
     publisher_actor_id: pp
-    document: { url_allowlist: ["pp.es/"], content_types: [application/pdf, text/html] }
-    notas: "Fuente primaria de promesas del partido; pendiente de archivar el PDF oficial en corpus/."
+    discovery: { method: html_index, endpoint: "https://programaelectoralpp.com/dinamico/", parser: html_index:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: ["programaelectoralpp.com/", "pp.es/"], content_types: [text/html, application/pdf] }
+    status: verified
+    verified_at: 2026-12-02
+    notas: "Portal oficial del programa electoral 29N 2026 del Partido Popular («La Reconstrucción Nacional»)."
 
   - <<: *oficial
     id: programa-psoe-2026
     name: "Programa electoral PSOE (29N 2026)"
     scope: national
-    url: "https://www.psoe.es/transparencia/programas-electorales/"
-    official_hosts: ["psoe.es", "www.psoe.es"]
+    url: "https://lafuerzadelagente.es/programa"
+    official_hosts: ["lafuerzadelagente.es", "www.lafuerzadelagente.es", "psoe.es", "www.psoe.es"]
     publisher_actor_id: psoe
-    document: { url_allowlist: ["psoe.es/"], content_types: [application/pdf, text/html] }
-    notas: "Fuente primaria de promesas del partido; pendiente de archivar el PDF oficial en corpus/."
+    discovery: { method: html_index, endpoint: "https://lafuerzadelagente.es/programa", parser: html_index:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: ["lafuerzadelagente.es/programa", "psoe.es/"], content_types: [text/html, application/pdf] }
+    status: verified
+    verified_at: 2026-12-02
+    notas: "Portal oficial del programa electoral 29N 2026 del PSOE («La fuerza de seguir avanzando»)."
 
   - <<: *oficial
     id: programa-vox-2026

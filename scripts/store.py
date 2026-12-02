@@ -52,18 +52,21 @@ class TextParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.parts: list[str] = []
-        self.skip = 0
+        self.skip_stack: list[bool] = []
 
     def handle_starttag(self, tag, attrs) -> None:
-        if tag in ("script", "style"):
-            self.skip += 1
+        if tag == "style":
+            self.skip_stack.append(True)
+        elif tag == "script":
+            attr_map = {k.lower(): (v or "").lower() for k, v in attrs}
+            self.skip_stack.append(attr_map.get("type") != "application/json")
 
     def handle_endtag(self, tag) -> None:
-        if tag in ("script", "style") and self.skip:
-            self.skip -= 1
+        if tag in ("script", "style") and self.skip_stack:
+            self.skip_stack.pop()
 
     def handle_data(self, data) -> None:
-        if not self.skip:
+        if not any(self.skip_stack):
             self.parts.append(data)
 
 
