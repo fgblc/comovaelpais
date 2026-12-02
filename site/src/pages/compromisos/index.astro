@@ -25,6 +25,7 @@ const categories = [...new Set(items.map((x) => x.status_detail?.current ?? 'sin
             title={item.promise ?? item.id ?? ''}
             fields={[
               { label: 'Quién lo propuso', value: actorName(item.attribution?.party_actor_id ?? item.attribution?.issued_by_actor_id) },
+              ...(item.source_section ? [{ label: 'Epígrafe del programa', value: item.source_section }] : []),
               { label: 'Fecha del documento', value: String(item.date ?? item.date_of_fact ?? '') },
               { label: 'Meta', value: item.target?.value != null ? String(item.target.value) : '' },
               { label: 'Plazo indicado', value: item.target?.by ?? '' },

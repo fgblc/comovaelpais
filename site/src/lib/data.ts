@@ -101,6 +101,7 @@ export interface EvidenceRecord {
   claim?: string;
   promise?: string;
   promise_id?: string;
+  source_section?: string;
   indicator_id?: string;
   periodo?: string;
   release_date?: string;

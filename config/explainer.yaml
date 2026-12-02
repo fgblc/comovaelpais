@@ -2,66 +2,93 @@ schema_version: 1
 temas:
 - id: vivienda
   titulo: Vivienda
-  descripcion: Acceso a la vivienda, alquiler y parque público.
+  descripcion: Acceso a la vivienda, alquiler, parque público, suelo y ocupación.
   topics:
   - vivienda
   - alquiler
 - id: sanidad
   titulo: Sanidad
-  descripcion: Sistema Nacional de Salud, atención primaria y salud pública.
+  descripcion: Sistema Nacional de Salud, atención primaria, listas de espera y salud
+    pública.
   topics:
   - sanidad
 - id: educacion
-  titulo: Educación
-  descripcion: Enseñanza, becas, formación profesional y universidad.
+  titulo: Educación y cultura
+  descripcion: Enseñanza, becas, formación profesional, universidad, cultura y deporte.
   topics:
   - educacion
-- id: impuestos
-  titulo: Impuestos
-  descripcion: Fiscalidad, IRPF, IVA, cotizaciones e incentivos.
+  - cultura
+- id: igualdad
+  titulo: Igualdad y derechos
+  descripcion: Derechos de las mujeres, violencia machista y de género, derechos LGTBI,
+    conciliación y familia.
   topics:
-  - impuestos
+  - igualdad
+  - derechos_sociales
+- id: proteccion-social
+  titulo: Protección social y pensiones
+  descripcion: Pensiones, dependencia, ingreso mínimo vital, infancia, discapacidad
+    y servicios sociales.
+  topics:
+  - pensiones
+  - proteccion_social
 - id: empleo
   titulo: Empleo
-  descripcion: Mercado laboral, salarios y condiciones de trabajo.
+  descripcion: Mercado laboral, salarios, jornada de trabajo, contratación y autónomos.
   topics:
   - empleo
-- id: economia
-  titulo: Economía
-  descripcion: Crecimiento, presupuestos, industria y productividad.
+- id: impuestos-economia
+  titulo: Impuestos y economía
+  descripcion: Fiscalidad, IRPF, IVA, presupuestos, crecimiento, industria y productividad.
   topics:
+  - impuestos
   - economia
   - industria
-- id: energia
-  titulo: Energía
-  descripcion: Electricidad, transición energética y medio ambiente.
+- id: energia-campo
+  titulo: Energía, campo y clima
+  descripcion: Electricidad, transición energética, agricultura, ganadería, agua y
+    medio ambiente.
   topics:
   - energia
+  - campo
   - medio_ambiente
+- id: inmigracion
+  titulo: Inmigración
+  descripcion: Fronteras, visados, asilo, regularización e integración.
+  topics:
+  - inmigracion
+- id: justicia-seguridad
+  titulo: Justicia y seguridad
+  descripcion: Poder Judicial, Código Penal, lucha contra la corrupción, seguridad
+    ciudadana y Defensa.
+  topics:
+  - justicia
+  - seguridad
+  - defensa
 - id: infraestructuras
-  titulo: Infraestructuras
-  descripcion: Transporte, obra pública, digitalización y ciencia.
+  titulo: Infraestructuras y ciencia
+  descripcion: Transporte, ferrocarril, obra pública, digitalización, IA e investigación
+    científica.
   topics:
   - infraestructuras
   - digitalizacion
   - ciencia
-- id: instituciones
-  titulo: Instituciones
-  descripcion: Gobierno, Cortes Generales, regulación y funcionamiento institucional.
+- id: instituciones-ue
+  titulo: Instituciones, territorios y UE
+  descripcion: Gobierno, Cortes Generales, financiación autonómica, competencias,
+    lenguas, fondos y normativa europea.
   topics:
   - regulacion
-- id: ue
-  titulo: Unión Europea
-  descripcion: Fondos europeos, normativa comunitaria y acuerdos de la UE.
-  topics:
+  - territorios
   - UE
 programas:
   habilitado: false
-  motivo: Sin cobertura completa de extracción y revisión para PP y Vox en ningún
-    tema.
+  motivo: Sin cobertura completa de extracción y revisión de los programas electorales
+    29N en ninguna sección.
   convocatoria: null
   orden:
   - PP
+  - PSOE
   - Vox
   documentos: []
 etiquetas_estado:

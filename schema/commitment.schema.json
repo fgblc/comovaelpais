@@ -10,6 +10,8 @@
     "kind": { "const": "commitment" },
     "status": { "enum": ["candidate", "verified", "rejected"] },
     "promise": { "type": "string", "minLength": 5 },
+    "topic": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "source_section": { "type": "string", "minLength": 1 },
     "date": { "type": "string", "format": "date" },
     "created_at": { "type": "string", "format": "date-time" },
     "caveats": { "type": "string" },
