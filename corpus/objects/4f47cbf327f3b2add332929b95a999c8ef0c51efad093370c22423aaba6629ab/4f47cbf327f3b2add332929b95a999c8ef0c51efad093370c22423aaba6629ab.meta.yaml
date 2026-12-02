@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-psoe-2026-4f47cbf327f3
+url: https://lafuerzadelagente.es/programa/igualdad
+final_url: https://lafuerzadelagente.es/programa/igualdad
+host: lafuerzadelagente.es
+title: Programa electoral PSOE 29N 2026 · igualdad
+publisher: Programa electoral PSOE (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T09:04:34.362300+00:00'
+sha256: 4f47cbf327f3b2add332929b95a999c8ef0c51efad093370c22423aaba6629ab
+content_file: text
+raw_file: raw
+content_type: text/html; charset=utf-8
+source_id: programa-psoe-2026
+parser_version: html_text:v1
+text_sha256: 221f2f5aaffaa13fb4a8b5716913ec42fc704890ca961dc447395460faf0a47b
+official_id: igualdad
+ref_id: 868c78c95739c52daef1
+run_id: dbd17dfc7c47

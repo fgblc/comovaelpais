@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-psoe-2026-04d65fea7080
+url: https://lafuerzadelagente.es/programa/cambio-climatico
+final_url: https://lafuerzadelagente.es/programa/cambio-climatico
+host: lafuerzadelagente.es
+title: Programa electoral PSOE 29N 2026 · cambio-climatico
+publisher: Programa electoral PSOE (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T09:04:35.752164+00:00'
+sha256: 04d65fea708003fa867cbe612ef81b2cacc8b2546e1a057d3d648c640db8b100
+content_file: text
+raw_file: raw
+content_type: text/html; charset=utf-8
+source_id: programa-psoe-2026
+parser_version: html_text:v1
+text_sha256: 61f849ad9134b1c50fde84426b3ace630bb3cfc82a1375f941ad9aad278735b0
+official_id: cambio-climatico
+ref_id: 9e745eda38f740141bf0
+run_id: 177a4caeaa42

@@ -1,0 +1,19 @@
+schema_version: 1
+id: programa-psoe-2026-28f35942247c
+url: https://lafuerzadelagente.es/programa/economia-y-prosperidad
+final_url: https://lafuerzadelagente.es/programa/economia-y-prosperidad
+host: lafuerzadelagente.es
+title: Programa electoral PSOE 29N 2026 · economia-y-prosperidad
+publisher: Programa electoral PSOE (29N 2026)
+tier: primary
+fetched_at: '2026-12-02T09:04:35.400574+00:00'
+sha256: 28f35942247ca3b62df125176d395e0fbc4ee0cc18f8ad631ba35a1feb3e34ff
+content_file: text
+raw_file: raw
+content_type: text/html; charset=utf-8
+source_id: programa-psoe-2026
+parser_version: html_text:v1
+text_sha256: 0646ae9aa24a038ac391b0f44b543c050354c10c8f70b620c8c08886e4619dd8
+official_id: economia-y-prosperidad
+ref_id: 754717dfa5be8698ee8f
+run_id: f9fef9fedc97
