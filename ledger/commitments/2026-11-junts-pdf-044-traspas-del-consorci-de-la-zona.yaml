@@ -1,0 +1,97 @@
+id: 2026-11-junts-pdf-044-traspas-del-consorci-de-la-zona
+schema_version: 1
+kind: commitment
+status: verified
+promise: Traspàs del Consorci de la Zona Franca i la creació d’una autoritat única
+  per a la gestió integrada del Port de
+topic:
+- regulacion
+- territorios
+- UE
+source_section: Catalunya al centre (Junts 29N)
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: junts
+  party_actor_id: junts
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-CT
+source:
+  url: https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf
+  publisher: Junts per Catalunya
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4
+  snapshot: corpus/objects/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4.meta.yaml
+highlight:
+  quote: '4.9. Traspàs del Consorci de la Zona Franca i la creació
+
+    d’una autoritat única per a la gestió integrada del Port
+
+    de Barcelona i del Consorci de la Zona Franca per tal de
+
+    permetre al nostre país augmentar la seva competitivitat
+
+    com a node logístic del sud d’Europa i del Mediterrani
+
+    occidental.
+
+    Objectiu 5: Millorar la productivitat,
+
+    els salaris i les oportunitats laborals.'
+  locator: PDF oficial (junts-2026.pdf) · pág. 70
+  start_char: 243814
+  end_char: 244188
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (junts-2026.pdf, pág. 70); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf
+    publisher: Junts per Catalunya
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4
+    snapshot: corpus/objects/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4.meta.yaml
+  highlight:
+    quote: '4.9. Traspàs del Consorci de la Zona Franca i la creació
+
+      d’una autoritat única per a la gestió integrada del Port
+
+      de Barcelona i del Consorci de la Zona Franca per tal de
+
+      permetre al nostre país augmentar la seva competitivitat
+
+      com a node logístic del sud d’Europa i del Mediterrani
+
+      occidental.
+
+      Objectiu 5: Millorar la productivitat,
+
+      els salaris i les oportunitats laborals.'
+    locator: PDF oficial (junts-2026.pdf) · pág. 70
+    start_char: 243814
+    end_char: 244188
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (junts-2026.pdf, pág. 70); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Junts per Catalunya para el 29N
+  2026; sin ancla T0 ni evaluación de resultado todavía.

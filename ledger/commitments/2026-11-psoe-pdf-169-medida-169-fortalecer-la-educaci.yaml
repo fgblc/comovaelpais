@@ -1,0 +1,102 @@
+id: 2026-11-psoe-pdf-169-medida-169-fortalecer-la-educaci
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 169: Fortalecer la educación de personas adultas, mediante una oferta
+  más flexible, el impulso a los Centros de'
+topic:
+- educacion
+- cultura
+source_section: programas de bienestar emocional.
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+  publisher: Partido Socialista Obrero Español
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+  snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+highlight:
+  quote: '169. Fortalecer la educación de personas adultas, mediante una oferta más
+    flexible, el
+
+    impulso a los Centros de Educación de Personas Adultas y la estabilización de
+    sus
+
+    plantillas docentes.
+
+    Formación Profesional
+
+    La Formación Profesional ha sido una de las grandes prioridades de los gobiernos
+
+    progresistas. La Ley de FP ha transformado el sistema en un modelo moderno, flexible
+    e
+
+    integrado, profundamente conectado con el empleo de calidad, la innovación y las
+
+    necesidades del tejido productivo.'
+  locator: PDF oficial (psoe-2026.pdf) · pág. 53
+  start_char: 118345
+  end_char: 118840
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (psoe-2026.pdf, pág. 53); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+    publisher: Partido Socialista Obrero Español
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+    snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+  highlight:
+    quote: '169. Fortalecer la educación de personas adultas, mediante una oferta
+      más flexible, el
+
+      impulso a los Centros de Educación de Personas Adultas y la estabilización de
+      sus
+
+      plantillas docentes.
+
+      Formación Profesional
+
+      La Formación Profesional ha sido una de las grandes prioridades de los gobiernos
+
+      progresistas. La Ley de FP ha transformado el sistema en un modelo moderno,
+      flexible e
+
+      integrado, profundamente conectado con el empleo de calidad, la innovación y
+      las
+
+      necesidades del tejido productivo.'
+    locator: PDF oficial (psoe-2026.pdf) · pág. 53
+    start_char: 118345
+    end_char: 118840
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (psoe-2026.pdf, pág. 53); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Socialista Obrero Español
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

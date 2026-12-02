@@ -1,0 +1,92 @@
+id: 2026-11-pp-pdf-224-medida-224-impulsaremos-la-inves
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 224: Impulsaremos la investigación y aceleraremos el acceso a los
+  nuevos tratamientos'
+topic:
+- infraestructuras
+- ciencia
+- digitalizacion
+source_section: 4.8 SEREMOS REFERENTE MUNDIAL EN
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '224 IMPULSAREMOS LA INVESTIGACIÓN Y ACELERAREMOS EL ACCESO A LOS NUEVOS
+    TRATA-
+
+    MIENTOS. Defenderemos el modelo farmacéutico español y nuestra red de farmacias
+    comunitarias, que
+
+    garantizan el acceso a los medicamentos en condiciones de igualdad en todo el
+    territorio nacional. Impul-
+
+    saremos un modelo de Investigación, Desarrollo, Innovación y Acceso (I+D+i+A),
+    porque de nada sirve liderar
+
+    la investigación si los nuevos tratamientos no llegan a los pacientes.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 53
+  start_char: 139722
+  end_char: 140183
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 53); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '224 IMPULSAREMOS LA INVESTIGACIÓN Y ACELERAREMOS EL ACCESO A LOS NUEVOS
+      TRATA-
+
+      MIENTOS. Defenderemos el modelo farmacéutico español y nuestra red de farmacias
+      comunitarias, que
+
+      garantizan el acceso a los medicamentos en condiciones de igualdad en todo el
+      territorio nacional. Impul-
+
+      saremos un modelo de Investigación, Desarrollo, Innovación y Acceso (I+D+i+A),
+      porque de nada sirve liderar
+
+      la investigación si los nuevos tratamientos no llegan a los pacientes.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 53
+    start_char: 139722
+    end_char: 140183
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 53); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

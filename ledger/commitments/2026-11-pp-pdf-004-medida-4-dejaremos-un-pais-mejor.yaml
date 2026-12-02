@@ -1,0 +1,85 @@
+id: 2026-11-pp-pdf-004-medida-4-dejaremos-un-pais-mejor
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 4: Dejaremos un país mejor, no una factura mayor'
+topic:
+- regulacion
+- territorios
+- UE
+source_section: 1.1 LA ADMINISTRACIÓN SERÁ
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '4 DEJAREMOS UN PAÍS MEJOR, NO UNA FACTURA MAYOR. Gobernar no da derecho
+    a compro-
+
+    meter el dinero de mañana para resolver los problemas políticos de hoy. Por eso,
+    reduciremos la deuda con
+
+    objetivos para los próximos años conforme a las reglas europeas. Ningún gasto
+    nuevo se aprobará sin ga-
+
+    rantizar cómo se financiará, también en el futuro.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 13
+  start_char: 13512
+  end_char: 13854
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 13); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '4 DEJAREMOS UN PAÍS MEJOR, NO UNA FACTURA MAYOR. Gobernar no da derecho
+      a compro-
+
+      meter el dinero de mañana para resolver los problemas políticos de hoy. Por
+      eso, reduciremos la deuda con
+
+      objetivos para los próximos años conforme a las reglas europeas. Ningún gasto
+      nuevo se aprobará sin ga-
+
+      rantizar cómo se financiará, también en el futuro.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 13
+    start_char: 13512
+    end_char: 13854
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 13); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

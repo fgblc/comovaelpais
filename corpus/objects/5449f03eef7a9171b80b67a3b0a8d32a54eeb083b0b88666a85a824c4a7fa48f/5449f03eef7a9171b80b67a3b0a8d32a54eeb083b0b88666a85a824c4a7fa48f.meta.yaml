@@ -1,0 +1,24 @@
+schema_version: 1
+id: 5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f
+url: https://coalicioncanaria.org/wp-content/uploads/2026/11/CCA-26-Programa_Electoral-29NOV.pdf
+final_url: https://coalicioncanaria.org/wp-content/uploads/2026/11/CCA-26-Programa_Electoral-29NOV.pdf
+host: coalicioncanaria.org
+title: Defiende Canarias — Programa electoral 29N de Coalición Canaria (2026)
+publisher: Coalición Canaria
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: 5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f
+text_sha256: 5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f
+pdf_sha256: 3c40c0a6e38d8dd80ae1061d94b614f4e3f1b6492ec8c801834fb497f337044e
+pdf_bytes: 69215587
+pdf_pages: 23
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-cc-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (cc-2026.pdf, 23 págs.,
+  pdf_sha256=3c40c0a6e38d8dd80ae1061d94b614f4e3f1b6492ec8c801834fb497f337044e).

@@ -1,0 +1,91 @@
+id: 2026-11-pp-pdf-225-medida-225-aliviaremos-el-coste
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 225: Aliviaremos el coste de la enfermedad para los pacientes y sus
+  familias'
+topic:
+- sanidad
+source_section: 4.8 SEREMOS REFERENTE MUNDIAL EN
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '225 ALIVIAREMOS EL COSTE DE LA ENFERMEDAD PARA LOS PACIENTES Y SUS FAMILIAS.
+    Las
+
+    familias con un enfermo de cáncer, ELA u otra enfermedad grave se deducirán en
+    el IRPF los gastos acredi-
+
+    tados derivados del tratamiento y los cuidados. Mantendremos la prestación CUME
+    para el cuidado de hijos
+
+    con cáncer u otra enfermedad grave y su continuidad más allá de los 26 años en
+    los supuestos previstos.
+
+    Extenderemos a los funcionarios las mejoras de protección.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 53
+  start_char: 140442
+  end_char: 140896
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 53); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '225 ALIVIAREMOS EL COSTE DE LA ENFERMEDAD PARA LOS PACIENTES Y SUS FAMILIAS.
+      Las
+
+      familias con un enfermo de cáncer, ELA u otra enfermedad grave se deducirán
+      en el IRPF los gastos acredi-
+
+      tados derivados del tratamiento y los cuidados. Mantendremos la prestación CUME
+      para el cuidado de hijos
+
+      con cáncer u otra enfermedad grave y su continuidad más allá de los 26 años
+      en los supuestos previstos.
+
+      Extenderemos a los funcionarios las mejoras de protección.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 53
+    start_char: 140442
+    end_char: 140896
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 53); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.
+supersedes: 2026-11-pp-36-coste-enfermedad

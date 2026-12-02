@@ -1,0 +1,90 @@
+id: 2026-11-pp-pdf-161-medida-161-contratar-a-quien-tie
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 161: Contratar a quien tiene hijos no penalizará a la empresa, ni
+  tenerlos a quien emprende'
+topic:
+- empleo
+source_section: 4.2 ESPAÑA SERÁ EL MEJOR PAÍS DE
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '161 CONTRATAR A QUIEN TIENE HIJOS NO PENALIZARÁ A LA EMPRESA, NI TENERLOS
+    A QUIEN
+
+    EMPRENDE. Estableceremos incentivos para las empresas por los trabajadores con
+    hijos pequeños, tanto
+
+    por los que contraten como por los que ya tengan en plantilla. Mejoraremos las
+    ayudas a la contratación de
+
+    las personas que sustituyan a madres o padres durante sus permisos. Los autónomos
+    que vuelvan a su acti-
+
+    vidad tras el permiso tendrán bonificada al 100% su cuota durante dos años.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 44
+  start_char: 109554
+  end_char: 110024
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 44); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '161 CONTRATAR A QUIEN TIENE HIJOS NO PENALIZARÁ A LA EMPRESA, NI TENERLOS
+      A QUIEN
+
+      EMPRENDE. Estableceremos incentivos para las empresas por los trabajadores con
+      hijos pequeños, tanto
+
+      por los que contraten como por los que ya tengan en plantilla. Mejoraremos las
+      ayudas a la contratación de
+
+      las personas que sustituyan a madres o padres durante sus permisos. Los autónomos
+      que vuelvan a su acti-
+
+      vidad tras el permiso tendrán bonificada al 100% su cuota durante dos años.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 44
+    start_char: 109554
+    end_char: 110024
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 44); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

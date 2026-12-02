@@ -1,0 +1,24 @@
+schema_version: 1
+id: 8bee71b8baf90d260df52fca2b2a53d30206802d9452431ca699e97278c43523
+url: https://programa.adelanteandalucia.org/programa-29n-adelante-andalucia.pdf
+final_url: https://programa.adelanteandalucia.org/programa-29n-adelante-andalucia.pdf
+host: programa.adelanteandalucia.org
+title: Programa completo 29N — Adelante Andalucía (2026)
+publisher: Adelante Andalucía
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: 8bee71b8baf90d260df52fca2b2a53d30206802d9452431ca699e97278c43523
+text_sha256: 8bee71b8baf90d260df52fca2b2a53d30206802d9452431ca699e97278c43523
+pdf_sha256: 9edf2c74216c3d68319355de782e979307f2bad8b545ea3cffb53c2113065494
+pdf_bytes: 1917458
+pdf_pages: 134
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-adelante-andalucia-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (adelante-andalucia-2026.pdf,
+  134 págs., pdf_sha256=9edf2c74216c3d68319355de782e979307f2bad8b545ea3cffb53c2113065494).

@@ -1,0 +1,94 @@
+id: 2026-11-pp-pdf-100-medida-100-mismas-reglas-cuentas
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 100: Mismas reglas, cuentas claras y ningún privilegio a cambio de
+  apoyo político'
+topic:
+- regulacion
+- territorios
+- UE
+source_section: 3.2 UNIR TERRITORIOS, GENERACIONES
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '100 MISMAS REGLAS, CUENTAS CLARAS Y NINGÚN PRIVILEGIO A CAMBIO DE APOYO
+    POLÍTICO.
+
+    Convocaremos la Conferencia de Presidentes al inicio de la legislatura para sentar
+    las bases de un nuevo
+
+    modelo de financiación autonómica, que se acordará de manera multilateral en el
+    Consejo de Política Fiscal
+
+    y Financiera y se llevará a las Cortes. Se aprobará un fondo de nivelación transitorio,
+    financiado con recursos
+
+    del Estado, que estará vigente hasta el momento en que entre en vigor el nuevo
+    sistema de financiación.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 33
+  start_char: 74500
+  end_char: 75009
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 33); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '100 MISMAS REGLAS, CUENTAS CLARAS Y NINGÚN PRIVILEGIO A CAMBIO DE APOYO
+      POLÍTICO.
+
+      Convocaremos la Conferencia de Presidentes al inicio de la legislatura para
+      sentar las bases de un nuevo
+
+      modelo de financiación autonómica, que se acordará de manera multilateral en
+      el Consejo de Política Fiscal
+
+      y Financiera y se llevará a las Cortes. Se aprobará un fondo de nivelación transitorio,
+      financiado con recursos
+
+      del Estado, que estará vigente hasta el momento en que entre en vigor el nuevo
+      sistema de financiación.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 33
+    start_char: 74500
+    end_char: 75009
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 33); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

@@ -1,0 +1,88 @@
+id: 2026-11-pp-pdf-193-medida-193-lo-esencial-no-faltar
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 193: Lo esencial no faltará: alimentos y medicamentos con suministro
+  asegurado'
+topic:
+- sanidad
+source_section: 4.5 ESPAÑA CERRARÁ LA BRECHA DE
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '193 LO ESENCIAL NO FALTARÁ: ALIMENTOS Y MEDICAMENTOS CON SUMINISTRO ASEGURADO.
+
+    Sabremos de qué dependemos para producir alimentos y medicamentos, como semillas,
+    fertilizantes, pien-
+
+    sos, principios activos o productos sanitarios críticos. Acordaremos con cada
+    sector planes de continuidad y
+
+    suministros alternativos. Crearemos reservas estratégicas donde esté justificado,
+    también de medicamen-
+
+    tos, con las Comunidades Autónomas y la industria.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 49
+  start_char: 124857
+  end_char: 125302
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 49); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '193 LO ESENCIAL NO FALTARÁ: ALIMENTOS Y MEDICAMENTOS CON SUMINISTRO ASEGURADO.
+
+      Sabremos de qué dependemos para producir alimentos y medicamentos, como semillas,
+      fertilizantes, pien-
+
+      sos, principios activos o productos sanitarios críticos. Acordaremos con cada
+      sector planes de continuidad y
+
+      suministros alternativos. Crearemos reservas estratégicas donde esté justificado,
+      también de medicamen-
+
+      tos, con las Comunidades Autónomas y la industria.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 49
+    start_char: 124857
+    end_char: 125302
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 49); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

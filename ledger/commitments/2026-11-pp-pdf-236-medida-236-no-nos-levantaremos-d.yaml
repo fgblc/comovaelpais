@@ -1,0 +1,92 @@
+id: 2026-11-pp-pdf-236-medida-236-no-nos-levantaremos-d
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 236: No nos levantaremos de la mesa sin un buen acuerdo para españa
+  en el próximo presupuesto europeo'
+topic:
+- regulacion
+- territorios
+- UE
+source_section: 4.9 ESPAÑA PUEDE SER POTENCIA
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '236 NO NOS LEVANTAREMOS DE LA MESA SIN UN BUEN ACUERDO PARA ESPAÑA EN EL
+    PRÓXI-
+
+    MO PRESUPUESTO EUROPEO. La Unión está negociando su presupuesto para 2028-2034.
+    Será el prime-
+
+    ro sin los fondos de recuperación y el primero en el que Europa empieza a devolver
+    la deuda común de la
+
+    pandemia. La Comisión propone fundir la PAC y los fondos de cohesión en un único
+    plan por país, y España
+
+    es uno de los Estados que más recibe de las dos.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 56
+  start_char: 150002
+  end_char: 150434
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 56); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '236 NO NOS LEVANTAREMOS DE LA MESA SIN UN BUEN ACUERDO PARA ESPAÑA EN
+      EL PRÓXI-
+
+      MO PRESUPUESTO EUROPEO. La Unión está negociando su presupuesto para 2028-2034.
+      Será el prime-
+
+      ro sin los fondos de recuperación y el primero en el que Europa empieza a devolver
+      la deuda común de la
+
+      pandemia. La Comisión propone fundir la PAC y los fondos de cohesión en un único
+      plan por país, y España
+
+      es uno de los Estados que más recibe de las dos.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 56
+    start_char: 150002
+    end_char: 150434
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 56); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

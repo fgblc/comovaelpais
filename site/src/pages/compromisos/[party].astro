@@ -1,0 +1,102 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmptyState from '../../components/EmptyState.astro';
+import FilterBar from '../../components/FilterBar.astro';
+import StatementRow from '../../components/StatementRow.astro';
+import { proofFor, readData, statusForm, type EvidenceRecord, type PartyActor } from '../../lib/data';
+
+interface Tema { id: string; titulo: string; topics: string[] }
+
+export function getStaticPaths() {
+  const parties = readData<PartyActor[]>('parties', []);
+  return parties.map((p) => ({ params: { party: p.id } }));
+}
+
+const { party: partyId } = Astro.params;
+const parties = readData<PartyActor[]>('parties', []);
+const explainer = readData<{ temas: Tema[] }>('explainer', { temas: [] });
+const party = parties.find((p) => p.id === partyId);
+const allCommitments = readData<EvidenceRecord[]>('commitments', []).filter((x) => x.status === 'verified');
+const items = allCommitments.filter((c) => c.attribution?.party_actor_id === partyId);
+
+const topicToSection = new Map<string, string>();
+for (const tema of explainer.temas) {
+  for (const tp of tema.topics ?? []) {
+    if (!topicToSection.has(tp)) topicToSection.set(tp, tema.titulo);
+  }
+}
+
+function sectionLabel(topics?: string[]): string {
+  for (const tp of topics ?? []) {
+    const label = topicToSection.get(tp);
+    if (label) return label;
+  }
+  return 'Instituciones, territorios y UE';
+}
+
+const categories = [...new Set(items.map((x) => sectionLabel(x.topic)))].sort();
+const firstProof = items.length ? proofFor(items[0].id) : undefined;
+const pdfUrl = firstProof?.pdf_url ?? items[0]?.source?.url;
+---
+<BaseLayout title={party ? `Compromisos · ${party.name}` : 'Compromisos'}>
+  <section class="question">
+    <p class="small muted" style="margin-bottom:.45rem"><a href="/compromisos/">← Todos los partidos</a></p>
+    <h2>{party ? `${party.name} (${party.short})` : partyId}</h2>
+    {items.length > 0 ? (
+      <p class="lead">
+        <strong>{items.length}</strong> compromisos verificados con cita literal y recorte visual del documento oficial del 29N 2026.
+        {pdfUrl && (
+          <>
+            {' '}<a href={pdfUrl} target="_blank" rel="noopener noreferrer">Abrir PDF oficial completo ↗</a>
+          </>
+        )}
+      </p>
+    ) : partyId === 'upn' ? (
+      <p class="lead">
+        Unión del Pueblo Navarro (UPN) concurrió a las elecciones generales del 29N 2026 en coalición con el Partido Popular en Navarra («Unión del Pueblo Navarro en coalición con el Partido Popular»), sin editar un PDF programático estatal independiente en upn.org.
+      </p>
+    ) : (
+      <p class="lead">Programa oficial pendiente de archivo en corpus/.</p>
+    )}
+  </section>
+
+  {items.length === 0 ? (
+    partyId === 'upn' ? (
+      <div class="empty">
+        <p class="empty-title">Programa estatal compartido con el Partido Popular</p>
+        <p>Puedes consultar las medidas del programa marco de la coalición en <a href="/compromisos/pp/">Compromisos · Partido Popular</a>.</p>
+      </div>
+    ) : (
+      <EmptyState title="Todavía no hay datos suficientes" text="Cuando se archive el documento oficial de este partido aparecerá aquí con su cita literal y recorte visual." />
+    )
+  ) : (
+    <>
+      <FilterBar categories={categories} placeholder={`Buscar en las ${items.length} medidas de ${party?.short ?? partyId}…`} />
+      <div>
+        {items.map((item) => {
+          const sec = sectionLabel(item.topic);
+          return (
+            <div id={item.id}>
+              <StatementRow
+                recordId={item.id}
+                title={item.promise ?? item.id ?? ''}
+                fields={[
+                  { label: 'Sección', value: sec },
+                  ...(item.source_section ? [{ label: 'Epígrafe del programa', value: item.source_section }] : []),
+                  { label: 'Fecha del documento', value: String(item.date ?? item.date_of_fact ?? '') },
+                ]}
+                statusLabel={item.status_detail?.current?.replace(/_/g, ' ') ?? 'sin datos'}
+                statusForm={statusForm(item.status_detail?.current)}
+                caveats={item.caveats}
+                snapshot={item._snapshot}
+                audit={item._audit}
+                category={sec}
+                evidenceLabel="Ver recorte oficial y cita literal"
+              />
+            </div>
+          );
+        })}
+      </div>
+    </>
+  )}
+</BaseLayout>

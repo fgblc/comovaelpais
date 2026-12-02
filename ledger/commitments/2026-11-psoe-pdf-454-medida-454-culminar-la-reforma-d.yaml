@@ -1,0 +1,85 @@
+id: 2026-11-psoe-pdf-454-medida-454-culminar-la-reforma-d
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 454: Culminar la reforma del INAEM, con planes específicos para el
+  flamenco, la danza, el circo y la música, más'
+topic:
+- educacion
+- cultura
+source_section: Impulsar la cultura, un bien esencial de la gente, un deber
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+  publisher: Partido Socialista Obrero Español
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+  snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+highlight:
+  quote: '454. Culminar la reforma del INAEM, con planes específicos para el flamenco,
+    la
+
+    danza, el circo y la música, más residencias artísticas y circuitos de exhibición,
+    un
+
+    plan de conservación del patrimonio musical y un programa de cofinanciación de
+
+    escuelas municipales de música junto a ayuntamientos y comunidades autónomas.'
+  locator: PDF oficial (psoe-2026.pdf) · pág. 103
+  start_char: 228222
+  end_char: 228544
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (psoe-2026.pdf, pág. 103); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+    publisher: Partido Socialista Obrero Español
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+    snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+  highlight:
+    quote: '454. Culminar la reforma del INAEM, con planes específicos para el flamenco,
+      la
+
+      danza, el circo y la música, más residencias artísticas y circuitos de exhibición,
+      un
+
+      plan de conservación del patrimonio musical y un programa de cofinanciación
+      de
+
+      escuelas municipales de música junto a ayuntamientos y comunidades autónomas.'
+    locator: PDF oficial (psoe-2026.pdf) · pág. 103
+    start_char: 228222
+    end_char: 228544
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (psoe-2026.pdf, pág. 103); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Partido Socialista Obrero Español
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

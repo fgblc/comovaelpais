@@ -1,0 +1,24 @@
+schema_version: 1
+id: dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3
+url: https://posibleegin.ehbildu.eus/wp-content/uploads/2026/11/PROGRAMA-CAS.pdf
+final_url: https://posibleegin.ehbildu.eus/wp-content/uploads/2026/11/PROGRAMA-CAS.pdf
+host: posibleegin.ehbildu.eus
+title: Garantía y derechos — Programa electoral de EH Bildu (29N 2026)
+publisher: Euskal Herria Bildu
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3
+text_sha256: dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3
+pdf_sha256: ceb655c9c8ebb036a15fa7829865d6e2d178525eb7db92629d702ac5e8d16047
+pdf_bytes: 571442
+pdf_pages: 30
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-eh-bildu-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (eh-bildu-2026.pdf,
+  30 págs., pdf_sha256=ceb655c9c8ebb036a15fa7829865d6e2d178525eb7db92629d702ac5e8d16047).

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "source_id": "programa-bng-2026",
+  "run_id": "7f1124b0a480",
+  "day": "2026-12-02",
+  "methods": [
+    "manual_official"
+  ],
+  "discovered": 1,
+  "downloaded": 1,
+  "duplicates": 0,
+  "failed": 0,
+  "hashes": [
+    "fab38bb89414f0dc1128581de17260cbc3f5c6baca45f2811ea5a55cf2ade8da"
+  ],
+  "coverage_status": "partial",
+  "coverage_note": "descarga_puntual_no_ventana_completa"
+}

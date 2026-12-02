@@ -1,0 +1,96 @@
+id: 2026-11-cc-pdf-023-medida-23-recuperar-los-barrios
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 23: Recuperar los barrios y mejorar las viviendas'
+topic:
+- infraestructuras
+- ciencia
+- digitalizacion
+source_section: Defiende Canarias (100 medidas)
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: cc
+  party_actor_id: cc
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-CN
+source:
+  url: https://coalicioncanaria.org/wp-content/uploads/2026/11/CCA-26-Programa_Electoral-29NOV.pdf
+  publisher: Coalición Canaria
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f
+  snapshot: corpus/objects/5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f/5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f.meta.yaml
+highlight:
+  quote: '23. Recuperar los barrios y mejorar las viviendas. Impulsaremos un plan
+    estatal de reposi-
+
+    ción y regeneración de barrios que incluya demolición y reposición cuando la rehabilitación
+
+    sea insuficiente. Reforzaremos las ayudas para conservación, ascensores, eliminación
+    de
+
+    barreras, aislamiento, fachadas, cubiertas, eficiencia energética, autoconsumo
+    y adapta-
+
+    ción climática, priorizando las necesidades de las personas mayores y de las personas
+    con
+
+    movilidad reducida.'
+  locator: PDF oficial (cc-2026.pdf) · pág. 11
+  start_char: 26870
+  end_char: 27339
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (cc-2026.pdf, pág. 11); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://coalicioncanaria.org/wp-content/uploads/2026/11/CCA-26-Programa_Electoral-29NOV.pdf
+    publisher: Coalición Canaria
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f
+    snapshot: corpus/objects/5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f/5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f.meta.yaml
+  highlight:
+    quote: '23. Recuperar los barrios y mejorar las viviendas. Impulsaremos un plan
+      estatal de reposi-
+
+      ción y regeneración de barrios que incluya demolición y reposición cuando la
+      rehabilitación
+
+      sea insuficiente. Reforzaremos las ayudas para conservación, ascensores, eliminación
+      de
+
+      barreras, aislamiento, fachadas, cubiertas, eficiencia energética, autoconsumo
+      y adapta-
+
+      ción climática, priorizando las necesidades de las personas mayores y de las
+      personas con
+
+      movilidad reducida.'
+    locator: PDF oficial (cc-2026.pdf) · pág. 11
+    start_char: 26870
+    end_char: 27339
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (cc-2026.pdf, pág. 11); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Coalición Canaria para el 29N
+  2026; sin ancla T0 ni evaluación de resultado todavía.

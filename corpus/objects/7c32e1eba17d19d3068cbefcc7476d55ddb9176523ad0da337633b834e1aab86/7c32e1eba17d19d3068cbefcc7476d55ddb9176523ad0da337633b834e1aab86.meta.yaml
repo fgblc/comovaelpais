@@ -1,0 +1,24 @@
+schema_version: 1
+id: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+final_url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+host: lafuerzadelagente.es
+title: La fuerza de seguir avanzando — Programa electoral del PSOE (29N 2026)
+publisher: Partido Socialista Obrero Español
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+text_sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+pdf_sha256: e9c8341339538b550641b6ddb1c3fdfeef7fda6a8a1a4be9e8d6a44cbc229bf5
+pdf_bytes: 11983706
+pdf_pages: 114
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-psoe-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (psoe-2026.pdf, 114
+  págs., pdf_sha256=e9c8341339538b550641b6ddb1c3fdfeef7fda6a8a1a4be9e8d6a44cbc229bf5).

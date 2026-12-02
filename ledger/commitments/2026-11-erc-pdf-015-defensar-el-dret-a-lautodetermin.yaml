@@ -1,0 +1,91 @@
+id: 2026-11-erc-pdf-015-defensar-el-dret-a-lautodetermin
+schema_version: 1
+kind: commitment
+status: verified
+promise: Defensar el dret a l’autodeterminació arreu
+topic:
+- justicia
+- seguridad
+- defensa
+source_section: Programa ERC 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: erc
+  party_actor_id: erc
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-CT
+source:
+  url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+  publisher: Esquerra Republicana de Catalunya
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+  snapshot: corpus/objects/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c.meta.yaml
+highlight:
+  quote: 'Defensar el dret a l’autodeterminació arreu. Reconèixer el dret a l’autodeterminació
+    dels pobles,
+
+    en línia amb la Carta de Nacions Unides i la jurisprudència internacional. El
+    govern espanyol ha de
+
+    revertir la posició respecte el Sàhara adoptada l’any 2022 i assumir les resolucions
+    del Tribunal de
+
+    Justícia de la Unió Europea que anul·len els acords UE-Marroc per haver-se pres
+    sense el consenti-
+
+    ment del poble sahrauí.'
+  locator: PDF oficial (erc-2026.pdf) · pág. 16
+  start_char: 46891
+  end_char: 47312
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (erc-2026.pdf, pág. 16); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+    publisher: Esquerra Republicana de Catalunya
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+    snapshot: corpus/objects/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c.meta.yaml
+  highlight:
+    quote: 'Defensar el dret a l’autodeterminació arreu. Reconèixer el dret a l’autodeterminació
+      dels pobles,
+
+      en línia amb la Carta de Nacions Unides i la jurisprudència internacional. El
+      govern espanyol ha de
+
+      revertir la posició respecte el Sàhara adoptada l’any 2022 i assumir les resolucions
+      del Tribunal de
+
+      Justícia de la Unió Europea que anul·len els acords UE-Marroc per haver-se pres
+      sense el consenti-
+
+      ment del poble sahrauí.'
+    locator: PDF oficial (erc-2026.pdf) · pág. 16
+    start_char: 46891
+    end_char: 47312
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (erc-2026.pdf, pág. 16); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Esquerra Republicana de Catalunya
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

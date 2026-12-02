@@ -1,0 +1,90 @@
+id: 2026-11-frente-amplio-pdf-008-crearemos-una-contribucion-oblig
+schema_version: 1
+kind: commitment
+status: verified
+promise: Crearemos una contribución obligatoria para determinadas empresas, vinculada
+  a su masa salarial, destinada a
+topic:
+- vivienda
+- alquiler
+source_section: Programa Frente Amplio 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: frente-amplio
+  party_actor_id: frente-amplio
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf
+  publisher: Frente Amplio
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907
+  snapshot: corpus/objects/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907.meta.yaml
+highlight:
+  quote: '● Crearemos una contribución obligatoria para determinadas empresas, vinculada
+
+    a su masa salarial, destinada a financiar la promoción de vivienda pública para
+
+    alquiler asequible siguiendo el modelo francés de participación empresarial en
+
+    el esfuerzo de construcción. Se aplicará a todas las empresas privadas que em-
+
+    plean un promedio anual de 50 o más asalariados durante cinco años consecuti-
+
+    vos.'
+  locator: PDF oficial (frente-amplio-2026.pdf) · pág. 17
+  start_char: 31815
+  end_char: 32214
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (frente-amplio-2026.pdf, pág. 17); propuesta programática, no resultado
+    medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf
+    publisher: Frente Amplio
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907
+    snapshot: corpus/objects/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907.meta.yaml
+  highlight:
+    quote: '● Crearemos una contribución obligatoria para determinadas empresas, vinculada
+
+      a su masa salarial, destinada a financiar la promoción de vivienda pública para
+
+      alquiler asequible siguiendo el modelo francés de participación empresarial
+      en
+
+      el esfuerzo de construcción. Se aplicará a todas las empresas privadas que em-
+
+      plean un promedio anual de 50 o más asalariados durante cinco años consecuti-
+
+      vos.'
+    locator: PDF oficial (frente-amplio-2026.pdf) · pág. 17
+    start_char: 31815
+    end_char: 32214
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (frente-amplio-2026.pdf, pág. 17); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Frente Amplio para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

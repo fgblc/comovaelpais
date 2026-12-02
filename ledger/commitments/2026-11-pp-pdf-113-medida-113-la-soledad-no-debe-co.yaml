@@ -1,0 +1,85 @@
+id: 2026-11-pp-pdf-113-medida-113-la-soledad-no-debe-co
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 113: La soledad no debe condenar a nadie al aislamiento'
+topic:
+- regulacion
+- territorios
+- UE
+source_section: 3.2 UNIR TERRITORIOS, GENERACIONES
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '113 LA SOLEDAD NO DEBE CONDENAR A NADIE AL AISLAMIENTO. La soledad no deseada
+    afecta
+
+    a mayores, pero también a jóvenes, personas con discapacidad y personas que atraviesan
+    situaciones de
+
+    vulnerabilidad. Mejoraremos la detección, el acompañamiento y la participación
+    social en colaboración con
+
+    Comunidades Autónomas, ayuntamientos y sociedad civil.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 35
+  start_char: 82378
+  end_char: 82725
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 35); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '113 LA SOLEDAD NO DEBE CONDENAR A NADIE AL AISLAMIENTO. La soledad no
+      deseada afecta
+
+      a mayores, pero también a jóvenes, personas con discapacidad y personas que
+      atraviesan situaciones de
+
+      vulnerabilidad. Mejoraremos la detección, el acompañamiento y la participación
+      social en colaboración con
+
+      Comunidades Autónomas, ayuntamientos y sociedad civil.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 35
+    start_char: 82378
+    end_char: 82725
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 35); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

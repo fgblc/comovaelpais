@@ -1,0 +1,24 @@
+schema_version: 1
+id: 34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70
+url: https://frontvalencia.org/programa-compromis-front-valencia.pdf
+final_url: https://frontvalencia.org/programa-compromis-front-valencia.pdf
+host: frontvalencia.org
+title: 'Programa electoral 29N — Compromís: Front Valencià (2026)'
+publisher: Compromís
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: 34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70
+text_sha256: 34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70
+pdf_sha256: b62b06d43821397fbf7d6f65f992e13e44087c9e042808fbbc171b3f83ff212b
+pdf_bytes: 4503080
+pdf_pages: 57
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-compromis-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (compromis-2026.pdf,
+  57 págs., pdf_sha256=b62b06d43821397fbf7d6f65f992e13e44087c9e042808fbbc171b3f83ff212b).

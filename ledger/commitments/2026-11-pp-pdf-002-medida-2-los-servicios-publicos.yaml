@@ -1,0 +1,99 @@
+id: 2026-11-pp-pdf-002-medida-2-los-servicios-publicos
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 2: Los servicios públicos y las infraestructuras esenciales irán
+  primero'
+topic:
+- regulacion
+- territorios
+- UE
+source_section: 1.1 LA ADMINISTRACIÓN SERÁ
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '2 LOS SERVICIOS PÚBLICOS Y LAS INFRAESTRUCTURAS ESENCIALES IRÁN PRIMERO.
+    Tenemos
+
+    grandes proyectos para España, pero no vamos a prometer que todo puede hacerse
+    a la vez. Daremos prio-
+
+    ridad a recuperar la calidad de los servicios públicos y a garantizar la seguridad
+    y el mantenimiento de las
+
+    redes de transporte, agua, energía y comunicaciones. La conservación irá por delante
+    de las obras nuevas,
+
+    y acometeremos las inversiones que generan empleo y riqueza conforme dispongamos
+    de recursos para
+
+    financiarlas.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 13
+  start_char: 12167
+  end_char: 12677
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 13); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '2 LOS SERVICIOS PÚBLICOS Y LAS INFRAESTRUCTURAS ESENCIALES IRÁN PRIMERO.
+      Tenemos
+
+      grandes proyectos para España, pero no vamos a prometer que todo puede hacerse
+      a la vez. Daremos prio-
+
+      ridad a recuperar la calidad de los servicios públicos y a garantizar la seguridad
+      y el mantenimiento de las
+
+      redes de transporte, agua, energía y comunicaciones. La conservación irá por
+      delante de las obras nuevas,
+
+      y acometeremos las inversiones que generan empleo y riqueza conforme dispongamos
+      de recursos para
+
+      financiarlas.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 13
+    start_char: 12167
+    end_char: 12677
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 13); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.
+supersedes: 2026-11-pp-50-servicios-cerca

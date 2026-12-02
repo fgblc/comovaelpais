@@ -1,0 +1,92 @@
+id: 2026-11-pp-pdf-153-medida-153-los-jovenes-no-pagara
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 153: Los jóvenes no pagarán impuestos en el momento de adquirir su
+  primera vivienda'
+topic:
+- vivienda
+- alquiler
+source_section: 4.1 SE CONSTRUIRÁ UN MILLÓN DE
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '153 LOS JÓVENES NO PAGARÁN IMPUESTOS EN EL MOMENTO DE ADQUIRIR SU PRIMERA
+    VI-
+
+    VIENDA. Reduciremos el IVA de la compra de primera vivienda del 10% al 4% para
+    menores de 40 años y
+
+    permitiremos que se pague de forma fraccionada al ritmo de la hipoteca. Acordaremos
+    con las Comuni-
+
+    dades Autónomas un Impuesto de Transmisiones Patrimoniales reducido para la primera
+    vivienda de los
+
+    jóvenes cuando esta sea usada y se permitirá igualmente pagar fraccionadamente.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 43
+  start_char: 104536
+  end_char: 104993
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 43); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '153 LOS JÓVENES NO PAGARÁN IMPUESTOS EN EL MOMENTO DE ADQUIRIR SU PRIMERA
+      VI-
+
+      VIENDA. Reduciremos el IVA de la compra de primera vivienda del 10% al 4% para
+      menores de 40 años y
+
+      permitiremos que se pague de forma fraccionada al ritmo de la hipoteca. Acordaremos
+      con las Comuni-
+
+      dades Autónomas un Impuesto de Transmisiones Patrimoniales reducido para la
+      primera vivienda de los
+
+      jóvenes cuando esta sea usada y se permitirá igualmente pagar fraccionadamente.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 43
+    start_char: 104536
+    end_char: 104993
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 43); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.
+supersedes: 2026-11-pp-02-iva

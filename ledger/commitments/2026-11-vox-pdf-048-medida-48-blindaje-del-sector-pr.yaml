@@ -1,0 +1,100 @@
+id: 2026-11-vox-pdf-048-medida-48-blindaje-del-sector-pr
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 48: Blindaje del sector primario frente a la Agenda 2030 y lucha
+  contra la competencia desleal'
+topic:
+- energia
+- campo
+- medio_ambiente
+source_section: Sector Primario Y Mundo Rural
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: vox
+  party_actor_id: vox
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf
+  publisher: Vox
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c
+  snapshot: corpus/objects/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c.meta.yaml
+highlight:
+  quote: '48. Blindaje del sector primario frente a la Agenda 2030
+
+    y lucha contra la competencia desleal. VOX en el Go-
+
+    bierno será el representante del sector primario en
+
+    Bruselas, y no el representante de Bruselas ante los
+
+    españoles. Oposición a todas las medidas que perju-
+
+    diquen objetivamente al sector primario y proteger a
+
+    los nuestros activamente -económica, política y jurí-
+
+    dicamente- de las imposiciones de Bruselas y del Pac-
+
+    to Verde.'
+  locator: PDF oficial (vox-2026.pdf) · pág. 33
+  start_char: 21959
+  end_char: 22396
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (vox-2026.pdf, pág. 33); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf
+    publisher: Vox
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c
+    snapshot: corpus/objects/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c.meta.yaml
+  highlight:
+    quote: '48. Blindaje del sector primario frente a la Agenda 2030
+
+      y lucha contra la competencia desleal. VOX en el Go-
+
+      bierno será el representante del sector primario en
+
+      Bruselas, y no el representante de Bruselas ante los
+
+      españoles. Oposición a todas las medidas que perju-
+
+      diquen objetivamente al sector primario y proteger a
+
+      los nuestros activamente -económica, política y jurí-
+
+      dicamente- de las imposiciones de Bruselas y del Pac-
+
+      to Verde.'
+    locator: PDF oficial (vox-2026.pdf) · pág. 33
+    start_char: 21959
+    end_char: 22396
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (vox-2026.pdf, pág. 33); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Vox para el 29N 2026; sin ancla
+  T0 ni evaluación de resultado todavía.

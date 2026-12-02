@@ -1,0 +1,96 @@
+id: 2026-11-pp-pdf-075-medida-75-refundaremos-el-cis-pa
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 75: Refundaremos el cis para devolverle su independencia y su prestigio
+  técnico'
+topic:
+- igualdad
+- derechos_sociales
+source_section: 2.3 EL PODER NO CONTROLARÁ
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '75 REFUNDAREMOS EL CIS PARA DEVOLVERLE SU INDEPENDENCIA Y SU PRESTIGIO TÉCNICO.
+
+    Su dirección será científica y profesional, reduciremos los puestos de confianza
+    y su presidente tendrá un
+
+    mandato propio, que no dependerá de quien gobierne. Auditaremos su actividad desde
+    2018, recuperare-
+
+    mos las series históricas y daremos mayor transparencia a sus métodos, muestras
+    y datos. El CIS concentrará
+
+    su trabajo en conocer los grandes cambios de la sociedad española —familia, infancia,
+    envejecimiento y
+
+    movilidad social—.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 27
+  start_char: 59784
+  end_char: 60301
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 27); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '75 REFUNDAREMOS EL CIS PARA DEVOLVERLE SU INDEPENDENCIA Y SU PRESTIGIO
+      TÉCNICO.
+
+      Su dirección será científica y profesional, reduciremos los puestos de confianza
+      y su presidente tendrá un
+
+      mandato propio, que no dependerá de quien gobierne. Auditaremos su actividad
+      desde 2018, recuperare-
+
+      mos las series históricas y daremos mayor transparencia a sus métodos, muestras
+      y datos. El CIS concentrará
+
+      su trabajo en conocer los grandes cambios de la sociedad española —familia,
+      infancia, envejecimiento y
+
+      movilidad social—.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 27
+    start_char: 59784
+    end_char: 60301
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 27); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

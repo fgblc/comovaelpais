@@ -1,0 +1,90 @@
+id: 2026-11-pp-pdf-148-medida-148-fomentaremos-la-rehab
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 148: Fomentaremos la rehabilitación para que cada vivienda vacía
+  o deteriorada vuelva a ser un hogar'
+topic:
+- impuestos
+- economia
+- industria
+source_section: 4.1 SE CONSTRUIRÁ UN MILLÓN DE
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '148 FOMENTAREMOS LA REHABILITACIÓN PARA QUE CADA VIVIENDA VACÍA O DETERIORADA
+
+    VUELVA A SER UN HOGAR. Queremos aprovechar mejor la vivienda que ya existe, recuperar
+    edificios
+
+    degradados y devolver vida a barrios y cascos históricos. La rehabilitación de
+    vivienda habitual tendrá un IVA
+
+    superreducido del 4%, contará con ayudas, financiación pública y avales preferentes,
+    y podrá apoyarse en
+
+    la figura del agente rehabilitador.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 42
+  start_char: 102132
+  end_char: 102557
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 42); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '148 FOMENTAREMOS LA REHABILITACIÓN PARA QUE CADA VIVIENDA VACÍA O DETERIORADA
+
+      VUELVA A SER UN HOGAR. Queremos aprovechar mejor la vivienda que ya existe,
+      recuperar edificios
+
+      degradados y devolver vida a barrios y cascos históricos. La rehabilitación
+      de vivienda habitual tendrá un IVA
+
+      superreducido del 4%, contará con ayudas, financiación pública y avales preferentes,
+      y podrá apoyarse en
+
+      la figura del agente rehabilitador.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 42
+    start_char: 102132
+    end_char: 102557
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 42); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

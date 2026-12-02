@@ -1,0 +1,74 @@
+id: 2026-11-vox-pdf-013-medida-13-remigracion-plan-para
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 13: Remigración. Plan para facilitar el retorno a sus países de los
+  extranjeros que no contribuyan o vivan de'
+topic:
+- inmigracion
+source_section: Inmigración
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: vox
+  party_actor_id: vox
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf
+  publisher: Vox
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c
+  snapshot: corpus/objects/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c.meta.yaml
+highlight:
+  quote: '13. Remigración. Plan para facilitar el retorno a sus países
+
+    de los extranjeros que no contribuyan o vivan de subsi-
+
+    dios públicos que no alcanzan a los españoles.'
+  locator: PDF oficial (vox-2026.pdf) · pág. 15
+  start_char: 9247
+  end_char: 9410
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (vox-2026.pdf, pág. 15); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf
+    publisher: Vox
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c
+    snapshot: corpus/objects/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c.meta.yaml
+  highlight:
+    quote: '13. Remigración. Plan para facilitar el retorno a sus países
+
+      de los extranjeros que no contribuyan o vivan de subsi-
+
+      dios públicos que no alcanzan a los españoles.'
+    locator: PDF oficial (vox-2026.pdf) · pág. 15
+    start_char: 9247
+    end_char: 9410
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (vox-2026.pdf, pág. 15); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Vox para el 29N 2026; sin ancla
+  T0 ni evaluación de resultado todavía.

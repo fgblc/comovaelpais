@@ -1,0 +1,91 @@
+id: 2026-11-pp-pdf-119-medida-119-la-alta-velocidad-esp
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 119: La alta velocidad española será de nuevo un referente mundial'
+topic:
+- infraestructuras
+- ciencia
+- digitalizacion
+source_section: 3.3 UNAS INFRAESTRUCTURAS SEGURAS
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '119 LA ALTA VELOCIDAD ESPAÑOLA SERÁ DE NUEVO UN REFERENTE MUNDIAL. Vamos
+    a recupe-
+
+    rar la gestión y fiabilidad que durante décadas han hecho del AVE un referente
+    internacional de puntualidad
+
+    y excelencia. Renovaremos las vías y trenes más antiguos, e intensificaremos el
+    mantenimiento preventivo
+
+    para reducir progresivamente averías y retrasos, empezando por el Corredor de
+    Alta Velocidad a Andalucía.
+
+    Proseguiremos las obras en ejecución.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 36
+  start_char: 85485
+  end_char: 85924
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 36); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '119 LA ALTA VELOCIDAD ESPAÑOLA SERÁ DE NUEVO UN REFERENTE MUNDIAL. Vamos
+      a recupe-
+
+      rar la gestión y fiabilidad que durante décadas han hecho del AVE un referente
+      internacional de puntualidad
+
+      y excelencia. Renovaremos las vías y trenes más antiguos, e intensificaremos
+      el mantenimiento preventivo
+
+      para reducir progresivamente averías y retrasos, empezando por el Corredor de
+      Alta Velocidad a Andalucía.
+
+      Proseguiremos las obras en ejecución.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 36
+    start_char: 85485
+    end_char: 85924
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 36); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

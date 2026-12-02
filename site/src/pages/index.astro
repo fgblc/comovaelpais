@@ -151,7 +151,7 @@ const sectionCards = explainer.temas.map((tema) => {
       status: c.status_detail?.current ?? 'sin_datos',
       title: c.promise ?? c.claim ?? c.id ?? '',
       quote: shortQuote(c.highlight?.quote, 240),
-      href: `/explicador/${tema.id}/`,
+      href: c.attribution?.party_actor_id ? `/compromisos/${c.attribution.party_actor_id}/#${c.id}` : `/explicador/${tema.id}/`,
       proofImg: pr?.image,
       proofPage: pr?.page,
       pdfUrl: pr?.pdf_url,
@@ -235,35 +235,34 @@ const t0Entry = t.entradas.find((e) => e.tipo === 'ancla' && e.titulo === 'Toma 
               <span class="mini-pill mini-pill-boe">Programa 29N archivado</span>
             </div>
             <div class="pb-tiles" aria-hidden="true">
-              {pc.map((c) => (
+              {pc.slice(0, 48).map((c) => (
                 <i class:list={['pb-sq', `t-${tileTone(c.status_detail?.current)}`]}></i>
               ))}
+              {pc.length > 48 && <span class="pb-more num">+{pc.length - 48}</span>}
             </div>
             <div class="pb-foot num">
-              <span><strong>{pc.length}</strong> promesas verificadas</span>
-              <span>{votesCount} votaciones nominales</span>
+              <span><strong>{pc.length}</strong> promesas</span>
+              <span>{votesCount} votos</span>
             </div>
           </button>
         ))}
       </div>
     )}
 
-    <div class="party-blocks-pending" aria-label="Otros partidos con representación parlamentaria pendientes de archivo">
-      {pendingParties.map(({ party }) => (
-        <button
-          type="button"
-          class="party-block-mini"
-          data-party={party.id}
-          data-party-name={party.name}
-          data-party-count="0"
-          aria-pressed="false"
-          title={party.name}
-        >
-          <span class="pb-mini-name"><strong>{party.short}</strong>{party.name !== party.short && <small>{party.name}</small>}</span>
-          <span class="pb-mini-state">Programa pendiente</span>
-        </button>
-      ))}
-    </div>
+    {pendingParties.length > 0 && (
+      <div class="party-blocks-pending" aria-label="Partidos en coalición estatal o pendientes de archivo">
+        {pendingParties.map(({ party }) => (
+          <a
+            class="party-block-mini party-block-link"
+            href={`/compromisos/${party.id}/`}
+            title={party.name}
+          >
+            <span class="pb-mini-name"><strong>{party.short}</strong>{party.name !== party.short && <small>{party.name}</small>}</span>
+            <span class="pb-mini-state">{party.id === 'upn' ? 'Coalición UPN–PP (Navarra)' : 'Programa pendiente'}</span>
+          </a>
+        ))}
+      </div>
+    )}
 
     <div class="party-notice hidden" id="party-notice" aria-live="polite"></div>
   </section>

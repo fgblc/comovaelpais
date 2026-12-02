@@ -1,0 +1,102 @@
+id: 2026-11-psoe-pdf-131-medida-131-fiscalidad-justa-una
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 131: Fiscalidad justa Una fiscalidad justa es la única forma de garantizar
+  que los beneficios del crecimiento económico'
+topic:
+- impuestos
+- economia
+- industria
+source_section: Programa PSOE 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+  publisher: Partido Socialista Obrero Español
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+  snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+highlight:
+  quote: '131. Fiscalidad justa
+
+    Una fiscalidad justa es la única forma de garantizar que los beneficios del crecimiento
+
+    económico se redistribuyan entre el conjunto de la sociedad. Y que todos se beneficien
+    de la
+
+    prosperidad generada. Ya sea con más impuestos a los ultrarricos, una mejor colaboración
+
+    entre países en la lucha contra la evasión fiscal, o un sistema fiscal más eficiente.
+    Estas
+
+    medidas permiten alcanzar dicho objetivo.
+
+    Compromisos
+
+    Introducir progresividad a la imposición del capital.'
+  locator: PDF oficial (psoe-2026.pdf) · pág. 48
+  start_char: 105970
+  end_char: 106461
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (psoe-2026.pdf, pág. 48); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+    publisher: Partido Socialista Obrero Español
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+    snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+  highlight:
+    quote: '131. Fiscalidad justa
+
+      Una fiscalidad justa es la única forma de garantizar que los beneficios del
+      crecimiento
+
+      económico se redistribuyan entre el conjunto de la sociedad. Y que todos se
+      beneficien de la
+
+      prosperidad generada. Ya sea con más impuestos a los ultrarricos, una mejor
+      colaboración
+
+      entre países en la lucha contra la evasión fiscal, o un sistema fiscal más eficiente.
+      Estas
+
+      medidas permiten alcanzar dicho objetivo.
+
+      Compromisos
+
+      Introducir progresividad a la imposición del capital.'
+    locator: PDF oficial (psoe-2026.pdf) · pág. 48
+    start_char: 105970
+    end_char: 106461
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (psoe-2026.pdf, pág. 48); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Socialista Obrero Español
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

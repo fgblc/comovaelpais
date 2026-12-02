@@ -1,0 +1,106 @@
+id: 2026-11-pp-pdf-166-medida-166-actuaremos-con-urgenc
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 166: Actuaremos con urgencia contra la pobreza infantil'
+topic:
+- pensiones
+- proteccion_social
+source_section: 4.2 ESPAÑA SERÁ EL MEJOR PAÍS DE
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '166 ACTUAREMOS CON URGENCIA CONTRA LA POBREZA INFANTIL. Reduciremos drásticamen-
+
+    te la pobreza infantil reforzando las ayudas a las familias vulnerables, el apoyo
+    educativo y la protección de
+
+    los menores en riesgo. Acompañaremos a los hogares en dificultades para evitar
+    que la falta de recursos
+
+    provoque la separación de los niños de sus familias.
+
+    Permanezca
+
+    atento a la
+
+    campaña para
+
+    conocer esta
+
+    nueva medida
+
+    167'
+  locator: PDF oficial (pp-2026.pdf) · pág. 45
+  start_char: 111615
+  end_char: 112029
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 45); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '166 ACTUAREMOS CON URGENCIA CONTRA LA POBREZA INFANTIL. Reduciremos drásticamen-
+
+      te la pobreza infantil reforzando las ayudas a las familias vulnerables, el
+      apoyo educativo y la protección de
+
+      los menores en riesgo. Acompañaremos a los hogares en dificultades para evitar
+      que la falta de recursos
+
+      provoque la separación de los niños de sus familias.
+
+      Permanezca
+
+      atento a la
+
+      campaña para
+
+      conocer esta
+
+      nueva medida
+
+      167'
+    locator: PDF oficial (pp-2026.pdf) · pág. 45
+    start_char: 111615
+    end_char: 112029
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 45); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

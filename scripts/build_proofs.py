@@ -46,6 +46,31 @@ PDF_URLS = {
     "BOE-A-2026-25082.pdf": "https://www.boe.es/boe/dias/2026/11/30/pdfs/BOE-A-2026-25082.pdf",
     "pp-2026.pdf": "https://programaelectoralpp.com/programa-electoral.pdf",
     "psoe-2026.pdf": "https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf",
+    "vox-2026.pdf": "https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf",
+    "frente-amplio-2026.pdf": "https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf",
+    "erc-2026.pdf": "https://esquerrarepublicana.cat/documents/e2026-programa.pdf",
+    "eh-bildu-2026.pdf": "https://posibleegin.ehbildu.eus/wp-content/uploads/2026/11/PROGRAMA-CAS.pdf",
+    "junts-2026.pdf": "https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf",
+    "adelante-andalucia-2026.pdf": "https://programa.adelanteandalucia.org/programa-29n-adelante-andalucia.pdf",
+    "compromis-2026.pdf": "https://frontvalencia.org/programa-compromis-front-valencia.pdf",
+    "bng-dez-2026.pdf": "https://xerais2026.bng.gal/wp-content/uploads/2026/11/bng-xerais-2026-dez-compromisos.pdf",
+    "pnv-2026.pdf": "https://www.eaj-pnv.eus/es/adjuntos-documentos/21765/pdf/programa-electoral-29n",
+    "cc-2026.pdf": "https://coalicioncanaria.org/wp-content/uploads/2026/11/CCA-26-Programa_Electoral-29NOV.pdf",
+}
+
+PARTY_TO_PDF = {
+    "pp": "pp-2026.pdf",
+    "psoe": "psoe-2026.pdf",
+    "vox": "vox-2026.pdf",
+    "frente-amplio": "frente-amplio-2026.pdf",
+    "erc": "erc-2026.pdf",
+    "eh-bildu": "eh-bildu-2026.pdf",
+    "junts": "junts-2026.pdf",
+    "adelante-andalucia": "adelante-andalucia-2026.pdf",
+    "compromis": "compromis-2026.pdf",
+    "bng": "bng-dez-2026.pdf",
+    "pnv": "pnv-2026.pdf",
+    "cc": "cc-2026.pdf",
 }
 
 
@@ -67,34 +92,46 @@ def load_pp_programme_lookup() -> dict[str, dict]:
 
 
 def split_queries(text: str) -> list[str]:
-    clean = re.sub(r"\s+", " ", (text or "")).strip()
-    if not clean:
+    if not text:
         return []
+    # Both raw single-line normalized AND de-hyphenated forms (PDF line breaks often split words with "-\n")
+    raw_lines = [l.strip() for l in text.splitlines() if len(l.strip()) >= 12]
+    dehyph = re.sub(r"-\s*\n\s*", "", text)
+    clean_dehyph = re.sub(r"\s+", " ", dehyph).strip()
+    clean_raw = re.sub(r"\s+", " ", text).strip()
+
     out: list[str] = []
-    trimmed = re.split(r"\s+\d{1,3}\s+\d{1,3}\.\s+", clean)[0].strip()
-    sentences = [s.strip() for s in re.split(r"(?<=[.;])\s+", trimmed) if len(s.strip()) >= 18]
-    if sentences:
-        out.append(sentences[0][:260])
-        if len(sentences[0]) > 140:
-            out.append(sentences[0][:140])
-    out.append(trimmed[:220])
-    out.append(trimmed[:110])
-    no_num = re.sub(r"^\d{1,3}\.\s+", "", trimmed)
-    if no_num != trimmed:
-        out.append(no_num[:120])
-        out.append(no_num[:65])
-    words = no_num.split()
-    for n in (10, 7, 5):
-        if len(words) >= n:
-            out.append(" ".join(words[:n]))
+    for base in (clean_dehyph, clean_raw):
+        trimmed = re.split(r"\s+\d{1,3}\s+\d{1,3}\.\s+", base)[0].strip()
+        no_bul = re.sub(r"^(?:[•●▪■\-–]+|\d{1,3}(?:\.\d{1,2})?\.?)\s+", "", trimmed).strip()
+        sentences = [s.strip() for s in re.split(r"(?<=[.;])\s+", no_bul) if len(s.strip()) >= 16]
+        if sentences:
+            out.append(sentences[0][:220])
+            if len(sentences[0]) > 110:
+                out.append(sentences[0][:110])
+        out.append(no_bul[:160])
+        out.append(no_bul[:80])
+        words = no_bul.split()
+        for n in (9, 6, 4):
+            if len(words) >= n:
+                out.append(" ".join(words[:n]))
+        if len(words) >= 12:
+            out.append(" ".join(words[3:9]))
+
+    # Exact individual PDF lines (guaranteed not to cross soft hyphens!)
+    for ln in raw_lines[:4]:
+        ln_c = re.sub(r"^(?:[•●▪■\-–]+|\d{1,3}(?:\.\d{1,2})?\.?)\s+", "", ln).rstrip("-").strip()
+        if len(ln_c) >= 14:
+            out.append(ln_c[:90])
+
     seen: set[str] = set()
     uniq: list[str] = []
     for q in out:
-        q = q.strip(" .,;:")
-        if len(q) >= 12 and q.lower() not in seen:
+        q = q.strip(" .,;:-•●")
+        if len(q) >= 10 and q.lower() not in seen:
             seen.add(q.lower())
             uniq.append(q)
-    return uniq
+    return uniq[:16]
 
 
 def fetch_missing_pdfs() -> None:
@@ -104,9 +141,12 @@ def fetch_missing_pdfs() -> None:
         if dest.is_file() and dest.stat().st_size > 0:
             continue
         req = urllib.request.Request(url, headers={"User-Agent": "espana2030-monitor/0.1 (+https://comovaelpais.es)"})
-        with urllib.request.urlopen(req, timeout=30) as resp:
-            dest.write_bytes(resp.read())
-        print(f"Descargado {fname} ({dest.stat().st_size // 1024} KB)")
+        try:
+            with urllib.request.urlopen(req, timeout=45) as resp:
+                dest.write_bytes(resp.read())
+            print(f"Descargado {fname} ({dest.stat().st_size // 1024} KB)")
+        except Exception as exc:
+            print(f"AVISO: no se pudo descargar {fname} ({exc})")
 
 
 def render_with_pymupdf(jobs: list[dict]) -> list[dict]:
@@ -157,7 +197,7 @@ def render_with_pymupdf(jobs: list[dict]) -> list[dict]:
             continue
 
         page = doc[matched_page]
-        pr = page.rect  # PyMuPDF origin: top-left (y increases downward)
+        pr = page.rect
         union = fitz.Rect(matched_rects[0])
         for r in matched_rects[1:]:
             union |= r
@@ -179,7 +219,6 @@ def render_with_pymupdf(jobs: list[dict]) -> list[dict]:
         x1 = min(pr.x1, max(pr.x1 - margin_x, union.x1 + 24.0))
         clip = fitz.Rect(x0, y0, x1, y1)
 
-        # Draw translucent butter-gold highlighter annotations temporarily, render, then remove
         annots = []
         for r in matched_rects:
             padded = fitz.Rect(r.x0 - 2.0, r.y0 - 1.2, r.x1 + 2.0, r.y1 + 1.2)
@@ -189,10 +228,10 @@ def render_with_pymupdf(jobs: list[dict]) -> list[dict]:
             a.update()
             annots.append(a)
 
-        pix = page.get_pixmap(matrix=fitz.Matrix(1.6, 1.6), clip=clip, alpha=False)
+        pix = page.get_pixmap(matrix=fitz.Matrix(1.25, 1.25), clip=clip, alpha=False)
         out_path = Path(job["out"])
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        pix.save(str(out_path), jpg_quality=82)
+        pix.save(str(out_path), jpg_quality=72)
 
         for a in annots:
             page.delete_annot(a)
@@ -261,22 +300,37 @@ def main() -> int:
         if p.is_file():
             pdf_hashes[fname] = hashlib.sha256(p.read_bytes()).hexdigest()
 
-    jobs: list[dict] = []
-    meta_by_id: dict[str, dict] = {}
-
+    # Load all verified docs and determine superseded IDs (skip rendering proofs for superseded records)
+    docs: list[dict] = []
+    superseded_ids: set[str] = set()
     for path in sorted((ROOT / "ledger").rglob("*.yaml")):
         doc = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         if not isinstance(doc, dict) or doc.get("status") != "verified":
             continue
+        docs.append(doc)
+        if doc.get("supersedes"):
+            superseded_ids.add(str(doc["supersedes"]))
+
+    jobs: list[dict] = []
+    meta_by_id: dict[str, dict] = {}
+
+    for doc in docs:
         rid = doc.get("id")
-        if not rid:
+        if not rid or rid in superseded_ids:
             continue
         url = str((doc.get("source") or {}).get("url") or "")
-        quote = str((doc.get("highlight") or {}).get("quote") or "")
+        hl = doc.get("highlight") or {}
+        quote = str(hl.get("quote") or "")
+        locator = str(hl.get("locator") or "")
+        party = str((doc.get("attribution") or {}).get("party_actor_id") or "")
 
         pdf_name: str | None = None
         page_hint: int | None = None
         queries: list[str] = []
+
+        m_page = re.search(r"pág\.\s*(\d+)", locator, re.I)
+        if m_page:
+            page_hint = int(m_page.group(1))
 
         m_boe = re.search(r"id=(BOE-A-\d{4}-\d+)", url)
         if m_boe:
@@ -285,27 +339,23 @@ def main() -> int:
                 pdf_name = cand
                 page_hint = 1
                 queries = split_queries(quote)
-        elif "programaelectoralpp.com" in url and (PDF_DIR / "pp-2026.pdf").is_file():
-            pdf_name = "pp-2026.pdf"
-            meas = pp_lookup.get(rid) or {}
-            src_info = meas.get("source") or {}
-            page_hint = src_info.get("pdfPage") or src_info.get("page")
-            pt = meas.get("programmeText") or []
-            if isinstance(pt, list) and pt:
-                first_pt = pt[0]
-                if isinstance(first_pt, dict):
-                    if first_pt.get("pdfPage"):
-                        page_hint = first_pt["pdfPage"]
-                    if first_pt.get("heading"):
-                        queries.extend(split_queries(str(first_pt["heading"])))
-                    if first_pt.get("body"):
-                        queries.extend(split_queries(str(first_pt["body"])))
-            queries.extend(split_queries(quote))
-            if meas.get("label"):
-                queries.extend(split_queries(str(meas["label"])))
-        elif "lafuerzadelagente.es" in url and (PDF_DIR / "psoe-2026.pdf").is_file():
-            pdf_name = "psoe-2026.pdf"
-            queries = split_queries(quote)
+        elif party in PARTY_TO_PDF and (PDF_DIR / PARTY_TO_PDF[party]).is_file():
+            pdf_name = PARTY_TO_PDF[party]
+            if party == "bng":
+                m_pt = re.search(r"punto\s+(\d+)", locator)
+                if m_pt:
+                    pt = int(m_pt.group(1))
+                    page_hint = pt + 2
+                    queries = [f"{pt:02d}", quote.splitlines()[0][:24]] + split_queries(quote)
+                else:
+                    queries = split_queries(quote)
+            elif party == "pp" and rid in pp_lookup:
+                meas = pp_lookup[rid]
+                src_info = meas.get("source") or {}
+                page_hint = src_info.get("pdfPage") or src_info.get("page") or page_hint
+                queries = split_queries(quote)
+            else:
+                queries = split_queries(quote)
 
         if not pdf_name or not queries:
             continue
@@ -347,7 +397,7 @@ def main() -> int:
     MANIFEST_OUT.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     (PROOFS_DIR / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"[{backend}] Generados {ok_count}/{len(jobs)} recortes visuales en site/public/proofs/ ({len(miss)} sin localizar)")
-    for m in miss[:15]:
+    for m in miss[:20]:
         print("  MISS:", m)
     return 0
 

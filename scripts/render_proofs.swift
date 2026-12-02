@@ -29,9 +29,10 @@ func normalizeSpaces(_ s: String) -> String {
 
 func findSelection(in doc: PDFDocument, queries: [String], pageHint: Int?) -> (PDFSelection, PDFPage, Int, String)? {
     let opts: NSString.CompareOptions = [.caseInsensitive, .diacriticInsensitive]
+    let minLen = pageHint != nil ? 2 : 8
     for rawQ in queries {
         let q = normalizeSpaces(rawQ)
-        if q.count < 8 { continue }
+        if q.count < minLen { continue }
         let matches = doc.findString(q, withOptions: opts)
         if matches.isEmpty { continue }
         // Prefer match on pageHint (1-based) or ±2 pages if given
@@ -102,7 +103,7 @@ func renderProof(page: PDFPage, selection: PDFSelection, outPath: String) -> (In
     let cropMaxX = min(mediaBox.maxX, max(mediaBox.maxX - marginX, unionRect.maxX + 24))
     let cropRect = CGRect(x: cropMinX, y: cropMinY, width: cropMaxX - cropMinX, height: cropMaxY - cropMinY)
 
-    let scale: CGFloat = 1.6
+    let scale: CGFloat = 1.25
     let pxW = Int(round(cropRect.width * scale))
     let pxH = Int(round(cropRect.height * scale))
     guard pxW > 20, pxH > 20 else { return nil }
@@ -148,7 +149,7 @@ func renderProof(page: PDFPage, selection: PDFSelection, outPath: String) -> (In
     let isJpg = outPath.lowercased().hasSuffix(".jpg") || outPath.lowercased().hasSuffix(".jpeg")
     let uti = isJpg ? UTType.jpeg.identifier as CFString : UTType.png.identifier as CFString
     guard let dest = CGImageDestinationCreateWithURL(outURL as CFURL, uti, 1, nil) else { return nil }
-    let props: [CFString: Any] = isJpg ? [kCGImageDestinationLossyCompressionQuality: 0.82] : [:]
+    let props: [CFString: Any] = isJpg ? [kCGImageDestinationLossyCompressionQuality: 0.72] : [:]
     CGImageDestinationAddImage(dest, cgImage, props as CFDictionary)
     guard CGImageDestinationFinalize(dest) else { return nil }
     return (pxW, pxH)

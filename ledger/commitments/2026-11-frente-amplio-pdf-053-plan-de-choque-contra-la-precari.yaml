@@ -1,0 +1,85 @@
+id: 2026-11-frente-amplio-pdf-053-plan-de-choque-contra-la-precari
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Plan de choque contra la precariedad en sectores feminizados y control de
+  la brecha salarial: Pondremos en marcha'
+topic:
+- igualdad
+- derechos_sociales
+source_section: Programa Frente Amplio 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: frente-amplio
+  party_actor_id: frente-amplio
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf
+  publisher: Frente Amplio
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907
+  snapshot: corpus/objects/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907.meta.yaml
+highlight:
+  quote: '● Plan de choque contra la precariedad en sectores feminizados y control
+    de la
+
+    brecha salarial: Pondremos en marcha un plan de choque contra la precariedad
+
+    en la limpieza, los cuidados, el comercio y la hostelería, con más inspección
+    de
+
+    trabajo y control de la brecha salarial.'
+  locator: PDF oficial (frente-amplio-2026.pdf) · pág. 130
+  start_char: 299699
+  end_char: 299976
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (frente-amplio-2026.pdf, pág. 130); propuesta programática, no resultado
+    medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf
+    publisher: Frente Amplio
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907
+    snapshot: corpus/objects/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907.meta.yaml
+  highlight:
+    quote: '● Plan de choque contra la precariedad en sectores feminizados y control
+      de la
+
+      brecha salarial: Pondremos en marcha un plan de choque contra la precariedad
+
+      en la limpieza, los cuidados, el comercio y la hostelería, con más inspección
+      de
+
+      trabajo y control de la brecha salarial.'
+    locator: PDF oficial (frente-amplio-2026.pdf) · pág. 130
+    start_char: 299699
+    end_char: 299976
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (frente-amplio-2026.pdf, pág. 130); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Frente Amplio para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

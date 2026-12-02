@@ -1,0 +1,24 @@
+schema_version: 1
+id: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+final_url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+host: esquerrarepublicana.cat
+title: Pel país. Per la gent. Pel futur. — Programa electoral ERC (29N 2026)
+publisher: Esquerra Republicana de Catalunya
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+text_sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+pdf_sha256: f0b6d8e0bf7fc6a75206ac4a6b0b7e0e31745b147fae86d341916562d6a433fd
+pdf_bytes: 300005
+pdf_pages: 48
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-erc-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (erc-2026.pdf, 48 págs.,
+  pdf_sha256=f0b6d8e0bf7fc6a75206ac4a6b0b7e0e31745b147fae86d341916562d6a433fd).

@@ -1,0 +1,24 @@
+schema_version: 1
+id: 2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c
+url: https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf
+final_url: https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf
+host: www.voxespana.es
+title: Es sentido común — Programa electoral de Vox (29N 2026)
+publisher: Vox
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: 2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c
+text_sha256: 2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c
+pdf_sha256: 065abf6720be2f7b19b8e911920c2ee2ce5c2059d0ae8bf09770bc790ed11b65
+pdf_bytes: 14536418
+pdf_pages: 66
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-vox-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (vox-2026.pdf, 66 págs.,
+  pdf_sha256=065abf6720be2f7b19b8e911920c2ee2ce5c2059d0ae8bf09770bc790ed11b65).

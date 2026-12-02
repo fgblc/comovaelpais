@@ -1,0 +1,92 @@
+id: 2026-11-erc-pdf-017-esquerra-republicana-forta-pot-d
+schema_version: 1
+kind: commitment
+status: verified
+promise: Esquerra Republicana forta pot defensar la nostra gent
+topic:
+- vivienda
+- alquiler
+source_section: Programa ERC 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: erc
+  party_actor_id: erc
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-CT
+source:
+  url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+  publisher: Esquerra Republicana de Catalunya
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+  snapshot: corpus/objects/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c.meta.yaml
+highlight:
+  quote: 'Esquerra Republicana forta pot defensar la nostra gent.
+
+    A. Pla de xoc sobre l’habitatge
+
+    L’accés a l’habitatge s’ha convertit en el principal problema de la ciutadania,
+    no només a Catalunya sinó
+
+    a gran part d’Europa. Els preus del lloguer i de compra han crescut molt per sobre
+    dels salaris, expulsen
+
+    les famílies dels seus barris i municipis i fan cada vegada més difícil construir
+    un projecte de vida amb
+
+    dignitat.'
+  locator: PDF oficial (erc-2026.pdf) · pág. 18
+  start_char: 54277
+  end_char: 54692
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (erc-2026.pdf, pág. 18); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+    publisher: Esquerra Republicana de Catalunya
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+    snapshot: corpus/objects/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c.meta.yaml
+  highlight:
+    quote: 'Esquerra Republicana forta pot defensar la nostra gent.
+
+      A. Pla de xoc sobre l’habitatge
+
+      L’accés a l’habitatge s’ha convertit en el principal problema de la ciutadania,
+      no només a Catalunya sinó
+
+      a gran part d’Europa. Els preus del lloguer i de compra han crescut molt per
+      sobre dels salaris, expulsen
+
+      les famílies dels seus barris i municipis i fan cada vegada més difícil construir
+      un projecte de vida amb
+
+      dignitat.'
+    locator: PDF oficial (erc-2026.pdf) · pág. 18
+    start_char: 54277
+    end_char: 54692
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (erc-2026.pdf, pág. 18); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Esquerra Republicana de Catalunya
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

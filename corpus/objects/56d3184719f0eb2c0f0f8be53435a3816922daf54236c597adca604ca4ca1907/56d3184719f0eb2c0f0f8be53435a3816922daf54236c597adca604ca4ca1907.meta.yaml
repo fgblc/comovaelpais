@@ -1,0 +1,24 @@
+schema_version: 1
+id: 56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907
+url: https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf
+final_url: https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf
+host: frenteamplio.info
+title: Programa electoral del Frente Amplio (29N 2026)
+publisher: Frente Amplio
+tier: primary
+fetched_at: '2026-12-02T14:56:21Z'
+sha256: 56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907
+text_sha256: 56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907
+pdf_sha256: f0534f92cd10f13846268fb73769bee78418c6a67590aac7de3b279b83e6aa61
+pdf_bytes: 1178304
+pdf_pages: 158
+content_file: text
+raw_file: text
+content_type: application/pdf
+source_id: programa-frente-amplio-2026
+parser_version: pdfkit_text:v1
+run_id: 2026-12-02-party-pdfs-v1
+bead_id: espana2030-aw3.16
+release_date: '2026-11-15'
+notes: Texto canónico extraído página a página del PDF oficial (frente-amplio-2026.pdf,
+  158 págs., pdf_sha256=f0534f92cd10f13846268fb73769bee78418c6a67590aac7de3b279b83e6aa61).

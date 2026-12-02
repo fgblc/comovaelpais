@@ -1,0 +1,93 @@
+id: 2026-11-pp-pdf-117-medida-117-para-ello-pondremos-e
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 117: Para ello, pondremos en marcha el mayor plan de infraestructuras
+  en décadas: más de 300'
+topic:
+- infraestructuras
+- ciencia
+- digitalizacion
+source_section: 3.3 UNAS INFRAESTRUCTURAS SEGURAS
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '117 PARA ELLO, PONDREMOS EN MARCHA EL MAYOR PLAN DE INFRAESTRUCTURAS EN
+    DÉCA-
+
+    DAS: MÁS DE 300.000 MILLONES DE EUROS. La calidad de vida de los ciudadanos depende
+    directamen-
+
+    te de la calidad de nuestras infraestructuras. Son clave para la vertebración
+    del territorio, para las relaciones
+
+    sociales y para la competitividad económica. Por ello movilizaremos, junto con
+    el sector privado, más de
+
+    300.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 36
+  start_char: 84509
+  end_char: 84906
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 36); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '117 PARA ELLO, PONDREMOS EN MARCHA EL MAYOR PLAN DE INFRAESTRUCTURAS EN
+      DÉCA-
+
+      DAS: MÁS DE 300.000 MILLONES DE EUROS. La calidad de vida de los ciudadanos
+      depende directamen-
+
+      te de la calidad de nuestras infraestructuras. Son clave para la vertebración
+      del territorio, para las relaciones
+
+      sociales y para la competitividad económica. Por ello movilizaremos, junto con
+      el sector privado, más de
+
+      300.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 36
+    start_char: 84509
+    end_char: 84906
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 36); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.
+supersedes: 2026-11-pp-24-infraestructuras

@@ -43,33 +43,49 @@ KIND_TO_FILE = {
 }
 
 
-def git_info_for(root: Path, rel_path: str) -> dict[str, str]:
-    info = {"commit": "", "agente": "No registrado", "bead": "No registrado", "run": "No registrado"}
+def load_git_info_map(root: Path) -> dict[str, dict[str, str]]:
+    """Lee el último commit y trailers de trazabilidad de cada archivo en ledger/ en una sola llamada."""
+    mapping: dict[str, dict[str, str]] = {}
     try:
         r = subprocess.run(
-            ["git", "log", "-1", "--format=%H%n%B", "--", rel_path],
+            ["git", "log", "--name-only", "--format=@@@COMMIT@@@%n%H%n%B@@@FILES@@@", "--", "ledger"],
             cwd=root, capture_output=True, text=True, check=False,
         )
-        lines = r.stdout.splitlines()
-        if not lines:
-            return info
-        info["commit"] = lines[0].strip()
-        for line in lines[1:]:
-            if line.startswith("Agent:"):
-                val = line.split(":", 1)[1].strip()
-                if val:
-                    info["agente"] = val
-            elif line.startswith("Bead-Id:"):
-                val = line.split(":", 1)[1].strip()
-                if val:
-                    info["bead"] = val
-            elif line.startswith("Run-Id:"):
-                val = line.split(":", 1)[1].strip()
-                if val:
-                    info["run"] = val
+        for block in r.stdout.split("@@@COMMIT@@@"):
+            if "@@@FILES@@@" not in block:
+                continue
+            hdr, files_part = block.split("@@@FILES@@@", 1)
+            header_lines = [l for l in hdr.strip().splitlines()]
+            if not header_lines:
+                continue
+            commit_sha = header_lines[0].strip()
+            info = {"commit": commit_sha, "agente": "No registrado", "bead": "No registrado", "run": "No registrado"}
+            for line in header_lines[1:]:
+                if line.startswith("Agent:"):
+                    val = line.split(":", 1)[1].strip()
+                    if val:
+                        info["agente"] = val
+                elif line.startswith("Bead-Id:"):
+                    val = line.split(":", 1)[1].strip()
+                    if val:
+                        info["bead"] = val
+                elif line.startswith("Run-Id:"):
+                    val = line.split(":", 1)[1].strip()
+                    if val:
+                        info["run"] = val
+            for fp in files_part.splitlines():
+                fp = fp.strip()
+                if fp and fp not in mapping:
+                    mapping[fp] = info
     except Exception:
         pass
-    return info
+    return mapping
+
+
+def git_info_for(root: Path, rel_path: str, cache: dict[str, dict[str, str]] | None = None) -> dict[str, str]:
+    if cache is not None and rel_path in cache:
+        return cache[rel_path]
+    return {"commit": "", "agente": "No registrado", "bead": "No registrado", "run": "No registrado"}
 
 
 def head_commit(root: Path) -> str:
@@ -80,22 +96,34 @@ def head_commit(root: Path) -> str:
         return ""
 
 
-def attach_provenance(root: Path, record: dict, rel_file: str, pub_commit: str) -> dict:
+def attach_provenance(
+    root: Path,
+    record: dict,
+    rel_file: str,
+    pub_commit: str,
+    git_cache: dict[str, dict[str, str]] | None = None,
+    meta_cache: dict[str, dict] | None = None,
+) -> dict:
     full_path = root / rel_file
     raw = full_path.read_bytes() if full_path.is_file() else b""
     meta = record.get("_snapshot") or {}
-    ginfo = git_info_for(root, rel_file)
+    ginfo = git_info_for(root, rel_file, git_cache)
 
     texto_sha = "No registrado"
     parser_ver = "No registrado"
     ref = (record.get("source") or {}).get("snapshot")
-    if ref and (root / ref).is_file():
-        try:
-            m = yaml.safe_load((root / ref).read_text(encoding="utf-8")) or {}
+    if ref:
+        m = meta_cache.get(ref) if meta_cache is not None else None
+        if m is None and (root / ref).is_file():
+            try:
+                m = yaml.safe_load((root / ref).read_text(encoding="utf-8")) or {}
+                if meta_cache is not None:
+                    meta_cache[ref] = m
+            except Exception:
+                m = {}
+        if isinstance(m, dict):
             texto_sha = m.get("text_sha256") or "No registrado"
             parser_ver = m.get("parser_version") or "No registrado"
-        except Exception:
-            pass
 
     record["_audit"] = {
         "registro": rel_file,
@@ -129,6 +157,8 @@ def build_all(root: Path = ROOT) -> dict:
     con.row_factory = sqlite3.Row
 
     pub_commit = head_commit(root)
+    git_cache = load_git_info_map(root)
+    meta_cache: dict[str, dict] = {}
 
     summary: dict = {
         "generado_desde": "var/index/espana2030.sqlite",
@@ -154,7 +184,7 @@ def build_all(root: Path = ROOT) -> dict:
         snap = build_snapshot_payload(root, data.get("source"), data.get("highlight"))
         if snap:
             data["_snapshot"] = snap
-        attach_provenance(root, data, rel_file, pub_commit)
+        attach_provenance(root, data, rel_file, pub_commit, git_cache, meta_cache)
         buckets[fname].append(data)
 
     for fname, records in buckets.items():

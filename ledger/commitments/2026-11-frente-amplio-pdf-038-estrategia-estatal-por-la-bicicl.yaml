@@ -1,0 +1,94 @@
+id: 2026-11-frente-amplio-pdf-038-estrategia-estatal-por-la-bicicl
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Estrategia Estatal por la Bicicleta y red ciclista interurbana: Financiaremos
+  servicios públicos municipales de'
+topic:
+- energia
+- campo
+- medio_ambiente
+source_section: Programa Frente Amplio 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: frente-amplio
+  party_actor_id: frente-amplio
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf
+  publisher: Frente Amplio
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907
+  snapshot: corpus/objects/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907.meta.yaml
+highlight:
+  quote: '● Estrategia Estatal por la Bicicleta y red ciclista interurbana: Financiaremos
+    servi-
+
+    cios públicos municipales de alquiler de bicicletas (50 % de descuento general
+    y
+
+    gratuito en Canarias, Illes Balears, Ceuta y Melilla), carriles bici metropolitanos,
+    red
+
+    ciclista estatal paralela a carreteras nuevas y fomentaremos bicicletas de carga
+    y
+
+    triciclos eléctricos para conectar municipios rurales con estaciones.'
+  locator: PDF oficial (frente-amplio-2026.pdf) · pág. 75
+  start_char: 177504
+  end_char: 177913
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (frente-amplio-2026.pdf, pág. 75); propuesta programática, no resultado
+    medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://frenteamplio.info/pdf/ProgramaFrenteAmplio.pdf
+    publisher: Frente Amplio
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907
+    snapshot: corpus/objects/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907/56d3184719f0eb2c0f0f8be53435a3816922daf54236c597adca604ca4ca1907.meta.yaml
+  highlight:
+    quote: '● Estrategia Estatal por la Bicicleta y red ciclista interurbana: Financiaremos
+      servi-
+
+      cios públicos municipales de alquiler de bicicletas (50 % de descuento general
+      y
+
+      gratuito en Canarias, Illes Balears, Ceuta y Melilla), carriles bici metropolitanos,
+      red
+
+      ciclista estatal paralela a carreteras nuevas y fomentaremos bicicletas de carga
+      y
+
+      triciclos eléctricos para conectar municipios rurales con estaciones.'
+    locator: PDF oficial (frente-amplio-2026.pdf) · pág. 75
+    start_char: 177504
+    end_char: 177913
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (frente-amplio-2026.pdf, pág. 75); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Frente Amplio para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

@@ -1,0 +1,83 @@
+id: 2026-11-pp-pdf-078-medida-78-las-estadisticas-conta
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 78: Las estadísticas contarán la realidad, sin presiones del gobierno'
+topic:
+- sanidad
+source_section: 2.3 EL PODER NO CONTROLARÁ
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '78 LAS ESTADÍSTICAS CONTARÁN LA REALIDAD, SIN PRESIONES DEL GOBIERNO. Fijaremos
+    por
+
+    ley el mandato del presidente del INE y limitaremos su cese anticipado a causas
+    tasadas. Aseguraremos la
+
+    independencia de sus métodos, calendarios y publicaciones. El INE servirá para
+    conocer la realidad del país,
+
+    también cuando los datos incomoden al Gobierno.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 27
+  start_char: 61097
+  end_char: 61442
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 27); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '78 LAS ESTADÍSTICAS CONTARÁN LA REALIDAD, SIN PRESIONES DEL GOBIERNO.
+      Fijaremos por
+
+      ley el mandato del presidente del INE y limitaremos su cese anticipado a causas
+      tasadas. Aseguraremos la
+
+      independencia de sus métodos, calendarios y publicaciones. El INE servirá para
+      conocer la realidad del país,
+
+      también cuando los datos incomoden al Gobierno.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 27
+    start_char: 61097
+    end_char: 61442
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 27); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

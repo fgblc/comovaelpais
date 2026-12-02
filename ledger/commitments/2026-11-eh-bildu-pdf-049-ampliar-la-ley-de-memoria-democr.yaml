@@ -1,0 +1,92 @@
+id: 2026-11-eh-bildu-pdf-049-ampliar-la-ley-de-memoria-democr
+schema_version: 1
+kind: commitment
+status: verified
+promise: Ampliar la Ley de Memoria Democrática para reconocer la condición de víctimas
+  de vulneraciones de derechos humanos
+topic:
+- justicia
+- seguridad
+- defensa
+source_section: Garantía y derechos (EH Bildu 29N)
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: eh-bildu
+  party_actor_id: eh-bildu
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-PV
+source:
+  url: https://posibleegin.ehbildu.eus/wp-content/uploads/2026/11/PROGRAMA-CAS.pdf
+  publisher: Euskal Herria Bildu
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3
+  snapshot: corpus/objects/dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3/dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3.meta.yaml
+highlight:
+  quote: '•
+
+    Ampliar la Ley de Memoria Democrática para reconocer la condición de víctimas
+    de vulneraciones de
+
+    derechos humanos a colectivos que todavía no tienen tal reconocimiento, como las
+    víctimas del franquis-
+
+    mo, las de la tortura, las de la guerra sucia o los grupos de ultraderecha. De
+    esta manera se garantiza que
+
+    puedan acceder con garantías a su derecho a la verdad, a la justicia y a la reparación.'
+  locator: PDF oficial (eh-bildu-2026.pdf) · pág. 27
+  start_char: 82071
+  end_char: 82470
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (eh-bildu-2026.pdf, pág. 27); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://posibleegin.ehbildu.eus/wp-content/uploads/2026/11/PROGRAMA-CAS.pdf
+    publisher: Euskal Herria Bildu
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3
+    snapshot: corpus/objects/dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3/dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3.meta.yaml
+  highlight:
+    quote: '•
+
+      Ampliar la Ley de Memoria Democrática para reconocer la condición de víctimas
+      de vulneraciones de
+
+      derechos humanos a colectivos que todavía no tienen tal reconocimiento, como
+      las víctimas del franquis-
+
+      mo, las de la tortura, las de la guerra sucia o los grupos de ultraderecha.
+      De esta manera se garantiza que
+
+      puedan acceder con garantías a su derecho a la verdad, a la justicia y a la
+      reparación.'
+    locator: PDF oficial (eh-bildu-2026.pdf) · pág. 27
+    start_char: 82071
+    end_char: 82470
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (eh-bildu-2026.pdf, pág. 27); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Euskal Herria Bildu para el 29N
+  2026; sin ancla T0 ni evaluación de resultado todavía.

@@ -1,0 +1,91 @@
+id: 2026-11-pp-pdf-142-medida-142-la-nacionalidad-impli
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 142: La nacionalidad implica lealtad a españa'
+topic:
+- inmigracion
+source_section: 3.5 LA NACIONALIDAD ES UN
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '142 LA NACIONALIDAD IMPLICA LEALTAD A ESPAÑA. Endureceremos las consecuencias
+    legales
+
+    para quienes hayan adquirido la nacionalidad española mediante fraude, falsedad
+    u ocultación. Además,
+
+    regularemos la pérdida de la nacionalidad de quienes no sean españoles de origen
+    cuando exista condena
+
+    firme por determinados delitos graves contra la vida, la libertad sexual, la seguridad
+    nacional, la integridad
+
+    del Estado o la comunidad internacional, evitando en todo caso situaciones de
+    apatridia.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 39
+  start_char: 96345
+  end_char: 96835
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 39); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '142 LA NACIONALIDAD IMPLICA LEALTAD A ESPAÑA. Endureceremos las consecuencias
+      legales
+
+      para quienes hayan adquirido la nacionalidad española mediante fraude, falsedad
+      u ocultación. Además,
+
+      regularemos la pérdida de la nacionalidad de quienes no sean españoles de origen
+      cuando exista condena
+
+      firme por determinados delitos graves contra la vida, la libertad sexual, la
+      seguridad nacional, la integridad
+
+      del Estado o la comunidad internacional, evitando en todo caso situaciones de
+      apatridia.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 39
+    start_char: 96345
+    end_char: 96835
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 39); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

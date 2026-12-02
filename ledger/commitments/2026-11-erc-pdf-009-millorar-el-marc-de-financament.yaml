@@ -1,0 +1,94 @@
+id: 2026-11-erc-pdf-009-millorar-el-marc-de-financament
+schema_version: 1
+kind: commitment
+status: verified
+promise: Millorar el marc de finançament local
+topic:
+- vivienda
+- alquiler
+source_section: Programa ERC 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: erc
+  party_actor_id: erc
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-CT
+source:
+  url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+  publisher: Esquerra Republicana de Catalunya
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+  snapshot: corpus/objects/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c.meta.yaml
+highlight:
+  quote: 'Millorar el marc de finançament local. Els ens locals són unes de les administracions
+    més mal fi-
+
+    nançades de l’Estat. Cal reformar el model d’ingressos i augmentar els recursos
+    propis de què dis-
+
+    posen per reduir la dependència de l’Estat i permetre’ls dur a terme inversions
+    clau en mobilitat,
+
+    habitatge o transició ecològica.
+
+    Constituir el Consorci de la Zona Franca amb majoria de les institucions catalanes
+    en els òr-
+
+    gans de governança.'
+  locator: PDF oficial (erc-2026.pdf) · pág. 12
+  start_char: 30127
+  end_char: 30569
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (erc-2026.pdf, pág. 12); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+    publisher: Esquerra Republicana de Catalunya
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+    snapshot: corpus/objects/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c.meta.yaml
+  highlight:
+    quote: 'Millorar el marc de finançament local. Els ens locals són unes de les
+      administracions més mal fi-
+
+      nançades de l’Estat. Cal reformar el model d’ingressos i augmentar els recursos
+      propis de què dis-
+
+      posen per reduir la dependència de l’Estat i permetre’ls dur a terme inversions
+      clau en mobilitat,
+
+      habitatge o transició ecològica.
+
+      Constituir el Consorci de la Zona Franca amb majoria de les institucions catalanes
+      en els òr-
+
+      gans de governança.'
+    locator: PDF oficial (erc-2026.pdf) · pág. 12
+    start_char: 30127
+    end_char: 30569
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (erc-2026.pdf, pág. 12); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Esquerra Republicana de Catalunya
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

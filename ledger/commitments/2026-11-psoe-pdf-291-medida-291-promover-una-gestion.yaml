@@ -1,0 +1,80 @@
+id: 2026-11-psoe-pdf-291-medida-291-promover-una-gestion
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 291: Promover una gestión forestal sostenible y resiliente frente
+  a los incendios, favoreciendo bosques más diversos'
+topic:
+- energia
+- campo
+- medio_ambiente
+source_section: Proteger la biodiversidad, cuidar la naturaleza
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+  publisher: Partido Socialista Obrero Español
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+  snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+highlight:
+  quote: '291. Promover una gestión forestal sostenible y resiliente frente a los
+    incendios,
+
+    favoreciendo bosques más diversos, saludables y adaptados al cambio climático,
+    así
+
+    como paisajes en mosaico que reduzcan el riesgo de grandes fuegos.'
+  locator: PDF oficial (psoe-2026.pdf) · pág. 72
+  start_char: 160712
+  end_char: 160944
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (psoe-2026.pdf, pág. 72); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+    publisher: Partido Socialista Obrero Español
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+    snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+  highlight:
+    quote: '291. Promover una gestión forestal sostenible y resiliente frente a los
+      incendios,
+
+      favoreciendo bosques más diversos, saludables y adaptados al cambio climático,
+      así
+
+      como paisajes en mosaico que reduzcan el riesgo de grandes fuegos.'
+    locator: PDF oficial (psoe-2026.pdf) · pág. 72
+    start_char: 160712
+    end_char: 160944
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (psoe-2026.pdf, pág. 72); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Socialista Obrero Español
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.
