@@ -1,0 +1,90 @@
+id: 2026-11-pp-pdf-054-medida-54-defenderemos-todo-nues
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 54: Defenderemos todo nuestro territorio con nuestros socios y aliados'
+topic:
+- regulacion
+- territorios
+- UE
+source_section: 1.8 ESPAÑA TENDRÁ MEDIOS
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '54 DEFENDEREMOS TODO NUESTRO TERRITORIO CON NUESTROS SOCIOS Y ALIADOS. Reforza-
+
+    remos cuando sea necesario los contingentes españoles de la OTAN y contribuiremos
+    a proteger las rutas
+
+    marítimas de las que depende nuestra economía. Reforzaremos el despliegue militar
+    en Ceuta, Melilla, Ca-
+
+    narias y el resto de los territorios españoles en el norte de África y contribuiremos
+    a reforzar el pilar europeo
+
+    en la OTAN.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 21
+  start_char: 46367
+  end_char: 46780
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 21); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '54 DEFENDEREMOS TODO NUESTRO TERRITORIO CON NUESTROS SOCIOS Y ALIADOS.
+      Reforza-
+
+      remos cuando sea necesario los contingentes españoles de la OTAN y contribuiremos
+      a proteger las rutas
+
+      marítimas de las que depende nuestra economía. Reforzaremos el despliegue militar
+      en Ceuta, Melilla, Ca-
+
+      narias y el resto de los territorios españoles en el norte de África y contribuiremos
+      a reforzar el pilar europeo
+
+      en la OTAN.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 21
+    start_char: 46367
+    end_char: 46780
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 21); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

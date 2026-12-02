@@ -1,0 +1,87 @@
+id: 2026-11-cc-pdf-098-medida-98-disponer-de-datos-para
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 98: Disponer de datos para evaluar el REF'
+topic:
+- empleo
+source_section: Defiende Canarias (100 medidas)
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: cc
+  party_actor_id: cc
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-CN
+source:
+  url: https://coalicioncanaria.org/wp-content/uploads/2026/11/CCA-26-Programa_Electoral-29NOV.pdf
+  publisher: Coalición Canaria
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f
+  snapshot: corpus/objects/5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f/5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f.meta.yaml
+highlight:
+  quote: '98. Disponer de datos para evaluar el REF. Impulsaremos los cambios estatales
+    necesarios
+
+    para que el Instituto Canario de Estadística pueda acceder a la información tributaria
+    que
+
+    permita evaluar el REF y las políticas de ultraperiferia. Se respetarán las garantías
+    de confi-
+
+    dencialidad y protección de datos. La evaluación debe ayudar a conocer qué medidas
+
+    generan actividad, y empleo y favorecen una mejor distribución de sus beneficios.'
+  locator: PDF oficial (cc-2026.pdf) · pág. 21
+  start_char: 61358
+  end_char: 61798
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (cc-2026.pdf, pág. 21); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://coalicioncanaria.org/wp-content/uploads/2026/11/CCA-26-Programa_Electoral-29NOV.pdf
+    publisher: Coalición Canaria
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f
+    snapshot: corpus/objects/5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f/5449f03eef7a9171b80b67a3b0a8d32a54eeb083b0b88666a85a824c4a7fa48f.meta.yaml
+  highlight:
+    quote: '98. Disponer de datos para evaluar el REF. Impulsaremos los cambios estatales
+      necesarios
+
+      para que el Instituto Canario de Estadística pueda acceder a la información
+      tributaria que
+
+      permita evaluar el REF y las políticas de ultraperiferia. Se respetarán las
+      garantías de confi-
+
+      dencialidad y protección de datos. La evaluación debe ayudar a conocer qué medidas
+
+      generan actividad, y empleo y favorecen una mejor distribución de sus beneficios.'
+    locator: PDF oficial (cc-2026.pdf) · pág. 21
+    start_char: 61358
+    end_char: 61798
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (cc-2026.pdf, pág. 21); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Coalición Canaria para el 29N
+  2026; sin ancla T0 ni evaluación de resultado todavía.

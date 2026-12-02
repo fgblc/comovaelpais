@@ -1,0 +1,83 @@
+id: 2026-11-compromis-pdf-026-reduirem-el-pes-del-mercat-margi
+schema_version: 1
+kind: commitment
+status: verified
+promise: Reduirem el pes del mercat marginalista i implementarem un model de remuneració
+  regulat i estable, amb contractes
+topic:
+- energia
+- campo
+- medio_ambiente
+source_section: 'Compromís: Front Valencià 29N'
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: compromis
+  party_actor_id: compromis
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-VC
+source:
+  url: https://frontvalencia.org/programa-compromis-front-valencia.pdf
+  publisher: Compromís
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70
+  snapshot: corpus/objects/34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70/34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70.meta.yaml
+highlight:
+  quote: '- Reduirem el pes del mercat marginalista i implementarem un model de
+
+    remuneració regulat i estable, amb contractes a llarg termini a preu fix per a
+    les
+
+    renovables, de manera que es trasllade a la ciutadania el baix cost real de
+
+    generar-les i s’acabe amb la volatilitat.'
+  locator: PDF oficial (compromis-2026.pdf) · pág. 26
+  start_char: 54925
+  end_char: 55195
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (compromis-2026.pdf, pág. 26); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://frontvalencia.org/programa-compromis-front-valencia.pdf
+    publisher: Compromís
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70
+    snapshot: corpus/objects/34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70/34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70.meta.yaml
+  highlight:
+    quote: '- Reduirem el pes del mercat marginalista i implementarem un model de
+
+      remuneració regulat i estable, amb contractes a llarg termini a preu fix per
+      a les
+
+      renovables, de manera que es trasllade a la ciutadania el baix cost real de
+
+      generar-les i s’acabe amb la volatilitat.'
+    locator: PDF oficial (compromis-2026.pdf) · pág. 26
+    start_char: 54925
+    end_char: 55195
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (compromis-2026.pdf, pág. 26); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Compromís para el 29N 2026; sin
+  ancla T0 ni evaluación de resultado todavía.

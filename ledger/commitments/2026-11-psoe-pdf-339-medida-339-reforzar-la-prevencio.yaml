@@ -1,0 +1,80 @@
+id: 2026-11-psoe-pdf-339-medida-339-reforzar-la-prevencio
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 339: Reforzar la prevención, detección y actuación frente al acoso
+  sexual y por razón de sexo en el trabajo'
+topic:
+- empleo
+source_section: 'El negacionismo mata: por una sociedad libre de'
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+  publisher: Partido Socialista Obrero Español
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+  snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+highlight:
+  quote: '339. Reforzar la prevención, detección y actuación frente al acoso sexual
+    y por
+
+    razón de sexo en el trabajo, garantizando protocolos efectivos, comités
+
+    especializados, protección frente a represalias y atención integral a las víctimas.
+
+    334. 337. 83'
+  locator: PDF oficial (psoe-2026.pdf) · pág. 82
+  start_char: 182327
+  end_char: 182575
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (psoe-2026.pdf, pág. 82); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+    publisher: Partido Socialista Obrero Español
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+    snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+  highlight:
+    quote: '339. Reforzar la prevención, detección y actuación frente al acoso sexual
+      y por
+
+      razón de sexo en el trabajo, garantizando protocolos efectivos, comités
+
+      especializados, protección frente a represalias y atención integral a las víctimas.
+
+      334. 337. 83'
+    locator: PDF oficial (psoe-2026.pdf) · pág. 82
+    start_char: 182327
+    end_char: 182575
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (psoe-2026.pdf, pág. 82); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Socialista Obrero Español
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

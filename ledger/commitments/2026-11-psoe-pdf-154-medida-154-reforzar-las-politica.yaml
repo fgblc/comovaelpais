@@ -1,0 +1,85 @@
+id: 2026-11-psoe-pdf-154-medida-154-reforzar-las-politica
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 154: Reforzar las políticas de prevención frente al tabaquismo, el
+  consumo de alcohol y otros factores de riesgo para'
+topic:
+- sanidad
+source_section: científicos.
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+  publisher: Partido Socialista Obrero Español
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+  snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+highlight:
+  quote: '154. Reforzar las políticas de prevención frente al tabaquismo, el consumo
+    de
+
+    alcohol y otros factores de riesgo para la salud, especialmente entre niños, niñas
+
+    y adolescentes, con la regulación del uso de productos del tabaco (vapeadores,
+
+    bolsas de nicotina..), estableciendo información sobre sus componentes, dosis
+
+    máximas de nicotina y la prohibición de sabores agradables.'
+  locator: PDF oficial (psoe-2026.pdf) · pág. 51
+  start_char: 114013
+  end_char: 114390
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (psoe-2026.pdf, pág. 51); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+    publisher: Partido Socialista Obrero Español
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+    snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+  highlight:
+    quote: '154. Reforzar las políticas de prevención frente al tabaquismo, el consumo
+      de
+
+      alcohol y otros factores de riesgo para la salud, especialmente entre niños,
+      niñas
+
+      y adolescentes, con la regulación del uso de productos del tabaco (vapeadores,
+
+      bolsas de nicotina..), estableciendo información sobre sus componentes, dosis
+
+      máximas de nicotina y la prohibición de sabores agradables.'
+    locator: PDF oficial (psoe-2026.pdf) · pág. 51
+    start_char: 114013
+    end_char: 114390
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (psoe-2026.pdf, pág. 51); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Socialista Obrero Español
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

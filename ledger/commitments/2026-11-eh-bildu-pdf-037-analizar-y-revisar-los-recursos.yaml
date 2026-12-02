@@ -1,0 +1,98 @@
+id: 2026-11-eh-bildu-pdf-037-analizar-y-revisar-los-recursos
+schema_version: 1
+kind: commitment
+status: verified
+promise: Analizar y revisar los recursos y sistemas existentes en la actualidad para
+  la protección y reparación de mujeres
+topic:
+- igualdad
+- derechos_sociales
+source_section: Garantía y derechos (EH Bildu 29N)
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: eh-bildu
+  party_actor_id: eh-bildu
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-PV
+source:
+  url: https://posibleegin.ehbildu.eus/wp-content/uploads/2026/11/PROGRAMA-CAS.pdf
+  publisher: Euskal Herria Bildu
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3
+  snapshot: corpus/objects/dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3/dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3.meta.yaml
+highlight:
+  quote: '•
+
+    Analizar y revisar los recursos y sistemas existentes en la actualidad para la
+    protección y reparación de
+
+    mujeres víctimas de violencia machista.
+
+    1.10.1 LGTBIQ+
+
+    Lucharemos a favor del reconocimiento de la identidad sexual y de género de las
+    personas LGBTIQ+ y no acep-
+
+    taremos retrocesos en los derechos adquiridos, especialmente en la despatologización
+    de las personas Trans.
+
+    Para ello, propondremos:'
+  locator: PDF oficial (eh-bildu-2026.pdf) · pág. 19
+  start_char: 59837
+  end_char: 60240
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (eh-bildu-2026.pdf, pág. 19); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://posibleegin.ehbildu.eus/wp-content/uploads/2026/11/PROGRAMA-CAS.pdf
+    publisher: Euskal Herria Bildu
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3
+    snapshot: corpus/objects/dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3/dea07130b3406eb14e5bd2ba8be4513f9c8abae86e3a14210f01a7c745eac2d3.meta.yaml
+  highlight:
+    quote: '•
+
+      Analizar y revisar los recursos y sistemas existentes en la actualidad para
+      la protección y reparación de
+
+      mujeres víctimas de violencia machista.
+
+      1.10.1 LGTBIQ+
+
+      Lucharemos a favor del reconocimiento de la identidad sexual y de género de
+      las personas LGBTIQ+ y no acep-
+
+      taremos retrocesos en los derechos adquiridos, especialmente en la despatologización
+      de las personas Trans.
+
+      Para ello, propondremos:'
+    locator: PDF oficial (eh-bildu-2026.pdf) · pág. 19
+    start_char: 59837
+    end_char: 60240
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (eh-bildu-2026.pdf, pág. 19); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Euskal Herria Bildu para el 29N
+  2026; sin ancla T0 ni evaluación de resultado todavía.

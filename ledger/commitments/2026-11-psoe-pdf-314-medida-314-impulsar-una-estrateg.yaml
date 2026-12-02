@@ -1,0 +1,84 @@
+id: 2026-11-psoe-pdf-314-medida-314-impulsar-una-estrateg
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 314: Impulsar una Estrategia Estatal contra la feminización de la
+  pobreza, reforzando la protección social, el acceso'
+topic:
+- igualdad
+- derechos_sociales
+source_section: investigación en materia de igualdad.
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+  publisher: Partido Socialista Obrero Español
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+  snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+highlight:
+  quote: '314. Impulsar una Estrategia Estatal contra la feminización de la pobreza,
+    reforzando
+
+    la protección social, el acceso al empleo digno y el acceso prioritario a la vivienda
+    de
+
+    las mujeres en situación de vulnerabilidad, teniendo en cuenta el impacto de los
+
+    cuidados sobre sus trayectorias laborales y pensiones.'
+  locator: PDF oficial (psoe-2026.pdf) · pág. 79
+  start_char: 174204
+  end_char: 174514
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (psoe-2026.pdf, pág. 79); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+    publisher: Partido Socialista Obrero Español
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+    snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+  highlight:
+    quote: '314. Impulsar una Estrategia Estatal contra la feminización de la pobreza,
+      reforzando
+
+      la protección social, el acceso al empleo digno y el acceso prioritario a la
+      vivienda de
+
+      las mujeres en situación de vulnerabilidad, teniendo en cuenta el impacto de
+      los
+
+      cuidados sobre sus trayectorias laborales y pensiones.'
+    locator: PDF oficial (psoe-2026.pdf) · pág. 79
+    start_char: 174204
+    end_char: 174514
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (psoe-2026.pdf, pág. 79); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Socialista Obrero Español
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

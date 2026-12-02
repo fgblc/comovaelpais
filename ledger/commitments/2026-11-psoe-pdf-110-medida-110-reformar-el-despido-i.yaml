@@ -1,0 +1,78 @@
+id: 2026-11-psoe-pdf-110-medida-110-reformar-el-despido-i
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 110: Reformar el despido improcedente para garantizar una reparación
+  efectiva, proporcionada y disuasoria, teniendo en'
+topic:
+- empleo
+source_section: hayan disfrutado sus permisos de forma no solapada.
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+  publisher: Partido Socialista Obrero Español
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+  snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+highlight:
+  quote: '110. Reformar el despido improcedente para garantizar una reparación efectiva,
+
+    proporcionada y disuasoria, teniendo en cuenta las circunstancias y los daños
+
+    causados, y adecuar la normativa al artículo 24.b de la Carta Social Europea
+
+    revisada y a las decisiones del Comité Europeo de Derechos Sociales.'
+  locator: PDF oficial (psoe-2026.pdf) · pág. 41
+  start_char: 92090
+  end_char: 92392
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (psoe-2026.pdf, pág. 41); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+    publisher: Partido Socialista Obrero Español
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+    snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+  highlight:
+    quote: '110. Reformar el despido improcedente para garantizar una reparación efectiva,
+
+      proporcionada y disuasoria, teniendo en cuenta las circunstancias y los daños
+
+      causados, y adecuar la normativa al artículo 24.b de la Carta Social Europea
+
+      revisada y a las decisiones del Comité Europeo de Derechos Sociales.'
+    locator: PDF oficial (psoe-2026.pdf) · pág. 41
+    start_char: 92090
+    end_char: 92392
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (psoe-2026.pdf, pág. 41); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Socialista Obrero Español
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

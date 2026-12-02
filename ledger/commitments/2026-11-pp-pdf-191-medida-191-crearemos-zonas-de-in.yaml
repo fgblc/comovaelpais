@@ -1,0 +1,90 @@
+id: 2026-11-pp-pdf-191-medida-191-crearemos-zonas-de-in
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 191: Crearemos zonas de innovación estratégica para que los grandes
+  proyectos tecnológicos elijan españa'
+topic:
+- infraestructuras
+- ciencia
+- digitalizacion
+source_section: 4.5 ESPAÑA CERRARÁ LA BRECHA DE
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '191 CREAREMOS ZONAS DE INNOVACIÓN ESTRATÉGICA PARA QUE LOS GRANDES PROYECTOS
+
+    TECNOLÓGICOS ELIJAN ESPAÑA. Tendrán suelo disponible, conexión eléctrica y digital
+    garantizada, ven-
+
+    tanilla única y tramitación acelerada, y estarán conectadas con universidades
+    y centros de investigación.
+
+    Los proyectos en inteligencia artificial, semiconductores, biotecnología, baterías
+    o del sector aeroespacial
+
+    tendrán durante siete años un trato fiscal más favorable.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 48
+  start_char: 123243
+  end_char: 123693
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 48); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '191 CREAREMOS ZONAS DE INNOVACIÓN ESTRATÉGICA PARA QUE LOS GRANDES PROYECTOS
+
+      TECNOLÓGICOS ELIJAN ESPAÑA. Tendrán suelo disponible, conexión eléctrica y digital
+      garantizada, ven-
+
+      tanilla única y tramitación acelerada, y estarán conectadas con universidades
+      y centros de investigación.
+
+      Los proyectos en inteligencia artificial, semiconductores, biotecnología, baterías
+      o del sector aeroespacial
+
+      tendrán durante siete años un trato fiscal más favorable.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 48
+    start_char: 123243
+    end_char: 123693
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 48); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

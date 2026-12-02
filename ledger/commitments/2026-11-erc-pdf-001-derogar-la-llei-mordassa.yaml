@@ -1,0 +1,91 @@
+id: 2026-11-erc-pdf-001-derogar-la-llei-mordassa
+schema_version: 1
+kind: commitment
+status: verified
+promise: Derogar la Llei mordassa
+topic:
+- energia
+- campo
+- medio_ambiente
+source_section: Programa ERC 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: erc
+  party_actor_id: erc
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-CT
+source:
+  url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+  publisher: Esquerra Republicana de Catalunya
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+  snapshot: corpus/objects/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c.meta.yaml
+highlight:
+  quote: 'Derogar la Llei mordassa. La Llei Orgànica 4/2015 de protecció de la seguretat
+    ciutadana es va dis-
+
+    senyar per reprimir, principalment, els moviments socials, les persones i les
+    organitzacions que llui-
+
+    ten i protesten per drets i llibertats que mereix la població. En aquest sentit,
+    cal derogar aquesta Llei
+
+    i revisar tot el marc normatiu que restringeix drets fonamentals, com ara els
+    de protesta, mobilitza-
+
+    ció i llibertat d’expressió.'
+  locator: PDF oficial (erc-2026.pdf) · pág. 8
+  start_char: 9887
+  end_char: 10326
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (erc-2026.pdf, pág. 8); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+    publisher: Esquerra Republicana de Catalunya
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+    snapshot: corpus/objects/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c.meta.yaml
+  highlight:
+    quote: 'Derogar la Llei mordassa. La Llei Orgànica 4/2015 de protecció de la seguretat
+      ciutadana es va dis-
+
+      senyar per reprimir, principalment, els moviments socials, les persones i les
+      organitzacions que llui-
+
+      ten i protesten per drets i llibertats que mereix la població. En aquest sentit,
+      cal derogar aquesta Llei
+
+      i revisar tot el marc normatiu que restringeix drets fonamentals, com ara els
+      de protesta, mobilitza-
+
+      ció i llibertat d’expressió.'
+    locator: PDF oficial (erc-2026.pdf) · pág. 8
+    start_char: 9887
+    end_char: 10326
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (erc-2026.pdf, pág. 8); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Esquerra Republicana de Catalunya
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

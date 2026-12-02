@@ -1,0 +1,94 @@
+id: 2026-11-pp-pdf-127-medida-127-el-castellano-volvera
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 127: El castellano volverá a ser la lengua común de trabajo en el
+  congreso'
+topic:
+- regulacion
+- territorios
+- UE
+source_section: 3.4 RECUPERAR LO QUE COMPARTIMOS
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '127 EL CASTELLANO VOLVERÁ A SER LA LENGUA COMÚN DE TRABAJO EN EL CONGRESO.
+    Pro-
+
+    pondremos la reforma del Reglamento de la Cámara para que los debates parlamentarios
+    se desarrollen
+
+    en la lengua común de todos los españoles. Del mismo modo, el castellano será
+    la lengua de trabajo en los
+
+    órganos de máximo nivel de cooperación entre el Gobierno de España y las Comunidades
+    Autónomas, sin
+
+    perjuicio del reconocimiento y protección de las lenguas cooficiales en sus respectivos
+    ámbitos.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 37
+  start_char: 88983
+  end_char: 89465
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 37); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '127 EL CASTELLANO VOLVERÁ A SER LA LENGUA COMÚN DE TRABAJO EN EL CONGRESO.
+      Pro-
+
+      pondremos la reforma del Reglamento de la Cámara para que los debates parlamentarios
+      se desarrollen
+
+      en la lengua común de todos los españoles. Del mismo modo, el castellano será
+      la lengua de trabajo en los
+
+      órganos de máximo nivel de cooperación entre el Gobierno de España y las Comunidades
+      Autónomas, sin
+
+      perjuicio del reconocimiento y protección de las lenguas cooficiales en sus
+      respectivos ámbitos.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 37
+    start_char: 88983
+    end_char: 89465
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 37); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

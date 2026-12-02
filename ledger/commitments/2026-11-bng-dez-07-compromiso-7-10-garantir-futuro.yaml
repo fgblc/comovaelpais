@@ -1,0 +1,76 @@
+id: 2026-11-bng-dez-07-compromiso-7-10-garantir-futuro
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Compromiso 7/10: Garantir futuro para a mocidade galega'
+topic:
+- igualdad
+- derechos_sociales
+source_section: Dez compromisos do BNG (29N)
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: bng
+  party_actor_id: bng
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-GA
+source:
+  url: https://xerais2026.bng.gal/compromisos/
+  publisher: Programa electoral BNG (29N 2026)
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab
+  snapshot: corpus/objects/71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab/71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab.meta.yaml
+highlight:
+  quote: 'Garantir futuro para a mocidade galega
+
+    Comprometémonos a garantir que a mocidade poida vivir, traballar e desenvolver
+    o seu proxecto de vida en Galiza. Queremos combater a precariedade, a emigración
+    forzosa e as dificultades de acceso á vivenda, e facer da mocidade protagonista
+    das decisións que afectan o seu futuro.'
+  locator: Dez compromisos do BNG · punto 07
+  start_char: 2567
+  end_char: 2885
+  evidence_role: promete
+verification:
+  method: html_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal en gallego verificada byte a byte contra la instantánea oficial
+    archivada de xerais2026.bng.gal/compromisos/.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://xerais2026.bng.gal/compromisos/
+    publisher: Programa electoral BNG (29N 2026)
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab
+    snapshot: corpus/objects/71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab/71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab.meta.yaml
+  highlight:
+    quote: 'Garantir futuro para a mocidade galega
+
+      Comprometémonos a garantir que a mocidade poida vivir, traballar e desenvolver
+      o seu proxecto de vida en Galiza. Queremos combater a precariedade, a emigración
+      forzosa e as dificultades de acceso á vivenda, e facer da mocidade protagonista
+      das decisións que afectan o seu futuro.'
+    locator: Dez compromisos do BNG · punto 07
+    start_char: 2567
+    end_char: 2885
+    evidence_role: promete
+  verification:
+    method: html_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal en gallego verificada byte a byte contra la instantánea oficial
+      archivada de xerais2026.bng.gal/compromisos/.
+caveats: Propuesta del programa electoral oficial del Bloque Nacionalista Galego para
+  el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

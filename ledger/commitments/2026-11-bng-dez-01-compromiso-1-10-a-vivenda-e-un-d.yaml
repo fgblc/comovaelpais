@@ -1,0 +1,78 @@
+id: 2026-11-bng-dez-01-compromiso-1-10-a-vivenda-e-un-d
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Compromiso 1/10: A vivenda é un dereito'
+topic:
+- vivienda
+- alquiler
+source_section: Dez compromisos do BNG (29N)
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: bng
+  party_actor_id: bng
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-GA
+source:
+  url: https://xerais2026.bng.gal/compromisos/
+  publisher: Programa electoral BNG (29N 2026)
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab
+  snapshot: corpus/objects/71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab/71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab.meta.yaml
+highlight:
+  quote: 'A vivenda é un dereito
+
+    O acceso a unha vivenda digna é hoxe un dos principais problemas sociais de Galiza
+    e unha das maiores causas de exclusión. Os prezos desorbitados do alugueiro e
+    da compra, a proliferación descontrolada das vivendas de uso turístico e a falta
+    de políticas públicas suficientes converteron un dereito fundamental nun negocio
+    para a especulación.'
+  locator: Dez compromisos do BNG · punto 01
+  start_char: 445
+  end_char: 811
+  evidence_role: promete
+verification:
+  method: html_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal en gallego verificada byte a byte contra la instantánea oficial
+    archivada de xerais2026.bng.gal/compromisos/.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://xerais2026.bng.gal/compromisos/
+    publisher: Programa electoral BNG (29N 2026)
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab
+    snapshot: corpus/objects/71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab/71e940026951f75b993f1ae94c5487703d17b2b13cc6a62ffa0ba8c58ea71eab.meta.yaml
+  highlight:
+    quote: 'A vivenda é un dereito
+
+      O acceso a unha vivenda digna é hoxe un dos principais problemas sociais de
+      Galiza e unha das maiores causas de exclusión. Os prezos desorbitados do alugueiro
+      e da compra, a proliferación descontrolada das vivendas de uso turístico e a
+      falta de políticas públicas suficientes converteron un dereito fundamental nun
+      negocio para a especulación.'
+    locator: Dez compromisos do BNG · punto 01
+    start_char: 445
+    end_char: 811
+    evidence_role: promete
+  verification:
+    method: html_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal en gallego verificada byte a byte contra la instantánea oficial
+      archivada de xerais2026.bng.gal/compromisos/.
+caveats: Propuesta del programa electoral oficial del Bloque Nacionalista Galego para
+  el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

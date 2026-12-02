@@ -1,0 +1,103 @@
+id: 2026-11-vox-pdf-047-medida-47-derogar-las-leyes-que
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 47: Derogar las leyes que han criminalizado a los hombres y desprotegido
+  a las mujeres'
+topic:
+- igualdad
+- derechos_sociales
+source_section: Desregulación
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: vox
+  party_actor_id: vox
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf
+  publisher: Vox
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c
+  snapshot: corpus/objects/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c.meta.yaml
+highlight:
+  quote: '47. Derogar las leyes que han criminalizado a los hom-
+
+    bres y desprotegido a las mujeres. Las leyes de género
+
+    no han contribuido a proteger a las mujeres o reducir
+
+    el número de víctimas, sino a disparar el despilfarro y
+
+    han terminado beneficiando y soltando a violadores y
+
+    criminales sexuales y desprotegiendo con pulseras de-
+
+    fectuosas a mujeres maltratadas. Hay que revertir las
+
+    consecuencias nefastas de todas las normas que han
+
+    abandonado a las verdaderas víctimas, y añadido otras
+
+    nuevas.'
+  locator: PDF oficial (vox-2026.pdf) · pág. 30
+  start_char: 20934
+  end_char: 21427
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (vox-2026.pdf, pág. 30); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://www.voxespana.es/wp-content/uploads/2026/11/Programa-completo-A5-1.pdf
+    publisher: Vox
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c
+    snapshot: corpus/objects/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c/2d878334f2b0c041a07d92255b5de8280c93d5be0e65f22a7668419314215e8c.meta.yaml
+  highlight:
+    quote: '47. Derogar las leyes que han criminalizado a los hom-
+
+      bres y desprotegido a las mujeres. Las leyes de género
+
+      no han contribuido a proteger a las mujeres o reducir
+
+      el número de víctimas, sino a disparar el despilfarro y
+
+      han terminado beneficiando y soltando a violadores y
+
+      criminales sexuales y desprotegiendo con pulseras de-
+
+      fectuosas a mujeres maltratadas. Hay que revertir las
+
+      consecuencias nefastas de todas las normas que han
+
+      abandonado a las verdaderas víctimas, y añadido otras
+
+      nuevas.'
+    locator: PDF oficial (vox-2026.pdf) · pág. 30
+    start_char: 20934
+    end_char: 21427
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (vox-2026.pdf, pág. 30); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Vox para el 29N 2026; sin ancla
+  T0 ni evaluación de resultado todavía.

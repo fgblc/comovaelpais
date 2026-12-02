@@ -1,0 +1,92 @@
+id: 2026-11-pp-pdf-122-medida-122-revertiremos-el-grave
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 122: Revertiremos el grave deterioro de las carreteras'
+topic:
+- infraestructuras
+- ciencia
+- digitalizacion
+source_section: 3.3 UNAS INFRAESTRUCTURAS SEGURAS
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '122 REVERTIREMOS EL GRAVE DETERIORO DE LAS CARRETERAS. Desplegaremos un
+    programa
+
+    de conservación para los más de 26.500 kilómetros de carreteras estatales, empezando
+    por los tramos con
+
+    mayor tráfico, más deteriorados y con mayor concentración de accidentes. Habilitaremos
+    carriles de adelan-
+
+    tamiento seguro donde sean necesarios y ampliaremos las áreas de descanso y los
+    aparcamientos seguros
+
+    para transportistas.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 36
+  start_char: 86909
+  end_char: 87323
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 36); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '122 REVERTIREMOS EL GRAVE DETERIORO DE LAS CARRETERAS. Desplegaremos un
+      programa
+
+      de conservación para los más de 26.500 kilómetros de carreteras estatales, empezando
+      por los tramos con
+
+      mayor tráfico, más deteriorados y con mayor concentración de accidentes. Habilitaremos
+      carriles de adelan-
+
+      tamiento seguro donde sean necesarios y ampliaremos las áreas de descanso y
+      los aparcamientos seguros
+
+      para transportistas.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 36
+    start_char: 86909
+    end_char: 87323
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 36); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.
+supersedes: 2026-11-pp-23-carreteras

@@ -1,0 +1,85 @@
+id: 2026-11-pp-pdf-220-medida-220-mejoraremos-las-condi
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 220: Mejoraremos las condiciones de los profesionales sanitarios
+  y reforzaremos las plantillas'
+topic:
+- sanidad
+source_section: 4.8 SEREMOS REFERENTE MUNDIAL EN
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '220 MEJORAREMOS LAS CONDICIONES DE LOS PROFESIONALES SANITARIOS Y REFORZARE-
+
+    MOS LAS PLANTILLAS. Incorporaremos, en coordinación con las Comunidades Autónomas,
+    más profesio-
+
+    nales al Sistema Nacional de Salud —médicos, enfermeras y resto de profesionales
+    sanitarios— para contar
+
+    con las plantillas que se necesitan hoy y en el futuro. En Atención Primaria,
+    al menos 4.500 médicos más.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 52
+  start_char: 136455
+  end_char: 136839
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 52); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '220 MEJORAREMOS LAS CONDICIONES DE LOS PROFESIONALES SANITARIOS Y REFORZARE-
+
+      MOS LAS PLANTILLAS. Incorporaremos, en coordinación con las Comunidades Autónomas,
+      más profesio-
+
+      nales al Sistema Nacional de Salud —médicos, enfermeras y resto de profesionales
+      sanitarios— para contar
+
+      con las plantillas que se necesitan hoy y en el futuro. En Atención Primaria,
+      al menos 4.500 médicos más.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 52
+    start_char: 136455
+    end_char: 136839
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 52); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.
+supersedes: 2026-11-pp-11-primaria

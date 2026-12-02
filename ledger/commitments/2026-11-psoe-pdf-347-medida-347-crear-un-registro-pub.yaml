@@ -1,0 +1,96 @@
+id: 2026-11-psoe-pdf-347-medida-347-crear-un-registro-pub
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 347: Crear un registro público de deudores por impago de pensiones
+  de alimentos, alquileres o cuotas hipotecarias'
+topic:
+- igualdad
+- derechos_sociales
+source_section: cualquier forma de violencia de género.
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+  publisher: Partido Socialista Obrero Español
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+  snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+highlight:
+  quote: '347. Crear un registro público de deudores por impago de pensiones de alimentos,
+
+    alquileres o cuotas hipotecarias vinculadas a la vivienda familiar.
+
+    344. 346. Iguales también en la red: más derechos y más seguridad
+
+    para las mujeres en el entorno digital
+
+    El espacio social y de convivencia se ha extendido al entorno digital y ocupa
+    un lugar central
+
+    en nuestras vidas. Las tecnologías ofrecen nuevas oportunidades, pero también
+    reproducen
+
+    y amplifican las desigualdades que sufren las mujeres.'
+  locator: PDF oficial (psoe-2026.pdf) · pág. 83
+  start_char: 184244
+  end_char: 184736
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (psoe-2026.pdf, pág. 83); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+    publisher: Partido Socialista Obrero Español
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+    snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+  highlight:
+    quote: '347. Crear un registro público de deudores por impago de pensiones de
+      alimentos,
+
+      alquileres o cuotas hipotecarias vinculadas a la vivienda familiar.
+
+      344. 346. Iguales también en la red: más derechos y más seguridad
+
+      para las mujeres en el entorno digital
+
+      El espacio social y de convivencia se ha extendido al entorno digital y ocupa
+      un lugar central
+
+      en nuestras vidas. Las tecnologías ofrecen nuevas oportunidades, pero también
+      reproducen
+
+      y amplifican las desigualdades que sufren las mujeres.'
+    locator: PDF oficial (psoe-2026.pdf) · pág. 83
+    start_char: 184244
+    end_char: 184736
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (psoe-2026.pdf, pág. 83); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Socialista Obrero Español
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

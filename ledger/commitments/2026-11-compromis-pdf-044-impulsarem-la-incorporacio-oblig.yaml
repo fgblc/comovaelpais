@@ -1,0 +1,80 @@
+id: 2026-11-compromis-pdf-044-impulsarem-la-incorporacio-oblig
+schema_version: 1
+kind: commitment
+status: verified
+promise: Impulsarem la incorporació obligatòria de la perspectiva feminista en els
+  estudis universitaris de Medicina
+topic:
+- igualdad
+- derechos_sociales
+source_section: 'Compromís: Front Valencià 29N'
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: compromis
+  party_actor_id: compromis
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-VC
+source:
+  url: https://frontvalencia.org/programa-compromis-front-valencia.pdf
+  publisher: Compromís
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70
+  snapshot: corpus/objects/34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70/34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70.meta.yaml
+highlight:
+  quote: '- Impulsarem la incorporació obligatòria de la perspectiva feminista en
+    els estudis
+
+    universitaris de Medicina, Infermeria i altres professions sanitàries, així com
+    en la
+
+    formació continuada.'
+  locator: PDF oficial (compromis-2026.pdf) · pág. 45
+  start_char: 99457
+  end_char: 99647
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (compromis-2026.pdf, pág. 45); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://frontvalencia.org/programa-compromis-front-valencia.pdf
+    publisher: Compromís
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70
+    snapshot: corpus/objects/34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70/34e4b9e02e50768c114c40b7b3dc00b4eee444ff6bdfc17fded1e14f87e86e70.meta.yaml
+  highlight:
+    quote: '- Impulsarem la incorporació obligatòria de la perspectiva feminista en
+      els estudis
+
+      universitaris de Medicina, Infermeria i altres professions sanitàries, així
+      com en la
+
+      formació continuada.'
+    locator: PDF oficial (compromis-2026.pdf) · pág. 45
+    start_char: 99457
+    end_char: 99647
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (compromis-2026.pdf, pág. 45); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Compromís para el 29N 2026; sin
+  ancla T0 ni evaluación de resultado todavía.

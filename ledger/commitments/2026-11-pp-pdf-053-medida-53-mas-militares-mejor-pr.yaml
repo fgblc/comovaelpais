@@ -1,0 +1,91 @@
+id: 2026-11-pp-pdf-053-medida-53-mas-militares-mejor-pr
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 53: Más militares, mejor preparados y con medios renovados'
+topic:
+- justicia
+- seguridad
+- defensa
+source_section: 1.8 ESPAÑA TENDRÁ MEDIOS
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '53 MÁS MILITARES, MEJOR PREPARADOS Y CON MEDIOS RENOVADOS. La modernización
+    de las
+
+    Fuerzas Armadas y sus capacidades vendrá determinada por el interés nacional y
+    las amenazas a las que
+
+    España debe hacer frente. Revisaremos la normativa en materia de personal para
+    construir una carrera mi-
+
+    litar para oficiales, suboficiales y tropa y marinería basada en el mérito y la
+    capacidad. Actualizaremos la
+
+    normativa sobre derechos y deberes del personal de las Fuerzas Armadas.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 21
+  start_char: 45562
+  end_char: 46032
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 21); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '53 MÁS MILITARES, MEJOR PREPARADOS Y CON MEDIOS RENOVADOS. La modernización
+      de las
+
+      Fuerzas Armadas y sus capacidades vendrá determinada por el interés nacional
+      y las amenazas a las que
+
+      España debe hacer frente. Revisaremos la normativa en materia de personal para
+      construir una carrera mi-
+
+      litar para oficiales, suboficiales y tropa y marinería basada en el mérito y
+      la capacidad. Actualizaremos la
+
+      normativa sobre derechos y deberes del personal de las Fuerzas Armadas.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 21
+    start_char: 45562
+    end_char: 46032
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 21); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

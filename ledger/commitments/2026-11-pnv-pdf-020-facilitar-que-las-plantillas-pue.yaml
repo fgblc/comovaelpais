@@ -1,0 +1,92 @@
+id: 2026-11-pnv-pdf-020-facilitar-que-las-plantillas-pue
+schema_version: 1
+kind: commitment
+status: verified
+promise: Facilitar que las plantillas puedan hacerse cargo de empresas viables mediante
+  cooperativas o sociedades
+topic:
+- impuestos
+- economia
+- industria
+source_section: Programa EAJ-PNV 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pnv
+  party_actor_id: pnv
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-PV
+source:
+  url: https://www.eaj-pnv.eus/es/adjuntos-documentos/21765/pdf/programa-electoral-29n
+  publisher: Partido Nacionalista Vasco
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 4d88b714bace058b41523c7ca9365a8e3ee51ae70ce99dfabf779b1a6fbbfb8e
+  snapshot: corpus/objects/4d88b714bace058b41523c7ca9365a8e3ee51ae70ce99dfabf779b1a6fbbfb8e/4d88b714bace058b41523c7ca9365a8e3ee51ae70ce99dfabf779b1a6fbbfb8e.meta.yaml
+highlight:
+  quote: '07 Facilitar que las plantillas puedan hacerse cargo de empresas viables
+    mediante
+
+    cooperativas o sociedades laborales, utilizando para ello la capitalización de
+    la prestación
+
+    por desempleo.
+
+    2.3 Energía competitiva para nuestra industria y asequible
+
+    para los hogares
+
+    Sin energía suficiente, segura y a precios competitivos no hay futuro industrial.'
+  locator: PDF oficial (pnv-2026.pdf) · pág. 15
+  start_char: 25610
+  end_char: 25957
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pnv-2026.pdf, pág. 15); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://www.eaj-pnv.eus/es/adjuntos-documentos/21765/pdf/programa-electoral-29n
+    publisher: Partido Nacionalista Vasco
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 4d88b714bace058b41523c7ca9365a8e3ee51ae70ce99dfabf779b1a6fbbfb8e
+    snapshot: corpus/objects/4d88b714bace058b41523c7ca9365a8e3ee51ae70ce99dfabf779b1a6fbbfb8e/4d88b714bace058b41523c7ca9365a8e3ee51ae70ce99dfabf779b1a6fbbfb8e.meta.yaml
+  highlight:
+    quote: '07 Facilitar que las plantillas puedan hacerse cargo de empresas viables
+      mediante
+
+      cooperativas o sociedades laborales, utilizando para ello la capitalización
+      de la prestación
+
+      por desempleo.
+
+      2.3 Energía competitiva para nuestra industria y asequible
+
+      para los hogares
+
+      Sin energía suficiente, segura y a precios competitivos no hay futuro industrial.'
+    locator: PDF oficial (pnv-2026.pdf) · pág. 15
+    start_char: 25610
+    end_char: 25957
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pnv-2026.pdf, pág. 15); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Nacionalista Vasco para
+  el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

@@ -1,0 +1,91 @@
+id: 2026-11-pp-pdf-023-medida-23-organizar-la-violencia
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 23: Organizar la violencia tendrá más consecuencias'
+topic:
+- energia
+- campo
+- medio_ambiente
+source_section: 1.4 SE HARÁ CUMPLIR LA LEY
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '23 ORGANIZAR LA VIOLENCIA TENDRÁ MÁS CONSECUENCIAS. Ampliaremos el castigo
+    de la pro-
+
+    vocación, la conspiración y la proposición para que alcance a todas las modalidades
+    de desórdenes públicos
+
+    violentos, así como a quienes preparen incendios o daños graves en el marco de
+    estos disturbios. Recupe-
+
+    raremos y ampliaremos el castigo específico de la difusión pública de mensajes
+    o consignas que inciten a
+
+    cometer actos violentos o refuercen la decisión de hacerlo.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 16
+  start_char: 25075
+  end_char: 25537
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 16); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '23 ORGANIZAR LA VIOLENCIA TENDRÁ MÁS CONSECUENCIAS. Ampliaremos el castigo
+      de la pro-
+
+      vocación, la conspiración y la proposición para que alcance a todas las modalidades
+      de desórdenes públicos
+
+      violentos, así como a quienes preparen incendios o daños graves en el marco
+      de estos disturbios. Recupe-
+
+      raremos y ampliaremos el castigo específico de la difusión pública de mensajes
+      o consignas que inciten a
+
+      cometer actos violentos o refuercen la decisión de hacerlo.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 16
+    start_char: 25075
+    end_char: 25537
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 16); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

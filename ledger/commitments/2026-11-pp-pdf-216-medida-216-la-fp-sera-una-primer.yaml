@@ -1,0 +1,98 @@
+id: 2026-11-pp-pdf-216-medida-216-la-fp-sera-una-primer
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 216: La fp será una primera opción, con plazas donde hay de verdad
+  empleo'
+topic:
+- energia
+- campo
+- medio_ambiente
+source_section: 4.6 EL MUNDO RURAL VOLVERÁ A SER
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '216 LA FP SERÁ UNA PRIMERA OPCIÓN, CON PLAZAS DONDE HAY DE VERDAD EMPLEO.
+    Amplia-
+
+    remos con las Comunidades Autónomas las plazas de FP en los ciclos que más empleo
+    generan, guiados
+
+    por un Mapa Nacional de la FP, también en los oficios que hoy faltan, como los
+    de la construcción. La FP
+
+    dual tendrá las mismas reglas en toda España y llegará a todo el tejido empresarial,
+    con independencia del
+
+    tamaño de cada empresa; la formación se diseñará con cada sector y las empresas
+    que formen alumnos
+
+    tendrán incentivos fiscales.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 52
+  start_char: 134236
+  end_char: 134756
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 52); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '216 LA FP SERÁ UNA PRIMERA OPCIÓN, CON PLAZAS DONDE HAY DE VERDAD EMPLEO.
+      Amplia-
+
+      remos con las Comunidades Autónomas las plazas de FP en los ciclos que más empleo
+      generan, guiados
+
+      por un Mapa Nacional de la FP, también en los oficios que hoy faltan, como los
+      de la construcción. La FP
+
+      dual tendrá las mismas reglas en toda España y llegará a todo el tejido empresarial,
+      con independencia del
+
+      tamaño de cada empresa; la formación se diseñará con cada sector y las empresas
+      que formen alumnos
+
+      tendrán incentivos fiscales.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 52
+    start_char: 134236
+    end_char: 134756
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 52); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

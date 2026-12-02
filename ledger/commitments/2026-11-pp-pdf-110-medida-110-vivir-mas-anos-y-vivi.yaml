@@ -1,0 +1,91 @@
+id: 2026-11-pp-pdf-110-medida-110-vivir-mas-anos-y-vivi
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 110: Vivir más años y vivir mejor'
+topic:
+- regulacion
+- territorios
+- UE
+source_section: 3.2 UNIR TERRITORIOS, GENERACIONES
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '110 VIVIR MÁS AÑOS Y VIVIR MEJOR. El aumento de la esperanza de vida debe
+    traducirse en más
+
+    años de bienestar, autonomía y libertad. Aseguraremos el derecho a la atención
+    presencial, modernizare-
+
+    mos el IMSERSO y facilitaremos que los mayores puedan elegir cómo y dónde vivir
+    y recibir cuidados. Fa-
+
+    voreceremos una vida social activa y las relaciones entre generaciones, y reconoceremos
+    especialmente el
+
+    papel insustituible de los abuelos en las familias.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 35
+  start_char: 80564
+  end_char: 81020
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 35); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '110 VIVIR MÁS AÑOS Y VIVIR MEJOR. El aumento de la esperanza de vida debe
+      traducirse en más
+
+      años de bienestar, autonomía y libertad. Aseguraremos el derecho a la atención
+      presencial, modernizare-
+
+      mos el IMSERSO y facilitaremos que los mayores puedan elegir cómo y dónde vivir
+      y recibir cuidados. Fa-
+
+      voreceremos una vida social activa y las relaciones entre generaciones, y reconoceremos
+      especialmente el
+
+      papel insustituible de los abuelos en las familias.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 35
+    start_char: 80564
+    end_char: 81020
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 35); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

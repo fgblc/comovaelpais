@@ -1,0 +1,91 @@
+id: 2026-11-pp-pdf-060-medida-60-la-impunidad-no-sera-m
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 60: La impunidad no será moneda de cambio para gobernar'
+topic:
+- justicia
+- seguridad
+- defensa
+source_section: 2.1 EL PODER SE GANARÁ CON MÁS
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '60 LA IMPUNIDAD NO SERÁ MONEDA DE CAMBIO PARA GOBERNAR. Derogaremos la Ley
+    de
+
+    Amnistía y prohibiremos que el derecho de gracia se utilice como contraprestación
+    política para formar o
+
+    mantener un Gobierno. Aprobaremos una nueva Ley del Indulto con criterios objetivos
+    y transparentes. No
+
+    podrán ser indultados los condenados por corrupción, terrorismo, delitos contra
+    la integridad territorial o el
+
+    orden constitucional ni por delitos graves contra menores.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 25
+  start_char: 51968
+  end_char: 52424
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 25); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '60 LA IMPUNIDAD NO SERÁ MONEDA DE CAMBIO PARA GOBERNAR. Derogaremos la
+      Ley de
+
+      Amnistía y prohibiremos que el derecho de gracia se utilice como contraprestación
+      política para formar o
+
+      mantener un Gobierno. Aprobaremos una nueva Ley del Indulto con criterios objetivos
+      y transparentes. No
+
+      podrán ser indultados los condenados por corrupción, terrorismo, delitos contra
+      la integridad territorial o el
+
+      orden constitucional ni por delitos graves contra menores.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 25
+    start_char: 51968
+    end_char: 52424
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 25); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

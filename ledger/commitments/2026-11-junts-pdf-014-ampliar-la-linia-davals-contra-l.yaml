@@ -1,0 +1,88 @@
+id: 2026-11-junts-pdf-014-ampliar-la-linia-davals-contra-l
+schema_version: 1
+kind: commitment
+status: verified
+promise: Ampliar la línia d’avals contra l’impagament del lloguer per a joves i famílies
+  amb dificultats econòmiques, amb
+topic:
+- vivienda
+- alquiler
+source_section: Catalunya al centre (Junts 29N)
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: junts
+  party_actor_id: junts
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-CT
+source:
+  url: https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf
+  publisher: Junts per Catalunya
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4
+  snapshot: corpus/objects/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4.meta.yaml
+highlight:
+  quote: '7.1. Ampliar la línia d’avals contra l’impagament del
+
+    lloguer per a joves i famílies amb dificultats econòmiques,
+
+    amb finançament estatal suficient i gestió íntegra de
+
+    la Generalitat, perquè el propietari tingui garantit el
+
+    cobrament i els joves i famílies vulnerables puguin llogar.
+
+    18 Junts per Catalunya'
+  locator: PDF oficial (junts-2026.pdf) · pág. 18
+  start_char: 56476
+  end_char: 56782
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (junts-2026.pdf, pág. 18); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf
+    publisher: Junts per Catalunya
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4
+    snapshot: corpus/objects/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4.meta.yaml
+  highlight:
+    quote: '7.1. Ampliar la línia d’avals contra l’impagament del
+
+      lloguer per a joves i famílies amb dificultats econòmiques,
+
+      amb finançament estatal suficient i gestió íntegra de
+
+      la Generalitat, perquè el propietari tingui garantit el
+
+      cobrament i els joves i famílies vulnerables puguin llogar.
+
+      18 Junts per Catalunya'
+    locator: PDF oficial (junts-2026.pdf) · pág. 18
+    start_char: 56476
+    end_char: 56782
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (junts-2026.pdf, pág. 18); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Junts per Catalunya para el 29N
+  2026; sin ancla T0 ni evaluación de resultado todavía.

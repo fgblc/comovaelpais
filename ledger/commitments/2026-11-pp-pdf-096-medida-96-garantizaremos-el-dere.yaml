@@ -1,0 +1,86 @@
+id: 2026-11-pp-pdf-096-medida-96-garantizaremos-el-dere
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 96: Garantizaremos el derecho a recibir enseñanza en castellano en
+  toda españa'
+topic:
+- educacion
+- cultura
+source_section: 3.1 UNA CIUDADANÍA COMÚN
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '96 GARANTIZAREMOS EL DERECHO A RECIBIR ENSEÑANZA EN CASTELLANO EN TODA ESPA-
+
+    ÑA. El castellano es la lengua común de los españoles, que tienen el deber constitucional
+    de conocerla y
+
+    el derecho a usarla. Las lenguas de cada Comunidad Autónoma son un patrimonio
+    cultural de todos los
+
+    españoles que debemos amparar y, por eso, se defenderá su uso junto al de la lengua
+    oficial común.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 32
+  start_char: 71492
+  end_char: 71872
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 32); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '96 GARANTIZAREMOS EL DERECHO A RECIBIR ENSEÑANZA EN CASTELLANO EN TODA
+      ESPA-
+
+      ÑA. El castellano es la lengua común de los españoles, que tienen el deber constitucional
+      de conocerla y
+
+      el derecho a usarla. Las lenguas de cada Comunidad Autónoma son un patrimonio
+      cultural de todos los
+
+      españoles que debemos amparar y, por eso, se defenderá su uso junto al de la
+      lengua oficial común.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 32
+    start_char: 71492
+    end_char: 71872
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 32); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

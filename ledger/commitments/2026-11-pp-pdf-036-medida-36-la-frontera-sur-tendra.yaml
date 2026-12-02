@@ -1,0 +1,90 @@
+id: 2026-11-pp-pdf-036-medida-36-la-frontera-sur-tendra
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 36: La frontera sur tendrá más agentes y el apoyo de las fuerzas
+  armadas'
+topic:
+- inmigracion
+source_section: 1.5 NUESTRO PAÍS RECUPERARÁ EL
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '36 LA FRONTERA SUR TENDRÁ MÁS AGENTES Y EL APOYO DE LAS FUERZAS ARMADAS.
+    Reforza-
+
+    remos efectivos, vigilancia e infraestructuras en las fronteras terrestres, marítimas
+    y aeroportuarias. Canarias,
+
+    Baleares, Ceuta, Melilla, el Estrecho y las zonas donde existe mayor presión migratoria,
+    incluidos los princi-
+
+    pales aeropuertos, tendrán un refuerzo permanente de la Guardia Civil y de la
+    Policía Nacional, presencia
+
+    estable de Frontex y cooperación con Europol.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 18
+  start_char: 32656
+  end_char: 33114
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 18); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '36 LA FRONTERA SUR TENDRÁ MÁS AGENTES Y EL APOYO DE LAS FUERZAS ARMADAS.
+      Reforza-
+
+      remos efectivos, vigilancia e infraestructuras en las fronteras terrestres,
+      marítimas y aeroportuarias. Canarias,
+
+      Baleares, Ceuta, Melilla, el Estrecho y las zonas donde existe mayor presión
+      migratoria, incluidos los princi-
+
+      pales aeropuertos, tendrán un refuerzo permanente de la Guardia Civil y de la
+      Policía Nacional, presencia
+
+      estable de Frontex y cooperación con Europol.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 18
+    start_char: 32656
+    end_char: 33114
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 18); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

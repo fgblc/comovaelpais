@@ -1,0 +1,87 @@
+id: 2026-11-pp-pdf-178-medida-178-el-estado-no-hara-caj
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 178: El estado no hará caja con la inflación a costa de las familias'
+topic:
+- impuestos
+- economia
+- industria
+source_section: 4.4 LOS ESPAÑOLES PAGARÁN MENOS
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '178 EL ESTADO NO HARÁ CAJA CON LA INFLACIÓN A COSTA DE LAS FAMILIAS. La
+    principal subida
+
+    fiscal de los últimos años no se votó en ningún Parlamento: fue la decisión de
+    no actualizar el IRPF mientras
+
+    los precios crecían casi un 30%. Deflactaremos la tarifa y actualizaremos los
+    principales parámetros del im-
+
+    puesto para impedir que la inflación vuelva a utilizarse como una subida encubierta
+    de impuestos.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 47
+  start_char: 117413
+  end_char: 117818
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 47); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '178 EL ESTADO NO HARÁ CAJA CON LA INFLACIÓN A COSTA DE LAS FAMILIAS. La
+      principal subida
+
+      fiscal de los últimos años no se votó en ningún Parlamento: fue la decisión
+      de no actualizar el IRPF mientras
+
+      los precios crecían casi un 30%. Deflactaremos la tarifa y actualizaremos los
+      principales parámetros del im-
+
+      puesto para impedir que la inflación vuelva a utilizarse como una subida encubierta
+      de impuestos.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 47
+    start_char: 117413
+    end_char: 117818
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 47); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

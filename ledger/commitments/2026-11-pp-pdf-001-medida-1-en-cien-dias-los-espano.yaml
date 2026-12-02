@@ -1,0 +1,91 @@
+id: 2026-11-pp-pdf-001-medida-1-en-cien-dias-los-espano
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 1: En cien días, los españoles lo sabrán todo'
+topic:
+- regulacion
+- territorios
+- UE
+source_section: 1.1 LA ADMINISTRACIÓN SERÁ
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '1 EN CIEN DÍAS, LOS ESPAÑOLES LO SABRÁN TODO. Realizaremos una auditoría
+    de todo el gasto
+
+    que se ha hecho estos años y del funcionamiento de la Administración, de los organismos
+    y de las empresas
+
+    del Estado. Explicaremos en qué se ha gastado cada euro, para qué ha servido,
+    qué criterios se han utilizado
+
+    para la dotación de personal e inversión y el grado de mantenimiento en el que
+    se encuentran los servicios
+
+    públicos.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 12
+  start_char: 11370
+  end_char: 11791
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 12); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '1 EN CIEN DÍAS, LOS ESPAÑOLES LO SABRÁN TODO. Realizaremos una auditoría
+      de todo el gasto
+
+      que se ha hecho estos años y del funcionamiento de la Administración, de los
+      organismos y de las empresas
+
+      del Estado. Explicaremos en qué se ha gastado cada euro, para qué ha servido,
+      qué criterios se han utilizado
+
+      para la dotación de personal e inversión y el grado de mantenimiento en el que
+      se encuentran los servicios
+
+      públicos.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 12
+    start_char: 11370
+    end_char: 11791
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 12); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

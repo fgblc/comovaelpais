@@ -1,0 +1,95 @@
+id: 2026-11-psoe-pdf-487-medida-487-fortalecer-los-interc
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 487: Fortalecer los intercambios educativos y culturales con América
+  Latina, África y Asia mediante becas, programas de'
+topic:
+- impuestos
+- economia
+- industria
+source_section: del euro, sin aumentar la deuda total.
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: psoe
+  party_actor_id: psoe
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+  publisher: Partido Socialista Obrero Español
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+  snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+highlight:
+  quote: '487. Fortalecer los intercambios educativos y culturales con América Latina,
+    África
+
+    y Asia mediante becas, programas de lectorados y la presencia de la cultura
+
+    española en la acción exterior europea.
+
+    Garantizar la igualdad de derechos de los españoles en el
+
+    mundo: ciudadanía con todos los derechos
+
+    Nuestro proyecto común para todos los españoles y españolas consiste en consolidar
+
+    derechos y proteger a la ciudadanía, vivan donde vivan.'
+  locator: PDF oficial (psoe-2026.pdf) · pág. 111
+  start_char: 245370
+  end_char: 245807
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (psoe-2026.pdf, pág. 111); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://lafuerzadelagente.es/programa/PROGRAMA_PSOE_29N26.pdf
+    publisher: Partido Socialista Obrero Español
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86
+    snapshot: corpus/objects/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86/7c32e1eba17d19d3068cbefcc7476d55ddb9176523ad0da337633b834e1aab86.meta.yaml
+  highlight:
+    quote: '487. Fortalecer los intercambios educativos y culturales con América Latina,
+      África
+
+      y Asia mediante becas, programas de lectorados y la presencia de la cultura
+
+      española en la acción exterior europea.
+
+      Garantizar la igualdad de derechos de los españoles en el
+
+      mundo: ciudadanía con todos los derechos
+
+      Nuestro proyecto común para todos los españoles y españolas consiste en consolidar
+
+      derechos y proteger a la ciudadanía, vivan donde vivan.'
+    locator: PDF oficial (psoe-2026.pdf) · pág. 111
+    start_char: 245370
+    end_char: 245807
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (psoe-2026.pdf, pág. 111); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Partido Socialista Obrero Español
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

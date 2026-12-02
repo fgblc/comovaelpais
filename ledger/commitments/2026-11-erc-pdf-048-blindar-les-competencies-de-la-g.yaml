@@ -1,0 +1,89 @@
+id: 2026-11-erc-pdf-048-blindar-les-competencies-de-la-g
+schema_version: 1
+kind: commitment
+status: verified
+promise: Blindar les competències de la Generalitat de Catalunya en matèria sanitària
+topic:
+- sanidad
+source_section: Programa ERC 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: erc
+  party_actor_id: erc
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-CT
+source:
+  url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+  publisher: Esquerra Republicana de Catalunya
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+  snapshot: corpus/objects/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c.meta.yaml
+highlight:
+  quote: '205. Blindar les competències de la Generalitat de Catalunya en matèria
+    sanitària. Defensar el ca-
+
+    ràcter exclusiu de les competències de la Generalitat en matèria de salut i impedir
+    qualsevol intent
+
+    de recentralització o ingerència de l’Estat en el model sanitari català. Exigir
+    el traspàs immediat de
+
+    totes les funcions i competències encara pendents, acompanyat dels recursos econòmics,
+    humans
+
+    i materials necessaris.'
+  locator: PDF oficial (erc-2026.pdf) · pág. 42
+  start_char: 158462
+  end_char: 158882
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (erc-2026.pdf, pág. 42); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://esquerrarepublicana.cat/documents/e2026-programa.pdf
+    publisher: Esquerra Republicana de Catalunya
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c
+    snapshot: corpus/objects/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c/a51ee4f7742d3eab23aeff9d74f1fcb01f14232ee48ad67e20d6413d1466275c.meta.yaml
+  highlight:
+    quote: '205. Blindar les competències de la Generalitat de Catalunya en matèria
+      sanitària. Defensar el ca-
+
+      ràcter exclusiu de les competències de la Generalitat en matèria de salut i
+      impedir qualsevol intent
+
+      de recentralització o ingerència de l’Estat en el model sanitari català. Exigir
+      el traspàs immediat de
+
+      totes les funcions i competències encara pendents, acompanyat dels recursos
+      econòmics, humans
+
+      i materials necessaris.'
+    locator: PDF oficial (erc-2026.pdf) · pág. 42
+    start_char: 158462
+    end_char: 158882
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (erc-2026.pdf, pág. 42); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Esquerra Republicana de Catalunya
+  para el 29N 2026; sin ancla T0 ni evaluación de resultado todavía.

@@ -1,0 +1,96 @@
+id: 2026-11-junts-pdf-015-desenvolupar-el-sistema-de-segur
+schema_version: 1
+kind: commitment
+status: verified
+promise: Desenvolupar el Sistema de Seguretat de Catalunya
+topic:
+- justicia
+- seguridad
+- defensa
+source_section: Catalunya al centre (Junts 29N)
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: junts
+  party_actor_id: junts
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-CT
+source:
+  url: https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf
+  publisher: Junts per Catalunya
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4
+  snapshot: corpus/objects/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4.meta.yaml
+highlight:
+  quote: '1.2. Desenvolupar el Sistema de Seguretat de
+
+    Catalunya. El Sistema de Seguretat de Catalunya s’ha
+
+    d’estructurar en dos subsistemes: el de Policia, amb els
+
+    Mossos d’Esquadra i les policies locals, i el d’Emergències,
+
+    amb els bombers, la protecció civil i la resta de serveis que
+
+    intervenen en les emergències. La Generalitat els ha de
+
+    poder ordenar i coordinar tots dos, amb la participació
+
+    dels ajuntaments i respectant-ne l’autonomia.'
+  locator: PDF oficial (junts-2026.pdf) · pág. 22
+  start_char: 73350
+  end_char: 73785
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (junts-2026.pdf, pág. 22); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://www.tualcentre.cat/app/uploads/2026/11/PROGRAMA-ELECTORAL_JUNTS_29N.pdf
+    publisher: Junts per Catalunya
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4
+    snapshot: corpus/objects/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4/7f219bc365d25802333b429f46853deeba3d97d6a857972e2493bbe997362ae4.meta.yaml
+  highlight:
+    quote: '1.2. Desenvolupar el Sistema de Seguretat de
+
+      Catalunya. El Sistema de Seguretat de Catalunya s’ha
+
+      d’estructurar en dos subsistemes: el de Policia, amb els
+
+      Mossos d’Esquadra i les policies locals, i el d’Emergències,
+
+      amb els bombers, la protecció civil i la resta de serveis que
+
+      intervenen en les emergències. La Generalitat els ha de
+
+      poder ordenar i coordinar tots dos, amb la participació
+
+      dels ajuntaments i respectant-ne l’autonomia.'
+    locator: PDF oficial (junts-2026.pdf) · pág. 22
+    start_char: 73350
+    end_char: 73785
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (junts-2026.pdf, pág. 22); propuesta programática, no resultado
+      medido.
+caveats: Propuesta del programa electoral oficial de Junts per Catalunya para el 29N
+  2026; sin ancla T0 ni evaluación de resultado todavía.

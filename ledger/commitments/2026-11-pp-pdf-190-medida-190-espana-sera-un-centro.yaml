@@ -1,0 +1,92 @@
+id: 2026-11-pp-pdf-190-medida-190-espana-sera-un-centro
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 190: España será un centro de aplicaciones de inteligencia artificial
+  para la economía real'
+topic:
+- impuestos
+- economia
+- industria
+source_section: 4.5 ESPAÑA CERRARÁ LA BRECHA DE
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: pp
+  party_actor_id: pp
+  executed_by_actor_id: null
+  territory_ids:
+  - ES
+source:
+  url: https://programaelectoralpp.com/programa-electoral.pdf
+  publisher: Partido Popular
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+  snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+highlight:
+  quote: '190 ESPAÑA SERÁ UN CENTRO DE APLICACIONES DE INTELIGENCIA ARTIFICIAL PARA
+    LA ECO-
+
+    NOMÍA REAL. Apoyaremos a las empresas que lleven la IA del laboratorio a la fábrica.
+    Las pymes tendrán
+
+    aplicaciones listas para usar, con asesoramiento, formación y ayuda para protegerse
+    frente a ciberataques.
+
+    Habrá entornos de prueba seguros, sin cargas nacionales añadidas al marco europeo,
+    y respuesta a los trá-
+
+    mites en treinta días.'
+  locator: PDF oficial (pp-2026.pdf) · pág. 48
+  start_char: 122654
+  end_char: 123074
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (pp-2026.pdf, pág. 48); propuesta programática, no resultado medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programaelectoralpp.com/programa-electoral.pdf
+    publisher: Partido Popular
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d
+    snapshot: corpus/objects/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d/e6d6bc416b721a2f1e96f6d8e370075adba3c850d393ccbe46f9d114debd360d.meta.yaml
+  highlight:
+    quote: '190 ESPAÑA SERÁ UN CENTRO DE APLICACIONES DE INTELIGENCIA ARTIFICIAL PARA
+      LA ECO-
+
+      NOMÍA REAL. Apoyaremos a las empresas que lleven la IA del laboratorio a la
+      fábrica. Las pymes tendrán
+
+      aplicaciones listas para usar, con asesoramiento, formación y ayuda para protegerse
+      frente a ciberataques.
+
+      Habrá entornos de prueba seguros, sin cargas nacionales añadidas al marco europeo,
+      y respuesta a los trá-
+
+      mites en treinta días.'
+    locator: PDF oficial (pp-2026.pdf) · pág. 48
+    start_char: 122654
+    end_char: 123074
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (pp-2026.pdf, pág. 48); propuesta programática, no resultado medido.
+caveats: Propuesta del programa electoral oficial de Partido Popular para el 29N 2026;
+  sin ancla T0 ni evaluación de resultado todavía.

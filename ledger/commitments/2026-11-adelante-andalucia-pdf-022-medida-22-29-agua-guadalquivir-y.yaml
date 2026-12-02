@@ -1,0 +1,73 @@
+id: 2026-11-adelante-andalucia-pdf-022-medida-22-29-agua-guadalquivir-y
+schema_version: 1
+kind: commitment
+status: verified
+promise: 'Medida 22/29: Agua, Guadalquivir y Doñana protegidas'
+topic:
+- energia
+- campo
+- medio_ambiente
+source_section: Las 29 del 29N
+date: '2026-11-29'
+created_at: '2026-12-02T15:15:38Z'
+attribution:
+  issued_by_actor_id: adelante-andalucia
+  party_actor_id: adelante-andalucia
+  executed_by_actor_id: null
+  territory_ids:
+  - ES-AN
+source:
+  url: https://programa.adelanteandalucia.org/programa-29n-adelante-andalucia.pdf
+  publisher: Adelante Andalucía
+  tier: primary
+  fetched_at: '2026-12-02T15:15:38Z'
+  sha256: 8bee71b8baf90d260df52fca2b2a53d30206802d9452431ca699e97278c43523
+  snapshot: corpus/objects/8bee71b8baf90d260df52fca2b2a53d30206802d9452431ca699e97278c43523/8bee71b8baf90d260df52fca2b2a53d30206802d9452431ca699e97278c43523.meta.yaml
+highlight:
+  quote: 'Agua, Guadalquivir y Doñana protegidas
+
+    Ley del ciclo del agua y ley estatal de Doñana.'
+  locator: PDF oficial (adelante-andalucia-2026.pdf) · pág. 25
+  start_char: 11092
+  end_char: 11178
+  evidence_role: promete
+verification:
+  method: pdf_canonical_extraction:v1
+  checked_at: '2026-12-02T15:15:38Z'
+  reviewer: neon-verifier
+  attempted_refutation: true
+  entailment: supported
+  notes: Cita literal verificada byte a byte contra la instantánea inmutable del PDF
+    oficial (adelante-andalucia-2026.pdf, pág. 25); propuesta programática, no resultado
+    medido.
+target: null
+rule: null
+status_detail:
+  current: sin_datos
+  observation_id: null
+  source:
+    url: https://programa.adelanteandalucia.org/programa-29n-adelante-andalucia.pdf
+    publisher: Adelante Andalucía
+    tier: primary
+    fetched_at: '2026-12-02T15:15:38Z'
+    sha256: 8bee71b8baf90d260df52fca2b2a53d30206802d9452431ca699e97278c43523
+    snapshot: corpus/objects/8bee71b8baf90d260df52fca2b2a53d30206802d9452431ca699e97278c43523/8bee71b8baf90d260df52fca2b2a53d30206802d9452431ca699e97278c43523.meta.yaml
+  highlight:
+    quote: 'Agua, Guadalquivir y Doñana protegidas
+
+      Ley del ciclo del agua y ley estatal de Doñana.'
+    locator: PDF oficial (adelante-andalucia-2026.pdf) · pág. 25
+    start_char: 11092
+    end_char: 11178
+    evidence_role: promete
+  verification:
+    method: pdf_canonical_extraction:v1
+    checked_at: '2026-12-02T15:15:38Z'
+    reviewer: neon-verifier
+    attempted_refutation: true
+    entailment: supported
+    notes: Cita literal verificada byte a byte contra la instantánea inmutable del
+      PDF oficial (adelante-andalucia-2026.pdf, pág. 25); propuesta programática,
+      no resultado medido.
+caveats: Propuesta del programa electoral oficial de Adelante Andalucía para el 29N
+  2026; sin ancla T0 ni evaluación de resultado todavía.
