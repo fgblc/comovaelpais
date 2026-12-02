@@ -22,6 +22,7 @@ const categories = [...new Set(items.map((x) => x.status_detail?.current ?? 'sin
       <div>
         {items.map((item) => (
           <StatementRow
+            recordId={item.id}
             title={item.promise ?? item.id ?? ''}
             fields={[
               { label: 'Quién lo propuso', value: actorName(item.attribution?.party_actor_id ?? item.attribution?.issued_by_actor_id) },

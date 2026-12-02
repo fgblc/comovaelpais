@@ -14,6 +14,24 @@ export function actorName(id?: string | null): string {
   return cachedActors[id] ?? id;
 }
 
+export interface ProofEntry {
+  image: string;
+  page?: number;
+  pdf_url?: string;
+  pdf_sha256?: string;
+  pdf_file?: string;
+  width?: number;
+  height?: number;
+  matched?: string;
+}
+
+let cachedProofs: Record<string, ProofEntry> | null = null;
+export function proofFor(id?: string | null): ProofEntry | undefined {
+  if (!id) return undefined;
+  if (!cachedProofs) cachedProofs = readData<Record<string, ProofEntry>>('proofs', {});
+  return cachedProofs[id];
+}
+
 export function formatEsNumber(value: unknown): string {
   if (typeof value === 'number' && Number.isFinite(value)) {
     return new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 }).format(value);

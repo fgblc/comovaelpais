@@ -228,6 +228,10 @@ def build_all(root: Path = ROOT) -> dict:
             json.dumps(mission, ensure_ascii=False, indent=2), encoding="utf-8"
         )
 
+    proofs_manifest = root / "site" / "public" / "proofs" / "manifest.json"
+    if proofs_manifest.is_file():
+        (out_dir / "proofs.json").write_text(proofs_manifest.read_text(encoding="utf-8"), encoding="utf-8")
+
     generate_timeline(root)
 
     (out_dir / "summary.json").write_text(

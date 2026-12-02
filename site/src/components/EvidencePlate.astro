@@ -1,5 +1,6 @@
 ---
 import Provenance from './Provenance.astro';
+import { proofFor } from '../lib/data';
 
 interface Snapshot {
   texto?: string; cita?: string; localizador?: string; inicio?: number; fin?: number;
@@ -13,8 +14,9 @@ interface Audit {
   agente?: string; bead?: string; run?: string; revisor?: string;
   verificado?: string; creado?: string;
 }
-interface Props { snapshot?: Snapshot; audit?: Audit }
-const { snapshot, audit } = Astro.props;
+interface Props { snapshot?: Snapshot; audit?: Audit; recordId?: string }
+const { snapshot, audit, recordId } = Astro.props;
+const proof = proofFor(recordId);
 
 let antes = '', resaltado = '', despues = '';
 if (snapshot?.texto && snapshot.cita) {
@@ -29,45 +31,69 @@ if (snapshot?.texto && snapshot.cita) {
   }
 }
 const quoteText = resaltado || snapshot?.cita || '';
+const isRawJson = Boolean(snapshot?.texto && /^[\s]*[\{\[]/.test(snapshot.texto));
 const copyPayload = quoteText
-  ? `«${quoteText}»\n— ${snapshot?.publicador ?? 'Fuente oficial'}${snapshot?.url ? `\n${snapshot.url}` : ''}${snapshot?.sha256 ? `\nSHA-256: ${snapshot.sha256.slice(0, 16)}` : ''}`
+  ? `«${quoteText}»\n— ${snapshot?.publicador ?? 'Fuente oficial'}${proof?.page ? ` (pág. ${proof.page})` : ''}${proof?.pdf_url ? `\n${proof.pdf_url}#page=${proof.page ?? 1}` : snapshot?.url ? `\n${snapshot.url}` : ''}${snapshot?.sha256 ? `\nSHA-256: ${snapshot.sha256.slice(0, 16)}` : ''}`
   : '';
 ---
 <div class="plate">
-  {resaltado ? (
-    <>
-      <div class="plate-head">
-        <p class="plate-label">Cita literal</p>
-        {copyPayload && <button type="button" class="copy-btn" data-copy={copyPayload}>Copiar cita</button>}
+  <div class="plate-head">
+    <p class="plate-label">Cita literal</p>
+    {copyPayload && <button type="button" class="copy-btn" data-copy={copyPayload}>Copiar cita</button>}
+  </div>
+  <blockquote class="quote">{quoteText || 'Sin cita disponible'}</blockquote>
+
+  {proof?.image && (
+    <figure class="proof-frame">
+      <div class="proof-head">
+        <span class="plate-label">Documento oficial resaltado</span>
+        <span class="proof-meta num">
+          {proof.page ? `PDF oficial · pág. ${proof.page}` : 'PDF oficial'}
+          {proof.pdf_url && (
+            <>
+              {' · '}
+              <a href={`${proof.pdf_url}${proof.page ? `#page=${proof.page}` : ''}`} target="_blank" rel="noopener noreferrer">Abrir PDF ↗</a>
+            </>
+          )}
+        </span>
       </div>
-      <blockquote class="quote">{resaltado}</blockquote>
-      <p class="plate-label">Texto guardado, con la cita en su contexto</p>
-      <pre class="snapshot"><code>{antes}<mark>{resaltado}</mark>{despues}</code></pre>
-    </>
-  ) : (
-    <>
-      <div class="plate-head">
-        <p class="plate-label">Cita literal</p>
-        {copyPayload && <button type="button" class="copy-btn" data-copy={copyPayload}>Copiar cita</button>}
-      </div>
-      <blockquote class="quote">{snapshot?.cita ?? 'Sin cita disponible'}</blockquote>
-    </>
+      <a class="proof-link" href={proof.image} target="_blank" rel="noopener noreferrer" title="Abrir recorte a tamaño completo">
+        <img
+          class="proof-img"
+          src={proof.image}
+          alt={`Recorte verificado del documento oficial${proof.page ? ` (página ${proof.page})` : ''}`}
+          loading="lazy"
+          width={proof.width}
+          height={proof.height}
+        />
+      </a>
+    </figure>
   )}
+
   <dl class="plate-grid">
     {snapshot?.publicador && <><dt>Publicador</dt><dd>{snapshot.publicador}</dd></>}
     {snapshot?.localizador && <><dt>Localizador</dt><dd>{snapshot.localizador}</dd></>}
+    {proof?.page && <><dt>Página PDF</dt><dd>pág. {proof.page}</dd></>}
     {snapshot?.rol && <><dt>Papel de la evidencia</dt><dd>{snapshot.rol}</dd></>}
     {snapshot?.consultado && <><dt>Consultado</dt><dd>{snapshot.consultado}</dd></>}
     {snapshot?.url && <><dt>Fuente original</dt><dd><a href={snapshot.url} rel="noopener noreferrer">{snapshot.url}</a></dd></>}
     {snapshot?.instantanea && <><dt>Instantánea</dt><dd>{snapshot.instantanea}</dd></>}
     {snapshot?.sha256 && <><dt>SHA-256</dt><dd>{snapshot.sha256}</dd></>}
   </dl>
+
+  {resaltado && (
+    <details class="evidence raw-snapshot">
+      <summary>{isRawJson ? 'Ver JSON técnico guardado' : 'Ver texto técnico guardado'}</summary>
+      <pre class="snapshot"><code>{antes}<mark>{resaltado}</mark>{despues}</code></pre>
+    </details>
+  )}
+
   {audit && <Provenance audit={audit} commit={audit.commit_publicacion || audit.commit_artefacto} />}
 </div>
 
 <script>
-  // Al abrir el respaldo, desplaza el texto guardado hasta la cita resaltada.
-  document.querySelectorAll('details.evidence').forEach((d) => {
+  // Al abrir el texto técnico, desplaza automáticamente hasta la cita resaltada.
+  document.querySelectorAll('details.raw-snapshot, details.evidence').forEach((d) => {
     d.addEventListener('toggle', () => {
       if (!d.open) return;
       d.querySelectorAll('.snapshot').forEach((pre) => {

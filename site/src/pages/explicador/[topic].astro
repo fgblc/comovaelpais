@@ -59,6 +59,7 @@ function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
           <>
             {commitments.map((c) => (
               <StatementRow
+                recordId={c.id}
                 title={c.promise ?? c.id ?? ''}
                 fields={[
                   { label: 'Quién lo propuso', value: actorName(c.attribution?.party_actor_id ?? c.attribution?.issued_by_actor_id) },
@@ -92,6 +93,7 @@ function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
             ))}
             {events.map((e) => (
               <StatementRow
+                recordId={e.id}
                 title={e.claim ?? e.id ?? ''}
                 fields={[
                   { label: 'Publicador', value: e._snapshot?.publicador ?? '' },
@@ -106,6 +108,7 @@ function form(value?: string): 'solid' | 'dashed' | 'half' | 'struck' {
             ))}
             {claims.map((c) => (
               <StatementRow
+                recordId={c.id}
                 title={c.claim ?? c.id ?? ''}
                 fields={[
                   { label: 'Publicador', value: c._snapshot?.publicador ?? '' },

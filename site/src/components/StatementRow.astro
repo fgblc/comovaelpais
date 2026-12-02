@@ -9,6 +9,7 @@ interface Snapshot {
 interface Field { label: string; value: string }
 interface Props {
   title: string;
+  recordId?: string;
   fields?: Field[];
   statusLabel?: string;
   statusForm?: 'solid' | 'dashed' | 'half' | 'struck';
@@ -19,7 +20,7 @@ interface Props {
   audit?: Record<string, unknown>;
 }
 const {
-  title, fields = [], statusLabel, statusForm = 'solid', caveats,
+  title, recordId, fields = [], statusLabel, statusForm = 'solid', caveats,
   snapshot, evidenceLabel = 'Ver respaldo', category = '', audit,
 } = Astro.props;
 const search = [title, ...fields.map((f) => f.value), caveats ?? ''].join(' ').toLowerCase();
@@ -43,6 +44,6 @@ const search = [title, ...fields.map((f) => f.value), caveats ?? ''].join(' ').t
   {caveats && <p class="small muted caveats">{caveats}</p>}
   <details class="evidence">
     <summary>{evidenceLabel}</summary>
-    <EvidencePlate snapshot={snapshot} audit={audit} />
+    <EvidencePlate snapshot={snapshot} audit={audit} recordId={recordId} />
   </details>
 </article>

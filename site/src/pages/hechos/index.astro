@@ -22,6 +22,7 @@ const categories = [...new Set(items.flatMap((x) => x.topic ?? []))].sort();
       <div>
         {items.map((item) => (
           <StatementRow
+            recordId={item.id}
             title={item.claim ?? item.id}
             fields={[
               { label: 'Publicador', value: item._snapshot?.publicador ?? '' },

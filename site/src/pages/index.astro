@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import EvidencePlate from '../components/EvidencePlate.astro';
 import {
   actorName,
+  proofFor,
   readData,
   type EvidenceRecord,
   type PartyActor,
@@ -127,6 +128,9 @@ const tilePayload: Record<string, {
   title: string;
   quote: string;
   href: string;
+  proofImg?: string;
+  proofPage?: number;
+  pdfUrl?: string;
 }> = {};
 
 const sectionCards = explainer.temas.map((tema) => {
@@ -139,6 +143,7 @@ const sectionCards = explainer.temas.map((tema) => {
   const secIndicators = indicators.filter((ind) => (ind.topic ?? []).some((tp) => tset.has(tp)));
   const tiles = secCommitments.map((c, idx) => {
     const key = `${tema.id}-${idx}`;
+    const pr = proofFor(c.id);
     tilePayload[key] = {
       partyShort: partyShort(c.attribution?.party_actor_id),
       section: tema.titulo,
@@ -147,6 +152,9 @@ const sectionCards = explainer.temas.map((tema) => {
       title: c.promise ?? c.claim ?? c.id ?? '',
       quote: shortQuote(c.highlight?.quote, 240),
       href: `/explicador/${tema.id}/`,
+      proofImg: pr?.image,
+      proofPage: pr?.page,
+      pdfUrl: pr?.pdf_url,
     };
     return {
       key,
@@ -319,12 +327,20 @@ const t0Entry = t.entradas.find((e) => e.tipo === 'ancla' && e.titulo === 'Toma 
       </div>
 
       <div class="tile-inspector hidden" id="tile-inspector" aria-live="polite">
-        <div class="tile-inspector-body">
-          <div class="tile-inspector-meta" id="ti-meta"></div>
-          <strong id="ti-title"></strong>
-          <p id="ti-quote"></p>
+        <div class="tile-inspector-top">
+          <div class="tile-inspector-body">
+            <div class="tile-inspector-meta" id="ti-meta"></div>
+            <strong id="ti-title"></strong>
+            <p id="ti-quote"></p>
+          </div>
+          <div class="tile-inspector-actions">
+            <a class="copy-btn hidden" id="ti-pdf" href="#" target="_blank" rel="noopener noreferrer">Abrir PDF ↗</a>
+            <a class="copy-btn" id="ti-link" href="/compromisos/">Ver sección →</a>
+          </div>
         </div>
-        <a class="copy-btn" id="ti-link" href="/compromisos/">Ver sección →</a>
+        <a class="ti-proof-link hidden" id="ti-proof-link" href="#" target="_blank" rel="noopener noreferrer" title="Abrir recorte a tamaño completo">
+          <img class="ti-proof-img" id="ti-proof-img" src="" alt="Recorte verificado del programa oficial" />
+        </a>
       </div>
 
       <div class="tile-legend" aria-label="Leyenda de estados verificables">
@@ -422,7 +438,7 @@ const t0Entry = t.entradas.find((e) => e.tipo === 'ancla' && e.titulo === 'Toma 
                 <span class="ctick ctick-wait">Votación Congreso …</span>
               </div>
 
-              <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(e)} /></details>
+              <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(e)} recordId={e.id} /></details>
             </article>
           );
         })
@@ -478,6 +494,9 @@ const t0Entry = t.entradas.find((e) => e.tipo === 'ancla' && e.titulo === 'Toma 
       title: string;
       quote: string;
       href: string;
+      proofImg?: string;
+      proofPage?: number;
+      pdfUrl?: string;
     }> = tileDataEl ? JSON.parse(tileDataEl.textContent || '{}') : {};
 
     const partyBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-party]'));
@@ -495,6 +514,9 @@ const t0Entry = t.entradas.find((e) => e.tipo === 'ancla' && e.titulo === 'Toma 
     const tiTitle = document.getElementById('ti-title');
     const tiQuote = document.getElementById('ti-quote');
     const tiLink = document.getElementById('ti-link') as HTMLAnchorElement | null;
+    const tiPdf = document.getElementById('ti-pdf') as HTMLAnchorElement | null;
+    const tiProofLink = document.getElementById('ti-proof-link') as HTMLAnchorElement | null;
+    const tiProofImg = document.getElementById('ti-proof-img') as HTMLImageElement | null;
     const tiles = Array.from(document.querySelectorAll<HTMLButtonElement>('.tile[data-tile-key]'));
 
     function applyFilters() {
@@ -594,10 +616,29 @@ const t0Entry = t.entradas.find((e) => e.tipo === 'ancla' && e.titulo === 'Toma 
         const info = tileData[tile.dataset.tileKey || ''];
         if (info && inspector && tiMeta && tiTitle && tiQuote && tiLink) {
           const orig = info.sourceSection ? ` · Epígrafe original: ${info.sourceSection}` : '';
-          tiMeta.textContent = `${info.partyShort} · ${info.section}${orig} · Estado: ${info.status.replace('_', ' ')}`;
+          const pageTxt = info.proofPage ? ` · PDF pág. ${info.proofPage}` : '';
+          tiMeta.textContent = `${info.partyShort} · ${info.section}${orig}${pageTxt} · Estado: ${info.status.replace('_', ' ')}`;
           tiTitle.textContent = info.title;
           tiQuote.textContent = info.quote ? `«${info.quote}»` : '';
           tiLink.href = info.href || '/compromisos/';
+          if (tiPdf) {
+            if (info.pdfUrl) {
+              tiPdf.href = `${info.pdfUrl}${info.proofPage ? `#page=${info.proofPage}` : ''}`;
+              tiPdf.textContent = info.proofPage ? `PDF pág. ${info.proofPage} ↗` : 'Abrir PDF ↗';
+              tiPdf.classList.remove('hidden');
+            } else {
+              tiPdf.classList.add('hidden');
+            }
+          }
+          if (tiProofLink && tiProofImg) {
+            if (info.proofImg) {
+              tiProofImg.src = info.proofImg;
+              tiProofLink.href = info.proofImg;
+              tiProofLink.classList.remove('hidden');
+            } else {
+              tiProofLink.classList.add('hidden');
+            }
+          }
           inspector.classList.remove('hidden');
         }
       });

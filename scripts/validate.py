@@ -627,7 +627,7 @@ def check_public_data() -> None:
                     errors.append("site/src/data/timeline.json:votacion: convocatoria no verificada")
 
     for path in PUBLIC_DATA.glob("*.json"):
-        if path.name in ("summary.json", "media.json", "mission.json", "explainer.json", "timeline.json", "actors.json", "parties.json"):
+        if path.name in ("summary.json", "media.json", "mission.json", "explainer.json", "timeline.json", "actors.json", "parties.json", "proofs.json"):
             continue
         try:
             records = json.loads(path.read_text(encoding="utf-8"))
