@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-7c35497e381e
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_cphi_m?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=RT12&indic=TOTAL&indic=CP-HI01&indic=CP-HI04&indic=CP-HI07&sinceTimePeriod=2024-01&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ei_cphi_m?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=RT12&indic=TOTAL&indic=CP-HI01&indic=CP-HI04&indic=CP-HI07&sinceTimePeriod=2024-01&format=JSON
+host: ec.europa.eu
+title: Eurostat ei_cphi_m (IPCA interanual general y por grupos, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:16:59Z'
+sha256: 7c35497e381ecdee07b899759444bc71f3ea82e64f541f59721f8f7454089cd2
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 7c35497e381ecdee07b899759444bc71f3ea82e64f541f59721f8f7454089cd2
+bytes: 14187
+raw_file: raw

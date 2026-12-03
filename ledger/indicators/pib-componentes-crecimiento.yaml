@@ -1,0 +1,20 @@
+id: pib-componentes-crecimiento
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Crecimiento real por componente del PIB
+unidad: '% anual real'
+definicion: Variación real anual de cada motor del PIB de España (consumo de hogares,
+  gasto público, inversión, exportaciones e importaciones) para ver qué tira del crecimiento.
+  Eurostat nama_10_gdp.
+fuente_id: eurostat
+serie: nama_10_gdp (CLV_PCH_PRE por componente de demanda)
+frecuencia: anual
+chapter: crecimiento
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: Mide el ritmo real de cada partida; el aporte total al crecimiento depende
+  además de su peso en el PIB.

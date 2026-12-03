@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-825a8d4584c9
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&s_adj=SA&age=TOTAL&age=Y_LT25&sex=T&unit=PC_ACT&sinceTimePeriod=2023-01&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/une_rt_m?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&s_adj=SA&age=TOTAL&age=Y_LT25&sex=T&unit=PC_ACT&sinceTimePeriod=2023-01&format=JSON
+host: ec.europa.eu
+title: Eurostat une_rt_m (tasa de paro total y juvenil, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:16:59Z'
+sha256: 825a8d4584c9cf67f9c33dcacb803fa7c5dacbedd0b9ebec739426e80a006e94
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 825a8d4584c9cf67f9c33dcacb803fa7c5dacbedd0b9ebec739426e80a006e94
+bytes: 10952
+raw_file: raw

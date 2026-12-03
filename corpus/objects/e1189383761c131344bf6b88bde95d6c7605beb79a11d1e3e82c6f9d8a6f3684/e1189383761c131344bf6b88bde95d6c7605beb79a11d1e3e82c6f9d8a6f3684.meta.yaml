@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-e1189383761c
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=ES&unit=CLV_PCH_PRE&na_item=B1GQ&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P6&na_item=P7&sinceTimePeriod=2021&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=ES&unit=CLV_PCH_PRE&na_item=B1GQ&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P6&na_item=P7&sinceTimePeriod=2021&format=JSON
+host: ec.europa.eu
+title: Eurostat nama_10_gdp (crecimiento real por componente, España)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:16:59Z'
+sha256: e1189383761c131344bf6b88bde95d6c7605beb79a11d1e3e82c6f9d8a6f3684
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: e1189383761c131344bf6b88bde95d6c7605beb79a11d1e3e82c6f9d8a6f3684
+bytes: 3737
+raw_file: raw

@@ -1,0 +1,36 @@
+id: pib-crecimiento-real-trimestral-2026-q3-20261203
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: pib-crecimiento-real-trimestral
+periodo: 2026-Q3
+valor: 2.7
+release_date: '2026-12-03'
+vintage: '2026-12-03'
+revision: false
+created_at: '2026-12-03T14:16:59Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=CLV_PCH_SM&s_adj=SCA&na_item=B1GQ&sinceTimePeriod=2022-Q1&format=JSON
+  title: Eurostat namq_10_gdp (B1GQ, CLV_PCH_SM, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T14:16:59Z'
+  release_date: '2026-12-03'
+  sha256: 40148dc8655daa1ca87ea7e9119515e1dba76f9e2681214ccdaa2890fbdfb871
+  snapshot: corpus/objects/40148dc8655daa1ca87ea7e9119515e1dba76f9e2681214ccdaa2890fbdfb871/40148dc8655daa1ca87ea7e9119515e1dba76f9e2681214ccdaa2890fbdfb871.meta.yaml
+highlight:
+  quote: '"56":2.7'
+  locator: JSON value['56'] (geo=ES, periodo=2026-Q3, updated=2026-12-03T11:00:00+0100)
+  evidence_role: mide
+  start_char: 546
+  end_char: 554
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T14:16:59Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 56 -> 2.7 (% interanual) para periodo 2026-Q3 en
+    instantánea inmutable 40148dc8655d.
+caveats: Variación real en volumen encadenado frente al mismo trimestre del año anterior;
+  las cifras más recientes pueden ser provisionales o revisarse en entregas posteriores.

@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-1052e19af650
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tec00114?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2019&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tec00114?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2019&format=JSON
+host: ec.europa.eu
+title: Eurostat tec00114 (PIB per cápita en PPS, UE-27 = 100)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:16:59Z'
+sha256: 1052e19af6502e25b62ec0efda9650796c342acbd34d9938ab9cbc70986d9229
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 1052e19af6502e25b62ec0efda9650796c342acbd34d9938ab9cbc70986d9229
+bytes: 5779
+raw_file: raw

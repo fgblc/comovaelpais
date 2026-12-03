@@ -1,0 +1,20 @@
+id: deuda-publica-pib
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Deuda pública bruta (% del PIB)
+unidad: '% del PIB'
+definicion: Deuda bruta consolidada de todas las Administraciones Públicas según el
+  Protocolo de Déficit Excesivo (criterio Maastricht) en porcentaje del PIB. Eurostat
+  gov_10dd_edpt1.
+fuente_id: eurostat
+serie: gov_10dd_edpt1 (S13, GD, PC_GDP)
+frecuencia: anual
+chapter: cuentas-publicas
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: Deuda bruta consolidada a valor nominal del conjunto de Administraciones
+  Públicas (sector S13); comparable directamente entre Estados miembros.

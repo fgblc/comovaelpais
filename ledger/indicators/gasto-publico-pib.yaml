@@ -1,0 +1,20 @@
+id: gasto-publico-pib
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Gasto público, ingresos y déficit (% del PIB)
+unidad: '% del PIB'
+definicion: Total de gasto público (TE), ingresos públicos (TR) y saldo fiscal (déficit
+  o superávit, B9) de todas las Administraciones Públicas en porcentaje del PIB. Eurostat
+  gov_10a_main.
+fuente_id: eurostat
+serie: 'gov_10a_main (S13, PC_GDP: TE, TR, B9)'
+frecuencia: anual
+chapter: cuentas-publicas
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: Incluye Administración Central, Comunidades Autónomas, Corporaciones Locales
+  y Seguridad Social (sector S13, criterio SEC 2010).

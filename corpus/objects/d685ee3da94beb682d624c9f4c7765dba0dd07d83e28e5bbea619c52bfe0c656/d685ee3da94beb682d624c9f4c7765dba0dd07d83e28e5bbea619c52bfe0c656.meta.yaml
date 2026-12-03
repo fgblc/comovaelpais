@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-d685ee3da94b
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=ES&unit=PC_GDP&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P6&na_item=P7&sinceTimePeriod=2021&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=ES&unit=PC_GDP&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P6&na_item=P7&sinceTimePeriod=2021&format=JSON
+host: ec.europa.eu
+title: Eurostat nama_10_gdp (componentes del gasto, PC_GDP, España)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:16:59Z'
+sha256: d685ee3da94beb682d624c9f4c7765dba0dd07d83e28e5bbea619c52bfe0c656
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: d685ee3da94beb682d624c9f4c7765dba0dd07d83e28e5bbea619c52bfe0c656
+bytes: 3611
+raw_file: raw
