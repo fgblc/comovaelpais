@@ -13,7 +13,7 @@ class IdentityTest(unittest.TestCase):
     def test_nombre_en_pagina_y_titulo(self) -> None:
         html = (REPO / "site/dist/index.html").read_text(encoding="utf-8")
         self.assertIn("¿Cómo va el país?", html)
-        self.assertIn("<title>Lo que prometieron, lo que votan, lo que cambia · ¿Cómo va el país?</title>", html)
+        self.assertIn("<title>Comparando lo prometido en campaña con la evolución real del país · ¿Cómo va el país?</title>", html)
         self.assertIn("No es un canal del Gobierno ni de la UE.", html)
 
     def test_sin_eslogan_de_campana(self) -> None:
