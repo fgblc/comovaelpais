@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-b91f7c277b5a
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?lang=EN&geo=ES&unit=MIO_EUR&sector=S13&na_item=TE&na_item=TR&na_item=B9&na_item=D41PAY&sinceTimePeriod=2018&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?lang=EN&geo=ES&unit=MIO_EUR&sector=S13&na_item=TE&na_item=TR&na_item=B9&na_item=D41PAY&sinceTimePeriod=2018&format=JSON
+host: ec.europa.eu
+title: Eurostat gov_10a_main (gasto, ingresos, déficit e intereses en MIO_EUR, España)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:44:16Z'
+sha256: b91f7c277b5a51fdf8bb0221503bf42f28c0465a520d064e96b8dfb4a825a558
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: b91f7c277b5a51fdf8bb0221503bf42f28c0465a520d064e96b8dfb4a825a558
+bytes: 3459
+raw_file: raw

@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-8d29bdb862e0
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=EN&geo=ES&unit=MIO_EUR&sector=S13&na_item=GD&sinceTimePeriod=2018&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=EN&geo=ES&unit=MIO_EUR&sector=S13&na_item=GD&sinceTimePeriod=2018&format=JSON
+host: ec.europa.eu
+title: Eurostat gov_10dd_edpt1 (deuda pública bruta, MIO_EUR, España)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:44:16Z'
+sha256: 8d29bdb862e0c030e2010d2c8df742d5777c5c58894f993bd9eec50c79e069a3
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 8d29bdb862e0c030e2010d2c8df742d5777c5c58894f993bd9eec50c79e069a3
+bytes: 2998
+raw_file: raw

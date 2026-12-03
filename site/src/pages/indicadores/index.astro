@@ -27,6 +27,26 @@ interface ProvInfo {
   locator: string;
   caveats: string;
 }
+interface FinRow {
+  year: string;
+  gasto_meur: number;
+  ingresos_meur: number;
+  deficit_meur: number;
+  intereses_meur: number | null;
+  gasto_pib: number | null;
+  ingresos_pib: number | null;
+  deficit_pib: number | null;
+  pct_gasto_con_deuda: number;
+  pct_gasto_con_ingresos: number;
+}
+interface PibDebtRow {
+  year: string;
+  delta_pib_bn: number;
+  delta_deuda_bn: number;
+  deficit_bn: number | null;
+  pib_bn: number;
+  deuda_bn: number;
+}
 interface MacroAtlas {
   crecimiento: {
     pib_nominal: { value_meur: number; period: string; prov: ProvInfo };
@@ -55,7 +75,10 @@ interface MacroAtlas {
       prov: ProvInfo;
     };
     cofog: { period: string; items: { code: string; label: string; es: number; eu27: number | null }[]; prov: ProvInfo };
-    deuda: { value: number; period: string; eu_period: string; eu_comparison: EuRow[]; series: SeriesPoint[]; prov: ProvInfo };
+    deuda: { value: number; value_meur?: number; period: string; eu_period: string; eu_comparison: EuRow[]; series: SeriesPoint[]; prov: ProvInfo; prov_meur?: ProvInfo };
+    financiacion?: { latest: FinRow | null; annual: FinRow[]; prov: ProvInfo };
+    pib_vs_deuda?: { annual: PibDebtRow[]; prov_debt: ProvInfo; prov_gdp: ProvInfo };
+    intereses?: { value: number; period: string; eu_period: string; eu_comparison: EuRow[]; series: SeriesPoint[]; prov: ProvInfo };
   };
   precios_vivienda: {
     inflacion: {
@@ -88,45 +111,112 @@ for (const obs of observations) {
   obsByIndicator.set(key, list);
 }
 
-function fmtSigned(v: number | null | undefined, suffix = ' %'): string {
+function fmtDec(v: number, digits = 1): string {
+  return new Intl.NumberFormat('es-ES', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(v);
+}
+
+function fmtSigned(v: number | null | undefined, suffix = ' %', digits = 1): string {
   if (v === null || v === undefined || Number.isNaN(v)) return '—';
   const sign = v > 0 ? '+' : v < 0 ? '−' : '';
-  return `${sign}${formatEsNumber(Math.abs(v))}${suffix}`;
+  return `${sign}${fmtDec(Math.abs(v), digits)}${suffix}`;
 }
 
-function fmtPct(v: number | null | undefined, suffix = ' %'): string {
+function fmtPct(v: number | null | undefined, suffix = ' %', digits?: number): string {
   if (v === null || v === undefined || Number.isNaN(v)) return '—';
   const sign = v < 0 ? '−' : '';
-  return `${sign}${formatEsNumber(Math.abs(v))}${suffix}`;
+  const d = digits ?? (suffix.includes('%') || suffix.includes('M€') ? 1 : 0);
+  return `${sign}${fmtDec(Math.abs(v), d)}${suffix}`;
 }
 
-function euBarWidth(val: number, rows: EuRow[]): number {
-  const maxAbs = Math.max(1, ...rows.map((r) => Math.abs(r.value)));
-  return Math.max(4, Math.round((Math.abs(val) / maxAbs) * 100));
+function fmtBn(meur: number | null | undefined): string {
+  if (meur === null || meur === undefined) return '—';
+  return `${fmtDec(meur / 1000, 1)} mil M€`;
 }
 
-function buildSpark(points: SeriesPoint[]): { line: string; dots: { x: number; y: number; p: SeriesPoint }[]; min: number; max: number; zeroY: number | null } {
-  if (!points.length) return { line: '', dots: [], min: 0, max: 0, zeroY: null };
-  const w = 360;
-  const h = 64;
-  const padX = 6;
-  const padY = 8;
-  const vals = points.map((p) => p.value);
-  let min = Math.min(...vals);
-  let max = Math.max(...vals);
-  if (min === max) {
-    min -= 1;
-    max += 1;
+// Diverging bar geometry: handles both all-positive AND negative+positive ranges around a crisp 0 axis
+function euScale(rows: EuRow[]) {
+  const vals = rows.map((r) => r.value);
+  const minVal = Math.min(0, ...vals);
+  const maxVal = Math.max(0, ...vals);
+  const span = Math.max(0.5, maxVal - minVal);
+  const hasNeg = minVal < 0;
+  const zeroPct = hasNeg ? ((-minVal) / span) * 100 : 0;
+  return {
+    hasNeg,
+    zeroPct: Number(zeroPct.toFixed(1)),
+    barStyle(v: number): string {
+      if (!hasNeg) {
+        const w = Math.max(3, (Math.max(0, v) / span) * 100);
+        return `left:0%;width:${w.toFixed(1)}%`;
+      }
+      if (v >= 0) {
+        const w = Math.max(2, (v / span) * 100);
+        return `left:${zeroPct.toFixed(1)}%;width:${w.toFixed(1)}%`;
+      }
+      const w = Math.max(2, ((-v) / span) * 100);
+      return `left:${Math.max(0, zeroPct - w).toFixed(1)}%;width:${w.toFixed(1)}%`;
+    },
+  };
+}
+
+// Full labeled SVG editorial line chart (clear y-axis ticks, x-axis periods, area tint, direct end callout)
+function buildLineChart(points: SeriesPoint[], suffix = ' %', signed = false, refLine?: number) {
+  const W = 440;
+  const H = 156;
+  const padL = 46;
+  const padR = 54;
+  const padT = 18;
+  const padB = 26;
+  const plotW = W - padL - padR;
+  const plotH = H - padT - padB;
+
+  if (!points.length) {
+    return { W, H, line: '', area: '', dots: [], yTicks: [], xLabels: [], refY: null as number | null, last: null as { x: number; y: number; label: string } | null };
   }
-  const span = max - min;
-  const dots = points.map((p, i) => {
-    const x = points.length === 1 ? w / 2 : padX + (i / (points.length - 1)) * (w - padX * 2);
-    const y = padY + ((max - p.value) / span) * (h - padY * 2);
-    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)), p };
-  });
+
+  const vals = points.map((p) => p.value);
+  if (refLine !== undefined) vals.push(refLine);
+  let lo = Math.min(...vals);
+  let hi = Math.max(...vals);
+  const pad = Math.max(0.4, (hi - lo) * 0.14);
+  lo = Math.floor((lo - pad) * 2) / 2;
+  hi = Math.ceil((hi + pad) * 2) / 2;
+  if (hi <= lo) hi = lo + 1;
+  const span = hi - lo;
+
+  const yFor = (v: number) => Number((padT + ((hi - v) / span) * plotH).toFixed(1));
+  const xFor = (i: number) =>
+    Number((points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW).toFixed(1));
+
+  const dots = points.map((p, i) => ({ x: xFor(i), y: yFor(p.value), p }));
   const line = dots.map((d) => `${d.x},${d.y}`).join(' ');
-  const zeroY = min < 0 && max > 0 ? Number((padY + ((max - 0) / span) * (h - padY * 2)).toFixed(1)) : null;
-  return { line, dots, min, max, zeroY };
+  const baseY = padT + plotH;
+  const area = `${dots[0].x},${baseY} ${line} ${dots[dots.length - 1].x},${baseY}`;
+
+  const fmtTick = (v: number) => (signed ? fmtSigned(v, suffix) : fmtPct(v, suffix));
+  const midVal = Number(((lo + hi) / 2).toFixed(1));
+  const yTicks = [
+    { y: yFor(hi), label: fmtTick(hi) },
+    { y: yFor(midVal), label: fmtTick(midVal) },
+    { y: yFor(lo), label: fmtTick(lo) },
+  ];
+
+  const midIdx = Math.floor((points.length - 1) / 2);
+  const xIdxs = points.length <= 2 ? [0, points.length - 1] : [0, midIdx, points.length - 1];
+  const xLabels = [...new Set(xIdxs)].map((idx) => ({
+    x: dots[idx].x,
+    label: points[idx].period,
+    anchor: idx === 0 ? 'start' : idx === points.length - 1 ? 'end' : 'middle',
+  }));
+
+  const refY = refLine !== undefined && refLine >= lo && refLine <= hi ? yFor(refLine) : null;
+  const lastDot = dots[dots.length - 1];
+  const last = { x: lastDot.x, y: lastDot.y, label: fmtTick(lastDot.p.value) };
+
+  return { W, H, padL, padR, padT, plotW, plotH, line, area, dots, yTicks, xLabels, refY, last };
 }
 
 const g = atlas?.crecimiento;
@@ -139,16 +229,56 @@ const euDebt = cp?.deuda.eu_comparison.find((r) => r.is_eu);
 const euUnemp = em?.paro_total.eu_comparison.find((r) => r.is_eu);
 const euHpi = pv?.vivienda.eu_comparison.find((r) => r.is_eu);
 
-const sparkGdpQ = buildSpark(g?.pib_real_trimestral.series ?? []);
-const sparkPps = buildSpark(g?.pib_per_capita_pps.series ?? []);
-const sparkDebt = buildSpark(cp?.deuda.series ?? []);
-const sparkInf = buildSpark(pv?.inflacion.series ?? []);
-const sparkHpi = buildSpark(pv?.vivienda.series ?? []);
-const sparkUnemp = buildSpark(em?.paro_total.series ?? []);
+const scGdpQ = euScale(g?.pib_real_trimestral.eu_comparison ?? []);
+const scPps = euScale(g?.pib_per_capita_pps.eu_comparison ?? []);
+const scGovExp = euScale(cp?.resumen.gasto_eu ?? []);
+const scDebt = euScale(cp?.deuda.eu_comparison ?? []);
+const scInt = euScale(cp?.intereses?.eu_comparison ?? []);
+const scInf = euScale(pv?.inflacion.eu_comparison ?? []);
+const scHpi = euScale(pv?.vivienda.eu_comparison ?? []);
+const scUnemp = euScale(em?.paro_total.eu_comparison ?? []);
+const scYouth = euScale(em?.paro_juvenil.eu_comparison ?? []);
+
+const chGdpQ = buildLineChart(g?.pib_real_trimestral.series ?? [], '%', true, 0);
+const chPps = buildLineChart(g?.pib_per_capita_pps.series ?? [], '', false, 100);
+const chDebt = buildLineChart(cp?.deuda.series ?? [], '%', false, 60);
+const chInf = buildLineChart(pv?.inflacion.series ?? [], '%', false, 2);
+const chHpi = buildLineChart(pv?.vivienda.series ?? [], '%', true, 0);
+const chUnemp = buildLineChart(em?.paro_total.series ?? [], '%', false);
 
 const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.es, x.eu27 ?? 0))));
+
+// Clean 100% PIB composition pieces (exports - imports = net trade so pieces visually add up to ~100%)
+const compMap = new Map((g?.componentes.items ?? []).map((c) => [c.code, c]));
+const cHog = compMap.get('P31_S14_S15');
+const cInv = compMap.get('P51G');
+const cGob = compMap.get('P3_S13');
+const cExp = compMap.get('P6');
+const cImp = compMap.get('P7');
+const netTradePct = cExp?.share_pct != null && cImp?.share_pct != null ? Number((cExp.share_pct - cImp.share_pct).toFixed(1)) : null;
+
+const finLatest = cp?.financiacion?.latest ?? null;
+const finAnnual = cp?.financiacion?.annual ?? [];
+const pibDebtAnnual = cp?.pib_vs_deuda?.annual ?? [];
+const maxDeltaAbs = Math.max(1, ...pibDebtAnnual.flatMap((r) => [Math.abs(r.delta_pib_bn), Math.abs(r.delta_deuda_bn)]));
+const hasNegDelta = pibDebtAnnual.some((r) => r.delta_pib_bn < 0 || r.delta_deuda_bn < 0);
+const deltaMin = hasNegDelta ? Math.min(0, ...pibDebtAnnual.flatMap((r) => [r.delta_pib_bn, r.delta_deuda_bn])) : 0;
+const deltaMax = Math.max(0, ...pibDebtAnnual.flatMap((r) => [r.delta_pib_bn, r.delta_deuda_bn]));
+const deltaSpan = Math.max(1, deltaMax - deltaMin);
+const deltaZeroPct = hasNegDelta ? ((-deltaMin) / deltaSpan) * 100 : 0;
+
+function deltaBarStyle(v: number): string {
+  if (!hasNegDelta) {
+    return `left:0%;width:${Math.max(2, (Math.max(0, v) / maxDeltaAbs) * 100).toFixed(1)}%`;
+  }
+  if (v >= 0) {
+    return `left:${deltaZeroPct.toFixed(1)}%;width:${Math.max(2, (v / deltaSpan) * 100).toFixed(1)}%`;
+  }
+  const w = Math.max(2, ((-v) / deltaSpan) * 100);
+  return `left:${Math.max(0, deltaZeroPct - w).toFixed(1)}%;width:${w.toFixed(1)}%`;
+}
 ---
-<BaseLayout title="Indicadores" description="Datos oficiales de economía, cuentas públicas, precios, vivienda y empleo de España comparados con Europa." hideTitle={true} wide={true}>
+<BaseLayout title="Indicadores" description="Datos oficiales de economía, cuentas públicas, deuda, precios, vivienda y empleo de España comparados con Europa." hideTitle={true} wide={true}>
   <section class="ind-intro">
     <p class="sb-kicker" style="margin-bottom:.6rem">
       <span class="sb-kicker-dot sb-kicker-dot-live" aria-hidden="true"></span>
@@ -156,7 +286,7 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
     </p>
     <h1>Indicadores oficiales, desglosados y comparados con Europa.</h1>
     <p class="lead">
-      Una cifra suelta dice poco: aquí cada indicador se separa en sus componentes, muestra su evolución histórica y se compara en igualdad de condiciones con la media de la Unión Europea y nuestros vecinos.
+      Una cifra suelta dice poco: aquí cada indicador se separa en sus componentes, muestra qué parte del gasto se paga con ingresos y qué parte con deuda, y se compara en igualdad de condiciones con la UE-27 y nuestros vecinos.
     </p>
 
     {atlas && g && cp && pv && em && (
@@ -171,10 +301,10 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
           <div class="ik-val num">{formatEsNumber(g.pib_per_capita_pps.value)}</div>
           <div class="ik-sub">UE-27 = 100 · {g.pib_per_capita_pps.period}</div>
         </a>
-        <a class="ind-kpi" href="#cuentas-publicas">
-          <div class="ik-lbl">Gasto / Déficit</div>
-          <div class="ik-val num">{fmtPct(cp.resumen.gasto_pib)}</div>
-          <div class="ik-sub">Déficit {fmtSigned(cp.resumen.deficit_pib)} · {cp.resumen.period}</div>
+        <a class="ind-kpi" href="#deuda-y-gasto">
+          <div class="ik-lbl">Gasto con deuda</div>
+          <div class="ik-val num">{finLatest ? fmtPct(finLatest.pct_gasto_con_deuda) : fmtSigned(cp.resumen.deficit_pib)}</div>
+          <div class="ik-sub">{finLatest ? `${fmtBn(finLatest.deficit_meur)} déficit · ${finLatest.year}` : cp.resumen.period}</div>
         </a>
         <a class="ind-kpi" href="#cuentas-publicas">
           <div class="ik-lbl">Deuda pública</div>
@@ -197,10 +327,11 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
 
   <nav class="ind-nav" aria-label="Capítulos de indicadores">
     <a href="#crecimiento">01 · Crecimiento y PIB</a>
-    <a href="#cuentas-publicas">02 · Cuentas públicas y deuda</a>
-    <a href="#precios-vivienda">03 · Precios y vivienda</a>
-    <a href="#empleo">04 · Empleo</a>
-    <a href="#catalogo">Catálogo completo ({items.length})</a>
+    <a href="#deuda-y-gasto">02 · PIB, gasto y deuda</a>
+    <a href="#cuentas-publicas">03 · Cuentas públicas y COFOG</a>
+    <a href="#precios-vivienda">04 · Precios y vivienda</a>
+    <a href="#empleo">05 · Empleo</a>
+    <a href="#catalogo">Catálogo ({items.length})</a>
   </nav>
 
   {atlas && g && cp && pv && em && (
@@ -212,50 +343,69 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
           <h2>¿Crece la economía — y de dónde viene ese crecimiento?</h2>
         </div>
         <p class="ind-chapter-lead">
-          El PIB nominal dice cuánto mide la economía en euros ({g.pib_nominal.value_meur ? `${formatEsNumber(g.pib_nominal.value_meur / 1_000_000)} billones € en ${g.pib_nominal.period}` : ''}). Para saber si mejora de verdad hay que mirar tres cosas: el <strong>crecimiento real</strong> (sin inflación), <strong>qué componentes tiran del carro</strong> y el <strong>PIB per cápita ajustado por coste de vida (PPS)</strong> frente a Europa.
+          El PIB nominal de España alcanzó <strong>{g.pib_nominal.value_meur ? `${formatEsNumber(Number((g.pib_nominal.value_meur / 1_000_000).toFixed(2)))} billones €` : ''}</strong> en {g.pib_nominal.period}. Para leerlo bien hay que separar el <strong>crecimiento real</strong> (sin inflación), el <strong>nivel de vida por habitante ajustado por precios (PPS)</strong> frente a Europa y los <strong>componentes que suman el 100 % del PIB</strong>.
         </p>
 
         <div class="ind-grid-2">
-          <!-- Panel 1A: Real GDP growth + EU comparison -->
+          <!-- Panel 1A: Real GDP Growth + Diverging EU bars + Labeled Line Chart -->
           <article class="ind-panel">
             <div class="ip-head">
               <h3 class="ip-title">Crecimiento real del PIB (interanual)</h3>
               <span class="ip-period num">{g.pib_real_trimestral.period} · namq_10_gdp</span>
             </div>
-            <p class="ip-explain">Volumen encadenado frente al mismo trimestre del año anterior (descontando precios).</p>
+            <p class="ip-explain">Volumen encadenado frente al mismo trimestre del año anterior (descontando la subida de precios).</p>
 
             <div class="ip-big-row">
               <span class="ip-big num">{fmtSigned(g.pib_real_trimestral.value)}</span>
               <span class="ip-big-ctx">España ({g.pib_real_trimestral.period}) · Anual {g.pib_real_anual.period}: {fmtSigned(g.pib_real_anual.value)}</span>
             </div>
 
-            <p class="plate-label">Comparativa armonizada ({g.pib_real_trimestral.eu_period})</p>
+            <p class="plate-label">Comparativa armonizada ({g.pib_real_trimestral.eu_period}) · barras a la izquierda de 0 = caída</p>
             <div class="eu-bars">
-              {g.pib_real_trimestral.eu_comparison.map((row) => (
-                <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
+              {[...g.pib_real_trimestral.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
+                <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu, 'is-neg': row.value < 0 }]}>
                   <span class="eu-lbl">{row.label}</span>
-                  <div class="eu-track"><div class="eu-fill" style={`width:${euBarWidth(row.value, g.pib_real_trimestral.eu_comparison)}%`}></div></div>
+                  <div class="eu-track">
+                    {scGdpQ.hasNeg && <span class="eu-zero" style={`left:${scGdpQ.zeroPct}%`} aria-hidden="true"></span>}
+                    <div class="eu-fill" style={scGdpQ.barStyle(row.value)}></div>
+                  </div>
                   <span class="eu-val num">{fmtSigned(row.value)}</span>
                 </div>
               ))}
             </div>
 
-            {sparkGdpQ.dots.length > 1 && (
-              <div class="spark-wrap">
-                <div class="spark-head">
-                  <span>Evolución España ({g.pib_real_trimestral.series[0]?.period} – {g.pib_real_trimestral.period})</span>
-                  <span class="num">Mín {fmtSigned(sparkGdpQ.min)} · Máx {fmtSigned(sparkGdpQ.max)}</span>
+            {chGdpQ.dots.length > 1 && (
+              <div class="chart-wrap">
+                <div class="chart-head">
+                  <span>Evolución trimestral España (% interanual real)</span>
+                  <span>Línea punteada = 0 %</span>
                 </div>
-                <svg class="spark-svg" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
-                  {sparkGdpQ.zeroY !== null && <line x1="0" y1={sparkGdpQ.zeroY} x2="360" y2={sparkGdpQ.zeroY} stroke="#c8bfb0" stroke-dasharray="3 3" stroke-width="1" />}
-                  <polyline fill="none" stroke="#9e2a20" stroke-width="2" points={sparkGdpQ.line} />
-                  {sparkGdpQ.dots.slice(-1).map((d) => <circle cx={d.x} cy={d.y} r="3.5" fill="#9e2a20" />)}
+                <svg class="chart-svg" viewBox={`0 0 ${chGdpQ.W} ${chGdpQ.H}`} role="img" aria-label="Evolución trimestral del crecimiento real del PIB de España">
+                  {chGdpQ.yTicks.map((tk) => (
+                    <>
+                      <line x1={chGdpQ.padL} y1={tk.y} x2={chGdpQ.W - chGdpQ.padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
+                      <text x={chGdpQ.padL - 7} y={tk.y + 3.5} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{tk.label}</text>
+                    </>
+                  ))}
+                  {chGdpQ.refY !== null && <line x1={chGdpQ.padL} y1={chGdpQ.refY} x2={chGdpQ.W - chGdpQ.padR} y2={chGdpQ.refY} stroke="#14171c" stroke-dasharray="3 3" stroke-width="1" />}
+                  <polygon points={chGdpQ.area} fill="rgba(158,42,32,0.08)" />
+                  <polyline fill="none" stroke="#9e2a20" stroke-width="2.2" points={chGdpQ.line} />
+                  {chGdpQ.dots.map((d) => <circle cx={d.x} cy={d.y} r="2.5" fill="#9e2a20" />)}
+                  {chGdpQ.last && (
+                    <>
+                      <circle cx={chGdpQ.last.x} cy={chGdpQ.last.y} r="4" fill="#9e2a20" />
+                      <text x={chGdpQ.last.x + 7} y={chGdpQ.last.y + 3.5} font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#14171c">{chGdpQ.last.label}</text>
+                    </>
+                  )}
+                  {chGdpQ.xLabels.map((xl) => (
+                    <text x={xl.x} y={chGdpQ.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{xl.label}</text>
+                  ))}
                 </svg>
               </div>
             )}
 
             <details class="evidence">
-              <summary>Ver serie histórica y fuente Eurostat</summary>
+              <summary>Ver tabla trimestral completa y fuente Eurostat</summary>
               <div class="plate">
                 <table class="hist-table">
                   <thead><tr><th>Trimestre</th><th class="num">España (% real)</th></tr></thead>
@@ -270,45 +420,62 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
             </details>
           </article>
 
-          <!-- Panel 1B: PIB per capita PPS (true apples-to-apples!) -->
+          <!-- Panel 1B: PIB per capita PPS (true apples-to-apples) -->
           <article class="ind-panel-soft">
             <div class="ip-head">
               <h3 class="ip-title">PIB per cápita en poder adquisitivo (PPS)</h3>
               <span class="ip-period num">{g.pib_per_capita_pps.period} · tec00114</span>
             </div>
-            <p class="ip-explain">Divide por población y ajusta por el nivel de precios de cada país. <strong>100 = media de la UE-27</strong>: la comparación real «peras con peras».</p>
+            <p class="ip-explain">Divide el PIB entre la población y ajusta por el nivel de precios de cada país. <strong>100 = media UE-27</strong>: comparación «peras con peras».</p>
 
             <div class="ip-big-row">
               <span class="ip-big num">{formatEsNumber(g.pib_per_capita_pps.value)}</span>
               <span class="ip-big-ctx">España vs. 100 UE-27 ({g.pib_per_capita_pps.period}) · {g.pib_per_capita_pps.value < 100 ? `${formatEsNumber(100 - g.pib_per_capita_pps.value)} pts bajo la media UE` : `${formatEsNumber(g.pib_per_capita_pps.value - 100)} pts sobre la media UE`}</span>
             </div>
 
-            <p class="plate-label">Comparativa UE-27 = 100 ({g.pib_per_capita_pps.eu_period})</p>
+            <p class="plate-label">Índice de poder adquisitivo ({g.pib_per_capita_pps.eu_period}) · media UE-27 = 100</p>
             <div class="eu-bars">
               {[...g.pib_per_capita_pps.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                 <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
                   <span class="eu-lbl">{row.label}</span>
-                  <div class="eu-track"><div class="eu-fill" style={`width:${euBarWidth(row.value, g.pib_per_capita_pps.eu_comparison)}%`}></div></div>
+                  <div class="eu-track"><div class="eu-fill" style={scPps.barStyle(row.value)}></div></div>
                   <span class="eu-val num">{formatEsNumber(row.value)}</span>
                 </div>
               ))}
             </div>
 
-            {sparkPps.dots.length > 1 && (
-              <div class="spark-wrap">
-                <div class="spark-head">
-                  <span>Evolución España ({g.pib_per_capita_pps.series[0]?.period} – {g.pib_per_capita_pps.period})</span>
-                  <span class="num">Mín {formatEsNumber(sparkPps.min)} · Máx {formatEsNumber(sparkPps.max)}</span>
+            {chPps.dots.length > 1 && (
+              <div class="chart-wrap">
+                <div class="chart-head">
+                  <span>Evolución anual España (índice UE-27 = 100)</span>
+                  <span>Línea punteada = media UE (100)</span>
                 </div>
-                <svg class="spark-svg" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline fill="none" stroke="#14171c" stroke-width="2" points={sparkPps.line} />
-                  {sparkPps.dots.slice(-1).map((d) => <circle cx={d.x} cy={d.y} r="3.5" fill="#9e2a20" />)}
+                <svg class="chart-svg" viewBox={`0 0 ${chPps.W} ${chPps.H}`} role="img" aria-label="Evolución del PIB per cápita en PPS de España">
+                  {chPps.yTicks.map((tk) => (
+                    <>
+                      <line x1={chPps.padL} y1={tk.y} x2={chPps.W - chPps.padR} y2={tk.y} stroke="#d4cec1" stroke-width="1" />
+                      <text x={chPps.padL - 7} y={tk.y + 3.5} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{tk.label}</text>
+                    </>
+                  ))}
+                  {chPps.refY !== null && <line x1={chPps.padL} y1={chPps.refY} x2={chPps.W - chPps.padR} y2={chPps.refY} stroke="#d49b28" stroke-dasharray="4 3" stroke-width="1.4" />}
+                  <polygon points={chPps.area} fill="rgba(20,23,28,0.06)" />
+                  <polyline fill="none" stroke="#14171c" stroke-width="2.2" points={chPps.line} />
+                  {chPps.dots.map((d) => <circle cx={d.x} cy={d.y} r="2.6" fill="#14171c" />)}
+                  {chPps.last && (
+                    <>
+                      <circle cx={chPps.last.x} cy={chPps.last.y} r="4" fill="#9e2a20" />
+                      <text x={chPps.last.x + 7} y={chPps.last.y + 3.5} font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#14171c">{chPps.last.label}</text>
+                    </>
+                  )}
+                  {chPps.xLabels.map((xl) => (
+                    <text x={xl.x} y={chPps.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{xl.label}</text>
+                  ))}
                 </svg>
               </div>
             )}
 
             <details class="evidence">
-              <summary>Ver evolución anual y fuente Eurostat</summary>
+              <summary>Ver serie anual completa y fuente Eurostat</summary>
               <div class="plate">
                 <table class="hist-table">
                   <thead><tr><th>Año</th><th class="num">España (UE-27 = 100)</th></tr></thead>
@@ -324,15 +491,36 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
           </article>
         </div>
 
-        <!-- Panel 1C: Full-width GDP Components Breakdown -->
+        <!-- Panel 1C: 100% Stacked PIB Composition Ribbon + Table -->
         <article class="ind-panel" style="margin-top:2rem">
           <div class="ip-head">
-            <h3 class="ip-title">De qué se compone el PIB de España — y qué creció más ({g.componentes.period})</h3>
+            <h3 class="ip-title">De qué se compone el 100 % del PIB de España — y cuánto creció cada parte ({g.componentes.period})</h3>
             <span class="ip-period num">nama_10_gdp · PC_GDP + CLV_PCH_PRE</span>
           </div>
           <p class="ip-explain">
-            El PIB se forma sumando lo que consumen los hogares, lo que gastan las Administraciones Públicas, la inversión y las exportaciones, menos las importaciones (que son bienes producidos fuera).
+            Las cuatro grandes piezas suman el 100 % del PIB (con un pequeño ajuste de existencias). El <strong>saldo exterior</strong> son las exportaciones menos las importaciones: así no se cuentan dos veces los bienes producidos fuera.
           </p>
+
+          {cHog?.share_pct && cInv?.share_pct && cGob?.share_pct && (
+            <>
+              <div class="ribbon-bar" aria-label="Composición porcentual del PIB de España">
+                <div class="ribbon-seg" style={`width:${cHog.share_pct}%;background:#14171c`} title={`Consumo de hogares: ${cHog.share_pct}%`}></div>
+                <div class="ribbon-seg" style={`width:${cInv.share_pct}%;background:#2f5d8c`} title={`Inversión: ${cInv.share_pct}%`}></div>
+                <div class="ribbon-seg" style={`width:${cGob.share_pct}%;background:#9e2a20`} title={`Consumo público: ${cGob.share_pct}%`}></div>
+                {netTradePct && netTradePct > 0 && (
+                  <div class="ribbon-seg" style={`width:${netTradePct}%;background:#d49b28`} title={`Saldo exterior neto: +${netTradePct}%`}></div>
+                )}
+              </div>
+              <div class="ribbon-legend">
+                <span class="rl-item"><i class="rl-swatch" style="background:#14171c"></i><strong>Hogares</strong> {fmtPct(cHog.share_pct)}</span>
+                <span class="rl-item"><i class="rl-swatch" style="background:#2f5d8c"></i><strong>Inversión</strong> {fmtPct(cInv.share_pct)}</span>
+                <span class="rl-item"><i class="rl-swatch" style="background:#9e2a20"></i><strong>Consumo público</strong> {fmtPct(cGob.share_pct)}</span>
+                {netTradePct !== null && (
+                  <span class="rl-item"><i class="rl-swatch" style="background:#d49b28"></i><strong>Saldo exterior neto</strong> {fmtSigned(netTradePct)} (Exp {fmtPct(cExp?.share_pct)} − Imp {fmtPct(cImp?.share_pct)})</span>
+                )}
+              </div>
+            </>
+          )}
 
           <table class="comp-table">
             <thead>
@@ -348,13 +536,8 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
                   <td>
                     <span class="ct-name">{c.label}</span>
                     <span class="ct-desc">{c.desc}</span>
-                    {c.share_pct !== null && (
-                      <div class="ct-bar-wrap" aria-hidden="true">
-                        <div class="ct-bar" style={`width:${Math.min(100, Math.round((c.share_pct / 60) * 100))}%`}></div>
-                      </div>
-                    )}
                   </td>
-                  <td class="num"><span class="ct-num num">{fmtPct(c.share_pct)}</span></td>
+                  <td class="num"><span class="ct-num num">{c.code === 'P7' ? `−${fmtPct(c.share_pct)}` : fmtPct(c.share_pct)}</span></td>
                   <td class="num">
                     <span class:list={['ct-num num', { 'ct-pos': (c.real_growth_pct ?? 0) > 0, 'ct-neg': (c.real_growth_pct ?? 0) < 0 }]}>
                       {fmtSigned(c.real_growth_pct)}
@@ -378,24 +561,181 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
         </article>
       </section>
 
-      <!-- 02 · CUENTAS PÚBLICAS Y DEUDA -->
+      <!-- 02 · NUEVO: PIB, GASTO PÚBLICO Y FINANCIACIÓN CON DEUDA -->
+      {finLatest && (
+        <section class="ind-chapter" id="deuda-y-gasto">
+          <p class="ind-chapter-kicker">02 · Cómo se financia el gasto público y cuánto pesa la deuda</p>
+          <div class="ind-chapter-head">
+            <h2>¿Qué parte del gasto público sale de impuestos y qué parte de deuda?</h2>
+          </div>
+          <p class="ind-chapter-lead">
+            En el PIB figura el <strong>consumo público</strong> ({fmtPct(cGob?.share_pct)} del PIB), pero el <strong>gasto público total</strong> (sumando pensiones, subvenciones e intereses) alcanza el <strong>{fmtPct(cp.resumen.gasto_pib)} del PIB</strong> ({fmtBn(finLatest.gasto_meur)} en {finLatest.year}). De cada 100 € gastados por las Administraciones en {finLatest.year}, <strong>{formatEsNumber(finLatest.pct_gasto_con_ingresos)} €</strong> salieron de impuestos y cotizaciones y <strong>{formatEsNumber(finLatest.pct_gasto_con_deuda)} €</strong> se cubrieron con déficit (deuda neta).
+          </p>
+
+          <div class="ind-grid-2">
+            <!-- Panel 2A: Share of Public Spending Financed by Revenue vs Debt (2019-2025) -->
+            <article class="ind-panel">
+              <div class="ip-head">
+                <h3 class="ip-title">Financiación del gasto público: ingresos vs. deuda</h3>
+                <span class="ip-period num">2019–{finLatest.year} · gov_10a_main</span>
+              </div>
+              <p class="ip-explain">
+                Porcentaje del gasto total cubierto con ingresos públicos frente al déficit financiado con endeudamiento neto.
+              </p>
+
+              <div class="mini-3">
+                <div>
+                  <div class="m3-lbl">Gasto total ({finLatest.year})</div>
+                  <div class="m3-val num">{fmtBn(finLatest.gasto_meur)}</div>
+                  <div class="m3-sub">{fmtPct(finLatest.gasto_pib)} del PIB</div>
+                </div>
+                <div>
+                  <div class="m3-lbl">Cubierto con deuda</div>
+                  <div class="m3-val num" style="color:var(--crimson)">{fmtPct(finLatest.pct_gasto_con_deuda)}</div>
+                  <div class="m3-sub">{fmtBn(finLatest.deficit_meur)} ({fmtPct(finLatest.deficit_pib)} PIB)</div>
+                </div>
+                <div>
+                  <div class="m3-lbl">Solo en intereses</div>
+                  <div class="m3-val num">{fmtBn(finLatest.intereses_meur)}</div>
+                  <div class="m3-sub">{cp.intereses ? `${fmtPct(cp.intereses.value)} del PIB` : ''}</div>
+                </div>
+              </div>
+
+              <div class="ribbon-bar" aria-label={`En ${finLatest.year}: ${finLatest.pct_gasto_con_ingresos}% ingresos propios, ${finLatest.pct_gasto_con_deuda}% déficit financiado con deuda`}>
+                <div class="ribbon-seg" style={`width:${finLatest.pct_gasto_con_ingresos}%;background:#2f5d8c`}></div>
+                <div class="ribbon-seg" style={`width:${finLatest.pct_gasto_con_deuda}%;background:#9e2a20`}></div>
+              </div>
+              <div class="chart-legend">
+                <span><i class="rl-swatch" style="background:#2f5d8c"></i>Ingresos propios ({fmtPct(finLatest.pct_gasto_con_ingresos)})</span>
+                <span><i class="rl-swatch" style="background:#9e2a20"></i>Déficit financiado con deuda ({fmtPct(finLatest.pct_gasto_con_deuda)})</span>
+              </div>
+
+              <p class="plate-label">% del gasto público financiado con deuda cada año</p>
+              <div class="yr-list">
+                {finAnnual.map((r) => (
+                  <div class="yr-row">
+                    <span class="yr-lbl">{r.year}</span>
+                    <div class="yr-track" style="height:10px">
+                      <div class="yr-fill-debt" style={`left:0%;width:${Math.min(100, Math.round((r.pct_gasto_con_deuda / 22) * 100))}%`}></div>
+                    </div>
+                    <span class="yr-vals">
+                      <span class="v-debt">{fmtPct(r.pct_gasto_con_deuda)}</span><br />
+                      <span>{fmtBn(r.deficit_meur)}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <details class="evidence">
+                <summary>Ver cifras en euros (2019–{finLatest.year}) y fuente Eurostat</summary>
+                <div class="plate">
+                  <table class="hist-table">
+                    <thead><tr><th>Año</th><th class="num">Gasto</th><th class="num">Ingresos</th><th class="num">Déficit</th><th class="num">Intereses</th></tr></thead>
+                    <tbody>
+                      {[...finAnnual].reverse().map((r) => (
+                        <tr>
+                          <td>{r.year}</td>
+                          <td class="num">{fmtBn(r.gasto_meur)}</td>
+                          <td class="num">{fmtBn(r.ingresos_meur)}</td>
+                          <td class="num">{fmtBn(r.deficit_meur)}</td>
+                          <td class="num">{fmtBn(r.intereses_meur)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p class="small muted">Fuente: <a href={cp.financiacion?.prov.url} target="_blank" rel="noopener noreferrer">Eurostat {cp.financiacion?.prov.serie} ↗</a> · SHA-256 <code>{cp.financiacion?.prov.sha256.slice(0, 12)}</code></p>
+                </div>
+              </details>
+            </article>
+
+            <!-- Panel 2B: Yearly Δ PIB (B€) vs Δ Public Debt (B€) -->
+            <article class="ind-panel-soft">
+              <div class="ip-head">
+                <h3 class="ip-title">Cuánto creció el PIB vs. cuánta deuda nueva se añadió</h3>
+                <span class="ip-period num">2019–2025 · mil millones €</span>
+              </div>
+              <p class="ip-explain">
+                Compara en euros cada año cuánto aumentó el PIB nominal frente a cuánto subió la deuda pública bruta total (criterio Maastricht).
+              </p>
+
+              <div class="chart-legend">
+                <span><i class="rl-swatch" style="background:#14171c"></i>Variación anual del PIB (mil M€)</span>
+                <span><i class="rl-swatch" style="background:#9e2a20"></i>Nueva deuda pública bruta (mil M€)</span>
+              </div>
+
+              <div class="yr-list">
+                {pibDebtAnnual.map((r) => (
+                  <div class="yr-row">
+                    <span class="yr-lbl">{r.year}</span>
+                    <div class="yr-bars">
+                      <div class="yr-track">
+                        {hasNegDelta && <span class="eu-zero" style={`left:${deltaZeroPct.toFixed(1)}%`} aria-hidden="true"></span>}
+                        <div class={r.delta_pib_bn >= 0 ? 'yr-fill-pib' : 'yr-fill-pib-neg'} style={deltaBarStyle(r.delta_pib_bn)}></div>
+                      </div>
+                      <div class="yr-track">
+                        {hasNegDelta && <span class="eu-zero" style={`left:${deltaZeroPct.toFixed(1)}%`} aria-hidden="true"></span>}
+                        <div class="yr-fill-debt" style={deltaBarStyle(r.delta_deuda_bn)}></div>
+                      </div>
+                    </div>
+                    <span class="yr-vals">
+                      <strong>{fmtSigned(r.delta_pib_bn, ' mil M€')}</strong><br />
+                      <span class="v-debt">{fmtSigned(r.delta_deuda_bn, ' mil M€')}</span>
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <p class="small muted" style="margin-top:.85rem">
+                Nota técnica: la variación de deuda bruta anual (<strong>+{formatEsNumber(pibDebtAnnual[pibDebtAnnual.length - 1]?.delta_deuda_bn)} mil M€</strong> en 2025) puede superar al déficit neto ({fmtBn(finLatest.deficit_meur)}) por variaciones de tesorería y activos financieros del Estado.
+              </p>
+
+              {cp.intereses && (
+                <div style="margin-top:1.15rem;padding-top:.95rem;border-top:1px solid var(--rule-strong)">
+                  <p class="plate-label">Intereses de la deuda pública en % del PIB ({cp.intereses.eu_period})</p>
+                  <div class="eu-bars" style="margin-bottom:.4rem">
+                    {[...cp.intereses.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
+                      <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
+                        <span class="eu-lbl">{row.label}</span>
+                        <div class="eu-track"><div class="eu-fill" style={scInt.barStyle(row.value)}></div></div>
+                        <span class="eu-val num">{fmtPct(row.value)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              <details class="evidence">
+                <summary>Ver fuentes Eurostat (PIB y deuda en M€)</summary>
+                <div class="plate">
+                  <p class="small muted">
+                    Deuda bruta: <a href={cp.pib_vs_deuda?.prov_debt.url} target="_blank" rel="noopener noreferrer">Eurostat gov_10dd_edpt1 MIO_EUR ↗</a> (SHA-256 <code>{cp.pib_vs_deuda?.prov_debt.sha256.slice(0, 12)}</code>) ·
+                    PIB nominal: <a href={cp.pib_vs_deuda?.prov_gdp.url} target="_blank" rel="noopener noreferrer">Eurostat nama_10_gdp CP_MEUR ↗</a> (SHA-256 <code>{cp.pib_vs_deuda?.prov_gdp.sha256.slice(0, 12)}</code>).
+                  </p>
+                </div>
+              </details>
+            </article>
+          </div>
+        </section>
+      )}
+
+      <!-- 03 · CUENTAS PÚBLICAS Y COFOG -->
       <section class="ind-chapter" id="cuentas-publicas">
-        <p class="ind-chapter-kicker">02 · Cuentas públicas y deuda</p>
+        <p class="ind-chapter-kicker">03 · Cuentas públicas y deuda frente a Europa</p>
         <div class="ind-chapter-head">
-          <h2>¿Cuánto gasta el Estado, en qué y cuánta deuda acumulamos?</h2>
+          <h2>¿Cuánto pesa el sector público español frente a la UE — y en qué gasta?</h2>
         </div>
         <p class="ind-chapter-lead">
-          Datos consolidados del conjunto de las Administraciones Públicas (Estado, comunidades autónomas, ayuntamientos y Seguridad Social) medidos en porcentaje del PIB para comparar de forma homogénea con Europa.
+          Todas las Administraciones Públicas (Estado, CCAA, ayuntamientos y Seguridad Social) comparadas en porcentaje del PIB con la media de la UE-27 y las grandes economías vecinas.
         </p>
 
         <div class="ind-grid-2">
-          <!-- Panel 2A: Spending, Revenue, Deficit -->
+          <!-- Panel 3A: Public Spending % GDP vs EU -->
           <article class="ind-panel">
             <div class="ip-head">
-              <h3 class="ip-title">Gasto, ingresos y déficit público</h3>
+              <h3 class="ip-title">Gasto, ingresos y déficit público (% PIB)</h3>
               <span class="ip-period num">{cp.resumen.period} · gov_10a_main</span>
             </div>
-            <p class="ip-explain">Relación entre lo que recauda y lo que gasta el sector público español sobre el tamaño total de la economía.</p>
+            <p class="ip-explain">Tamaño del gasto público total en porcentaje del PIB frente a la media europea y socios principales.</p>
 
             <div class="mini-3">
               <div>
@@ -420,7 +760,7 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
               {[...cp.resumen.gasto_eu].sort((a, b) => b.value - a.value).map((row) => (
                 <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
                   <span class="eu-lbl">{row.label}</span>
-                  <div class="eu-track"><div class="eu-fill" style={`width:${euBarWidth(row.value, cp.resumen.gasto_eu)}%`}></div></div>
+                  <div class="eu-track"><div class="eu-fill" style={scGovExp.barStyle(row.value)}></div></div>
                   <span class="eu-val num">{fmtPct(row.value)}</span>
                 </div>
               ))}
@@ -443,13 +783,15 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
             </details>
           </article>
 
-          <!-- Panel 2B: Public Debt % GDP -->
+          <!-- Panel 3B: Public Debt % GDP + Labeled Line Chart -->
           <article class="ind-panel-soft">
             <div class="ip-head">
               <h3 class="ip-title">Deuda pública bruta (Maastricht)</h3>
               <span class="ip-period num">{cp.deuda.period} · gov_10dd_edpt1</span>
             </div>
-            <p class="ip-explain">Deuda acumulada de todas las Administraciones Públicas en porcentaje del PIB (referencia europea: 60 %).</p>
+            <p class="ip-explain">
+              Deuda consolidada total ({cp.deuda.value_meur ? `${formatEsNumber(Number((cp.deuda.value_meur / 1_000_000).toFixed(2)))} billones €` : ''}) en porcentaje del PIB. Referencia UE: 60 %.
+            </p>
 
             <div class="ip-big-row">
               <span class="ip-big num">{fmtPct(cp.deuda.value)}</span>
@@ -461,21 +803,38 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
               {[...cp.deuda.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                 <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
                   <span class="eu-lbl">{row.label}</span>
-                  <div class="eu-track"><div class="eu-fill" style={`width:${euBarWidth(row.value, cp.deuda.eu_comparison)}%`}></div></div>
+                  <div class="eu-track"><div class="eu-fill" style={scDebt.barStyle(row.value)}></div></div>
                   <span class="eu-val num">{fmtPct(row.value)}</span>
                 </div>
               ))}
             </div>
 
-            {sparkDebt.dots.length > 1 && (
-              <div class="spark-wrap">
-                <div class="spark-head">
-                  <span>Evolución España ({cp.deuda.series[0]?.period} – {cp.deuda.period})</span>
-                  <span class="num">Mín {fmtPct(sparkDebt.min)} · Máx {fmtPct(sparkDebt.max)}</span>
+            {chDebt.dots.length > 1 && (
+              <div class="chart-wrap">
+                <div class="chart-head">
+                  <span>Evolución deuda España (% del PIB)</span>
+                  <span>Línea punteada = 60 % (ref. UE)</span>
                 </div>
-                <svg class="spark-svg" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline fill="none" stroke="#9e2a20" stroke-width="2" points={sparkDebt.line} />
-                  {sparkDebt.dots.slice(-1).map((d) => <circle cx={d.x} cy={d.y} r="3.5" fill="#9e2a20" />)}
+                <svg class="chart-svg" viewBox={`0 0 ${chDebt.W} ${chDebt.H}`} role="img" aria-label="Evolución de la deuda pública de España en porcentaje del PIB">
+                  {chDebt.yTicks.map((tk) => (
+                    <>
+                      <line x1={chDebt.padL} y1={tk.y} x2={chDebt.W - chDebt.padR} y2={tk.y} stroke="#d4cec1" stroke-width="1" />
+                      <text x={chDebt.padL - 7} y={tk.y + 3.5} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{tk.label}</text>
+                    </>
+                  ))}
+                  {chDebt.refY !== null && <line x1={chDebt.padL} y1={chDebt.refY} x2={chDebt.W - chDebt.padR} y2={chDebt.refY} stroke="#d49b28" stroke-dasharray="4 3" stroke-width="1.3" />}
+                  <polygon points={chDebt.area} fill="rgba(158,42,32,0.08)" />
+                  <polyline fill="none" stroke="#9e2a20" stroke-width="2.2" points={chDebt.line} />
+                  {chDebt.dots.map((d) => <circle cx={d.x} cy={d.y} r="2.6" fill="#9e2a20" />)}
+                  {chDebt.last && (
+                    <>
+                      <circle cx={chDebt.last.x} cy={chDebt.last.y} r="4" fill="#9e2a20" />
+                      <text x={chDebt.last.x + 7} y={chDebt.last.y + 3.5} font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#14171c">{chDebt.last.label}</text>
+                    </>
+                  )}
+                  {chDebt.xLabels.map((xl) => (
+                    <text x={xl.x} y={chDebt.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{xl.label}</text>
+                  ))}
                 </svg>
               </div>
             )}
@@ -497,15 +856,16 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
           </article>
         </div>
 
-        <!-- Panel 2C: COFOG Public Spending Breakdown (Spain vs EU-27) -->
+        <!-- Panel 3C: COFOG Public Spending Breakdown (Spain vs EU-27) -->
         <article class="ind-panel" style="margin-top:2rem">
           <div class="ip-head">
-            <h3 class="ip-title">En qué se gasta el dinero público: España frente a la media de la UE-27 ({cp.cofog.period})</h3>
+            <h3 class="ip-title">En qué se gasta el dinero público: España frente a la media UE-27 ({cp.cofog.period})</h3>
             <span class="ip-period num">gov_10a_exp · COFOG (% del PIB)</span>
           </div>
-          <p class="ip-explain">
-            Cada gran partida del gasto público expresada en % del PIB: barra roja = <strong>España</strong>, barra ocre = <strong>media UE-27</strong>.
-          </p>
+          <div class="chart-legend" style="margin-top:.35rem">
+            <span><i class="rl-swatch" style="background:#9e2a20"></i>España (% PIB)</span>
+            <span><i class="rl-swatch" style="background:#d49b28"></i>Media UE-27 (% PIB)</span>
+          </div>
 
           <table class="comp-table">
             <thead>
@@ -527,7 +887,7 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
                         <div class="ct-bar ct-bar-es" style={`width:${Math.round((item.es / maxCofog) * 100)}%`}></div>
                       </div>
                       {item.eu27 !== null && (
-                        <div class="ct-bar-wrap" aria-hidden="true" style="height:4px;margin-top:2px">
+                        <div class="ct-bar-wrap" aria-hidden="true" style="height:5px;margin-top:2px">
                           <div class="ct-bar ct-bar-eu" style={`width:${Math.round((item.eu27 / maxCofog) * 100)}%`}></div>
                         </div>
                       )}
@@ -551,24 +911,24 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
         </article>
       </section>
 
-      <!-- 03 · PRECIOS Y VIVIENDA -->
+      <!-- 04 · PRECIOS Y VIVIENDA -->
       <section class="ind-chapter" id="precios-vivienda">
-        <p class="ind-chapter-kicker">03 · Precios y vivienda</p>
+        <p class="ind-chapter-kicker">04 · Precios y vivienda</p>
         <div class="ind-chapter-head">
           <h2>¿Cuánto sube el coste de la vida y el precio de la vivienda?</h2>
         </div>
         <p class="ind-chapter-lead">
-          El índice general de inflación (IPCA) es una media: separarlo por alimentos, energía/vivienda y transporte muestra qué parte del presupuesto familiar sube más, junto al precio de compraventa de vivienda.
+          El índice general de inflación (IPCA) es una media: separarlo por alimentos, energía/vivienda y transporte muestra qué parte del presupuesto familiar sube más, junto al índice de precios de compraventa de vivienda.
         </p>
 
         <div class="ind-grid-2">
-          <!-- Panel 3A: HICP Inflation + Basket -->
+          <!-- Panel 4A: HICP Inflation -->
           <article class="ind-panel">
             <div class="ip-head">
               <h3 class="ip-title">Inflación armonizada (IPCA interanual)</h3>
               <span class="ip-period num">{pv.inflacion.period} · ei_cphi_m</span>
             </div>
-            <p class="ip-explain">Variación de precios frente al mismo mes del año anterior en metodología europea armonizada.</p>
+            <p class="ip-explain">Variación de precios frente al mismo mes del año anterior en metodología europea armonizada (objetivo BCE: 2 %).</p>
 
             <div class="ip-big-row">
               <span class="ip-big num">{fmtPct(pv.inflacion.value)}</span>
@@ -596,21 +956,37 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
               {[...pv.inflacion.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                 <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
                   <span class="eu-lbl">{row.label}</span>
-                  <div class="eu-track"><div class="eu-fill" style={`width:${euBarWidth(row.value, pv.inflacion.eu_comparison)}%`}></div></div>
+                  <div class="eu-track"><div class="eu-fill" style={scInf.barStyle(row.value)}></div></div>
                   <span class="eu-val num">{fmtPct(row.value)}</span>
                 </div>
               ))}
             </div>
 
-            {sparkInf.dots.length > 1 && (
-              <div class="spark-wrap">
-                <div class="spark-head">
-                  <span>Evolución mensual España ({pv.inflacion.series[0]?.period} – {pv.inflacion.period})</span>
-                  <span class="num">Mín {fmtPct(sparkInf.min)} · Máx {fmtPct(sparkInf.max)}</span>
+            {chInf.dots.length > 1 && (
+              <div class="chart-wrap">
+                <div class="chart-head">
+                  <span>Evolución mensual España (IPCA %)</span>
+                  <span>Línea punteada = 2 % (objetivo BCE)</span>
                 </div>
-                <svg class="spark-svg" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline fill="none" stroke="#9e2a20" stroke-width="2" points={sparkInf.line} />
-                  {sparkInf.dots.slice(-1).map((d) => <circle cx={d.x} cy={d.y} r="3.5" fill="#9e2a20" />)}
+                <svg class="chart-svg" viewBox={`0 0 ${chInf.W} ${chInf.H}`} role="img" aria-label="Evolución mensual de la inflación IPCA en España">
+                  {chInf.yTicks.map((tk) => (
+                    <>
+                      <line x1={chInf.padL} y1={tk.y} x2={chInf.W - chInf.padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
+                      <text x={chInf.padL - 7} y={tk.y + 3.5} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{tk.label}</text>
+                    </>
+                  ))}
+                  {chInf.refY !== null && <line x1={chInf.padL} y1={chInf.refY} x2={chInf.W - chInf.padR} y2={chInf.refY} stroke="#d49b28" stroke-dasharray="4 3" stroke-width="1.3" />}
+                  <polygon points={chInf.area} fill="rgba(158,42,32,0.08)" />
+                  <polyline fill="none" stroke="#9e2a20" stroke-width="2.2" points={chInf.line} />
+                  {chInf.last && (
+                    <>
+                      <circle cx={chInf.last.x} cy={chInf.last.y} r="4" fill="#9e2a20" />
+                      <text x={chInf.last.x + 7} y={chInf.last.y + 3.5} font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#14171c">{chInf.last.label}</text>
+                    </>
+                  )}
+                  {chInf.xLabels.map((xl) => (
+                    <text x={xl.x} y={chInf.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{xl.label}</text>
+                  ))}
                 </svg>
               </div>
             )}
@@ -631,7 +1007,7 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
             </details>
           </article>
 
-          <!-- Panel 3B: Housing Price Index -->
+          <!-- Panel 4B: Housing Price Index (with Diverging 0-axis!) -->
           <article class="ind-panel-soft">
             <div class="ip-head">
               <h3 class="ip-title">Precio de la vivienda (HPI interanual)</h3>
@@ -644,27 +1020,46 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
               <span class="ip-big-ctx">España ({pv.vivienda.period}){euHpi ? ` · UE-27: ${fmtSigned(euHpi.value)}` : ''}</span>
             </div>
 
-            <p class="plate-label">Comparativa armonizada ({pv.vivienda.eu_period})</p>
+            <p class="plate-label">Comparativa armonizada ({pv.vivienda.eu_period}) · izquierda de 0 = bajada</p>
             <div class="eu-bars">
               {[...pv.vivienda.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
-                <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
+                <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu, 'is-neg': row.value < 0 }]}>
                   <span class="eu-lbl">{row.label}</span>
-                  <div class="eu-track"><div class="eu-fill" style={`width:${euBarWidth(row.value, pv.vivienda.eu_comparison)}%`}></div></div>
+                  <div class="eu-track">
+                    {scHpi.hasNeg && <span class="eu-zero" style={`left:${scHpi.zeroPct}%`} aria-hidden="true"></span>}
+                    <div class="eu-fill" style={scHpi.barStyle(row.value)}></div>
+                  </div>
                   <span class="eu-val num">{fmtSigned(row.value)}</span>
                 </div>
               ))}
             </div>
 
-            {sparkHpi.dots.length > 1 && (
-              <div class="spark-wrap">
-                <div class="spark-head">
-                  <span>Evolución trimestral España ({pv.vivienda.series[0]?.period} – {pv.vivienda.period})</span>
-                  <span class="num">Mín {fmtSigned(sparkHpi.min)} · Máx {fmtSigned(sparkHpi.max)}</span>
+            {chHpi.dots.length > 1 && (
+              <div class="chart-wrap">
+                <div class="chart-head">
+                  <span>Evolución trimestral España (% interanual)</span>
+                  <span>Línea punteada = 0 %</span>
                 </div>
-                <svg class="spark-svg" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
-                  {sparkHpi.zeroY !== null && <line x1="0" y1={sparkHpi.zeroY} x2="360" y2={sparkHpi.zeroY} stroke="#c8bfb0" stroke-dasharray="3 3" stroke-width="1" />}
-                  <polyline fill="none" stroke="#9e2a20" stroke-width="2" points={sparkHpi.line} />
-                  {sparkHpi.dots.slice(-1).map((d) => <circle cx={d.x} cy={d.y} r="3.5" fill="#9e2a20" />)}
+                <svg class="chart-svg" viewBox={`0 0 ${chHpi.W} ${chHpi.H}`} role="img" aria-label="Evolución trimestral del precio de la vivienda en España">
+                  {chHpi.yTicks.map((tk) => (
+                    <>
+                      <line x1={chHpi.padL} y1={tk.y} x2={chHpi.W - chHpi.padR} y2={tk.y} stroke="#d4cec1" stroke-width="1" />
+                      <text x={chHpi.padL - 7} y={tk.y + 3.5} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{tk.label}</text>
+                    </>
+                  ))}
+                  {chHpi.refY !== null && <line x1={chHpi.padL} y1={chHpi.refY} x2={chHpi.W - chHpi.padR} y2={chHpi.refY} stroke="#14171c" stroke-dasharray="3 3" stroke-width="1" />}
+                  <polygon points={chHpi.area} fill="rgba(158,42,32,0.08)" />
+                  <polyline fill="none" stroke="#9e2a20" stroke-width="2.2" points={chHpi.line} />
+                  {chHpi.dots.map((d) => <circle cx={d.x} cy={d.y} r="2.4" fill="#9e2a20" />)}
+                  {chHpi.last && (
+                    <>
+                      <circle cx={chHpi.last.x} cy={chHpi.last.y} r="4" fill="#9e2a20" />
+                      <text x={chHpi.last.x + 7} y={chHpi.last.y + 3.5} font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#14171c">{chHpi.last.label}</text>
+                    </>
+                  )}
+                  {chHpi.xLabels.map((xl) => (
+                    <text x={xl.x} y={chHpi.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{xl.label}</text>
+                  ))}
                 </svg>
               </div>
             )}
@@ -687,14 +1082,14 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
         </div>
       </section>
 
-      <!-- 04 · EMPLEO -->
+      <!-- 05 · EMPLEO -->
       <section class="ind-chapter" id="empleo">
-        <p class="ind-chapter-kicker">04 · Empleo</p>
+        <p class="ind-chapter-kicker">05 · Empleo</p>
         <div class="ind-chapter-head">
           <h2>¿Cómo está el desempleo frente al resto de Europa?</h2>
         </div>
         <p class="ind-chapter-lead">
-          Tasa de paro mensual armonizada (criterio OIT, ajustada de estacionalidad) para comparar el mercado laboral español en las mismas condiciones que el resto de países de la UE.
+          Tasa de paro mensual armonizada (criterio OIT, ajustada de estacionalidad) para comparar el mercado laboral español en igualdad de condiciones con la UE-27.
         </p>
 
         <div class="ind-grid-2">
@@ -715,21 +1110,36 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
               {[...em.paro_total.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                 <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
                   <span class="eu-lbl">{row.label}</span>
-                  <div class="eu-track"><div class="eu-fill" style={`width:${euBarWidth(row.value, em.paro_total.eu_comparison)}%`}></div></div>
+                  <div class="eu-track"><div class="eu-fill" style={scUnemp.barStyle(row.value)}></div></div>
                   <span class="eu-val num">{fmtPct(row.value)}</span>
                 </div>
               ))}
             </div>
 
-            {sparkUnemp.dots.length > 1 && (
-              <div class="spark-wrap">
-                <div class="spark-head">
-                  <span>Evolución mensual España ({em.paro_total.series[0]?.period} – {em.paro_total.period})</span>
-                  <span class="num">Mín {fmtPct(sparkUnemp.min)} · Máx {fmtPct(sparkUnemp.max)}</span>
+            {chUnemp.dots.length > 1 && (
+              <div class="chart-wrap">
+                <div class="chart-head">
+                  <span>Evolución mensual España (% población activa)</span>
+                  <span>Serie desestacionalizada</span>
                 </div>
-                <svg class="spark-svg" viewBox="0 0 360 64" preserveAspectRatio="none" aria-hidden="true">
-                  <polyline fill="none" stroke="#14171c" stroke-width="2" points={sparkUnemp.line} />
-                  {sparkUnemp.dots.slice(-1).map((d) => <circle cx={d.x} cy={d.y} r="3.5" fill="#9e2a20" />)}
+                <svg class="chart-svg" viewBox={`0 0 ${chUnemp.W} ${chUnemp.H}`} role="img" aria-label="Evolución mensual de la tasa de paro en España">
+                  {chUnemp.yTicks.map((tk) => (
+                    <>
+                      <line x1={chUnemp.padL} y1={tk.y} x2={chUnemp.W - chUnemp.padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
+                      <text x={chUnemp.padL - 7} y={tk.y + 3.5} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{tk.label}</text>
+                    </>
+                  ))}
+                  <polygon points={chUnemp.area} fill="rgba(20,23,28,0.06)" />
+                  <polyline fill="none" stroke="#14171c" stroke-width="2.2" points={chUnemp.line} />
+                  {chUnemp.last && (
+                    <>
+                      <circle cx={chUnemp.last.x} cy={chUnemp.last.y} r="4" fill="#9e2a20" />
+                      <text x={chUnemp.last.x + 7} y={chUnemp.last.y + 3.5} font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="#14171c">{chUnemp.last.label}</text>
+                    </>
+                  )}
+                  {chUnemp.xLabels.map((xl) => (
+                    <text x={xl.x} y={chUnemp.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="9.5" fill="#6d7076">{xl.label}</text>
+                  ))}
                 </svg>
               </div>
             )}
@@ -755,7 +1165,7 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
               <h3 class="ip-title">Paro juvenil (menores de 25 años)</h3>
               <span class="ip-period num">{em.paro_juvenil.period} · une_rt_m (Y_LT25)</span>
             </div>
-            <p class="ip-explain">Porcentaje de jóvenes activos menores de 25 años en desempleo (no incluye estudiantes inactivos).</p>
+            <p class="ip-explain">Porcentaje de jóvenes activos menores de 25 años en desempleo (no incluye estudiantes que no buscan empleo).</p>
 
             <div class="ip-big-row">
               <span class="ip-big num">{fmtPct(em.paro_juvenil.value)}</span>
@@ -767,7 +1177,7 @@ const maxCofog = Math.max(1, ...((cp?.cofog.items ?? []).map((x) => Math.max(x.e
               {[...em.paro_juvenil.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                 <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
                   <span class="eu-lbl">{row.label}</span>
-                  <div class="eu-track"><div class="eu-fill" style={`width:${euBarWidth(row.value, em.paro_juvenil.eu_comparison)}%`}></div></div>
+                  <div class="eu-track"><div class="eu-fill" style={scYouth.barStyle(row.value)}></div></div>
                   <span class="eu-val num">{fmtPct(row.value)}</span>
                 </div>
               ))}

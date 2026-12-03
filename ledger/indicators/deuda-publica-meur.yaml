@@ -1,0 +1,20 @@
+id: deuda-publica-meur
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Deuda pública bruta en euros (millones €)
+unidad: millones de EUR
+definicion: Volumen total de deuda pública bruta consolidada de España en millones
+  de euros (criterio Maastricht), permitiendo calcular la variación anual de deuda
+  en euros frente al crecimiento del PIB. Eurostat gov_10dd_edpt1.
+fuente_id: eurostat
+serie: gov_10dd_edpt1 (S13, GD, MIO_EUR, ES)
+frecuencia: anual
+chapter: cuentas-publicas
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:44:16Z'
+caveats: Deuda bruta a valor nominal en millones de euros; la variación anual de deuda
+  bruta incluye déficit y operaciones financieras (activos/caja del Tesoro).

@@ -1,0 +1,20 @@
+id: cuentas-publicas-meur
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Gasto, ingresos, déficit e intereses en euros (millones €)
+unidad: millones de EUR
+definicion: 'Cuentas consolidadas de las Administraciones Públicas en millones de
+  euros: gasto total (TE), ingresos (TR), déficit/saldo neto (B9) e intereses de la
+  deuda (D41PAY). Eurostat gov_10a_main.'
+fuente_id: eurostat
+serie: 'gov_10a_main (S13, MIO_EUR: TE, TR, B9, D41PAY, ES)'
+frecuencia: anual
+chapter: cuentas-publicas
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:44:16Z'
+caveats: El valor principal corresponde al gasto público total en millones de euros;
+  el saldo B9 negativo indica necesidad de financiación cubierta mediante endeudamiento.

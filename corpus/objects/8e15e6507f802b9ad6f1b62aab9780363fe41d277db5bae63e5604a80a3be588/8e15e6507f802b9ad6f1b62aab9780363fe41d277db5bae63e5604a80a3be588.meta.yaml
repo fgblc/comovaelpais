@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-8e15e6507f80
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=PC_GDP&sector=S13&na_item=D41PAY&sinceTimePeriod=2019&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=PC_GDP&sector=S13&na_item=D41PAY&sinceTimePeriod=2019&format=JSON
+host: ec.europa.eu
+title: Eurostat gov_10a_main (intereses de deuda pública, % PIB, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:44:16Z'
+sha256: 8e15e6507f802b9ad6f1b62aab9780363fe41d277db5bae63e5604a80a3be588
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 8e15e6507f802b9ad6f1b62aab9780363fe41d277db5bae63e5604a80a3be588
+bytes: 3411
+raw_file: raw
