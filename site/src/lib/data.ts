@@ -49,6 +49,27 @@ export function statusForm(value?: string): 'solid' | 'dashed' | 'half' | 'struc
   return 'solid';
 }
 
+const PARTY_COLORS: Record<string, string> = {
+  psoe: '#d92d20',
+  pp: '#1a63e8',
+  vox: '#55a630',
+  cc: '#e0a81e',
+  'frente-amplio': '#c4246f',
+  pnv: '#1b8048',
+  'eh-bildu': '#7eb81d',
+  junts: '#00a3b5',
+  erc: '#e09112',
+  compromis: '#df5b1c',
+  'adelante-andalucia': '#1a8f5c',
+  bng: '#2e8bc0',
+  upn: '#6b7280',
+};
+
+export function partyColor(id?: string | null): string {
+  if (!id) return '#14171c';
+  return PARTY_COLORS[id] ?? '#14171c';
+}
+
 export interface SnapshotPayload {
   texto?: string;
   texto_recortado?: boolean;

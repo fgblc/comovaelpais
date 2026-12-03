@@ -38,7 +38,7 @@ const copyPayload = quoteText
 ---
 <div class="plate">
   <div class="plate-head">
-    <p class="plate-label">Cita literal</p>
+    <p class="plate-label">Cita literal verificada</p>
     {copyPayload && <button type="button" class="copy-btn" data-copy={copyPayload}>Copiar cita</button>}
   </div>
   <blockquote class="quote">{quoteText || 'Sin cita disponible'}</blockquote>
@@ -48,11 +48,11 @@ const copyPayload = quoteText
       <div class="proof-head">
         <span class="plate-label">Documento oficial resaltado</span>
         <span class="proof-meta num">
-          {proof.page ? `PDF oficial · pág. ${proof.page}` : 'PDF oficial'}
+          {proof.page ? `Documento oficial · pág. ${proof.page}` : 'Documento oficial'}
           {proof.pdf_url && (
             <>
               {' · '}
-              <a href={`${proof.pdf_url}${proof.page ? `#page=${proof.page}` : ''}`} target="_blank" rel="noopener noreferrer">Abrir PDF ↗</a>
+              <a href={`${proof.pdf_url}${proof.page ? `#page=${proof.page}` : ''}`} target="_blank" rel="noopener noreferrer">Abrir fuente ↗</a>
             </>
           )}
         </span>
@@ -70,29 +70,27 @@ const copyPayload = quoteText
     </figure>
   )}
 
-  <dl class="plate-grid">
-    {snapshot?.publicador && <><dt>Publicador</dt><dd>{snapshot.publicador}</dd></>}
-    {snapshot?.localizador && <><dt>Localizador</dt><dd>{snapshot.localizador}</dd></>}
-    {proof?.page && <><dt>Página PDF</dt><dd>pág. {proof.page}</dd></>}
-    {snapshot?.rol && <><dt>Papel de la evidencia</dt><dd>{snapshot.rol}</dd></>}
-    {snapshot?.consultado && <><dt>Consultado</dt><dd>{snapshot.consultado}</dd></>}
-    {snapshot?.url && <><dt>Fuente original</dt><dd><a href={snapshot.url} rel="noopener noreferrer">{snapshot.url}</a></dd></>}
-    {snapshot?.instantanea && <><dt>Instantánea</dt><dd>{snapshot.instantanea}</dd></>}
-    {snapshot?.sha256 && <><dt>SHA-256</dt><dd>{snapshot.sha256}</dd></>}
-  </dl>
-
-  {resaltado && (
-    <details class="evidence raw-snapshot">
-      <summary>{isRawJson ? 'Ver JSON técnico guardado' : 'Ver texto técnico guardado'}</summary>
+  <details class="evidence raw-snapshot">
+    <summary>{isRawJson ? 'Detalles técnicos y JSON guardado' : 'Detalles técnicos e instantánea guardada'}</summary>
+    <dl class="plate-grid">
+      {snapshot?.publicador && <><dt>Publicador</dt><dd>{snapshot.publicador}</dd></>}
+      {snapshot?.localizador && <><dt>Localizador</dt><dd>{snapshot.localizador}</dd></>}
+      {proof?.page && <><dt>Página</dt><dd>pág. {proof.page}</dd></>}
+      {snapshot?.rol && <><dt>Papel</dt><dd>{snapshot.rol}</dd></>}
+      {snapshot?.consultado && <><dt>Consultado</dt><dd>{snapshot.consultado}</dd></>}
+      {snapshot?.url && <><dt>Fuente original</dt><dd><a href={snapshot.url} rel="noopener noreferrer">{snapshot.url}</a></dd></>}
+      {snapshot?.instantanea && <><dt>Instantánea</dt><dd>{snapshot.instantanea}</dd></>}
+      {snapshot?.sha256 && <><dt>SHA-256</dt><dd>{snapshot.sha256}</dd></>}
+    </dl>
+    {resaltado && (
       <pre class="snapshot"><code>{antes}<mark>{resaltado}</mark>{despues}</code></pre>
-    </details>
-  )}
+    )}
+  </details>
 
   {audit && <Provenance audit={audit} commit={audit.commit_publicacion || audit.commit_artefacto} />}
 </div>
 
 <script>
-  // Al abrir el texto técnico, desplaza automáticamente hasta la cita resaltada.
   document.querySelectorAll('details.raw-snapshot, details.evidence').forEach((d) => {
     d.addEventListener('toggle', () => {
       if (!d.open) return;
@@ -103,7 +101,6 @@ const copyPayload = quoteText
     });
   });
 
-  // Botón estático para copiar cita literal + fuente oficial.
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const text = btn.getAttribute('data-copy') || '';
@@ -114,7 +111,7 @@ const copyPayload = quoteText
         btn.textContent = 'Cita copiada';
         setTimeout(() => { btn.textContent = orig; }, 1600);
       } catch {
-        // Sin acceso al portapapeles; no rompe la vista.
+        // Sin acceso al portapapeles.
       }
     });
   });

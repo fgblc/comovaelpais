@@ -2,18 +2,18 @@
 import '../styles/global.css';
 
 interface Props { title: string; description?: string; hideTitle?: boolean }
-const { title, description = 'Seguimiento basado en evidencia de España y la UE.', hideTitle = false } = Astro.props;
+const { title, description = 'Marcador documental basado en fuentes oficiales de España y la UE.', hideTitle = false } = Astro.props;
 const primary = [
   ['/', 'Inicio'],
-  ['/actuaciones/', 'Actuaciones'],
   ['/compromisos/', 'Compromisos'],
+  ['/actuaciones/', 'Actuaciones'],
   ['/indicadores/', 'Indicadores'],
+  ['/fuentes/', 'Fuentes'],
 ];
 const secondary = [
-  ['/hechos/', 'Hechos'],
-  ['/explicador/', 'Explicador'],
+  ['/explicador/', 'Explicador por temas'],
+  ['/hechos/', 'Hechos verificados'],
   ['/media/', 'Cobertura mediática'],
-  ['/fuentes/', 'Fuentes'],
   ['/metodologia/', 'Metodología'],
   ['/mision/', 'Misión'],
 ];
@@ -28,7 +28,13 @@ const PREVIEW_GATE_HASH = 'a32b3e45c4d361df0b13b90a2d892e5e5c00a548a07a8cb7c6259
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     {PREVIEW_GATE_HASH && <meta name="robots" content="noindex, nofollow, noarchive" />}
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f5f4ef" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,700;1,9..144,500;1,9..144,600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link rel="icon" type="image/svg+xml" href="/mark.svg?v=2" />
     <link rel="apple-touch-icon" sizes="180x180" href="/icon-180.png?v=2" />
     <link rel="manifest" href="/site.webmanifest?v=2" />
@@ -55,6 +61,8 @@ const PREVIEW_GATE_HASH = 'a32b3e45c4d361df0b13b90a2d892e5e5c00a548a07a8cb7c6259
     )}
   </head>
   <body>
+    <a class="skip-link" href="#contenido-principal">Saltar al contenido</a>
+
     {PREVIEW_GATE_HASH && (
       <div id="preview-gate" class="preview-gate" role="dialog" aria-modal="true" aria-labelledby="preview-gate-title">
         <div class="preview-gate-card">
@@ -109,6 +117,7 @@ const PREVIEW_GATE_HASH = 'a32b3e45c4d361df0b13b90a2d892e5e5c00a548a07a8cb7c6259
         </script>
       </div>
     )}
+
     <header class="masthead">
       <div class="masthead-inner">
         <div class="brand-block">
@@ -122,26 +131,31 @@ const PREVIEW_GATE_HASH = 'a32b3e45c4d361df0b13b90a2d892e5e5c00a548a07a8cb7c6259
           </a>
         </div>
         <nav class="primary-nav" aria-label="Navegación principal">
-          {primary.map(([href, label]) => (
-            <a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{label}</a>
-          ))}
+          {primary.map(([href, label]) => {
+            const current = href === '/' ? Astro.url.pathname === '/' : Astro.url.pathname.startsWith(href);
+            return <a href={href} aria-current={current ? 'page' : undefined}>{label}</a>;
+          })}
         </nav>
       </div>
     </header>
+
     <div class="shell">
-      <main class="column">
+      <main id="contenido-principal" class:list={['column', { 'column-wide': isHome }]}>
         {!isHome && <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <span>{title}</span></nav>}
         {!hideTitle && <h1>{title}</h1>}
         <slot />
       </main>
     </div>
+
     <footer class="site-footer">
       <div class="site-footer-inner">
         <nav class="footer-nav" aria-label="Navegación secundaria">
           {secondary.map(([href, label]) => <a href={href}>{label}</a>)}
         </nav>
-        <p class="footer-name">¿Cómo va el país?</p>
-        <p>Archivo documental basado en fuentes oficiales. No es un canal del Gobierno ni de la UE. Cada afirmación muestra su fuente, su cita literal y la instantánea guardada.</p>
+        <div class="footer-colophon">
+          <p class="footer-name">¿Cómo va el país?</p>
+          <p>Archivo documental basado en fuentes oficiales. No es un canal del Gobierno ni de la UE. Cada afirmación muestra su fuente, su cita literal y la instantánea guardada.</p>
+        </div>
       </div>
     </footer>
   </body>

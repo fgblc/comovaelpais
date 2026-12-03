@@ -2,7 +2,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EvidencePlate from '../components/EvidencePlate.astro';
 import {
-  actorName,
+  formatEsNumber,
+  partyColor,
   proofFor,
   readData,
   type EvidenceRecord,
@@ -22,6 +23,7 @@ const explainer = readData<{ temas: Tema[] }>('explainer', { temas: [] });
 const parties = readData<PartyActor[]>('parties', []);
 const commitments = readData<EvidenceRecord[]>('commitments', []).filter((x) => x.status === 'verified');
 const indicators = readData<EvidenceRecord[]>('indicators', []).filter((x) => x.status === 'verified');
+const observations = readData<EvidenceRecord[]>('observations', []).filter((x) => x.status === 'verified');
 const votes = readData<EvidenceRecord[]>('votes', []).filter((x) => x.status === 'verified');
 
 const t = readData<Timeline>('timeline', {
@@ -51,599 +53,604 @@ function snapshot(e: TimelineEntry) {
   };
 }
 
-function tileTone(status?: string): 'met' | 'boe' | 'open' | 'miss' {
-  if (status === 'cumplido' || status === 'cumplido_fuera_de_plazo') return 'met';
-  if (status === 'en_curso' || status === 'parcial') return 'boe';
-  if (status === 'incumplido' || status === 'retirado') return 'miss';
-  return 'open';
-}
-
-function shortQuote(text?: string, limit = 180): string {
+function shortQuote(text?: string, limit = 210): string {
   if (!text) return '';
   const clean = text.replace(/\s+/g, ' ').trim();
   return clean.length > limit ? `${clean.slice(0, limit).trim()}…` : clean;
 }
 
-const partyShortMap = new Map<string, string>(parties.map((p) => [p.id, p.short]));
-function partyShort(id?: string): string {
-  if (!id) return 'Oficial';
-  return partyShortMap.get(id) ?? actorName(id);
+function formatDateShort(iso?: string): string {
+  if (!iso) return '—';
+  const d = new Date(iso.length === 10 ? `${iso}T00:00:00Z` : iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 
-const topicToSection = new Map<string, Tema>();
-for (const tema of explainer.temas) {
-  for (const tp of tema.topics ?? []) {
-    if (!topicToSection.has(tp)) topicToSection.set(tp, tema);
-  }
+// Pick a clean representative commitment with visual proof for each party's dive-in preview
+function pickSample(list: EvidenceRecord[]) {
+  if (!list.length) return null;
+  const vivienda = list.find((c) => (c.topic ?? []).includes('vivienda') && proofFor(c.id)?.image);
+  const withProof = vivienda ?? list.find((c) => proofFor(c.id)?.image) ?? list[0];
+  const pr = proofFor(withProof.id);
+  return {
+    id: withProof.id ?? '',
+    title: withProof.promise ?? withProof.claim ?? '',
+    quote: shortQuote(withProof.highlight?.quote, 220),
+    section: withProof.source_section ?? '',
+    page: pr?.page,
+    proofImg: pr?.image,
+    pdfUrl: pr?.pdf_url,
+  };
 }
 
-function sectionsForTopics(topics?: string[]): Tema[] {
-  const seen = new Set<string>();
-  const out: Tema[] = [];
-  for (const tp of topics ?? []) {
-    const sec = topicToSection.get(tp);
-    if (sec && !seen.has(sec.id)) {
-      seen.add(sec.id);
-      out.push(sec);
+const PARTY_DISPLAY_NAMES: Record<string, string> = {
+  psoe: 'PSOE',
+  pp: 'PP',
+  vox: 'Vox',
+  cc: 'Coalición Canaria',
+  'frente-amplio': 'Frente Amplio',
+  pnv: 'PNV',
+  'eh-bildu': 'EH Bildu',
+  junts: 'Junts',
+  erc: 'ERC',
+  compromis: 'Compromís',
+  'adelante-andalucia': 'Adelante Andalucía',
+  bng: 'BNG',
+  upn: 'UPN',
+};
+
+const partyRows = parties
+  .map((p) => {
+    const pCommitments = commitments.filter((c) => c.attribution?.party_actor_id === p.id);
+    const pVotes = votes.filter((v) =>
+      ((v as unknown as { por_partido?: { party_actor_id: string }[] }).por_partido ?? []).some(
+        (row) => row.party_actor_id === p.id,
+      ),
+    );
+    return {
+      id: p.id,
+      name: PARTY_DISPLAY_NAMES[p.id] ?? p.short,
+      fullName: p.name,
+      count: pCommitments.length,
+      votesCount: pVotes.length,
+      color: partyColor(p.id),
+      note: p.id === 'upn' ? 'coal. PP' : '',
+      href: `/compromisos/${p.id}/`,
+      sample: pickSample(pCommitments),
+    };
+  })
+  .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'es'));
+
+const maxPartyCount = Math.max(1, ...partyRows.map((r) => r.count));
+const archivedPartiesCount = partyRows.filter((r) => r.count > 0).length;
+
+const topicRows = explainer.temas
+  .map((tema) => {
+    const tset = new Set(tema.topics ?? []);
+    const matched = commitments.filter((c) => (c.topic ?? []).some((tp) => tset.has(tp)));
+    const partySet = new Set(matched.map((c) => c.attribution?.party_actor_id).filter(Boolean));
+    const boeCount = t.entradas.filter(
+      (e) => e.tipo === 'actuacion' && (e.topic ?? []).some((tp) => tset.has(tp)),
+    ).length;
+    return {
+      id: tema.id,
+      name: tema.titulo,
+      count: matched.length,
+      partiesCount: partySet.size,
+      boeCount,
+      href: `/explicador/${tema.id}/`,
+    };
+  })
+  .sort((a, b) => b.count - a.count);
+
+const maxTopicCount = Math.max(1, ...topicRows.map((r) => r.count));
+
+// Verified macro indicators (paired with latest observation)
+const macroRows = indicators.map((ind) => {
+  const obs = observations
+    .filter((o) => o.indicator_id === ind.id)
+    .sort((a, b) => String(b.periodo ?? '').localeCompare(String(a.periodo ?? '')))[0];
+  let displayVal = '—';
+  if (obs && typeof obs.valor === 'number') {
+    if (ind.unidad === 'millones de EUR' && obs.valor >= 1_000_000) {
+      displayVal = `${formatEsNumber(obs.valor / 1_000_000)} B€`;
+    } else {
+      displayVal = formatEsNumber(obs.valor);
     }
   }
-  return out;
-}
-
-function actorIdsForEntry(e: TimelineEntry): string[] {
-  const ids = new Set<string>();
-  const a = e.attribution ?? {};
-  if (a.party_actor_id) ids.add(a.party_actor_id);
-  if (a.issued_by_actor_id) ids.add(a.issued_by_actor_id);
-  if (a.executed_by_actor_id) ids.add(a.executed_by_actor_id);
-  for (const row of e.por_partido ?? []) {
-    if (row.party_actor_id) ids.add(row.party_actor_id);
-  }
-  return [...ids];
-}
-
-const partyCards = parties.map((p) => {
-  const pCommitments = commitments.filter((c) => c.attribution?.party_actor_id === p.id);
-  const pVotes = votes.filter((v) =>
-    ((v as unknown as { por_partido?: { party_actor_id: string }[] }).por_partido ?? []).some(
-      (row) => row.party_actor_id === p.id,
-    ),
-  );
   return {
-    party: p,
-    commitments: pCommitments,
-    votesCount: pVotes.length,
-    hasArchive: pCommitments.length > 0 || pVotes.length > 0,
+    id: ind.id ?? '',
+    name: ind.nombre ?? ind.id ?? '',
+    source: `${obs?.source?.publisher ?? ind.source?.publisher ?? 'Oficial'}${obs?.periodo ? ` · ${obs.periodo}` : ''}`,
+    value: displayVal,
+    rawDetail: obs && typeof obs.valor === 'number' ? `${formatEsNumber(obs.valor)} ${ind.unidad ?? ''}`.trim() : '',
   };
 });
 
-const archivedParties = partyCards.filter((pc) => pc.hasArchive);
-const pendingParties = partyCards.filter((pc) => !pc.hasArchive);
+const leadMacro = macroRows[0];
+const boeEntries = t.entradas.filter((e) => e.tipo === 'actuacion');
+const latestBoeDate = boeEntries[0] ? formatDateShort(boeEntries[0].fecha) : 'Sin actos';
+const corteCorto = t.corte ? formatDateShort(t.corte) : 'Sin corte';
+const commitmentsFmt = new Intl.NumberFormat('es-ES', { useGrouping: 'always' }).format(commitments.length);
 
-const tilePayload: Record<string, {
-  partyShort: string;
-  section: string;
-  sourceSection: string;
-  status: string;
-  title: string;
-  quote: string;
-  href: string;
-  proofImg?: string;
-  proofPage?: number;
-  pdfUrl?: string;
-}> = {};
-
-const sectionCards = explainer.temas.map((tema) => {
-  const tset = new Set(tema.topics ?? []);
-  const secCommitments = commitments.filter((c) => (c.topic ?? []).some((tp) => tset.has(tp)));
-  const secEvents = t.entradas.filter(
-    (e) => e.tipo === 'actuacion' && (e.topic ?? []).some((tp) => tset.has(tp)),
-  );
-  const secVotes = votes.filter((v) => (v.topic ?? []).some((tp) => tset.has(tp)));
-  const secIndicators = indicators.filter((ind) => (ind.topic ?? []).some((tp) => tset.has(tp)));
-  const tiles = secCommitments.map((c, idx) => {
-    const key = `${tema.id}-${idx}`;
-    const pr = proofFor(c.id);
-    tilePayload[key] = {
-      partyShort: partyShort(c.attribution?.party_actor_id),
-      section: tema.titulo,
-      sourceSection: c.source_section ?? '',
-      status: c.status_detail?.current ?? 'sin_datos',
-      title: c.promise ?? c.claim ?? c.id ?? '',
-      quote: shortQuote(c.highlight?.quote, 240),
-      href: c.attribution?.party_actor_id ? `/compromisos/${c.attribution.party_actor_id}/#${c.id}` : `/explicador/${tema.id}/`,
-      proofImg: pr?.image,
-      proofPage: pr?.page,
-      pdfUrl: pr?.pdf_url,
-    };
-    return {
-      key,
-      partyId: c.attribution?.party_actor_id ?? '',
-      partyShort: partyShort(c.attribution?.party_actor_id),
-      tone: tileTone(c.status_detail?.current),
-      label: `${partyShort(c.attribution?.party_actor_id)} · ${tema.titulo} #${idx + 1}`,
-    };
-  });
-  return {
-    tema,
-    tiles,
-    eventsCount: secEvents.length,
-    votesCount: secVotes.length,
-    indicatorsCount: secIndicators.length,
-  };
-});
-
-const corteCorto = t.corte
-  ? new Date(t.corte).toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
-  : 'Sin corte';
-const t0Entry = t.entradas.find((e) => e.tipo === 'ancla' && e.titulo === 'Toma de posesión');
-const commitmentsFmt = commitments.length.toLocaleString('es-ES');
+const scoreboardData = {
+  parties: partyRows,
+  topics: topicRows,
+  maxPartyCount,
+  maxTopicCount,
+};
 ---
 <BaseLayout title="Lo que prometieron, lo que votan, lo que cambia" hideTitle={true}>
-  <section class="hero">
-    <p class="hero-kicker"><span class="hero-kicker-bar" aria-hidden="true"></span>ESPAÑA · LEGISLATURA 29N · FUENTES OFICIALES</p>
-    <h1 class="hero-title"><span class="hero-phrase">Lo que prometieron.</span> <span class="hero-phrase">Lo que votan.</span> <span class="hero-accent">Lo que cambia.</span></h1>
-    <p class="hero-lead">
-      Los programas del 29N, las votaciones del Congreso, el BOE y los datos oficiales — sin opiniones y con la fuente original.
+  <section class="sb-hero">
+    <div class="sb-hero-top">
+      <p class="sb-kicker">
+        <span class:list={['sb-kicker-dot', { 'sb-kicker-dot-live': t.t0_verificada }]} aria-hidden="true"></span>
+        Edición diaria · Actualizada al cierre
+      </p>
+      <span class="sb-edition-stamp num">Corte de esta edición: {corteCorto} · BOE · Congreso · Eurostat</span>
+    </div>
+
+    <h1 class="sb-hero-title">
+      Lo que prometieron.<br />
+      Lo que votan. <em>Lo que cambia.</em>
+    </h1>
+    <p class="sb-hero-deck">
+      Marcador documental de la legislatura 29N: Gobierno, oposición, votaciones del Congreso, BOE y datos oficiales — sin opiniones y con el documento original.
     </p>
 
-    <div class="hero-metrics" aria-label="Resumen del archivo verificado">
-      <div class="hm-item">
-        <strong class="hm-num num">{commitmentsFmt}</strong>
-        <span class="hm-label">promesas de los {archivedParties.length} programas del 29N</span>
-      </div>
-      <div class="hm-item">
-        <strong class="hm-num num">{parties.length}</strong>
-        <span class="hm-label">partidos en el Congreso</span>
-      </div>
-      <div class="hm-item">
-        <strong class="hm-num num">100 %</strong>
-        <span class="hm-label">verificado con la fuente original</span>
-      </div>
-    </div>
-
-    <div class="hero-meta" aria-label="Estado temporal del archivo">
-      <span class="hm-dot hm-dot-live" aria-hidden="true"></span>
-      <span>Corte de esta edición: <strong class="num">{corteCorto}</strong></span>
-      <span class="hm-sep" aria-hidden="true">·</span>
-      <span>{t.t0_verificada && t0Entry ? `Investidura: ${t0Entry.fecha}` : 'Investidura pendiente'}</span>
+    <div class="score-strip" aria-label="Resumen del marcador documental">
+      <a class="sc-cell" href="#marcador">
+        <div class="sc-lbl">Gobierno</div>
+        <div class="sc-val">{t.t0_verificada ? 'En ejercicio' : 'En funciones'}</div>
+        <div class="sc-sub">{t.t0_verificada ? 'Investidura verificada' : 'Investidura pendiente · RD 1084/2026'}</div>
+      </a>
+      <a class="sc-cell" href="#marcador">
+        <div class="sc-lbl">Promesas 29N</div>
+        <div class="sc-val num">{commitmentsFmt}</div>
+        <div class="sc-sub">{archivedPartiesCount} programas · {parties.length} partidos</div>
+      </a>
+      <a class="sc-cell" href="#edicion-diaria">
+        <div class="sc-lbl">Congreso y BOE</div>
+        <div class="sc-val num">{boeEntries.length} BOE · {votes.length} votos</div>
+        <div class="sc-sub">Último acto: {latestBoeDate}</div>
+      </a>
+      <a class="sc-cell" href="#marcador-economico">
+        <div class="sc-lbl">{leadMacro ? 'PIB España' : 'Datos oficiales'}</div>
+        <div class="sc-val num">{leadMacro ? leadMacro.value : `${indicators.length}`}</div>
+        <div class="sc-sub">{leadMacro ? leadMacro.source : 'Series Eurostat / INE'}</div>
+      </a>
     </div>
   </section>
 
-  <section class="section" aria-label="Bloques por partido parlamentario">
-    <div class="party-head">
-      <h2>Partidos del Congreso (29N)</h2>
-      <div class="party-quick-actions">
-        <button type="button" class="party-btn" data-party="all" aria-pressed="true">Todos ({commitments.length})</button>
-        <button type="button" class="party-btn" data-party="gobierno-central" aria-pressed="false">Gobierno ({t.entradas.length} BOE)</button>
-      </div>
-    </div>
-
-    {archivedParties.length > 0 && (
-      <div class="party-blocks-featured">
-        {archivedParties.map(({ party, commitments: pc, votesCount }) => (
-          <button
-            type="button"
-            class="party-block"
-            data-party={party.id}
-            data-party-name={party.name}
-            data-party-count={pc.length}
-            aria-pressed="false"
-          >
-            <div class="pb-top">
-              <div>
-                <strong class="pb-short">{party.short}</strong>
-                <span class="pb-name">{party.name}</span>
-              </div>
-              <span class="mini-pill mini-pill-boe">Programa 29N archivado</span>
-            </div>
-            <div class="pb-tiles" aria-hidden="true">
-              {pc.slice(0, 48).map((c) => (
-                <i class:list={['pb-sq', `t-${tileTone(c.status_detail?.current)}`]}></i>
-              ))}
-              {pc.length > 48 && <span class="pb-more num">+{pc.length - 48}</span>}
-            </div>
-            <div class="pb-foot num">
-              <span><strong>{pc.length}</strong> promesas</span>
-              <span>{votesCount} votos</span>
-            </div>
+  <section class="scoreboard-sec" id="marcador" aria-label="Marcador de la legislatura">
+    <div class="sb-head">
+      <h2>Marcador de la legislatura</h2>
+      <div class="sb-controls">
+        <div class="sb-tabs" role="tablist" aria-label="Vista del marcador">
+          <button type="button" class="sb-tab" data-sb-mode="parties" aria-pressed="true">
+            Por partido ({parties.length})
           </button>
-        ))}
+          <button type="button" class="sb-tab" data-sb-mode="topics" aria-pressed="false">
+            Por tema ({explainer.temas.length})
+          </button>
+        </div>
+        <label class="sb-search">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" />
+          </svg>
+          <input id="sb-filter" type="search" placeholder="Filtrar partido o tema…" aria-label="Filtrar partido o tema" />
+        </label>
       </div>
-    )}
-
-    {pendingParties.length > 0 && (
-      <div class="party-blocks-pending" aria-label="Partidos en coalición estatal o pendientes de archivo">
-        {pendingParties.map(({ party }) => (
-          <a
-            class="party-block-mini party-block-link"
-            href={`/compromisos/${party.id}/`}
-            title={party.name}
-          >
-            <span class="pb-mini-name"><strong>{party.short}</strong>{party.name !== party.short && <small>{party.name}</small>}</span>
-            <span class="pb-mini-state">{party.id === 'upn' ? 'Coalición UPN–PP (Navarra)' : 'Programa pendiente'}</span>
-          </a>
-        ))}
-      </div>
-    )}
-
-    <div class="party-notice hidden" id="party-notice" aria-live="polite"></div>
-  </section>
-
-  <section class="section" aria-label="Mapa de compromisos por sección">
-    <div class="party-head">
-      <h2>Mapa por sección</h2>
-      <span class="small muted num" id="section-summary">
-        {commitments.length} promesas · {votes.length} votaciones · {t.entradas.length} actos BOE
-      </span>
     </div>
 
-    <div class="section-map-box">
-      <div class="section-map-head">
-        <span>1 casilla = 1 promesa oficial verificada · Toca una casilla para ver la cita literal</span>
-        <button type="button" class="clear-sec-btn hidden" id="clear-section">Ver las 12 secciones ×</button>
+    <div class="gov-note-line" id="gov-note-line">
+      <div>
+        <strong>{t.t0_verificada ? 'Gobierno en ejercicio' : 'Gobierno en funciones · Investidura pendiente.'}</strong>{' '}
+        {t.t0_verificada
+          ? 'El Ejecutivo y la oposición se muestran según los decretos de nombramiento del BOE.'
+          : 'Cuando se verifique la investidura en el BOE, el Gobierno aparecerá separado de la oposición y el resto de grupos.'}
       </div>
-
-      <div class="section-grid">
-        {sectionCards.map(({ tema, tiles, eventsCount, votesCount, indicatorsCount }) => (
-          <div
-            class="sec-card"
-            data-section={tema.id}
-            data-events={eventsCount}
-            data-votes={votesCount}
-            data-indicators={indicatorsCount}
-          >
-            <div class="sec-card-top">
-              <button type="button" class="sec-filter-link" data-section-btn={tema.id}>{tema.titulo}</button>
-              <a class="sec-open-link" href={`/explicador/${tema.id}/`} aria-label={`Abrir sección ${tema.titulo}`}>→</a>
-            </div>
-
-            {tiles.length > 0 ? (
-              <div class="tile-grid" aria-label={`${tiles.length} promesas en ${tema.titulo}`}>
-                {tiles.map((tl) => (
-                  <button
-                    type="button"
-                    class:list={['tile', `t-${tl.tone}`]}
-                    data-tile-party={tl.partyId}
-                    data-tile-key={tl.key}
-                    aria-label={tl.label}
-                    title={tl.label}
-                  />
-                ))}
-              </div>
-            ) : (
-              <div class="tile-empty" aria-label={`Sin promesas verificadas en ${tema.titulo}`}>
-                <span class="tile t-open" aria-hidden="true"></span>
-                <span>0 promesas verificadas</span>
-              </div>
-            )}
-
-            <div class="sec-card-foot">
-              <span class="mini-pill" data-sec-count={tema.id}>{tiles.length} {tiles.length === 1 ? 'promesa' : 'promesas'}</span>
-              {eventsCount > 0 && <span class="mini-pill mini-pill-boe">{eventsCount} BOE</span>}
-              {votesCount > 0 && <span class="mini-pill mini-pill-vote">{votesCount} voto{votesCount === 1 ? '' : 's'}</span>}
-              {indicatorsCount > 0 && <span class="mini-pill mini-pill-data">{indicatorsCount} serie</span>}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div class="tile-inspector hidden" id="tile-inspector" aria-live="polite">
-        <div class="tile-inspector-top">
-          <div class="tile-inspector-body">
-            <div class="tile-inspector-meta" id="ti-meta"></div>
-            <strong id="ti-title"></strong>
-            <p id="ti-quote"></p>
-          </div>
-          <div class="tile-inspector-actions">
-            <a class="copy-btn hidden" id="ti-pdf" href="#" target="_blank" rel="noopener noreferrer">Abrir PDF ↗</a>
-            <a class="copy-btn" id="ti-link" href="/compromisos/">Ver sección →</a>
-          </div>
-        </div>
-        <a class="ti-proof-link hidden" id="ti-proof-link" href="#" target="_blank" rel="noopener noreferrer" title="Abrir recorte a tamaño completo">
-          <img class="ti-proof-img" id="ti-proof-img" src="" alt="Recorte verificado del programa oficial" />
-        </a>
-      </div>
-
-      <div class="tile-legend" aria-label="Leyenda de estados verificables">
-        <span><i class="swatch t-met"></i>Regla cumplida + dato</span>
-        <span><i class="swatch t-boe"></i>En curso / acto BOE</span>
-        <span><i class="swatch t-open"></i>Sin datos todavía</span>
-        <span><i class="swatch t-miss"></i>No cumplido / retirado</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="party-head">
-      <h2>Eje cronológico verificado</h2>
-      <span class="small muted" id="timeline-filter-label">Mostrando todos los registros</span>
+      <span class="gov-note-meta">Proyectos de ley (Gobierno) · Proposiciones de ley y PNL (Congreso)</span>
     </div>
 
-    <div class="vtl">
-      {!t.t0_verificada && (
-        <div class="vtl-milestone" data-keep-milestone="true">
-          <span class="vtl-dot vtl-dot-pending" aria-hidden="true"></span>
-          <div class="vtl-milestone-body">
-            <strong>Ancla T0 · Toma de posesión</strong>
-            <span>{t.mensaje_t0}. El archivo solo fija T0 cuando el nombramiento conste en el BOE.</span>
-          </div>
-        </div>
-      )}
+    <div class="groups-eyebrow" id="groups-eyebrow">
+      <span class="be-label">Congreso · {parties.length} partidos del 29N</span>
+      <span class="be-note">Promesas archivadas · Iniciativas (PL/PNL) · Votos nominales</span>
+    </div>
 
-      {t.entradas.length === 0 && !t.votacion ? (
-        <div class="vtl-milestone">
-          <span class="vtl-dot vtl-dot-pending" aria-hidden="true"></span>
-          <div class="vtl-milestone-body">
-            <strong>Todavía no hay actuaciones verificadas</strong>
-            <span>Cuando existan actos o votaciones verificadas con fecha completa aparecerán aquí con su respaldo documental.</span>
-          </div>
-        </div>
-      ) : (
-        t.entradas.map((e) => {
-          const secs = sectionsForTopics(e.topic);
-          const secIds = secs.map((s) => s.id).join(',');
-          const actorIds = actorIdsForEntry(e).join(',');
-          const dotClass =
-            e.tipo === 'ancla'
-              ? 'vtl-dot-gold'
-              : e.tipo === 'votacion_parlamentaria'
-                ? 'vtl-dot-blue'
-                : 'vtl-dot-ink';
-          const quotePreview = shortQuote(e.highlight?.quote ?? e._snapshot?.cita);
-          return (
-            <article class="vtl-item" data-vtl-sections={secIds} data-vtl-actors={actorIds}>
-              <span class:list={['vtl-dot', dotClass]} aria-hidden="true"></span>
-              <div class="vtl-meta">
-                <time class="vtl-date num">{e.fecha}</time>
-                <span class="source-tag">{e.source?.publisher ?? 'Fuente oficial'}</span>
-                <span class="small muted">
-                  {e.tipo === 'ancla'
-                    ? 'Ancla documental'
-                    : e.tipo === 'votacion_parlamentaria'
-                      ? 'Votación en el Congreso'
-                      : 'Actuación documentada'}
-                </span>
-                {secs.map((sec) => (
-                  <a class="sec-tag" href={`/explicador/${sec.id}/`}>{sec.titulo}</a>
-                ))}
-              </div>
-              <p class="statement-title">{e.titulo}</p>
-
-              {quotePreview && (
-                <p class="vtl-quote">«{quotePreview}»</p>
-              )}
-
-              {e.tipo === 'votacion_parlamentaria' && e.totales && (
-                <div class="vote-box">
-                  <div class="vote-totals num">
-                    <strong>Resultado: {e.resultado}</strong>
-                    <span>Sí {e.totales.si} · No {e.totales.no} · Abst. {e.totales.abstencion} · No vota {e.totales.no_vota}</span>
+    <div class="sb-table-wrap">
+      <table class="sb-table" id="sb-table">
+        <thead>
+          <tr>
+            <th>Grupo / Partido</th>
+            <th>Promesas 29N</th>
+            <th class="num sb-col-hide-sm">Iniciativas (PL/PNL)</th>
+            <th class="num sb-col-hide-sm">Votos Congreso</th>
+            <th class="num">Programa</th>
+          </tr>
+        </thead>
+        <tbody id="sb-tbody">
+          {partyRows.slice(0, 6).map((p) => {
+            const pct = Math.round((p.count / maxPartyCount) * 100);
+            return (
+              <tr class="sb-row" data-party-row={p.id}>
+                <td>
+                  <div class="party-cell">
+                    <span class="party-bar-v" style={`--c:${p.color}`}></span>
+                    <span class="party-name">{p.name}</span>
+                    {p.note && <span class="party-tag">{p.note}</span>}
                   </div>
-                  {e.por_partido && e.por_partido.length > 0 && (
-                    <div class="vote-parties">
-                      {e.por_partido.map((pv) => (
-                        <span class="vote-chip" data-vote-party={pv.party_actor_id}>
-                          <strong>{pv.grupo}</strong>: {pv.sentido.replace('_', ' ')} ({pv.si}/{pv.no}/{pv.abstencion})
-                        </span>
-                      ))}
+                </td>
+                <td>
+                  <div class="bar-cell">
+                    <span class="bar-num num">{p.count || '—'}</span>
+                    <div class="bar-track" aria-hidden="true">
+                      <div class="bar-fill" style={`width:${pct}%;--c:${p.color}`}></div>
                     </div>
-                  )}
-                </div>
-              )}
+                  </div>
+                </td>
+                <td class="num sb-col-hide-sm"><span class="sb-muted-cell">—</span></td>
+                <td class="num sb-col-hide-sm"><span class="sb-muted-cell num">{p.votesCount || '—'}</span></td>
+                <td class="num"><a class="dive-link" href={p.href}>Ver programa →</a></td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
 
-              {e.caveats && <p class="small muted caveats">{e.caveats}</p>}
+    <div class="sb-more" id="sb-more">
+      <span id="sb-hint">Pulsa cualquier partido para ver una medida verificada con su recorte original.</span>
+      <button type="button" class="sb-more-btn" id="sb-toggle-all">Ver los {parties.length} partidos ↓</button>
+    </div>
+  </section>
 
-              <div class="chain-ticks" aria-label="Cadena documental">
-                <span class="ctick ctick-ok">{e.tipo === 'votacion_parlamentaria' ? 'Acta Congreso ✓' : 'Documento BOE ✓'}</span>
-                <span class="ctick ctick-ok">Cita literal ✓</span>
-                <span class="ctick ctick-wait">Votación Congreso …</span>
-              </div>
+  <section class="daily-split" id="edicion-diaria">
+    <div>
+      <p class="sec-eyebrow">Edición del día · Últimos movimientos oficiales</p>
 
-              <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(e)} recordId={e.id} /></details>
-            </article>
-          );
-        })
-      )}
+      {t.entradas.map((e) => {
+        const quotePreview = shortQuote(e.highlight?.quote ?? e._snapshot?.cita, 190);
+        const tagLabel =
+          e.tipo === 'votacion_parlamentaria'
+            ? 'Congreso'
+            : e.tipo === 'ancla'
+              ? 'Ancla'
+              : 'BOE';
+        return (
+          <article class="feed-item">
+            <div class="feed-date num">
+              {formatDateShort(e.fecha)}
+              <br />
+              <span class:list={['feed-tag', { 'feed-tag-vote': e.tipo === 'votacion_parlamentaria' }]}>{tagLabel}</span>
+            </div>
+            <div>
+              <h3 class="feed-title">{e.titulo}</h3>
+              {quotePreview && <p class="feed-sub">«{quotePreview}»</p>}
+              {e.caveats && <p class="small muted" style="margin:.25rem 0 .45rem">{e.caveats}</p>}
+              <details class="evidence">
+                <summary>Ver documento y respaldo</summary>
+                <EvidencePlate snapshot={snapshot(e)} recordId={e.id} />
+              </details>
+            </div>
+          </article>
+        );
+      })}
 
-      {t.votacion ? (
-        <article class="vtl-item vtl-item-cut" data-vtl-sections="" data-vtl-actors="gobierno-central">
-          <span class="vtl-dot vtl-dot-blue" aria-hidden="true"></span>
-          <div class="vtl-meta">
-            <time class="vtl-date num">{t.votacion.fecha}</time>
-            <span class="source-tag">{t.votacion.source?.publisher ?? 'BOE'}</span>
-            <span class="small muted">Convocatoria electoral</span>
-          </div>
-          <p class="statement-title">Votación convocada para {t.votacion.fecha}</p>
-          <p class="small muted">Convocatoria documentada; no prueba que el acto se haya celebrado.</p>
-          <details class="evidence"><summary>Ver respaldo</summary><EvidencePlate snapshot={snapshot(t.votacion)} /></details>
-        </article>
-      ) : (
-        <div class="vtl-milestone" data-keep-milestone="true">
-          <span class="vtl-dot vtl-dot-pending" aria-hidden="true"></span>
-          <div class="vtl-milestone-body">
-            <strong>Próxima votación electoral</strong>
-            <span>{t.mensaje_votacion}.</span>
-          </div>
+      <article class="feed-item">
+        <div class="feed-date num">
+          29 nov 2026
+          <br />
+          <span class="feed-tag feed-tag-muted">29N</span>
         </div>
-      )}
+        <div>
+          <h3 class="feed-title">Línea de salida archivada: {commitmentsFmt} promesas de {archivedPartiesCount} programas oficiales</h3>
+          <p class="feed-sub">Cada medida queda fijada con su cita literal y recorte visual del PDF original para contrastarla durante toda la legislatura.</p>
+          <a class="dive-link" href="/compromisos/">Explorar los {parties.length} partidos →</a>
+        </div>
+      </article>
+
+      <div class="feed-status-note">
+        <strong>Estado institucional:</strong>{' '}
+        {!t.t0_verificada ? `${t.mensaje_t0}. ` : ''}
+        {!t.votacion ? `${t.mensaje_votacion}.` : `Convocatoria verificada: ${t.votacion.fecha}.`}
+      </div>
     </div>
 
-    <div class="empty hidden" id="vtl-empty">
-      <p class="empty-title">Sin actuaciones ni votaciones verificadas para este filtro</p>
-      <p>Las promesas del programa aparecen en el mapa de secciones superior; las votaciones nominales del Congreso se incorporarán al eje cronológico cuando se archiven las actas abiertas.</p>
-    </div>
+    <aside id="marcador-economico">
+      <p class="sec-eyebrow">Marcador económico · Datos oficiales</p>
+      <div class="macro-card">
+        {macroRows.map((m) => (
+          <div class="macro-row">
+            <div>
+              <div class="mr-name">{m.name}</div>
+              <div class="mr-src">{m.source}{m.rawDetail ? ` · ${m.rawDetail}` : ''}</div>
+            </div>
+            <div class="mr-val num">{m.value}</div>
+          </div>
+        ))}
+        <div class="macro-row">
+          <div>
+            <div class="mr-name">IPC interanual</div>
+            <div class="mr-src">INE · Serie oficial</div>
+          </div>
+          <div class="mr-pending">Próxima carga</div>
+        </div>
+        <div class="macro-row">
+          <div>
+            <div class="mr-name">Tasa de paro (EPA)</div>
+            <div class="mr-src">INE · Trimestral</div>
+          </div>
+          <div class="mr-pending">Próxima carga</div>
+        </div>
+        <div class="macro-row">
+          <div>
+            <div class="mr-name">Índice de precios de vivienda</div>
+            <div class="mr-src">INE · IPV</div>
+          </div>
+          <div class="mr-pending">Próxima carga</div>
+        </div>
+        <div class="macro-foot">
+          <a class="dive-link" href="/indicadores/">Ver series oficiales e histórico →</a>
+        </div>
+      </div>
+
+      <div class="reading-note">
+        <p>{t.nota} <a href="/metodologia/">Cómo se verifica este archivo</a></p>
+      </div>
+    </aside>
   </section>
 
-  <section class="reading-note">
-    <p>{t.nota} <a href="/metodologia/">Cómo funciona esto</a></p>
-  </section>
-
-  <script type="application/json" id="tile-data" set:html={JSON.stringify(tilePayload).replace(/</g, '\\u003c')}></script>
+  <script type="application/json" id="tile-data" set:html={JSON.stringify(scoreboardData).replace(/</g, '\\u003c')}></script>
 </BaseLayout>
 
 <script>
   (() => {
-    let activeParty = 'all';
-    let activeSection = '';
-
-    const tileDataEl = document.getElementById('tile-data');
-    const tileData: Record<string, {
-      partyShort: string;
-      section: string;
-      sourceSection: string;
-      status: string;
+    interface PartySample {
+      id: string;
       title: string;
       quote: string;
-      href: string;
+      section: string;
+      page?: number;
       proofImg?: string;
-      proofPage?: number;
       pdfUrl?: string;
-    }> = tileDataEl ? JSON.parse(tileDataEl.textContent || '{}') : {};
+    }
+    interface PartyRow {
+      id: string;
+      name: string;
+      fullName: string;
+      count: number;
+      votesCount: number;
+      color: string;
+      note: string;
+      href: string;
+      sample: PartySample | null;
+    }
+    interface TopicRow {
+      id: string;
+      name: string;
+      count: number;
+      partiesCount: number;
+      boeCount: number;
+      href: string;
+    }
+    interface Payload {
+      parties: PartyRow[];
+      topics: TopicRow[];
+      maxPartyCount: number;
+      maxTopicCount: number;
+    }
 
-    const partyBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-party]'));
-    const secCards = Array.from(document.querySelectorAll<HTMLElement>('.sec-card'));
-    const secBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-section-btn]'));
-    const clearSecBtn = document.getElementById('clear-section');
-    const items = Array.from(document.querySelectorAll<HTMLElement>('.vtl-item'));
-    const vtlEmpty = document.getElementById('vtl-empty');
-    const filterLabel = document.getElementById('timeline-filter-label');
-    const sectionSummary = document.getElementById('section-summary');
-    const partyNotice = document.getElementById('party-notice');
+    const rawEl = document.getElementById('tile-data');
+    if (!rawEl) return;
+    const data = JSON.parse(rawEl.textContent || '{}') as Payload;
 
-    const inspector = document.getElementById('tile-inspector');
-    const tiMeta = document.getElementById('ti-meta');
-    const tiTitle = document.getElementById('ti-title');
-    const tiQuote = document.getElementById('ti-quote');
-    const tiLink = document.getElementById('ti-link') as HTMLAnchorElement | null;
-    const tiPdf = document.getElementById('ti-pdf') as HTMLAnchorElement | null;
-    const tiProofLink = document.getElementById('ti-proof-link') as HTMLAnchorElement | null;
-    const tiProofImg = document.getElementById('ti-proof-img') as HTMLImageElement | null;
-    const tiles = Array.from(document.querySelectorAll<HTMLButtonElement>('.tile[data-tile-key]'));
+    const tableEl = document.getElementById('sb-table');
+    const filterEl = document.getElementById('sb-filter') as HTMLInputElement | null;
+    const toggleBtn = document.getElementById('sb-toggle-all') as HTMLButtonElement | null;
+    const hintEl = document.getElementById('sb-hint');
+    const eyebrowEl = document.getElementById('groups-eyebrow');
+    const modeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-sb-mode]'));
 
-    function applyFilters() {
-      let visibleEvents = 0;
-      for (const item of items) {
-        const secs = (item.dataset.vtlSections || '').split(',').filter(Boolean);
-        const actors = (item.dataset.vtlActors || '').split(',').filter(Boolean);
-        const matchSec = !activeSection || secs.includes(activeSection);
-        const matchParty =
-          activeParty === 'all' ||
-          actors.includes(activeParty) ||
-          (activeParty === 'gobierno-central' && (actors.includes('gobierno-central') || actors.includes('miteco') || actors.includes('moncloa') || actors.includes('hacienda')));
-        const show = matchSec && matchParty;
-        item.classList.toggle('hidden', !show);
-        if (show) visibleEvents += 1;
-      }
+    let mode: 'parties' | 'topics' = 'parties';
+    let showAll = false;
+    let openPartyId: string | null = null;
 
-      let totalVisiblePromises = 0;
-      for (const card of secCards) {
-        const secId = card.dataset.section || '';
-        card.classList.toggle('sec-card-active', activeSection === secId);
-        const cardTiles = Array.from(card.querySelectorAll<HTMLElement>('.tile[data-tile-party]'));
-        let secMatched = 0;
-        cardTiles.forEach((tEl) => {
-          const tp = tEl.dataset.tileParty || '';
-          const match = activeParty === 'all' || tp === activeParty;
-          tEl.classList.toggle('hidden', !match);
-          if (match) secMatched += 1;
+    function esc(s: string): string {
+      return s
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render() {
+      if (!tableEl) return;
+      const q = (filterEl?.value || '').trim().toLowerCase();
+
+      if (mode === 'parties') {
+        if (eyebrowEl) eyebrowEl.classList.remove('hidden');
+        const filtered = data.parties.filter(
+          (p) => !q || p.name.toLowerCase().includes(q) || p.fullName.toLowerCase().includes(q),
+        );
+        const visible = showAll || q ? filtered : filtered.slice(0, 6);
+
+        if (toggleBtn) {
+          toggleBtn.classList.toggle('hidden', Boolean(q) || filtered.length <= 6);
+          toggleBtn.textContent = showAll ? 'Mostrar menos ↑' : `Ver los ${data.parties.length} partidos ↓`;
+        }
+        if (hintEl) {
+          hintEl.textContent = 'Pulsa cualquier partido para ver una medida verificada con su recorte original.';
+        }
+
+        const rowsHtml = visible
+          .map((p) => {
+            const pct = Math.round((p.count / data.maxPartyCount) * 100);
+            const isOpen = openPartyId === p.id;
+            const s = p.sample;
+            const drawer =
+              isOpen && s
+                ? `<tr class="dive-row">
+                    <td colspan="5">
+                      <div class="dive-inner" style="--c:${p.color}">
+                        <div>
+                          <div class="dive-kicker">${esc(p.fullName)}${s.page ? ` · PDF pág. ${s.page}` : ''}</div>
+                          <div class="dive-title">${esc(s.title)}</div>
+                          ${s.quote ? `<p class="dive-quote">«${esc(s.quote)}»</p>` : ''}
+                          <div class="dive-actions">
+                            <a class="dive-link" href="${esc(p.href)}">Abrir las ${p.count} medidas de ${esc(p.name)} →</a>
+                            ${s.pdfUrl ? `<a class="dive-link" href="${esc(s.pdfUrl)}${s.page ? `#page=${s.page}` : ''}" target="_blank" rel="noopener noreferrer">Abrir PDF original ↗</a>` : ''}
+                          </div>
+                        </div>
+                        ${
+                          s.proofImg
+                            ? `<a class="dive-proof-link" href="${esc(s.proofImg)}" target="_blank" rel="noopener noreferrer" title="Abrir recorte completo">
+                                 <img src="${esc(s.proofImg)}" alt="Recorte original de ${esc(p.name)}" loading="lazy" />
+                               </a>`
+                            : ''
+                        }
+                      </div>
+                    </td>
+                  </tr>`
+                : isOpen
+                  ? `<tr class="dive-row">
+                      <td colspan="5">
+                        <div class="dive-inner" style="--c:${p.color}">
+                          <div>
+                            <div class="dive-kicker">${esc(p.fullName)}</div>
+                            <div class="dive-title">${p.id === 'upn' ? 'Coalición UPN–PP en Navarra' : 'Programa pendiente de archivo'}</div>
+                            <div class="dive-actions">
+                              <a class="dive-link" href="${esc(p.href)}">Ver ficha del partido →</a>
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+                    </tr>`
+                  : '';
+
+            return `<tr class="sb-row ${isOpen ? 'is-open' : ''}" data-party-row="${esc(p.id)}">
+                <td>
+                  <div class="party-cell">
+                    <span class="party-bar-v" style="--c:${p.color}"></span>
+                    <span class="party-name">${esc(p.name)}</span>
+                    ${p.note ? `<span class="party-tag">${esc(p.note)}</span>` : ''}
+                  </div>
+                </td>
+                <td>
+                  <div class="bar-cell">
+                    <span class="bar-num num">${p.count || '—'}</span>
+                    <div class="bar-track" aria-hidden="true">
+                      <div class="bar-fill" style="width:${pct}%;--c:${p.color}"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="num sb-col-hide-sm"><span class="sb-muted-cell">—</span></td>
+                <td class="num sb-col-hide-sm"><span class="sb-muted-cell num">${p.votesCount || '—'}</span></td>
+                <td class="num"><a class="dive-link" href="${esc(p.href)}" data-stop-row="1">Ver programa →</a></td>
+              </tr>${drawer}`;
+          })
+          .join('');
+
+        tableEl.innerHTML = `
+          <thead>
+            <tr>
+              <th>Grupo / Partido</th>
+              <th>Promesas 29N</th>
+              <th class="num sb-col-hide-sm">Iniciativas (PL/PNL)</th>
+              <th class="num sb-col-hide-sm">Votos Congreso</th>
+              <th class="num">Programa</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml || '<tr><td colspan="5" class="muted">Sin partidos que coincidan con el filtro.</td></tr>'}</tbody>
+        `;
+
+        tableEl.querySelectorAll<HTMLTableRowElement>('tr[data-party-row]').forEach((tr) => {
+          tr.addEventListener('click', (ev) => {
+            const target = ev.target as HTMLElement | null;
+            if (target?.closest('[data-stop-row]')) return;
+            const id = tr.dataset.partyRow || null;
+            openPartyId = openPartyId === id ? null : id;
+            render();
+          });
         });
-        totalVisiblePromises += secMatched;
-        const countEl = card.querySelector<HTMLElement>(`[data-sec-count="${secId}"]`);
-        if (countEl) {
-          countEl.textContent = `${secMatched} ${secMatched === 1 ? 'promesa' : 'promesas'}`;
+      } else {
+        if (eyebrowEl) eyebrowEl.classList.add('hidden');
+        const filtered = data.topics.filter((tRow) => !q || tRow.name.toLowerCase().includes(q));
+        const visible = showAll || q ? filtered : filtered.slice(0, 7);
+
+        if (toggleBtn) {
+          toggleBtn.classList.toggle('hidden', Boolean(q) || filtered.length <= 7);
+          toggleBtn.textContent = showAll ? 'Mostrar menos ↑' : `Ver los ${data.topics.length} temas ↓`;
         }
-      }
-
-      if (sectionSummary) {
-        sectionSummary.textContent = `${totalVisiblePromises} ${totalVisiblePromises === 1 ? 'promesa' : 'promesas'} · ${visibleEvents} ${visibleEvents === 1 ? 'acto' : 'actos'} en eje`;
-      }
-
-      if (clearSecBtn) clearSecBtn.classList.toggle('hidden', !activeSection);
-      if (vtlEmpty) vtlEmpty.classList.toggle('hidden', visibleEvents > 0 || items.length === 0);
-
-      const parts: string[] = [];
-      const activeBtn = partyBtns.find((b) => b.dataset.party === activeParty);
-      if (activeParty !== 'all') {
-        const name = activeBtn?.dataset.partyName || activeBtn?.textContent?.trim() || activeParty;
-        parts.push(name);
-      }
-      if (activeSection) {
-        const btn = secBtns.find((b) => b.dataset.sectionBtn === activeSection);
-        parts.push(`Sección: ${btn?.textContent?.trim() ?? activeSection}`);
-      }
-      if (filterLabel) {
-        filterLabel.textContent = parts.length ? `${parts.join(' · ')} (${visibleEvents} actos)` : 'Mostrando todos los registros';
-      }
-
-      if (partyNotice) {
-        const count = Number(activeBtn?.dataset.partyCount || '0');
-        if (activeParty !== 'all' && activeParty !== 'gobierno-central' && count === 0) {
-          const name = activeBtn?.dataset.partyName || activeBtn?.title || activeParty;
-          partyNotice.textContent = `${name}: programa 29N y votaciones nominales del Congreso todavía pendientes de archivo en corpus/. Cuando se incorporen, sus casillas se activarán aquí automáticamente.`;
-          partyNotice.classList.remove('hidden');
-        } else {
-          partyNotice.classList.add('hidden');
+        if (hintEl) {
+          hintEl.textContent = 'Cada tema agrupa los compromisos del 29N por ámbito para compararlos entre partidos.';
         }
+
+        const rowsHtml = visible
+          .map((tRow) => {
+            const pct = Math.round((tRow.count / data.maxTopicCount) * 100);
+            return `<tr class="sb-row" data-topic-href="${esc(tRow.href)}">
+                <td><span class="party-name">${esc(tRow.name)}</span></td>
+                <td>
+                  <div class="bar-cell">
+                    <span class="bar-num num">${tRow.count}</span>
+                    <div class="bar-track" aria-hidden="true">
+                      <div class="bar-fill" style="width:${pct}%;--c:var(--ink)"></div>
+                    </div>
+                  </div>
+                </td>
+                <td class="num sb-col-hide-sm"><span class="sb-muted-cell num">${tRow.partiesCount}</span></td>
+                <td class="num sb-col-hide-sm"><span class="sb-muted-cell num">${tRow.boeCount || '—'}</span></td>
+                <td class="num"><a class="dive-link" href="${esc(tRow.href)}">Explorar tema →</a></td>
+              </tr>`;
+          })
+          .join('');
+
+        tableEl.innerHTML = `
+          <thead>
+            <tr>
+              <th>Tema</th>
+              <th>Medidas 29N</th>
+              <th class="num sb-col-hide-sm">Partidos</th>
+              <th class="num sb-col-hide-sm">Actos BOE</th>
+              <th class="num">Explicador</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml || '<tr><td colspan="5" class="muted">Sin temas que coincidan con el filtro.</td></tr>'}</tbody>
+        `;
+
+        tableEl.querySelectorAll<HTMLTableRowElement>('tr[data-topic-href]').forEach((tr) => {
+          tr.addEventListener('click', (ev) => {
+            const target = ev.target as HTMLElement | null;
+            if (target?.closest('a')) return;
+            const href = tr.dataset.topicHref;
+            if (href) window.location.href = href;
+          });
+        });
       }
     }
 
-    partyBtns.forEach((btn) => {
+    modeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
-        const clicked = btn.dataset.party || 'all';
-        activeParty = activeParty === clicked && clicked !== 'all' ? 'all' : clicked;
-        partyBtns.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.party || 'all') === activeParty)));
-        if (inspector) inspector.classList.add('hidden');
-        applyFilters();
+        mode = btn.dataset.sbMode === 'topics' ? 'topics' : 'parties';
+        modeBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sbMode === mode)));
+        showAll = false;
+        openPartyId = null;
+        render();
       });
     });
 
-    secBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const secId = btn.dataset.sectionBtn || '';
-        activeSection = activeSection === secId ? '' : secId;
-        applyFilters();
-      });
+    toggleBtn?.addEventListener('click', () => {
+      showAll = !showAll;
+      render();
     });
 
-    clearSecBtn?.addEventListener('click', () => {
-      activeSection = '';
-      applyFilters();
+    filterEl?.addEventListener('input', () => {
+      openPartyId = null;
+      render();
     });
 
-    tiles.forEach((tile) => {
-      tile.addEventListener('click', () => {
-        tiles.forEach((tEl) => tEl.classList.remove('tile-selected'));
-        tile.classList.add('tile-selected');
-        const info = tileData[tile.dataset.tileKey || ''];
-        if (info && inspector && tiMeta && tiTitle && tiQuote && tiLink) {
-          const orig = info.sourceSection ? ` · Epígrafe original: ${info.sourceSection}` : '';
-          const pageTxt = info.proofPage ? ` · PDF pág. ${info.proofPage}` : '';
-          tiMeta.textContent = `${info.partyShort} · ${info.section}${orig}${pageTxt} · Estado: ${info.status.replace('_', ' ')}`;
-          tiTitle.textContent = info.title;
-          tiQuote.textContent = info.quote ? `«${info.quote}»` : '';
-          tiLink.href = info.href || '/compromisos/';
-          if (tiPdf) {
-            if (info.pdfUrl) {
-              tiPdf.href = `${info.pdfUrl}${info.proofPage ? `#page=${info.proofPage}` : ''}`;
-              tiPdf.textContent = info.proofPage ? `PDF pág. ${info.proofPage} ↗` : 'Abrir PDF ↗';
-              tiPdf.classList.remove('hidden');
-            } else {
-              tiPdf.classList.add('hidden');
-            }
-          }
-          if (tiProofLink && tiProofImg) {
-            if (info.proofImg) {
-              tiProofImg.src = info.proofImg;
-              tiProofLink.href = info.proofImg;
-              tiProofLink.classList.remove('hidden');
-            } else {
-              tiProofLink.classList.add('hidden');
-            }
-          }
-          inspector.classList.remove('hidden');
-        }
-      });
-    });
+    render();
   })();
 </script>

@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { proofFor, readData, type EvidenceRecord, type PartyActor } from '../../lib/data';
+import { partyColor, proofFor, readData, type EvidenceRecord, type PartyActor } from '../../lib/data';
 
 interface Tema { id: string; titulo: string; topics: string[] }
 
@@ -8,50 +8,54 @@ const parties = readData<PartyActor[]>('parties', []);
 const explainer = readData<{ temas: Tema[] }>('explainer', { temas: [] });
 const items = readData<EvidenceRecord[]>('commitments', []).filter((x) => x.status === 'verified');
 
-const byParty = parties.map((p) => {
-  const list = items.filter((c) => c.attribution?.party_actor_id === p.id);
-  const firstProof = list.length ? proofFor(list[0].id) : undefined;
-  return {
-    party: p,
-    count: list.length,
-    pdfUrl: firstProof?.pdf_url ?? list[0]?.source?.url,
-    isCoalitionUpn: p.id === 'upn',
-  };
-});
+const byParty = parties
+  .map((p) => {
+    const list = items.filter((c) => c.attribution?.party_actor_id === p.id);
+    const firstProof = list.length ? proofFor(list[0].id) : undefined;
+    return {
+      party: p,
+      count: list.length,
+      color: partyColor(p.id),
+      pdfUrl: firstProof?.pdf_url ?? list[0]?.source?.url,
+      isCoalitionUpn: p.id === 'upn',
+    };
+  })
+  .sort((a, b) => b.count - a.count || a.party.short.localeCompare(b.party.short, 'es'));
 
-const sectionCounts = explainer.temas.map((tema) => {
-  const tset = new Set(tema.topics ?? []);
-  const count = items.filter((c) => (c.topic ?? []).some((tp) => tset.has(tp))).length;
-  return { tema, count };
-});
+const sectionCounts = explainer.temas
+  .map((tema) => {
+    const tset = new Set(tema.topics ?? []);
+    const count = items.filter((c) => (c.topic ?? []).some((tp) => tset.has(tp))).length;
+    return { tema, count };
+  })
+  .sort((a, b) => b.count - a.count);
 ---
 <BaseLayout title="Compromisos">
   <section class="question">
-    <h2>Qué prometió cada partido en su programa oficial (29N 2026)</h2>
+    <h2>Programas electorales · 29N 2026</h2>
     <p class="lead">
-      Archivo de <strong>{items.length}</strong> compromisos verificados extraídos literalmente de los documentos
-      oficiales en PDF de los partidos del Congreso. Selecciona un partido para consultar cada medida con su
-      recorte visual resaltado.
+      Archivo de <strong>{items.length.toLocaleString('es-ES')}</strong> compromisos verificados extraídos literalmente de los documentos
+      oficiales de los partidos del Congreso. Selecciona un partido para consultar cada medida con su recorte visual resaltado.
     </p>
   </section>
 
   <section class="section">
-    <h2>Programas oficiales por partido</h2>
+    <h2>Programas por partido</h2>
     <div class="party-blocks-featured">
-      {byParty.map(({ party, count, pdfUrl, isCoalitionUpn }) => (
-        <a class="party-block party-block-link" href={`/compromisos/${party.id}/`}>
+      {byParty.map(({ party, count, color, pdfUrl, isCoalitionUpn }) => (
+        <a class="party-block party-block-link" style={`--c:${color}`} href={`/compromisos/${party.id}/`}>
           <div class="pb-top">
             <div>
               <strong class="pb-short">{party.short}</strong>
-              <span class="pb-name">{party.name}</span>
+              {party.name !== party.short && <span class="pb-name">{party.name}</span>}
             </div>
             <span class:list={['mini-pill', count > 0 ? 'mini-pill-boe' : 'mini-pill-neutral']}>
               {count > 0 ? `${count} medidas` : isCoalitionUpn ? 'Coalición UPN–PP' : 'Pendiente'}
             </span>
           </div>
           <div class="pb-foot num">
-            <span>{count > 0 ? 'Ver compromisos y recortes PDF →' : isCoalitionUpn ? 'Programa conjunto UPN–PP (Navarra) →' : 'Sin PDF archivado'}</span>
-            {pdfUrl && <span class="muted">PDF oficial</span>}
+            <span>{count > 0 ? 'Ver compromisos y recortes →' : isCoalitionUpn ? 'Programa conjunto UPN–PP (Navarra) →' : 'Sin documento archivado'}</span>
+            {pdfUrl && <span class="muted">Fuente oficial</span>}
           </div>
         </a>
       ))}
@@ -59,7 +63,7 @@ const sectionCounts = explainer.temas.map((tema) => {
   </section>
 
   <section class="section">
-    <h2>Explorar por sección temática</h2>
+    <h2>Explorar por tema</h2>
     <div class="section-grid">
       {sectionCounts.map(({ tema, count }) => (
         <a class="sec-card sec-card-link" href={`/explicador/${tema.id}/`}>
