@@ -359,19 +359,48 @@ details.evidence[open] > .plate{animation:plate-in .18s ease-out both}
 .ip-big{font-family:var(--display);font-size:clamp(1.85rem,3vw,2.45rem);font-weight:700;letter-spacing:-.03em;line-height:1;color:var(--ink)}
 .ip-big-ctx{font-family:var(--mono);font-size:.74rem;color:var(--ink-2)}
 
-/* Apples-to-apples EU comparison bars */
-.eu-bars{display:flex;flex-direction:column;gap:.55rem;margin:.35rem 0 1rem}
+/* Apples-to-apples EU comparison bars (supports diverging 0-axis for negative values) */
+.eu-bars{display:flex;flex-direction:column;gap:.58rem;margin:.45rem 0 1.1rem}
 .eu-row{display:grid;grid-template-columns:5.6rem minmax(0,1fr) 4.4rem;gap:.7rem;align-items:center}
-.eu-lbl{font-family:var(--sans);font-size:.8rem;color:var(--ink-2);white-space:nowrap}
+.eu-lbl{font-family:var(--sans);font-size:.82rem;color:var(--ink-2);white-space:nowrap}
 .eu-row.is-es .eu-lbl{font-weight:700;color:var(--ink)}
 .eu-row.is-eu .eu-lbl{font-weight:600;color:var(--ink)}
-.eu-track{height:8px;background:var(--paper-tint);position:relative}
+.eu-track{height:10px;background:var(--paper-tint);position:relative}
 .ind-panel-soft .eu-track{background:rgba(20,23,28,.08)}
-.eu-fill{height:100%;background:var(--rule-strong)}
+.eu-zero{position:absolute;top:-3px;bottom:-3px;width:1.5px;background:var(--ink);z-index:2}
+.eu-fill{position:absolute;top:0;bottom:0;background:var(--rule-strong)}
 .eu-row.is-es .eu-fill{background:var(--crimson)}
 .eu-row.is-eu .eu-fill{background:var(--accent-rule)}
+.eu-row.is-neg .eu-fill{background:#8b939c}
 .eu-val{font-family:var(--mono);font-size:.78rem;text-align:right;color:var(--ink-2);white-space:nowrap}
 .eu-row.is-es .eu-val{font-weight:700;color:var(--ink)}
+
+/* 100% Stacked Horizontal Ribbon (PIB composition & Spending financing) */
+.ribbon-bar{display:flex;height:18px;width:100%;overflow:hidden;gap:2px;margin:.6rem 0 .7rem}
+.ribbon-seg{height:100%;min-width:3px}
+.ribbon-legend{display:flex;flex-wrap:wrap;gap:.45rem 1.25rem;margin-bottom:1rem;font-family:var(--sans);font-size:.78rem;color:var(--ink-2)}
+.rl-item{display:inline-flex;align-items:center;gap:.4rem}
+.rl-swatch{width:9px;height:9px;display:inline-block;flex:0 0 auto}
+.rl-item strong{color:var(--ink);font-weight:600}
+
+/* Paired Year-by-Year Comparison Bars (Δ PIB vs Δ Deuda, and Debt-funded spending %) */
+.yr-list{display:flex;flex-direction:column;gap:.62rem;margin:.5rem 0 1rem}
+.yr-row{display:grid;grid-template-columns:2.9rem minmax(0,1fr) 7.4rem;gap:.65rem;align-items:center}
+.yr-lbl{font-family:var(--mono);font-size:.76rem;font-weight:600;color:var(--ink)}
+.yr-bars{display:flex;flex-direction:column;gap:3px}
+.yr-track{height:8px;background:var(--paper-tint);position:relative}
+.ind-panel-soft .yr-track{background:rgba(20,23,28,.08)}
+.yr-fill-pib{position:absolute;top:0;bottom:0;background:var(--ink)}
+.yr-fill-pib-neg{position:absolute;top:0;bottom:0;background:#6d7076}
+.yr-fill-debt{position:absolute;top:0;bottom:0;background:var(--crimson)}
+.yr-fill-rev{position:absolute;top:0;bottom:0;background:#2f5d8c}
+.yr-vals{font-family:var(--mono);font-size:.71rem;text-align:right;line-height:1.35;color:var(--ink-2);white-space:nowrap}
+.yr-vals strong{color:var(--ink)}
+.yr-vals .v-debt{color:var(--crimson);font-weight:600}
+
+/* Clear Legend Row */
+.chart-legend{display:flex;flex-wrap:wrap;gap:.4rem 1.15rem;margin:0 0 .75rem;font-family:var(--mono);font-size:.69rem;color:var(--ink-2)}
+.chart-legend span{display:inline-flex;align-items:center;gap:.38rem}
 
 /* Component & COFOG breakdown table */
 .comp-table{width:100%;border-collapse:collapse;margin:.25rem 0 .85rem}
@@ -381,18 +410,18 @@ details.evidence[open] > .plate{animation:plate-in .18s ease-out both}
 .comp-table tr:last-child td{border-bottom:0}
 .ct-name{font-family:var(--sans);font-size:.86rem;font-weight:600;color:var(--ink);display:block}
 .ct-desc{font-family:var(--sans);font-size:.75rem;color:var(--muted);display:block;margin-top:.12rem;line-height:1.35}
-.ct-bar-wrap{width:100%;height:5px;background:var(--paper-tint);margin-top:.35rem}
+.ct-bar-wrap{width:100%;height:6px;background:var(--paper-tint);margin-top:.35rem}
 .ct-bar{height:100%;background:var(--ink)}
 .ct-bar-es{background:var(--crimson)}
-.ct-bar-eu{background:var(--accent-rule);height:4px;margin-top:2px}
+.ct-bar-eu{background:var(--accent-rule);height:5px;margin-top:2px}
 .ct-num{font-family:var(--mono);font-size:.82rem;font-weight:600;color:var(--ink);white-space:nowrap}
 .ct-pos{color:var(--st-done)}
 .ct-neg{color:var(--crimson)}
 
-/* Minimalist SVG trendline */
-.spark-wrap{margin:.85rem 0 .6rem;padding-top:.75rem;border-top:1px solid var(--rule)}
-.spark-head{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.66rem;color:var(--muted);margin-bottom:.35rem}
-.spark-svg{display:block;width:100%;height:72px;overflow:visible}
+/* Full Labeled Editorial Line Chart (replaces unreadable mini-sparkline) */
+.chart-wrap{margin:1.1rem 0 .75rem;padding-top:.9rem;border-top:1px solid var(--rule)}
+.chart-head{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.68rem;color:var(--muted);margin-bottom:.45rem;gap:.5rem;flex-wrap:wrap}
+.chart-svg{display:block;width:100%;height:auto;max-height:175px;overflow:visible}
 
 /* Compact historical table inside details */
 .hist-table{width:100%;border-collapse:collapse;margin:.6rem 0 .85rem;font-family:var(--mono);font-size:.74rem}
@@ -402,7 +431,7 @@ details.evidence[open] > .plate{animation:plate-in .18s ease-out both}
 /* 3-stat mini strip inside panel */
 .mini-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.85rem;margin-bottom:1.15rem;padding-bottom:.95rem;border-bottom:1px solid var(--rule)}
 .m3-lbl{font-family:var(--mono);font-size:.63rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.25rem}
-.m3-val{font-family:var(--display);font-size:1.55rem;font-weight:700;color:var(--ink);line-height:1.05}
+.m3-val{font-family:var(--display);font-size:clamp(1.16rem,1.55vw,1.42rem);font-weight:700;color:var(--ink);line-height:1.08;white-space:nowrap}
 .m3-sub{font-family:var(--sans);font-size:.73rem;color:var(--ink-2);margin-top:.2rem}
 
 @media(max-width:960px){
@@ -415,6 +444,8 @@ details.evidence[open] > .plate{animation:plate-in .18s ease-out both}
   .mini-3{grid-template-columns:1fr}
   .ind-panel,.ind-panel-soft{padding:1.1rem 1rem}
   .eu-row{grid-template-columns:4.8rem minmax(0,1fr) 3.8rem;gap:.45rem}
+  .yr-row{grid-template-columns:2.6rem minmax(0,1fr) 6.9rem;gap:.45rem}
+  .yr-vals{font-size:.67rem}
 }
 
 /* Footer */

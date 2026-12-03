@@ -1,0 +1,19 @@
+id: intereses-deuda-pib
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Intereses de la deuda pública (% del PIB)
+unidad: '% del PIB'
+definicion: Pago anual de intereses de la deuda pública de todas las Administraciones
+  Públicas en porcentaje del PIB, comparable entre países de la UE. Eurostat gov_10a_main.
+fuente_id: eurostat
+serie: gov_10a_main (S13, D41PAY, PC_GDP)
+frecuencia: anual
+chapter: cuentas-publicas
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:44:16Z'
+caveats: Intereses devengados por la deuda pública (D41PAY, SEC 2010) en porcentaje
+  del PIB.

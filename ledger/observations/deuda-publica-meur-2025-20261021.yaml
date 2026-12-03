@@ -1,0 +1,36 @@
+id: deuda-publica-meur-2025-20261021
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: deuda-publica-meur
+periodo: '2025'
+valor: 1698354.8
+release_date: '2026-10-21'
+vintage: '2026-10-21'
+revision: false
+created_at: '2026-12-03T14:44:16Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=EN&geo=ES&unit=MIO_EUR&sector=S13&na_item=GD&sinceTimePeriod=2018&format=JSON
+  title: Eurostat gov_10dd_edpt1 (deuda pública bruta, MIO_EUR, España)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T14:44:16Z'
+  release_date: '2026-10-21'
+  sha256: 8d29bdb862e0c030e2010d2c8df742d5777c5c58894f993bd9eec50c79e069a3
+  snapshot: corpus/objects/8d29bdb862e0c030e2010d2c8df742d5777c5c58894f993bd9eec50c79e069a3/8d29bdb862e0c030e2010d2c8df742d5777c5c58894f993bd9eec50c79e069a3.meta.yaml
+highlight:
+  quote: '"7":1698354.8'
+  locator: JSON value['7'] (geo=ES, periodo=2025, updated=2026-10-21T11:00:00+0200)
+  evidence_role: mide
+  start_char: 259
+  end_char: 272
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T14:44:16Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 7 -> 1698354.8 (millones de EUR) para periodo 2025
+    en instantánea inmutable 8d29bdb862e0.
+caveats: Deuda bruta a valor nominal en millones de euros; la variación anual de deuda
+  bruta incluye déficit y operaciones financieras (activos/caja del Tesoro).

@@ -161,7 +161,7 @@ def build_macro_atlas(
         return ind, obs, _load_snapshot_json(root, obs)
 
     # 1. CRECIMIENTO Y PIB
-    ind_nom, obs_nom, _ = load("pib-nominal-es-eurostat")
+    ind_nom, obs_nom, js_nom = load("pib-nominal-es-eurostat")
     ind_q, obs_q, js_q = load("pib-crecimiento-real-trimestral")
     ind_a, obs_a, js_a = load("pib-crecimiento-real-anual")
     ind_w, obs_w, js_w = load("pib-componentes-peso")
@@ -196,6 +196,59 @@ def build_macro_atlas(
     ind_gov, obs_gov, js_gov = load("gasto-publico-pib")
     ind_cof, obs_cof, js_cof = load("gasto-publico-cofog")
     ind_deb, obs_deb, js_deb = load("deuda-publica-pib")
+    ind_deb_m, obs_deb_m, js_deb_m = load("deuda-publica-meur")
+    ind_gov_m, obs_gov_m, js_gov_m = load("cuentas-publicas-meur")
+    ind_int, obs_int, js_int = load("intereses-deuda-pib")
+
+    # 2B. Financiación del gasto público (impuestos/ingresos vs déficit financiado con deuda)
+    #     y comparativa anual Δ PIB (M€) vs Δ Deuda pública bruta (M€) (2019-2025).
+    financiacion_anual = []
+    if js_gov_m:
+        for yr in ["2019", "2020", "2021", "2022", "2023", "2024", "2025"]:
+            te = js_gov_m.get({"geo": "ES", "na_item": "TE", "time": yr})
+            tr = js_gov_m.get({"geo": "ES", "na_item": "TR", "time": yr})
+            b9 = js_gov_m.get({"geo": "ES", "na_item": "B9", "time": yr})
+            d41 = js_gov_m.get({"geo": "ES", "na_item": "D41PAY", "time": yr})
+            te_pct = js_gov.get({"geo": "ES", "na_item": "TE", "time": yr}) if js_gov else None
+            tr_pct = js_gov.get({"geo": "ES", "na_item": "TR", "time": yr}) if js_gov else None
+            b9_pct = js_gov.get({"geo": "ES", "na_item": "B9", "time": yr}) if js_gov else None
+            if te is not None and tr is not None and b9 is not None:
+                debt_funded = max(0.0, round(-b9, 1))
+                debt_share_of_spending = round((debt_funded / te) * 100.0, 1) if te > 0 else 0.0
+                financiacion_anual.append({
+                    "year": yr,
+                    "gasto_meur": te,
+                    "ingresos_meur": tr,
+                    "deficit_meur": debt_funded,
+                    "intereses_meur": d41,
+                    "gasto_pib": te_pct,
+                    "ingresos_pib": tr_pct,
+                    "deficit_pib": round(-b9_pct, 2) if b9_pct is not None else None,
+                    "pct_gasto_con_deuda": debt_share_of_spending,
+                    "pct_gasto_con_ingresos": round(100.0 - debt_share_of_spending, 1),
+                })
+
+    pib_vs_deuda = []
+    if js_nom and js_deb_m:
+        for yr in ["2019", "2020", "2021", "2022", "2023", "2024", "2025"]:
+            prev = str(int(yr) - 1)
+            gdp_now = js_nom.get({"geo": "ES", "na_item": "B1GQ", "time": yr})
+            gdp_prev = js_nom.get({"geo": "ES", "na_item": "B1GQ", "time": prev})
+            deb_now = js_deb_m.get({"geo": "ES", "na_item": "GD", "time": yr})
+            deb_prev = js_deb_m.get({"geo": "ES", "na_item": "GD", "time": prev})
+            def_m = js_gov_m.get({"geo": "ES", "na_item": "B9", "time": yr}) if js_gov_m else None
+            if None not in (gdp_now, gdp_prev, deb_now, deb_prev):
+                pib_vs_deuda.append({
+                    "year": yr,
+                    "delta_pib_bn": round((gdp_now - gdp_prev) / 1000.0, 1),
+                    "delta_deuda_bn": round((deb_now - deb_prev) / 1000.0, 1),
+                    "deficit_bn": round((-def_m) / 1000.0, 1) if def_m is not None else None,
+                    "pib_bn": round(gdp_now / 1000.0, 1),
+                    "deuda_bn": round(deb_now / 1000.0, 1),
+                })
+
+    int_eu_period, int_eu = js_int.eu_comparison({"na_item": "D41PAY"}) if js_int else (None, [])
+    int_series = js_int.series({"geo": "ES", "na_item": "D41PAY"}) if js_int else []
 
     gov_period = (obs_gov or {}).get("periodo") or "2025"
     gov_te_es = js_gov.get({"geo": "ES", "na_item": "TE", "time": gov_period}) if js_gov else None
@@ -310,11 +363,31 @@ def build_macro_atlas(
             },
             "deuda": {
                 "value": (obs_deb or {}).get("valor"),
+                "value_meur": (obs_deb_m or {}).get("valor"),
                 "period": (obs_deb or {}).get("periodo"),
                 "eu_period": deb_eu_period,
                 "eu_comparison": deb_eu,
                 "series": deb_series,
                 "prov": _prov(ind_deb, obs_deb),
+                "prov_meur": _prov(ind_deb_m, obs_deb_m),
+            },
+            "financiacion": {
+                "latest": financiacion_anual[-1] if financiacion_anual else None,
+                "annual": financiacion_anual,
+                "prov": _prov(ind_gov_m, obs_gov_m),
+            },
+            "pib_vs_deuda": {
+                "annual": pib_vs_deuda,
+                "prov_debt": _prov(ind_deb_m, obs_deb_m),
+                "prov_gdp": _prov(ind_nom, obs_nom),
+            },
+            "intereses": {
+                "value": (obs_int or {}).get("valor"),
+                "period": (obs_int or {}).get("periodo"),
+                "eu_period": int_eu_period,
+                "eu_comparison": int_eu,
+                "series": int_series,
+                "prov": _prov(ind_int, obs_int),
             },
         },
         "precios_vivienda": {
