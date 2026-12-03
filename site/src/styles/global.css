@@ -429,11 +429,15 @@ details.evidence[open] > .plate{animation:plate-in .18s ease-out both}
 .hist-table th.num,.hist-table td.num{text-align:right}
 
 /* Topic tabs bar for /indicadores/ (avoids overwhelming wall of 35 cards) */
-.ind-tabs{display:flex;flex-wrap:wrap;gap:.45rem;margin:0 0 2rem;padding:.95rem 0;border-bottom:1px solid var(--rule-strong)}
-.ind-tab{appearance:none;border:1px solid var(--rule-strong);background:var(--plate);color:var(--ink-2);font-family:var(--sans);font-size:.82rem;font-weight:600;padding:.46rem .88rem;border-radius:999px;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
+.ind-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:0 0 1.85rem;padding:.9rem 0;border-bottom:1px solid var(--rule-strong)}
+.ind-tab{appearance:none;border:1px solid var(--rule-strong);background:var(--plate);color:var(--ink-2);font-family:var(--sans);font-size:.8rem;font-weight:600;padding:.42rem .78rem;border-radius:999px;cursor:pointer;transition:background .12s,color .12s,border-color .12s}
 .ind-tab:hover{border-color:var(--ink);color:var(--ink)}
 .ind-tab.is-active{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .ind-tab-panel[hidden]{display:none}
+.tab-group-head{display:none;margin:2.5rem 0 1.1rem;padding-top:1.5rem;border-top:2px solid var(--ink)}
+.ind-all-mode .tab-group-head{display:block}
+.ind-all-mode .ind-tab-panel:first-of-type .tab-group-head{margin-top:0;padding-top:0;border-top:0}
+.tab-group-head h2{margin:0;padding:0;border:0;font-family:var(--read);font-size:1.45rem;font-weight:600;color:var(--ink)}
 
 /* Option C Story Strips: Big Stat + Plain Copy (left) | Explicit Graph Title + Clean Visual (right) */
 .story-stack{display:flex;flex-direction:column;gap:1.5rem}

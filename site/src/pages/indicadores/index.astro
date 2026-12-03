@@ -219,62 +219,6 @@ function euScale(rows: EuRow[]) {
   };
 }
 
-function buildLineChart(points: SeriesPoint[], suffix = ' %', signed = false, refLine?: number) {
-  const W = 500;
-  const H = 148;
-  const padL = 48;
-  const padR = 58;
-  const padT = 16;
-  const padB = 26;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-
-  if (!points.length) {
-    return { W, H, padL, padR, padT, plotW, plotH, line: '', area: '', dots: [] as { x: number; y: number; p: SeriesPoint }[], yTicks: [] as { y: number; label: string }[], xLabels: [] as { x: number; label: string; anchor: string }[], refY: null as number | null, last: null as { x: number; y: number; label: string } | null };
-  }
-
-  const vals = points.map((p) => p.value);
-  if (refLine !== undefined) vals.push(refLine);
-  let lo = Math.min(...vals);
-  let hi = Math.max(...vals);
-  const pad = Math.max(0.4, (hi - lo) * 0.14);
-  lo = Math.floor((lo - pad) * 2) / 2;
-  hi = Math.ceil((hi + pad) * 2) / 2;
-  if (hi <= lo) hi = lo + 1;
-  const span = hi - lo;
-
-  const yFor = (v: number) => Number((padT + ((hi - v) / span) * plotH).toFixed(1));
-  const xFor = (i: number) =>
-    Number((points.length === 1 ? padL + plotW / 2 : padL + (i / (points.length - 1)) * plotW).toFixed(1));
-
-  const dots = points.map((p, i) => ({ x: xFor(i), y: yFor(p.value), p }));
-  const line = dots.map((d) => `${d.x},${d.y}`).join(' ');
-  const baseY = padT + plotH;
-  const area = `${dots[0].x},${baseY} ${line} ${dots[dots.length - 1].x},${baseY}`;
-
-  const fmtTick = (v: number) => (signed ? fmtSigned(v, suffix) : fmtPct(v, suffix));
-  const midVal = Number(((lo + hi) / 2).toFixed(1));
-  const yTicks = [
-    { y: yFor(hi), label: fmtTick(hi) },
-    { y: yFor(midVal), label: fmtTick(midVal) },
-    { y: yFor(lo), label: fmtTick(lo) },
-  ];
-
-  const midIdx = Math.floor((points.length - 1) / 2);
-  const xIdxs = points.length <= 2 ? [0, points.length - 1] : [0, midIdx, points.length - 1];
-  const xLabels = [...new Set(xIdxs)].map((idx) => ({
-    x: dots[idx].x,
-    label: points[idx].period,
-    anchor: idx === 0 ? 'start' : idx === points.length - 1 ? 'end' : 'middle',
-  }));
-
-  const refY = refLine !== undefined && refLine >= lo && refLine <= hi ? yFor(refLine) : null;
-  const lastDot = dots[dots.length - 1];
-  const last = { x: lastDot.x, y: lastDot.y, label: fmtTick(lastDot.p.value) };
-
-  return { W, H, padL, padR, padT, plotW, plotH, line, area, dots, yTicks, xLabels, refY, last };
-}
-
 const h = atlas?.hogares;
 const pen = atlas?.pensiones;
 const glb = atlas?.global_ocde;
@@ -285,62 +229,61 @@ const em = atlas?.empleo;
 
 const euRd = h?.renta_real_pc.eu_comparison.find((r) => r.is_eu);
 const euRpps = h?.renta_pps.eu_comparison.find((r) => r.is_eu);
+const euSal = h?.salarios.neto_anual.eu_comparison.find((r) => r.is_eu);
+const euSav = h?.ahorro.eu_comparison.find((r) => r.is_eu);
 const euRent = h?.alquiler_sobreesfuerzo.eu_comparison.find((r) => r.is_eu);
 const euEman = h?.emancipacion.eu_comparison.find((r) => r.is_eu);
 const euEnds = h?.fin_de_mes.eu_comparison.find((r) => r.is_eu);
 const euUnex = h?.imprevistos.eu_comparison.find((r) => r.is_eu);
 const euWp = h?.trabajadores_pobres.eu_comparison.find((r) => r.is_eu);
 const euArope = h?.arope.eu_comparison.find((r) => r.is_eu);
-const euTax = h?.salarios.cuna_fiscal.eu_comparison.find((r) => r.is_eu);
-const euSav = h?.ahorro.eu_comparison.find((r) => r.is_eu);
 const euPenGdp = pen?.gasto_total.eu_comparison.find((r) => r.is_eu);
 const euPenRep = pen?.sustitucion.eu_comparison.find((r) => r.is_eu);
-const euPenRel = pen?.renta_relativa.eu_comparison.find((r) => r.is_eu);
 const euGdpQ = g?.pib_real_trimestral.eu_comparison.find((r) => r.is_eu);
+const euGovExp = cp?.resumen.gasto_eu.find((r) => r.is_eu);
 const euDebt = cp?.deuda.eu_comparison.find((r) => r.is_eu);
 const euUnemp = em?.paro_total.eu_comparison.find((r) => r.is_eu);
+const euYouth = em?.paro_juvenil.eu_comparison.find((r) => r.is_eu);
 const euHpi = pv?.vivienda.eu_comparison.find((r) => r.is_eu);
 
 const rdDeltaRows = (h?.renta_real_pc.eu_comparison ?? []).map((r) => ({ ...r, value: Number((r.value - 100).toFixed(1)) }));
 const scRd = euScale(rdDeltaRows);
 const scRpps = euScale(h?.renta_pps.eu_comparison ?? []);
+const scSal = euScale(h?.salarios.neto_anual.eu_comparison ?? []);
+const scSav = euScale(h?.ahorro.eu_comparison ?? []);
 const scRent = euScale(h?.alquiler_sobreesfuerzo.eu_comparison ?? []);
+const scEman = euScale(h?.emancipacion.eu_comparison ?? []);
 const scPenGdp = euScale(pen?.gasto_total.eu_comparison ?? []);
 const scPenRep = euScale(pen?.sustitucion.eu_comparison ?? []);
-const scPrj50 = euScale(pen?.proyeccion.eu_2050 ?? []);
 const scGlbPpa = euScale(glb?.pib_pc_ppa ?? []);
 const scGlbGdp = euScale(glb?.pib_crecimiento ?? []);
 const scGlbInf = euScale(glb?.inflacion ?? []);
 const scGlbUnr = euScale(glb?.paro ?? []);
 const scGlbDeb = euScale(glb?.deuda_bruta ?? []);
 const scGdpQ = euScale(g?.pib_real_trimestral.eu_comparison ?? []);
+const scDebt = euScale(cp?.deuda.eu_comparison ?? []);
 const scGovExp = euScale(cp?.resumen.gasto_eu ?? []);
 const scInf = euScale(pv?.inflacion.eu_comparison ?? []);
 const scHpi = euScale(pv?.vivienda.eu_comparison ?? []);
 const scUnemp = euScale(em?.paro_total.eu_comparison ?? []);
 const scYouth = euScale(em?.paro_juvenil.eu_comparison ?? []);
 
-const chRd = buildLineChart(h?.renta_real_pc.series ?? [], '', false, 100);
-const chPenGdp = buildLineChart(pen?.gasto_total.series_gdp ?? [], '%', false);
-const chGdpQ = buildLineChart(g?.pib_real_trimestral.series ?? [], '%', true, 0);
-const chDebt = buildLineChart(cp?.deuda.series ?? [], '%', false, 60);
-const chInf = buildLineChart(pv?.inflacion.series ?? [], '%', false, 2);
-const chHpi = buildLineChart(pv?.vivienda.series ?? [], '%', true, 0);
-
-// Dual-line projection chart (2025 -> 2050: España vs UE-27)
+// Dual-line projection chart plotting WORKING-AGE PEOPLE PER 65+ DIRECTLY (3.1 -> 1.7 ES vs 2.9 -> 2.0 UE)
 const projPts = pen?.proyeccion.milestones ?? [];
 const prjW = 500;
-const prjH = 148;
-const prjPadL = 40;
+const prjH = 152;
+const prjPadL = 42;
 const prjPadR = 76;
 const prjPadT = 20;
 const prjPadB = 28;
-const prjLo = 25;
-const prjHi = 64;
+const prjLo = 1.4;
+const prjHi = 3.4;
 const prjX = (i: number) => Number((prjPadL + (i / Math.max(1, projPts.length - 1)) * (prjW - prjPadL - prjPadR)).toFixed(1));
 const prjY = (v: number) => Number((prjPadT + ((prjHi - v) / (prjHi - prjLo)) * (prjH - prjPadT - prjPadB)).toFixed(1));
-const prjEsLine = projPts.map((m, i) => `${prjX(i)},${prjY(m.es)}`).join(' ');
-const prjEuLine = projPts.filter((m) => m.eu27 !== null).map((m, i) => `${prjX(i)},${prjY(m.eu27 ?? 0)}`).join(' ');
+const prjEsLine = projPts.map((m, i) => `${prjX(i)},${prjY(m.es_activos_por_mayor ?? 0)}`).join(' ');
+const prjEuLine = projPts.filter((m) => m.eu_activos_por_mayor !== null).map((m, i) => `${prjX(i)},${prjY(m.eu_activos_por_mayor ?? 0)}`).join(' ');
+const prjFirst = projPts[0];
+const prjLast = projPts[projPts.length - 1];
 
 const foodCum = h?.precios_acumulados.items.find((x) => x.code === 'CP01');
 const maxCumPct = Math.max(1, ...((h?.precios_acumulados.items ?? []).flatMap((x) => [x.es_pct_since_2019, x.eu_pct_since_2019 ?? 0])));
@@ -365,6 +308,7 @@ const netTradePct = cExp?.share_pct != null && cImp?.share_pct != null ? Number(
 const finLatest = cp?.financiacion?.latest ?? null;
 const finAnnual = cp?.financiacion?.annual ?? [];
 const pibDebtAnnual = cp?.pib_vs_deuda?.annual ?? [];
+const pibDebtLatest = pibDebtAnnual[pibDebtAnnual.length - 1] ?? null;
 const maxDeltaAbs = Math.max(1, ...pibDebtAnnual.flatMap((r) => [Math.abs(r.delta_pib_bn), Math.abs(r.delta_deuda_bn)]));
 const hasNegDelta = pibDebtAnnual.some((r) => r.delta_pib_bn < 0 || r.delta_deuda_bn < 0);
 const deltaMin = hasNegDelta ? Math.min(0, ...pibDebtAnnual.flatMap((r) => [r.delta_pib_bn, r.delta_deuda_bn])) : 0;
@@ -391,7 +335,7 @@ function deltaBarStyle(v: number): string {
     </p>
     <h1>Indicadores oficiales: del bolsillo de las familias a las cuentas del país.</h1>
     <p class="lead">
-      Elige un bloque abajo para ver cada indicador de un vistazo, comparado con Europa y las grandes potencias. Los códigos técnicos y series completas quedan recogidos dentro de cada fuente oficial.
+      Cada ficha muestra un único dato oficial y su gráfico exacto frente a Europa o las grandes potencias. Pulsa un tema o selecciona <strong>Todos</strong> para verlos seguidos.
     </p>
 
     {atlas && g && cp && pv && em && (
@@ -436,38 +380,40 @@ function deltaBarStyle(v: number): string {
     )}
   </section>
 
-  <!-- CLEAN TOPIC TABS -->
+  <!-- SINGLE-ROW TOPIC TABS + TODOS -->
   <div class="ind-tabs" role="tablist" aria-label="Bloques de indicadores">
-    {h && <button class="ind-tab is-active" type="button" role="tab" aria-selected="true" data-tab="hogares">Economía del hogar</button>}
-    {pen && <button class="ind-tab" type="button" role="tab" aria-selected="false" data-tab="pensiones">Pensiones y demografía</button>}
-    {glb && <button class="ind-tab" type="button" role="tab" aria-selected="false" data-tab="mundo">España vs. Mundo</button>}
+    <button class="ind-tab" type="button" role="tab" aria-selected="false" data-tab="todos">Todos</button>
+    {h && <button class="ind-tab is-active" type="button" role="tab" aria-selected="true" data-tab="hogares">Hogar</button>}
+    {pen && <button class="ind-tab" type="button" role="tab" aria-selected="false" data-tab="pensiones">Pensiones</button>}
+    {glb && <button class="ind-tab" type="button" role="tab" aria-selected="false" data-tab="mundo">Mundo</button>}
     <button class="ind-tab" type="button" role="tab" aria-selected="false" data-tab="pib-deuda">PIB y deuda</button>
     <button class="ind-tab" type="button" role="tab" aria-selected="false" data-tab="cuentas-publicas">Cuentas públicas</button>
-    <button class="ind-tab" type="button" role="tab" aria-selected="false" data-tab="precios-empleo">Precios, vivienda y empleo</button>
+    <button class="ind-tab" type="button" role="tab" aria-selected="false" data-tab="precios-empleo">Precios y paro</button>
     <button class="ind-tab" type="button" role="tab" aria-selected="false" data-tab="catalogo">Catálogo ({items.length})</button>
   </div>
 
+  <div id="ind-panels-root">
   {atlas && g && cp && pv && em && (
     <>
-      <!-- TAB 1: ECONOMÍA DEL HOGAR -->
+      <!-- 1. ECONOMÍA DEL HOGAR -->
       {h && (
-        <section class="ind-tab-panel" id="hogares" data-panel="hogares" role="tabpanel">
+        <section class="ind-tab-panel" id="hogares" data-panel="hogares" data-topic="true" role="tabpanel">
+          <div class="tab-group-head"><h2>Economía del hogar</h2></div>
           <div class="story-stack">
 
-            <!-- Strip H1: Real disposable income -->
             <article class="story-strip">
               <div class="story-body">
                 <div>
                   <p class="story-stat num">+{fmtDec(h.renta_real_pc.value - 100, 1)} %</p>
                   <p class="story-copy">
-                    <strong>Renta disponible real por habitante desde 2008.</strong> Descontando la inflación, el avance en España en 17 años es un tercio del registrado en la UE-27 (<strong>+{euRd ? fmtDec(euRd.value - 100, 1) : '16,5'} %</strong>).
+                    <strong>Renta disponible real por habitante desde 2008.</strong> Descontando la inflación, España acumula +{fmtDec(h.renta_real_pc.value - 100, 1)} % frente a +{euRd ? fmtDec(euRd.value - 100, 1) : '16,5'} % en la UE-27.
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>Variación acumulada de la renta disponible real desde 2008 (izquierda de 0 = caída)</span>
-                    <span class="story-viz-period">{h.renta_real_pc.eu_period}</span>
-                  </h2>
+                  <h3 class="story-viz-title">
+                    <span>Variación acumulada de la renta disponible real (2008 → {h.renta_real_pc.eu_period})</span>
+                    <span class="story-viz-period">Izquierda de 0 = caída</span>
+                  </h3>
                   <div class="eu-bars">
                     {[...rdDeltaRows].sort((a, b) => b.value - a.value).map((row) => (
                       <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu, 'is-neg': row.value < 0 }]}>
@@ -480,36 +426,10 @@ function deltaBarStyle(v: number): string {
                       </div>
                     ))}
                   </div>
-                  {chRd.dots.length > 1 && (
-                    <>
-                      <h3 class="story-sub-title">Trayectoria anual en España (índice real, 2008 = 100)</h3>
-                      <svg class="chart-svg" viewBox={`0 0 ${chRd.W} ${chRd.H}`} role="img" aria-label="Evolución de la renta disponible real por habitante en España">
-                        {chRd.yTicks.map((tk) => (
-                          <>
-                            <line x1={chRd.padL} y1={tk.y} x2={chRd.W - chRd.padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
-                            <text x={chRd.padL - 8} y={tk.y + 4} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{tk.label}</text>
-                          </>
-                        ))}
-                        {chRd.refY !== null && <line x1={chRd.padL} y1={chRd.refY} x2={chRd.W - chRd.padR} y2={chRd.refY} stroke="#d49b28" stroke-dasharray="4 3" stroke-width="1.4" />}
-                        <polygon points={chRd.area} fill="rgba(158,42,32,0.08)" />
-                        <polyline fill="none" stroke="#9e2a20" stroke-width="2.5" points={chRd.line} />
-                        {chRd.dots.map((d) => <circle cx={d.x} cy={d.y} r="2.6" fill="#9e2a20" />)}
-                        {chRd.last && (
-                          <>
-                            <circle cx={chRd.last.x} cy={chRd.last.y} r="4.5" fill="#9e2a20" />
-                            <text x={chRd.last.x + 8} y={chRd.last.y + 4} font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#9e2a20">{chRd.last.label}</text>
-                          </>
-                        )}
-                        {chRd.xLabels.map((xl) => (
-                          <text x={xl.x} y={chRd.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{xl.label}</text>
-                        ))}
-                      </svg>
-                    </>
-                  )}
                 </div>
               </div>
               <details class="evidence">
-                <summary>Fuente oficial Eurostat y serie completa (2015–{h.renta_real_pc.period})</summary>
+                <summary>Fuente oficial Eurostat y serie anual (2015–{h.renta_real_pc.period})</summary>
                 <div class="plate">
                   <table class="hist-table">
                     <thead><tr><th>Año</th><th class="num">España (2008 = 100)</th></tr></thead>
@@ -524,20 +444,19 @@ function deltaBarStyle(v: number): string {
               </details>
             </article>
 
-            <!-- Strip H2: Cumulative Prices since 2019 -->
             <article class="story-strip">
               <div class="story-body">
                 <div>
                   <p class="story-stat num">+{fmtDec(foodCum?.es_pct_since_2019 ?? 0, 1)} %</p>
                   <p class="story-copy">
-                    <strong>Subida acumulada de los alimentos desde 2019.</strong> La electricidad y el gas acumulan un <strong>+28,5 %</strong> y la cesta general un <strong>+23,0 %</strong> frente al nivel previo a la pandemia.
+                    <strong>Subida acumulada de los alimentos en España desde 2019.</strong> Frente a la media de 2019, los productos básicos suben más que la cesta general.
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>Encarecimiento acumulado de precios básicos desde 2019 (España vs. UE-27)</span>
+                  <h3 class="story-viz-title">
+                    <span>Subida acumulada de precios básicos desde 2019 (España vs. UE-27)</span>
                     <span class="story-viz-period">2019 → {h.precios_acumulados.period}</span>
-                  </h2>
+                  </h3>
                   <div class="chart-legend" style="margin-bottom:.75rem">
                     <span><i class="rl-swatch" style="background:#9e2a20"></i>España</span>
                     <span><i class="rl-swatch" style="background:#d49b28"></i>Media UE-27</span>
@@ -564,26 +483,25 @@ function deltaBarStyle(v: number): string {
               <details class="evidence">
                 <summary>Fuente oficial Eurostat y nota sobre alquileres efectivos</summary>
                 <div class="plate">
-                  <p class="small">El epígrafe «Alquileres efectivos» del IPCA mide todos los contratos vigentes (incluidas rentas antiguas), por lo que sube menos que los precios de nuevos anuncios.</p>
+                  <p class="small">El epígrafe «Alquileres efectivos» del IPCA mide todos los contratos vigentes (incluidas rentas antiguas), por lo que sube menos que los anuncios de nuevos alquileres.</p>
                   <p class="small muted">Fuente: <a href={h.precios_acumulados.prov.url} target="_blank" rel="noopener noreferrer">Eurostat {h.precios_acumulados.prov.serie} ↗</a> · SHA-256 <code>{h.precios_acumulados.prov.sha256.slice(0, 12)}</code></p>
                 </div>
               </details>
             </article>
 
-            <!-- Strip H3: Median Income, Net Wage, Tax Wedge, SMI & Saving Rate -->
             <article class="story-strip is-ink">
               <div class="story-body">
                 <div>
-                  <p class="story-stat num">{fmtDec(h.renta_mediana.value_eur, 0)} €</p>
+                  <p class="story-stat num">{fmtDec(h.renta_pps.value, 0)} PPS</p>
                   <p class="story-copy">
-                    <strong>Renta neta anual de la persona mediana ({h.renta_mediana.period}).</strong> El salario neto medio es de <strong>{fmtDec(h.salarios.neto_anual.value, 0)} €/año</strong> (cuña fiscal: {fmtPct(h.salarios.cuna_fiscal.value)} vs. {euTax ? fmtPct(euTax.value) : '39,5 %'} UE), el SMI equivale a <strong>{fmtDec(h.salarios.smi.value, 0)} €/mes</strong> (12 pagas) y el ahorro familiar se sitúa en el <strong>{fmtPct(h.ahorro.value)}</strong> (UE: {euSav ? fmtPct(euSav.value) : '14,3 %'}).
+                    <strong>Renta disponible anual por habitante ajustada por precios.</strong> Elimina diferencias de coste de vida entre países (UE-27: {euRpps ? fmtDec(euRpps.value, 0) : '31.029'} PPS).
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>Renta disponible por habitante ajustada por precios (PPS)</span>
+                  <h3 class="story-viz-title">
+                    <span>Renta disponible por habitante en poder adquisitivo (PPS)</span>
                     <span class="story-viz-period">{h.renta_pps.eu_period}</span>
-                  </h2>
+                  </h3>
                   <div class="eu-bars">
                     {[...h.renta_pps.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                       <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -596,50 +514,92 @@ function deltaBarStyle(v: number): string {
                 </div>
               </div>
               <details class="evidence">
-                <summary>Fuente oficial Eurostat y evolución anual de renta mediana, salario neto y ahorro</summary>
+                <summary>Fuente oficial Eurostat y renta neta mediana equivalente ({fmtDec(h.renta_mediana.value_eur, 0)} €/año)</summary>
                 <div class="plate">
-                  <table class="hist-table">
-                    <thead><tr><th>Año</th><th class="num">Renta mediana (€)</th><th class="num">Salario neto (€)</th><th class="num">Ahorro (%)</th></tr></thead>
-                    <tbody>
-                      {[...h.renta_mediana.series_eur].reverse().slice(0, 7).map((pt) => {
-                        const salPt = h.salarios.neto_anual.series.find((x) => x.period === pt.period);
-                        const savPt = h.ahorro.series.find((x) => x.period === pt.period);
-                        return (
-                          <tr>
-                            <td>{pt.period}</td>
-                            <td class="num">{fmtDec(pt.value, 0)} €</td>
-                            <td class="num">{salPt ? `${fmtDec(salPt.value, 0)} €` : '—'}</td>
-                            <td class="num">{savPt ? fmtPct(savPt.value) : '—'}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                  <p class="small muted">
-                    Fuentes Eurostat: <a href={h.renta_pps.prov.url} target="_blank" rel="noopener noreferrer">tec00113 ↗</a> ·
-                    <a href={h.renta_mediana.prov.url} target="_blank" rel="noopener noreferrer">ilc_di03 ↗</a> ·
-                    <a href={h.salarios.neto_anual.prov.url} target="_blank" rel="noopener noreferrer">earn_nt_net ↗</a> ·
-                    <a href={h.salarios.cuna_fiscal.prov.url} target="_blank" rel="noopener noreferrer">earn_nt_taxwedge ↗</a> ·
-                    <a href={h.ahorro.prov.url} target="_blank" rel="noopener noreferrer">nasa_10_ki ↗</a>
-                  </p>
+                  <p class="small">La renta neta mediana equivalente (EU-SILC, mitad exacta de la distribución) se situó en <strong>{fmtDec(h.renta_mediana.value_eur, 0)} €/año</strong> ({h.renta_mediana.value_pps ? `${fmtDec(h.renta_mediana.value_pps, 0)} PPS` : ''}) en {h.renta_mediana.period}.</p>
+                  <p class="small muted">Fuentes: <a href={h.renta_pps.prov.url} target="_blank" rel="noopener noreferrer">Eurostat tec00113 ↗</a> · <a href={h.renta_mediana.prov.url} target="_blank" rel="noopener noreferrer">Eurostat ilc_di03 ↗</a></p>
                 </div>
               </details>
             </article>
 
-            <!-- Strip H4: Market Rent Overburden & Emancipation Age -->
+            <article class="story-strip is-ink">
+              <div class="story-body">
+                <div>
+                  <p class="story-stat num">{fmtDec(h.salarios.neto_anual.value, 0)} €</p>
+                  <p class="story-copy">
+                    <strong>Salario neto anual de bolsillo del trabajador medio sin hijos.</strong> Tras descontar IRPF y cotizaciones (media UE-27: {euSal ? `${fmtDec(euSal.value, 0)} €` : '29.954 €'}).
+                  </p>
+                </div>
+                <div class="story-viz">
+                  <h3 class="story-viz-title">
+                    <span>Salario neto anual del trabajador medio sin hijos (EUR)</span>
+                    <span class="story-viz-period">{h.salarios.neto_anual.eu_period}</span>
+                  </h3>
+                  <div class="eu-bars">
+                    {[...h.salarios.neto_anual.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
+                      <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
+                        <span class="eu-lbl">{row.label}</span>
+                        <div class="eu-track"><div class="eu-fill" style={scSal.barStyle(row.value)}></div></div>
+                        <span class="eu-val num">{fmtDec(row.value, 0)} €</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <details class="evidence">
+                <summary>Fuente oficial Eurostat, cuña fiscal ({fmtPct(h.salarios.cuna_fiscal.value)}) y SMI ({fmtDec(h.salarios.smi.value, 0)} €/mes)</summary>
+                <div class="plate">
+                  <p class="small">Cuña fiscal sobre el trabajo: <strong>{fmtPct(h.salarios.cuna_fiscal.value)}</strong> en España. Salario mínimo (SMI) prorrateado en 12 pagas ({h.salarios.smi.period}): <strong>{fmtDec(h.salarios.smi.value, 0)} €/mes</strong>.</p>
+                  <p class="small muted">Fuentes: <a href={h.salarios.neto_anual.prov.url} target="_blank" rel="noopener noreferrer">earn_nt_net ↗</a> · <a href={h.salarios.cuna_fiscal.prov.url} target="_blank" rel="noopener noreferrer">earn_nt_taxwedge ↗</a> · <a href={h.salarios.smi.prov.url} target="_blank" rel="noopener noreferrer">earn_mw_cur ↗</a></p>
+                </div>
+              </details>
+            </article>
+
+            <article class="story-strip is-ink">
+              <div class="story-body">
+                <div>
+                  <p class="story-stat num">{fmtPct(h.ahorro.value)}</p>
+                  <p class="story-copy">
+                    <strong>Tasa de ahorro bruto de los hogares sobre su renta disponible.</strong> Porcentaje que no se destina a consumo (media UE-27: {euSav ? fmtPct(euSav.value) : '14,3 %'}).
+                  </p>
+                </div>
+                <div class="story-viz">
+                  <h3 class="story-viz-title">
+                    <span>Tasa de ahorro bruto de los hogares (% de la renta disponible)</span>
+                    <span class="story-viz-period">{h.ahorro.eu_period}</span>
+                  </h3>
+                  <div class="eu-bars">
+                    {[...h.ahorro.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
+                      <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
+                        <span class="eu-lbl">{row.label}</span>
+                        <div class="eu-track"><div class="eu-fill" style={scSav.barStyle(row.value)}></div></div>
+                        <span class="eu-val num">{fmtPct(row.value)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <details class="evidence">
+                <summary>Fuente oficial Eurostat y evolución anual del ahorro</summary>
+                <div class="plate">
+                  <p class="small muted">Fuente: <a href={h.ahorro.prov.url} target="_blank" rel="noopener noreferrer">Eurostat {h.ahorro.prov.serie} ↗</a> · SHA-256 <code>{h.ahorro.prov.sha256.slice(0, 12)}</code></p>
+                </div>
+              </details>
+            </article>
+
             <article class="story-strip">
               <div class="story-body">
                 <div>
                   <p class="story-stat num">{fmtPct(h.alquiler_sobreesfuerzo.value)}</p>
                   <p class="story-copy">
-                    <strong>Inquilinos a precio de mercado que destinan más del 40 % de su renta a vivienda</strong> (UE-27: {euRent ? fmtPct(euRent.value) : '18,5 %'}). Los jóvenes se emancipan de media a los <strong>{fmtDec(h.emancipacion.value, 1)} años</strong> (UE-27: {euEman ? fmtDec(euEman.value, 1) : '26,3'} años).
+                    <strong>Inquilinos a precio de mercado que destinan más del 40 % de su renta a vivienda.</strong> Media de la UE-27: {euRent ? fmtPct(euRent.value) : '18,5 %'}.
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>Inquilinos de mercado con sobreesfuerzo en vivienda (&gt;40 % de su renta)</span>
+                  <h3 class="story-viz-title">
+                    <span>Inquilinos de mercado con sobreesfuerzo en vivienda (&gt;40 % de la renta)</span>
                     <span class="story-viz-period">{h.alquiler_sobreesfuerzo.eu_period}</span>
-                  </h2>
+                  </h3>
                   <div class="eu-bars">
                     {[...h.alquiler_sobreesfuerzo.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                       <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -652,38 +612,58 @@ function deltaBarStyle(v: number): string {
                 </div>
               </div>
               <details class="evidence">
-                <summary>Fuente oficial Eurostat y comparativa europea de edad de emancipación</summary>
+                <summary>Fuente oficial Eurostat (inquilinos a precio de mercado)</summary>
                 <div class="plate">
-                  <table class="hist-table">
-                    <thead><tr><th>País</th><th class="num">Edad emancipación ({h.emancipacion.eu_period})</th></tr></thead>
-                    <tbody>
-                      {[...h.emancipacion.eu_comparison].sort((a, b) => b.value - a.value).map((r) => (
-                        <tr><td>{r.label}</td><td class="num">{fmtDec(r.value, 1)} años</td></tr>
-                      ))}
-                    </tbody>
-                  </table>
-                  <p class="small muted">
-                    Fuentes: <a href={h.alquiler_sobreesfuerzo.prov.url} target="_blank" rel="noopener noreferrer">Eurostat ilc_lvho07c ↗</a> ·
-                    <a href={h.emancipacion.prov.url} target="_blank" rel="noopener noreferrer">Eurostat yth_demo_030 ↗</a>
-                  </p>
+                  <p class="small muted">Fuente: <a href={h.alquiler_sobreesfuerzo.prov.url} target="_blank" rel="noopener noreferrer">Eurostat {h.alquiler_sobreesfuerzo.prov.serie} ↗</a> · SHA-256 <code>{h.alquiler_sobreesfuerzo.prov.sha256.slice(0, 12)}</code></p>
                 </div>
               </details>
             </article>
 
-            <!-- Strip H5: Daily Financial Strain -->
+            <article class="story-strip">
+              <div class="story-body">
+                <div>
+                  <p class="story-stat num">{fmtDec(h.emancipacion.value, 1)} años</p>
+                  <p class="story-copy">
+                    <strong>Edad media a la que los jóvenes salen de casa de sus padres en España.</strong> En la UE-27 la media es {euEman ? fmtDec(euEman.value, 1) : '26,3'} años.
+                  </p>
+                </div>
+                <div class="story-viz">
+                  <h3 class="story-viz-title">
+                    <span>Edad media de emancipación juvenil (años)</span>
+                    <span class="story-viz-period">{h.emancipacion.eu_period}</span>
+                  </h3>
+                  <div class="eu-bars">
+                    {[...h.emancipacion.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
+                      <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
+                        <span class="eu-lbl">{row.label}</span>
+                        <div class="eu-track"><div class="eu-fill" style={scEman.barStyle(row.value)}></div></div>
+                        <span class="eu-val num">{fmtDec(row.value, 1)} a.</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <details class="evidence">
+                <summary>Fuente oficial Eurostat (EU-LFS)</summary>
+                <div class="plate">
+                  <p class="small muted">Fuente: <a href={h.emancipacion.prov.url} target="_blank" rel="noopener noreferrer">Eurostat {h.emancipacion.prov.serie} ↗</a> · SHA-256 <code>{h.emancipacion.prov.sha256.slice(0, 12)}</code></p>
+                </div>
+              </details>
+            </article>
+
             <article class="story-strip is-ink">
               <div class="story-body">
                 <div>
                   <p class="story-stat num">{fmtPct(h.imprevistos.value)}</p>
                   <p class="story-copy">
-                    <strong>Población sin colchón para afrontar un gasto imprevisto.</strong> Además, un <strong>{fmtPct(h.fin_de_mes.value)}</strong> llega a fin de mes con dificultad y un <strong>{fmtPct(h.trabajadores_pobres.value)}</strong> está en riesgo de pobreza pese a tener empleo.
+                    <strong>Población sin colchón para gastos imprevistos</strong> en España ({euUnex ? `UE-27: ${fmtPct(euUnex.value)}` : ''}), junto al resto de indicadores de estrés financiero del gráfico.
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
+                  <h3 class="story-viz-title">
                     <span>Indicadores de estrés financiero en los hogares (España vs. UE-27)</span>
                     <span class="story-viz-period">{h.imprevistos.period}</span>
-                  </h2>
+                  </h3>
                   <div class="chart-legend" style="margin-bottom:.75rem">
                     <span><i class="rl-swatch" style="background:#9e2a20"></i>España (%)</span>
                     <span><i class="rl-swatch" style="background:#d49b28"></i>Media UE-27 (%)</span>
@@ -708,13 +688,13 @@ function deltaBarStyle(v: number): string {
                 </div>
               </div>
               <details class="evidence">
-                <summary>Fuentes oficiales Eurostat (EU-SILC) y SHA-256</summary>
+                <summary>Fuentes oficiales Eurostat (EU-SILC)</summary>
                 <div class="plate">
                   <p class="small muted">
-                    Imprevistos: <a href={h.imprevistos.prov.url} target="_blank" rel="noopener noreferrer">ilc_mdes04 ↗</a> (<code>{h.imprevistos.prov.sha256.slice(0, 10)}</code>) ·
-                    Fin de mes: <a href={h.fin_de_mes.prov.url} target="_blank" rel="noopener noreferrer">ilc_mdes09 ↗</a> (<code>{h.fin_de_mes.prov.sha256.slice(0, 10)}</code>) ·
-                    Trabajadores pobres: <a href={h.trabajadores_pobres.prov.url} target="_blank" rel="noopener noreferrer">ilc_iw01 ↗</a> (<code>{h.trabajadores_pobres.prov.sha256.slice(0, 10)}</code>) ·
-                    AROPE: <a href={h.arope.prov.url} target="_blank" rel="noopener noreferrer">ilc_peps01n ↗</a> (<code>{h.arope.prov.sha256.slice(0, 10)}</code>).
+                    Imprevistos: <a href={h.imprevistos.prov.url} target="_blank" rel="noopener noreferrer">ilc_mdes04 ↗</a> ·
+                    Fin de mes: <a href={h.fin_de_mes.prov.url} target="_blank" rel="noopener noreferrer">ilc_mdes09 ↗</a> ·
+                    Trabajadores pobres: <a href={h.trabajadores_pobres.prov.url} target="_blank" rel="noopener noreferrer">ilc_iw01 ↗</a> ·
+                    AROPE: <a href={h.arope.prov.url} target="_blank" rel="noopener noreferrer">ilc_peps01n ↗</a>.
                   </p>
                 </div>
               </details>
@@ -724,25 +704,25 @@ function deltaBarStyle(v: number): string {
         </section>
       )}
 
-      <!-- TAB 2: PENSIONES Y DEMOGRAFÍA -->
+      <!-- 2. PENSIONES Y DEMOGRAFÍA -->
       {pen && (
-        <section class="ind-tab-panel" id="pensiones" data-panel="pensiones" role="tabpanel" hidden>
+        <section class="ind-tab-panel" id="pensiones" data-panel="pensiones" data-topic="true" role="tabpanel" hidden>
+          <div class="tab-group-head"><h2>Pensiones y demografía</h2></div>
           <div class="story-stack">
 
-            <!-- Strip P1: Total Pension Spending -->
             <article class="story-strip">
               <div class="story-body">
                 <div>
                   <p class="story-stat num">{fmtPct(pen.gasto_total.value_gdp)}</p>
                   <p class="story-copy">
-                    <strong>Gasto total en pensiones sobre el PIB ({pen.gasto_total.period}).</strong> Suma <strong>{fmtBn(pen.gasto_total.value_meur)}</strong> al año (jubilación, viudedad e incapacidad), frente al <strong>{euPenGdp ? fmtPct(euPenGdp.value) : '12,6 %'}</strong> de la UE-27.
+                    <strong>Gasto total en pensiones en porcentaje del PIB ({pen.gasto_total.period}).</strong> Equivale a {fmtBn(pen.gasto_total.value_meur)} al año (media UE-27: {euPenGdp ? fmtPct(euPenGdp.value) : '12,6 %'}).
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
+                  <h3 class="story-viz-title">
                     <span>Gasto total en pensiones en % del PIB (España vs. Europa)</span>
                     <span class="story-viz-period">{pen.gasto_total.eu_period}</span>
-                  </h2>
+                  </h3>
                   <div class="eu-bars">
                     {[...pen.gasto_total.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                       <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -752,34 +732,10 @@ function deltaBarStyle(v: number): string {
                       </div>
                     ))}
                   </div>
-                  {chPenGdp.dots.length > 1 && (
-                    <>
-                      <h3 class="story-sub-title">Evolución del gasto en pensiones en España (% del PIB)</h3>
-                      <svg class="chart-svg" viewBox={`0 0 ${chPenGdp.W} ${chPenGdp.H}`} role="img" aria-label="Evolución del gasto en pensiones en España">
-                        {chPenGdp.yTicks.map((tk) => (
-                          <>
-                            <line x1={chPenGdp.padL} y1={tk.y} x2={chPenGdp.W - chPenGdp.padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
-                            <text x={chPenGdp.padL - 8} y={tk.y + 4} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{tk.label}</text>
-                          </>
-                        ))}
-                        <polygon points={chPenGdp.area} fill="rgba(158,42,32,0.08)" />
-                        <polyline fill="none" stroke="#9e2a20" stroke-width="2.5" points={chPenGdp.line} />
-                        {chPenGdp.last && (
-                          <>
-                            <circle cx={chPenGdp.last.x} cy={chPenGdp.last.y} r="4.5" fill="#9e2a20" />
-                            <text x={chPenGdp.last.x + 8} y={chPenGdp.last.y + 4} font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#9e2a20">{chPenGdp.last.label}</text>
-                          </>
-                        )}
-                        {chPenGdp.xLabels.map((xl) => (
-                          <text x={xl.x} y={chPenGdp.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{xl.label}</text>
-                        ))}
-                      </svg>
-                    </>
-                  )}
                 </div>
               </div>
               <details class="evidence">
-                <summary>Fuente oficial Eurostat y serie histórica en euros (2015–{pen.gasto_total.period})</summary>
+                <summary>Fuente oficial Eurostat y serie anual en euros (2015–{pen.gasto_total.period})</summary>
                 <div class="plate">
                   <table class="hist-table">
                     <thead><tr><th>Año</th><th class="num">% PIB</th><th class="num">Total euros</th></tr></thead>
@@ -801,20 +757,52 @@ function deltaBarStyle(v: number): string {
               </details>
             </article>
 
-            <!-- Strip P2: Replacement Ratio & Generational Poverty -->
             <article class="story-strip is-ink">
               <div class="story-body">
                 <div>
                   <p class="story-stat num">{fmtPct(pen.sustitucion.value_pct)}</p>
                   <p class="story-copy">
-                    <strong>Tasa de sustitución de las pensiones frente al último salario</strong> (UE-27: {euPenRep ? fmtPct(euPenRep.value) : '60,0 %'}). La renta mediana de los mayores de 65 es <strong>{fmtDec(pen.renta_relativa.value, 2)} veces</strong> la de menores de 65 (UE-27: {euPenRel ? fmtDec(euPenRel.value, 2) : '0,91'}).
+                    <strong>Pensión mediana (65–74 años) respecto al salario mediano previo (50–59 años).</strong> Media de la UE-27: {euPenRep ? fmtPct(euPenRep.value) : '60,0 %'}.
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>Riesgo de pobreza o exclusión (AROPE) por edad · España vs. UE-27</span>
+                  <h3 class="story-viz-title">
+                    <span>Tasa agregada de sustitución de las pensiones (% del salario previo)</span>
+                    <span class="story-viz-period">{pen.sustitucion.eu_period}</span>
+                  </h3>
+                  <div class="eu-bars">
+                    {[...pen.sustitucion.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
+                      <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
+                        <span class="eu-lbl">{row.label}</span>
+                        <div class="eu-track"><div class="eu-fill" style={scPenRep.barStyle(row.value)}></div></div>
+                        <span class="eu-val num">{fmtPct(row.value)}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+              <details class="evidence">
+                <summary>Fuente oficial Eurostat y ratio de renta mediana 65+ vs. &lt;65 ({fmtDec(pen.renta_relativa.value, 2)})</summary>
+                <div class="plate">
+                  <p class="small">La renta disponible mediana de los mayores de 65 años en España es <strong>{fmtDec(pen.renta_relativa.value, 2)} veces</strong> la de los menores de 65 (UE-27: 0,91).</p>
+                  <p class="small muted">Fuentes: <a href={pen.sustitucion.prov.url} target="_blank" rel="noopener noreferrer">Eurostat ilc_pnp3 ↗</a> · <a href={pen.renta_relativa.prov.url} target="_blank" rel="noopener noreferrer">Eurostat ilc_pnp2 ↗</a></p>
+                </div>
+              </details>
+            </article>
+
+            <article class="story-strip">
+              <div class="story-body">
+                <div>
+                  <p class="story-stat num">{fmtPct(pen.arope_por_edad.items[0]?.es)}</p>
+                  <p class="story-copy">
+                    <strong>Menores de 18 años en riesgo de pobreza o exclusión (AROPE) en España,</strong> frente al {fmtPct(pen.arope_por_edad.items[2]?.es)} en mayores de 65 años.
+                  </p>
+                </div>
+                <div class="story-viz">
+                  <h3 class="story-viz-title">
+                    <span>Riesgo de pobreza o exclusión (AROPE) por grupo de edad · España vs. UE-27</span>
                     <span class="story-viz-period">{pen.arope_por_edad.period}</span>
-                  </h2>
+                  </h3>
                   <div class="chart-legend" style="margin-bottom:.75rem">
                     <span><i class="rl-swatch" style="background:#9e2a20"></i>España (%)</span>
                     <span><i class="rl-swatch" style="background:#d49b28"></i>Media UE-27 (%)</span>
@@ -836,95 +824,73 @@ function deltaBarStyle(v: number): string {
                       </div>
                     ))}
                   </div>
-                  <h3 class="story-sub-title">Tasa agregada de sustitución (pensión mediana / salario previo · {pen.sustitucion.eu_period})</h3>
-                  <div class="eu-bars">
-                    {[...pen.sustitucion.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
-                      <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
-                        <span class="eu-lbl">{row.label}</span>
-                        <div class="eu-track"><div class="eu-fill" style={scPenRep.barStyle(row.value)}></div></div>
-                        <span class="eu-val num">{fmtPct(row.value)}</span>
-                      </div>
-                    ))}
-                  </div>
                 </div>
               </div>
               <details class="evidence">
-                <summary>Fuentes oficiales Eurostat (tasa de sustitución, renta relativa y AROPE por edad)</summary>
+                <summary>Fuente oficial Eurostat (ilc_peps01n por grupos de edad)</summary>
                 <div class="plate">
-                  <p class="small muted">
-                    Sustitución: <a href={pen.sustitucion.prov.url} target="_blank" rel="noopener noreferrer">ilc_pnp3 ↗</a> (<code>{pen.sustitucion.prov.sha256.slice(0, 10)}</code>) ·
-                    Renta 65+ vs &lt;65: <a href={pen.renta_relativa.prov.url} target="_blank" rel="noopener noreferrer">ilc_pnp2 ↗</a> (<code>{pen.renta_relativa.prov.sha256.slice(0, 10)}</code>) ·
-                    AROPE: <a href={pen.arope_por_edad.prov.url} target="_blank" rel="noopener noreferrer">ilc_peps01n ↗</a>.
-                  </p>
+                  <p class="small muted">Fuente: <a href={pen.arope_por_edad.prov.url} target="_blank" rel="noopener noreferrer">Eurostat ilc_peps01n ↗</a> · SHA-256 <code>{pen.arope_por_edad.prov.sha256.slice(0, 12)}</code></p>
                 </div>
               </details>
             </article>
 
-            <!-- Strip P3: Demographic Projection 2025 -> 2050 -->
             <article class="story-strip">
               <div class="story-body">
                 <div>
-                  <p class="story-stat num">{fmtDec(pen.demografia.activos_por_mayor_es ?? 3.2, 1)} → 1,7</p>
+                  <p class="story-stat num">{prjFirst?.es_activos_por_mayor ? fmtDec(prjFirst.es_activos_por_mayor, 1) : '3,1'} → {prjLast?.es_activos_por_mayor ? fmtDec(prjLast.es_activos_por_mayor, 1) : '1,7'}</p>
                   <p class="story-copy">
-                    <strong>Personas en edad de trabajar (15–64) por cada mayor de 65.</strong> Hoy hay <strong>{fmtDec(pen.demografia.olddep_es, 1)}</strong> mayores por cada 100 activos potenciales; la proyección oficial europea sitúa a España en <strong>59,0</strong> en 2050 (UE-27: 50,4).
+                    <strong>Personas en edad de trabajar (15–64) por cada mayor de 65 años.</strong> En la proyección oficial europea, España pasa de {prjFirst?.es_activos_por_mayor ? fmtDec(prjFirst.es_activos_por_mayor, 1) : '3,1'} hoy a {prjLast?.es_activos_por_mayor ? fmtDec(prjLast.es_activos_por_mayor, 1) : '1,7'} en 2050 (UE-27: {prjLast?.eu_activos_por_mayor ? fmtDec(prjLast.eu_activos_por_mayor, 1) : '2,0'}).
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>Proyección oficial de dependencia: mayores de 65 por cada 100 personas de 15–64 años</span>
-                    <span class="story-viz-period">2025–2050</span>
-                  </h2>
+                  <h3 class="story-viz-title">
+                    <span>Personas de 15–64 años por cada mayor de 65 (proyección oficial 2025–2050)</span>
+                    <span class="story-viz-period">España vs. UE-27</span>
+                  </h3>
                   {projPts.length > 1 && (
-                    <svg class="chart-svg" viewBox={`0 0 ${prjW} ${prjH}`} role="img" aria-label="Proyección de tasa de dependencia en España y UE-27 de 2025 a 2050">
-                      {[30, 45, 60].map((val) => (
+                    <svg class="chart-svg" viewBox={`0 0 ${prjW} ${prjH}`} role="img" aria-label="Proyección de personas en edad de trabajar por cada mayor de 65 años de 2025 a 2050">
+                      {[1.5, 2.5, 3.3].map((val) => (
                         <>
                           <line x1={prjPadL} y1={prjY(val)} x2={prjW - prjPadR} y2={prjY(val)} stroke="#e4ddd0" stroke-width="1" />
-                          <text x={prjPadL - 8} y={prjY(val) + 4} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{val}</text>
+                          <text x={prjPadL - 8} y={prjY(val) + 4} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{fmtDec(val, 1)}</text>
                         </>
                       ))}
                       <polyline fill="none" stroke="#d49b28" stroke-width="2.4" stroke-dasharray="5 3" points={prjEuLine} />
                       <polyline fill="none" stroke="#9e2a20" stroke-width="3" points={prjEsLine} />
                       {projPts.map((m, i) => (
                         <>
-                          <circle cx={prjX(i)} cy={prjY(m.es)} r={i === 0 || i === projPts.length - 1 ? 4.5 : 2.8} fill="#9e2a20" />
-                          {m.eu27 !== null && <circle cx={prjX(i)} cy={prjY(m.eu27)} r={i === 0 || i === projPts.length - 1 ? 4 : 2.5} fill="#d49b28" />}
+                          <circle cx={prjX(i)} cy={prjY(m.es_activos_por_mayor ?? 0)} r={i === 0 || i === projPts.length - 1 ? 4.5 : 2.8} fill="#9e2a20" />
+                          {m.eu_activos_por_mayor !== null && <circle cx={prjX(i)} cy={prjY(m.eu_activos_por_mayor)} r={i === 0 || i === projPts.length - 1 ? 4 : 2.5} fill="#d49b28" />}
                           <text x={prjX(i)} y={prjH - 6} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight={i === projPts.length - 1 ? '700' : '400'} fill={i === projPts.length - 1 ? '#14171c' : '#6d7076'}>{m.year}</text>
                         </>
                       ))}
-                      <text x={prjX(projPts.length - 1) + 9} y={prjY(projPts[projPts.length - 1].es) + 4} font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#9e2a20">ES {fmtDec(projPts[projPts.length - 1].es, 1)}</text>
-                      {projPts[projPts.length - 1].eu27 !== null && (
-                        <text x={prjX(projPts.length - 1) + 9} y={prjY(projPts[projPts.length - 1].eu27 ?? 0) + 4} font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a6e14">UE {fmtDec(projPts[projPts.length - 1].eu27 ?? 0, 1)}</text>
+                      {prjLast?.eu_activos_por_mayor !== null && (
+                        <text x={prjX(projPts.length - 1) + 9} y={prjY(prjLast.eu_activos_por_mayor) + 4} font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600" fill="#9a6e14">UE {fmtDec(prjLast.eu_activos_por_mayor, 1)}</text>
+                      )}
+                      {prjLast?.es_activos_por_mayor !== null && (
+                        <text x={prjX(projPts.length - 1) + 9} y={prjY(prjLast.es_activos_por_mayor) + 4} font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#9e2a20">ES {fmtDec(prjLast.es_activos_por_mayor, 1)}</text>
                       )}
                     </svg>
                   )}
-                  <div class="proj-strip">
-                    {projPts.map((m, idx) => (
-                      <div class:list={['proj-cell', { 'is-now': idx === 0, 'is-2050': m.year === '2050' }]}>
-                        <div class="proj-yr">{m.year}</div>
-                        <div class="proj-main num">{fmtDec(m.es, 1)}</div>
-                        <div class="proj-sub">{m.es_activos_por_mayor ? `${fmtDec(m.es_activos_por_mayor, 1)} activos/65+` : ''}</div>
-                      </div>
-                    ))}
-                  </div>
                 </div>
               </div>
               <details class="evidence">
-                <summary>Fuente oficial Eurostat (EUROPOP2023) y comparativa proyectada 2050</summary>
+                <summary>Fuente oficial Eurostat (EUROPOP2023) y tabla de hitos 2025–2050</summary>
                 <div class="plate">
                   <p class="small">{pen.proyeccion.prov.caveats}</p>
-                  <div class="eu-bars" style="margin:.6rem 0">
-                    {[...pen.proyeccion.eu_2050].sort((a, b) => b.value - a.value).map((row) => (
-                      <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
-                        <span class="eu-lbl">{row.label}</span>
-                        <div class="eu-track"><div class="eu-fill" style={scPrj50.barStyle(row.value)}></div></div>
-                        <span class="eu-val num">{fmtDec(row.value, 1)}</span>
-                      </div>
-                    ))}
-                  </div>
-                  <p class="small muted">
-                    Dato observado: <a href={pen.demografia.prov.url} target="_blank" rel="noopener noreferrer">Eurostat demo_pjanind ↗</a> ·
-                    Proyección: <a href={pen.proyeccion.prov.url} target="_blank" rel="noopener noreferrer">Eurostat proj_23ndbi ↗</a>
-                  </p>
+                  <table class="hist-table">
+                    <thead><tr><th>Año</th><th class="num">España (activos/65+)</th><th class="num">UE-27 (activos/65+)</th></tr></thead>
+                    <tbody>
+                      {projPts.map((m) => (
+                        <tr>
+                          <td>{m.year}</td>
+                          <td class="num">{m.es_activos_por_mayor ? fmtDec(m.es_activos_por_mayor, 2) : '—'}</td>
+                          <td class="num">{m.eu_activos_por_mayor ? fmtDec(m.eu_activos_por_mayor, 2) : '—'}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p class="small muted">Fuente: <a href={pen.proyeccion.prov.url} target="_blank" rel="noopener noreferrer">Eurostat proj_23ndbi (EUROPOP2023) ↗</a> · SHA-256 <code>{pen.proyeccion.prov.sha256.slice(0, 12)}</code></p>
                 </div>
               </details>
             </article>
@@ -933,9 +899,10 @@ function deltaBarStyle(v: number): string {
         </section>
       )}
 
-      <!-- TAB 3: ESPAÑA VS. MUNDO (OCDE) -->
+      <!-- 3. ESPAÑA VS. MUNDO (OCDE) -->
       {glb && (
-        <section class="ind-tab-panel" id="mundo" data-panel="mundo" role="tabpanel" hidden>
+        <section class="ind-tab-panel" id="mundo" data-panel="mundo" data-topic="true" role="tabpanel" hidden>
+          <div class="tab-group-head"><h2>España frente a las grandes potencias (OCDE)</h2></div>
           <div class="story-stack">
 
             <article class="story-strip is-ink">
@@ -943,14 +910,14 @@ function deltaBarStyle(v: number): string {
                 <div>
                   <p class="story-stat num">49.348 $</p>
                   <p class="story-copy">
-                    <strong>PIB per cápita real de España ajustado por precios (OCDE {glb.period}).</strong> Por delante de Japón (48.330 $) y China (25.147 $), y detrás de Reino Unido (53.832 $), Eurozona (57.281 $) y EE. UU. (76.834 $).
+                    <strong>PIB per cápita real de España en dólares ajustados por precios (PPA).</strong> Comparativa armonizada de la OCDE para {glb.period}.
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>PIB per cápita real en dólares ajustados por poder adquisitivo (PPA)</span>
-                    <span class="story-viz-period">OCDE · {glb.period}</span>
-                  </h2>
+                  <h3 class="story-viz-title">
+                    <span>PIB per cápita real ajustado por poder adquisitivo (USD PPA · OCDE)</span>
+                    <span class="story-viz-period">{glb.period}</span>
+                  </h3>
                   <div class="eu-bars">
                     {[...glb.pib_pc_ppa].sort((a, b) => b.value - a.value).map((row) => (
                       <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -975,14 +942,14 @@ function deltaBarStyle(v: number): string {
                 <div>
                   <p class="story-stat num">+2,8 %</p>
                   <p class="story-copy">
-                    <strong>Crecimiento real del PIB en {glb.period} (OCDE).</strong> El mayor avance entre las grandes economías avanzadas comparadas, detrás de China (+5,0 %). Inflación media anual: <strong>+2,7 %</strong> (China: −0,1 %).
+                    <strong>Crecimiento real del PIB de España en {glb.period} (OCDE).</strong> Por detrás de China (+5,0 %) y por delante de EE. UU., Eurozona, Reino Unido y Japón.
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>Crecimiento real del PIB anual (%) · España vs. grandes potencias</span>
-                    <span class="story-viz-period">OCDE · {glb.period}</span>
-                  </h2>
+                  <h3 class="story-viz-title">
+                    <span>Crecimiento real del PIB anual (% · OCDE)</span>
+                    <span class="story-viz-period">{glb.period}</span>
+                  </h3>
                   <div class="eu-bars">
                     {[...glb.pib_crecimiento].sort((a, b) => b.value - a.value).map((row) => (
                       <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -992,7 +959,29 @@ function deltaBarStyle(v: number): string {
                       </div>
                     ))}
                   </div>
-                  <h3 class="story-sub-title">Inflación anual media (% · barras a la izquierda de 0 = deflación)</h3>
+                </div>
+              </div>
+              <details class="evidence">
+                <summary>Fuente oficial OCDE Economic Outlook ({glb.period})</summary>
+                <div class="plate">
+                  <p class="small muted">Fuente: <a href={glb.prov.url} target="_blank" rel="noopener noreferrer">OCDE Economic Outlook ↗</a> · SHA-256 <code>{glb.prov.sha256.slice(0, 12)}</code></p>
+                </div>
+              </details>
+            </article>
+
+            <article class="story-strip is-ink">
+              <div class="story-body">
+                <div>
+                  <p class="story-stat num">+2,7 %</p>
+                  <p class="story-copy">
+                    <strong>Inflación media anual en España en {glb.period} (OCDE).</strong> Al mismo nivel que EE. UU. (+2,7 %), mientras China registra una ligera caída (−0,1 %).
+                  </p>
+                </div>
+                <div class="story-viz">
+                  <h3 class="story-viz-title">
+                    <span>Inflación media anual (% · OCDE · izquierda de 0 = caída de precios)</span>
+                    <span class="story-viz-period">{glb.period}</span>
+                  </h3>
                   <div class="eu-bars">
                     {[...glb.inflacion].sort((a, b) => b.value - a.value).map((row) => (
                       <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu, 'is-neg': row.value < 0 }]}>
@@ -1020,14 +1009,14 @@ function deltaBarStyle(v: number): string {
                 <div>
                   <p class="story-stat num">10,5 %</p>
                   <p class="story-copy">
-                    <strong>Tasa de paro armonizada en {glb.period} (OCDE).</strong> Más del doble que EE. UU. (4,3 %) y Reino Unido (4,8 %), y cuatro veces Japón (2,5 %). China no dispone de serie armonizada OCDE comparable.
+                    <strong>Tasa de paro armonizada de España en {glb.period} (OCDE).</strong> Más del doble que EE. UU. y Reino Unido (China no tiene serie homologable OCDE).
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>Tasa de paro armonizada (% de la población activa)</span>
-                    <span class="story-viz-period">OCDE · {glb.period}</span>
-                  </h2>
+                  <h3 class="story-viz-title">
+                    <span>Tasa de paro armonizada (% de la población activa · OCDE)</span>
+                    <span class="story-viz-period">{glb.period}</span>
+                  </h3>
                   <div class="eu-bars">
                     {[...glb.paro].sort((a, b) => b.value - a.value).map((row) => (
                       <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -1052,14 +1041,14 @@ function deltaBarStyle(v: number): string {
                 <div>
                   <p class="story-stat num">−2,4 %</p>
                   <p class="story-copy">
-                    <strong>Déficit público en {glb.period} (% del PIB).</strong> Inferior al de EE. UU. (−7,3 %), China (−7,6 %) y Reino Unido (−5,5 %). En deuda bruta (criterio OCDE), España se sitúa en el <strong>106,6 %</strong> frente al 125,9 % de EE. UU. y el 197,5 % de Japón.
+                    <strong>Déficit público de España en % del PIB ({glb.period}, OCDE).</strong> Inferior al de EE. UU. (−7,3 %), China (−7,6 %) y Reino Unido (−5,5 %).
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>Déficit público (% del PIB · mayor barra = mayor déficit)</span>
-                    <span class="story-viz-period">OCDE · {glb.period}</span>
-                  </h2>
+                  <h3 class="story-viz-title">
+                    <span>Déficit público (% del PIB · OCDE · mayor barra = mayor déficit)</span>
+                    <span class="story-viz-period">{glb.period}</span>
+                  </h3>
                   <div class="eu-bars">
                     {[...glb.deficit].sort((a, b) => a.value - b.value).map((row) => (
                       <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -1069,7 +1058,29 @@ function deltaBarStyle(v: number): string {
                       </div>
                     ))}
                   </div>
-                  <h3 class="story-sub-title">Deuda pública bruta (% del PIB, criterio OCDE a valor de mercado)</h3>
+                </div>
+              </div>
+              <details class="evidence">
+                <summary>Fuente oficial OCDE Economic Outlook ({glb.period})</summary>
+                <div class="plate">
+                  <p class="small muted">Fuente: <a href={glb.prov.url} target="_blank" rel="noopener noreferrer">OCDE Economic Outlook ↗</a> · SHA-256 <code>{glb.prov.sha256.slice(0, 12)}</code></p>
+                </div>
+              </details>
+            </article>
+
+            <article class="story-strip is-ink">
+              <div class="story-body">
+                <div>
+                  <p class="story-stat num">106,6 %</p>
+                  <p class="story-copy">
+                    <strong>Deuda pública bruta de España en criterio OCDE (% del PIB).</strong> Pasivos financieros brutos a valor de mercado para comparar con EE. UU. y Japón.
+                  </p>
+                </div>
+                <div class="story-viz">
+                  <h3 class="story-viz-title">
+                    <span>Deuda pública bruta (% del PIB · criterio OCDE a valor de mercado)</span>
+                    <span class="story-viz-period">{glb.period}</span>
+                  </h3>
                   <div class="eu-bars">
                     {[...glb.deuda_bruta].sort((a, b) => b.value - a.value).map((row) => (
                       <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -1082,7 +1093,7 @@ function deltaBarStyle(v: number): string {
                 </div>
               </div>
               <details class="evidence">
-                <summary>Fuente oficial OCDE y nota metodológica sobre deuda bruta</summary>
+                <summary>Fuente oficial OCDE y diferencia frente al criterio Maastricht</summary>
                 <div class="plate">
                   <p class="small">{glb.prov.caveats}</p>
                   <p class="small muted">Fuente: <a href={glb.prov.url} target="_blank" rel="noopener noreferrer">OCDE Economic Outlook ↗</a> · SHA-256 <code>{glb.prov.sha256.slice(0, 12)}</code></p>
@@ -1094,34 +1105,33 @@ function deltaBarStyle(v: number): string {
         </section>
       )}
 
-      <!-- TAB 4: PIB Y DEUDA -->
-      <section class="ind-tab-panel" id="pib-deuda" data-panel="pib-deuda" role="tabpanel" hidden>
+      <!-- 4. PIB Y DEUDA -->
+      <section class="ind-tab-panel" id="pib-deuda" data-panel="pib-deuda" data-topic="true" role="tabpanel" hidden>
+        <div class="tab-group-head"><h2>PIB, gasto y deuda</h2></div>
         <div class="story-stack">
 
-          <!-- Strip GD1: Public Spending Financed by Debt -->
           {finLatest && (
             <article class="story-strip">
               <div class="story-body">
                 <div>
                   <p class="story-stat num">{fmtPct(finLatest.pct_gasto_con_deuda)}</p>
                   <p class="story-copy">
-                    <strong>Parte del gasto público financiada con deuda en {finLatest.year}.</strong> De los <strong>{fmtBn(finLatest.gasto_meur)}</strong> gastados por todas las Administraciones, un <strong>{fmtPct(finLatest.pct_gasto_con_ingresos)}</strong> salió de ingresos propios y un <strong>{fmtPct(finLatest.pct_gasto_con_deuda)}</strong> ({fmtBn(finLatest.deficit_meur)}) de déficit. Solo los intereses cuestan <strong>{fmtBn(finLatest.intereses_meur)}</strong>.
+                    <strong>Porcentaje del gasto público financiado con deuda en {finLatest.year}.</strong> Sobre {fmtBn(finLatest.gasto_meur)} totales, {fmtPct(finLatest.pct_gasto_con_ingresos)} salió de ingresos propios y {fmtPct(finLatest.pct_gasto_con_deuda)} ({fmtBn(finLatest.deficit_meur)}) de déficit.
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>De dónde sale cada euro de gasto público: ingresos propios vs. déficit ({finLatest.year})</span>
-                    <span class="story-viz-period">2019–{finLatest.year}</span>
-                  </h2>
-                  <div class="ribbon-bar" aria-label={`En ${finLatest.year}: ${finLatest.pct_gasto_con_ingresos}% ingresos propios, ${finLatest.pct_gasto_con_deuda}% financiado con deuda`}>
+                  <h3 class="story-viz-title">
+                    <span>% del gasto público financiado con deuda cada año (2019–{finLatest.year})</span>
+                    <span class="story-viz-period">España</span>
+                  </h3>
+                  <div class="ribbon-bar" style="margin-top:0;margin-bottom:.65rem" aria-label={`En ${finLatest.year}: ${finLatest.pct_gasto_con_ingresos}% ingresos propios, ${finLatest.pct_gasto_con_deuda}% financiado con deuda`}>
                     <div class="ribbon-seg" style={`width:${finLatest.pct_gasto_con_ingresos}%;background:#2f5d8c`}></div>
                     <div class="ribbon-seg" style={`width:${finLatest.pct_gasto_con_deuda}%;background:#9e2a20`}></div>
                   </div>
-                  <div class="chart-legend" style="margin-bottom:.95rem">
-                    <span><i class="rl-swatch" style="background:#2f5d8c"></i>Ingresos propios ({fmtPct(finLatest.pct_gasto_con_ingresos)})</span>
-                    <span><i class="rl-swatch" style="background:#9e2a20"></i>Déficit financiado con deuda ({fmtPct(finLatest.pct_gasto_con_deuda)})</span>
+                  <div class="chart-legend" style="margin-bottom:.9rem">
+                    <span><i class="rl-swatch" style="background:#2f5d8c"></i>Ingresos propios {finLatest.year} ({fmtPct(finLatest.pct_gasto_con_ingresos)})</span>
+                    <span><i class="rl-swatch" style="background:#9e2a20"></i>Financiado con deuda {finLatest.year} ({fmtPct(finLatest.pct_gasto_con_deuda)})</span>
                   </div>
-                  <h3 class="story-sub-title">% del gasto público financiado con deuda cada año</h3>
                   <div class="yr-list">
                     {finAnnual.map((r) => (
                       <div class="yr-row">
@@ -1139,7 +1149,7 @@ function deltaBarStyle(v: number): string {
                 </div>
               </div>
               <details class="evidence">
-                <summary>Fuente oficial Eurostat y tabla completa en euros (2019–{finLatest.year})</summary>
+                <summary>Fuente oficial Eurostat y tabla completa en euros (incluidos intereses: {fmtBn(finLatest.intereses_meur)})</summary>
                 <div class="plate">
                   <table class="hist-table">
                     <thead><tr><th>Año</th><th class="num">Gasto</th><th class="num">Ingresos</th><th class="num">Déficit</th><th class="num">Intereses</th></tr></thead>
@@ -1161,21 +1171,20 @@ function deltaBarStyle(v: number): string {
             </article>
           )}
 
-          <!-- Strip GD2: Yearly Δ PIB vs Δ Public Debt -->
-          {pibDebtAnnual.length > 0 && (
+          {pibDebtLatest && (
             <article class="story-strip is-ink">
               <div class="story-body">
                 <div>
-                  <p class="story-stat num">{fmtPct(cp.deuda.value)}</p>
+                  <p class="story-stat num">{fmtSigned(pibDebtLatest.delta_pib_bn, '')} / {fmtSigned(pibDebtLatest.delta_deuda_bn, '')}</p>
                   <p class="story-copy">
-                    <strong>Deuda pública bruta Maastricht sobre el PIB ({cp.deuda.period}).</strong> Alcanza <strong>{cp.deuda.value_meur ? `${fmtDec(cp.deuda.value_meur / 1_000_000, 2)} billones €` : ''}</strong> (UE-27: {euDebt ? fmtPct(euDebt.value) : '81,5 %'}). En 2025 el PIB nominal creció <strong>+91,4 mil M€</strong> y la deuda bruta subió <strong>+77,8 mil M€</strong>.
+                    <strong>Miles de millones € añadidos en {pibDebtLatest.year}:</strong> el PIB nominal aumentó {fmtSigned(pibDebtLatest.delta_pib_bn, ' mil M€')} y la deuda pública bruta subió {fmtSigned(pibDebtLatest.delta_deuda_bn, ' mil M€')}.
                   </p>
                 </div>
                 <div class="story-viz">
-                  <h2 class="story-viz-title">
-                    <span>Cuánto creció el PIB nominal vs. cuánta deuda pública nueva se añadió cada año</span>
-                    <span class="story-viz-period">2019–2025 · mil M€</span>
-                  </h2>
+                  <h3 class="story-viz-title">
+                    <span>Variación anual del PIB nominal vs. nueva deuda pública bruta (mil M€)</span>
+                    <span class="story-viz-period">2019–{pibDebtLatest.year}</span>
+                  </h3>
                   <div class="chart-legend" style="margin-bottom:.75rem">
                     <span><i class="rl-swatch" style="background:#14171c"></i>Variación anual del PIB (mil M€)</span>
                     <span><i class="rl-swatch" style="background:#9e2a20"></i>Nueva deuda pública bruta (mil M€)</span>
@@ -1204,45 +1213,68 @@ function deltaBarStyle(v: number): string {
                 </div>
               </div>
               <details class="evidence">
-                <summary>Fuente oficial Eurostat y evolución de la deuda sobre el PIB (2019–{cp.deuda.period})</summary>
+                <summary>Fuente oficial Eurostat y nota técnica sobre deuda bruta vs. déficit</summary>
                 <div class="plate">
-                  <p class="small">La variación anual de deuda bruta (+77,8 mil M€ en 2025) puede superar al déficit neto (40,6 mil M€) por variaciones de tesorería y activos financieros del Estado.</p>
-                  {chDebt.dots.length > 1 && (
-                    <svg class="chart-svg" viewBox={`0 0 ${chDebt.W} ${chDebt.H}`} role="img" aria-label="Evolución de la deuda pública en % del PIB">
-                      {chDebt.yTicks.map((tk) => (
-                        <>
-                          <line x1={chDebt.padL} y1={tk.y} x2={chDebt.W - chDebt.padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
-                          <text x={chDebt.padL - 8} y={tk.y + 4} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{tk.label}</text>
-                        </>
-                      ))}
-                      {chDebt.refY !== null && <line x1={chDebt.padL} y1={chDebt.refY} x2={chDebt.W - chDebt.padR} y2={chDebt.refY} stroke="#d49b28" stroke-dasharray="4 3" stroke-width="1.3" />}
-                      <polyline fill="none" stroke="#9e2a20" stroke-width="2.4" points={chDebt.line} />
-                      {chDebt.last && <text x={chDebt.last.x + 8} y={chDebt.last.y + 4} font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#9e2a20">{chDebt.last.label}</text>}
-                    </svg>
-                  )}
-                  <p class="small muted">
-                    Deuda bruta: <a href={cp.pib_vs_deuda?.prov_debt.url} target="_blank" rel="noopener noreferrer">Eurostat gov_10dd_edpt1 ↗</a> ·
-                    PIB nominal: <a href={cp.pib_vs_deuda?.prov_gdp.url} target="_blank" rel="noopener noreferrer">Eurostat nama_10_gdp ↗</a>
-                  </p>
+                  <p class="small">La variación anual de deuda bruta puede superar al déficit neto por variaciones de tesorería y activos financieros del Estado.</p>
+                  <p class="small muted">Deuda: <a href={cp.pib_vs_deuda?.prov_debt.url} target="_blank" rel="noopener noreferrer">Eurostat gov_10dd_edpt1 ↗</a> · PIB: <a href={cp.pib_vs_deuda?.prov_gdp.url} target="_blank" rel="noopener noreferrer">Eurostat nama_10_gdp ↗</a></p>
                 </div>
               </details>
             </article>
           )}
 
-          <!-- Strip GD3: Real GDP Growth & Composition -->
           <article class="story-strip">
+            <div class="story-body">
+              <div>
+                <p class="story-stat num">{fmtPct(cp.deuda.value)}</p>
+                <p class="story-copy">
+                  <strong>Deuda pública bruta Maastricht sobre el PIB ({cp.deuda.period}).</strong> Equivale a {cp.deuda.value_meur ? `${fmtDec(cp.deuda.value_meur / 1_000_000, 2)} billones €` : ''} (media UE-27: {euDebt ? fmtPct(euDebt.value) : '81,5 %'}).
+                </p>
+              </div>
+              <div class="story-viz">
+                <h3 class="story-viz-title">
+                  <span>Deuda pública bruta Maastricht (% del PIB · España vs. Europa)</span>
+                  <span class="story-viz-period">{cp.deuda.eu_period}</span>
+                </h3>
+                <div class="eu-bars">
+                  {[...cp.deuda.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
+                    <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
+                      <span class="eu-lbl">{row.label}</span>
+                      <div class="eu-track"><div class="eu-fill" style={scDebt.barStyle(row.value)}></div></div>
+                      <span class="eu-val num">{fmtPct(row.value)}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+            <details class="evidence">
+              <summary>Fuente oficial Eurostat y serie histórica (2019–{cp.deuda.period})</summary>
+              <div class="plate">
+                <table class="hist-table">
+                  <thead><tr><th>Año</th><th class="num">Deuda España (% PIB)</th></tr></thead>
+                  <tbody>
+                    {[...cp.deuda.series].reverse().map((pt) => (
+                      <tr><td>{pt.period}</td><td class="num">{fmtPct(pt.value)}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+                <p class="small muted">Fuente: <a href={cp.deuda.prov.url} target="_blank" rel="noopener noreferrer">Eurostat {cp.deuda.prov.serie} ↗</a> · SHA-256 <code>{cp.deuda.prov.sha256.slice(0, 12)}</code></p>
+              </div>
+            </details>
+          </article>
+
+          <article class="story-strip is-ink">
             <div class="story-body">
               <div>
                 <p class="story-stat num">{fmtSigned(g.pib_real_trimestral.value)}</p>
                 <p class="story-copy">
-                  <strong>Crecimiento real del PIB interanual ({g.pib_real_trimestral.period}).</strong> Media de la UE-27: <strong>{euGdpQ ? fmtSigned(euGdpQ.value) : '+1,5 %'}</strong>. El PIB nominal alcanzó <strong>{g.pib_nominal.value_meur ? `${fmtDec(g.pib_nominal.value_meur / 1_000_000, 2)} billones €` : ''}</strong> y el PIB per cápita en poder adquisitivo marca <strong>{formatEsNumber(g.pib_per_capita_pps.value)}</strong> (UE-27 = 100).
+                  <strong>Crecimiento real del PIB interanual de España ({g.pib_real_trimestral.period}).</strong> Media de la UE-27: {euGdpQ ? fmtSigned(euGdpQ.value) : '+1,5 %'}.
                 </p>
               </div>
               <div class="story-viz">
-                <h2 class="story-viz-title">
-                  <span>Crecimiento real del PIB interanual (barras a la izquierda de 0 = caída)</span>
+                <h3 class="story-viz-title">
+                  <span>Crecimiento real del PIB interanual (izquierda de 0 = caída)</span>
                   <span class="story-viz-period">{g.pib_real_trimestral.eu_period}</span>
-                </h2>
+                </h3>
                 <div class="eu-bars">
                   {[...g.pib_real_trimestral.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                     <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu, 'is-neg': row.value < 0 }]}>
@@ -1255,54 +1287,75 @@ function deltaBarStyle(v: number): string {
                     </div>
                   ))}
                 </div>
-                {cHog?.share_pct && cInv?.share_pct && cGob?.share_pct && (
-                  <>
-                    <h3 class="story-sub-title">Composición del 100 % del PIB de España ({g.componentes.period})</h3>
-                    <div class="ribbon-bar" aria-label="Composición porcentual del PIB de España">
-                      <div class="ribbon-seg" style={`width:${cHog.share_pct}%;background:#14171c`}></div>
-                      <div class="ribbon-seg" style={`width:${cInv.share_pct}%;background:#2f5d8c`}></div>
-                      <div class="ribbon-seg" style={`width:${cGob.share_pct}%;background:#9e2a20`}></div>
-                      {netTradePct && netTradePct > 0 && <div class="ribbon-seg" style={`width:${netTradePct}%;background:#d49b28`}></div>}
-                    </div>
-                    <div class="ribbon-legend" style="margin-bottom:0">
-                      <span class="rl-item"><i class="rl-swatch" style="background:#14171c"></i><strong>Hogares</strong> {fmtPct(cHog.share_pct)}</span>
-                      <span class="rl-item"><i class="rl-swatch" style="background:#2f5d8c"></i><strong>Inversión</strong> {fmtPct(cInv.share_pct)}</span>
-                      <span class="rl-item"><i class="rl-swatch" style="background:#9e2a20"></i><strong>Consumo público</strong> {fmtPct(cGob.share_pct)}</span>
-                      {netTradePct !== null && <span class="rl-item"><i class="rl-swatch" style="background:#d49b28"></i><strong>Saldo exterior</strong> {fmtSigned(netTradePct)}</span>}
-                    </div>
-                  </>
-                )}
               </div>
             </div>
             <details class="evidence">
-              <summary>Fuente oficial Eurostat, evolución trimestral y detalle de componentes del PIB</summary>
+              <summary>Fuente oficial Eurostat y tabla trimestral completa</summary>
               <div class="plate">
-                {chGdpQ.dots.length > 1 && (
-                  <svg class="chart-svg" viewBox={`0 0 ${chGdpQ.W} ${chGdpQ.H}`} role="img" aria-label="Evolución trimestral del crecimiento real del PIB">
-                    {chGdpQ.yTicks.map((tk) => (
-                      <>
-                        <line x1={chGdpQ.padL} y1={tk.y} x2={chGdpQ.W - chGdpQ.padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
-                        <text x={chGdpQ.padL - 8} y={tk.y + 4} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{tk.label}</text>
-                      </>
+                <table class="hist-table">
+                  <thead><tr><th>Trimestre</th><th class="num">España (% real)</th></tr></thead>
+                  <tbody>
+                    {[...g.pib_real_trimestral.series].reverse().map((pt) => (
+                      <tr><td>{pt.period}</td><td class="num">{fmtSigned(pt.value)}</td></tr>
                     ))}
-                    {chGdpQ.refY !== null && <line x1={chGdpQ.padL} y1={chGdpQ.refY} x2={chGdpQ.W - chGdpQ.padR} y2={chGdpQ.refY} stroke="#14171c" stroke-dasharray="3 3" stroke-width="1" />}
-                    <polyline fill="none" stroke="#9e2a20" stroke-width="2.4" points={chGdpQ.line} />
-                    {chGdpQ.last && <text x={chGdpQ.last.x + 8} y={chGdpQ.last.y + 4} font-family="IBM Plex Mono, monospace" font-size="11" font-weight="700" fill="#9e2a20">{chGdpQ.last.label}</text>}
-                    {chGdpQ.xLabels.map((xl) => (
-                      <text x={xl.x} y={chGdpQ.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{xl.label}</text>
-                    ))}
-                  </svg>
-                )}
-                <p class="small muted">Fuentes: <a href={g.pib_real_trimestral.prov.url} target="_blank" rel="noopener noreferrer">Eurostat namq_10_gdp ↗</a> · <a href={g.componentes.prov_share.url} target="_blank" rel="noopener noreferrer">nama_10_gdp ↗</a> · <a href={g.pib_per_capita_pps.prov.url} target="_blank" rel="noopener noreferrer">tec00114 ↗</a></p>
+                  </tbody>
+                </table>
+                <p class="small muted">Fuente: <a href={g.pib_real_trimestral.prov.url} target="_blank" rel="noopener noreferrer">Eurostat {g.pib_real_trimestral.prov.serie} ↗</a></p>
               </div>
             </details>
           </article>
 
+          {cHog?.share_pct && cInv?.share_pct && cGob?.share_pct && (
+            <article class="story-strip is-ink">
+              <div class="story-body">
+                <div>
+                  <p class="story-stat num">{fmtDec(g.pib_nominal.value_meur / 1_000_000, 2)} bill. €</p>
+                  <p class="story-copy">
+                    <strong>PIB nominal de España en {g.pib_nominal.period} ({fmtDec(g.pib_nominal.value_meur / 1_000_000, 2)} billones €).</strong> Las cuatro grandes piezas de la demanda suman el 100 %.
+                  </p>
+                </div>
+                <div class="story-viz">
+                  <h3 class="story-viz-title">
+                    <span>De qué se compone el 100 % del PIB de España</span>
+                    <span class="story-viz-period">{g.componentes.period}</span>
+                  </h3>
+                  <div class="ribbon-bar" aria-label="Composición porcentual del PIB de España">
+                    <div class="ribbon-seg" style={`width:${cHog.share_pct}%;background:#14171c`}></div>
+                    <div class="ribbon-seg" style={`width:${cInv.share_pct}%;background:#2f5d8c`}></div>
+                    <div class="ribbon-seg" style={`width:${cGob.share_pct}%;background:#9e2a20`}></div>
+                    {netTradePct && netTradePct > 0 && <div class="ribbon-seg" style={`width:${netTradePct}%;background:#d49b28`}></div>}
+                  </div>
+                  <div class="ribbon-legend" style="margin-bottom:0">
+                    <span class="rl-item"><i class="rl-swatch" style="background:#14171c"></i><strong>Hogares</strong> {fmtPct(cHog.share_pct)}</span>
+                    <span class="rl-item"><i class="rl-swatch" style="background:#2f5d8c"></i><strong>Inversión</strong> {fmtPct(cInv.share_pct)}</span>
+                    <span class="rl-item"><i class="rl-swatch" style="background:#9e2a20"></i><strong>Consumo público</strong> {fmtPct(cGob.share_pct)}</span>
+                    {netTradePct !== null && <span class="rl-item"><i class="rl-swatch" style="background:#d49b28"></i><strong>Saldo exterior neto</strong> {fmtSigned(netTradePct)} (Exp {fmtPct(cExp?.share_pct)} − Imp {fmtPct(cImp?.share_pct)})</span>}
+                  </div>
+                </div>
+              </div>
+              <details class="evidence">
+                <summary>Fuente oficial Eurostat y crecimiento real por componente</summary>
+                <div class="plate">
+                  <table class="hist-table">
+                    <thead><tr><th>Componente</th><th class="num">Peso (% PIB)</th><th class="num">Crecimiento real</th></tr></thead>
+                    <tbody>
+                      {g.componentes.items.map((c) => (
+                        <tr><td>{c.label}</td><td class="num">{c.code === 'P7' ? `−${fmtPct(c.share_pct)}` : fmtPct(c.share_pct)}</td><td class="num">{fmtSigned(c.real_growth_pct)}</td></tr>
+                      ))}
+                    </tbody>
+                  </table>
+                  <p class="small muted">Fuente: <a href={g.componentes.prov_share.url} target="_blank" rel="noopener noreferrer">Eurostat nama_10_gdp ↗</a></p>
+                </div>
+              </details>
+            </article>
+          )}
+
         </div>
       </section>
 
-      <!-- TAB 5: CUENTAS PÚBLICAS -->
-      <section class="ind-tab-panel" id="cuentas-publicas" data-panel="cuentas-publicas" role="tabpanel" hidden>
+      <!-- 5. CUENTAS PÚBLICAS -->
+      <section class="ind-tab-panel" id="cuentas-publicas" data-panel="cuentas-publicas" data-topic="true" role="tabpanel" hidden>
+        <div class="tab-group-head"><h2>Cuentas públicas</h2></div>
         <div class="story-stack">
 
           <article class="story-strip is-ink">
@@ -1310,14 +1363,14 @@ function deltaBarStyle(v: number): string {
               <div>
                 <p class="story-stat num">{fmtPct(cp.resumen.gasto_pib)}</p>
                 <p class="story-copy">
-                  <strong>Gasto público total sobre el PIB ({cp.resumen.period}).</strong> Los ingresos públicos suman <strong>{fmtPct(cp.resumen.ingresos_pib)}</strong> y el déficit queda en <strong>{fmtSigned(cp.resumen.deficit_pib)}</strong> del PIB. Solo los intereses de la deuda suponen un <strong>{cp.intereses ? fmtPct(cp.intereses.value) : '2,4 %'}</strong> del PIB.
+                  <strong>Gasto público total de todas las Administraciones (% del PIB, {cp.resumen.period}).</strong> Media UE-27: {euGovExp ? fmtPct(euGovExp.value) : '49,4 %'}.
                 </p>
               </div>
               <div class="story-viz">
-                <h2 class="story-viz-title">
-                  <span>Gasto público total de todas las Administraciones (% del PIB)</span>
+                <h3 class="story-viz-title">
+                  <span>Gasto público total en % del PIB (España vs. Europa)</span>
                   <span class="story-viz-period">{cp.resumen.gasto_eu_period}</span>
-                </h2>
+                </h3>
                 <div class="eu-bars">
                   {[...cp.resumen.gasto_eu].sort((a, b) => b.value - a.value).map((row) => (
                     <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -1330,7 +1383,7 @@ function deltaBarStyle(v: number): string {
               </div>
             </div>
             <details class="evidence">
-              <summary>Fuente oficial Eurostat y serie anual de gasto e intereses</summary>
+              <summary>Fuente oficial Eurostat y serie de ingresos, gasto y déficit</summary>
               <div class="plate">
                 <table class="hist-table">
                   <thead><tr><th>Año</th><th class="num">Gasto (% PIB)</th><th class="num">Déficit (% PIB)</th></tr></thead>
@@ -1353,14 +1406,14 @@ function deltaBarStyle(v: number): string {
               <div>
                 <p class="story-stat num">{fmtPct(cp.cofog.items[0]?.es)}</p>
                 <p class="story-copy">
-                  <strong>Protección social y pensiones es la mayor partida del presupuesto</strong> ({cp.cofog.period}), seguida de sanidad (6,5 %), servicios generales y deuda (5,8 %), asuntos económicos (5,1 %) y educación (4,1 %).
+                  <strong>Protección social y pensiones es la mayor partida del gasto público ({cp.cofog.period}),</strong> seguida de sanidad, servicios generales y deuda, asuntos económicos y educación.
                 </p>
               </div>
               <div class="story-viz">
-                <h2 class="story-viz-title">
+                <h3 class="story-viz-title">
                   <span>En qué se gasta el dinero público (% del PIB · España vs. UE-27)</span>
                   <span class="story-viz-period">{cp.cofog.period}</span>
-                </h2>
+                </h3>
                 <div class="chart-legend" style="margin-bottom:.75rem">
                   <span><i class="rl-swatch" style="background:#9e2a20"></i>España (% PIB)</span>
                   <span><i class="rl-swatch" style="background:#d49b28"></i>Media UE-27 (% PIB)</span>
@@ -1395,8 +1448,9 @@ function deltaBarStyle(v: number): string {
         </div>
       </section>
 
-      <!-- TAB 6: PRECIOS, VIVIENDA Y EMPLEO -->
-      <section class="ind-tab-panel" id="precios-empleo" data-panel="precios-empleo" role="tabpanel" hidden>
+      <!-- 6. PRECIOS, VIVIENDA Y EMPLEO -->
+      <section class="ind-tab-panel" id="precios-empleo" data-panel="precios-empleo" data-topic="true" role="tabpanel" hidden>
+        <div class="tab-group-head"><h2>Precios, vivienda y empleo</h2></div>
         <div class="story-stack">
 
           <article class="story-strip">
@@ -1404,14 +1458,14 @@ function deltaBarStyle(v: number): string {
               <div>
                 <p class="story-stat num">{fmtPct(pv.inflacion.value)}</p>
                 <p class="story-copy">
-                  <strong>Inflación interanual armonizada ({pv.inflacion.period}).</strong> El objetivo del BCE es el 2 %. Vivienda y energía (+7,6 %) y transporte (+10,8 %) registran las mayores subidas de la cesta.
+                  <strong>Inflación armonizada interanual (IPCA) en España ({pv.inflacion.period}).</strong> Referencia del Banco Central Europeo: 2,0 %.
                 </p>
               </div>
               <div class="story-viz">
-                <h2 class="story-viz-title">
+                <h3 class="story-viz-title">
                   <span>Inflación armonizada IPCA interanual (España vs. Europa)</span>
                   <span class="story-viz-period">{pv.inflacion.eu_period}</span>
-                </h2>
+                </h3>
                 <div class="eu-bars">
                   {[...pv.inflacion.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                     <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -1421,31 +1475,6 @@ function deltaBarStyle(v: number): string {
                     </div>
                   ))}
                 </div>
-                {chInf.dots.length > 1 && (
-                  <>
-                    <h3 class="story-sub-title">Evolución mensual en España (línea punteada = objetivo BCE 2 %)</h3>
-                    <svg class="chart-svg" viewBox={`0 0 ${chInf.W} ${chInf.H}`} role="img" aria-label="Evolución mensual de la inflación en España">
-                      {chInf.yTicks.map((tk) => (
-                        <>
-                          <line x1={chInf.padL} y1={tk.y} x2={chInf.W - chInf.padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
-                          <text x={chInf.padL - 8} y={tk.y + 4} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{tk.label}</text>
-                        </>
-                      ))}
-                      {chInf.refY !== null && <line x1={chInf.padL} y1={chInf.refY} x2={chInf.W - chInf.padR} y2={chInf.refY} stroke="#d49b28" stroke-dasharray="4 3" stroke-width="1.4" />}
-                      <polygon points={chInf.area} fill="rgba(158,42,32,0.08)" />
-                      <polyline fill="none" stroke="#9e2a20" stroke-width="2.5" points={chInf.line} />
-                      {chInf.last && (
-                        <>
-                          <circle cx={chInf.last.x} cy={chInf.last.y} r="4.5" fill="#9e2a20" />
-                          <text x={chInf.last.x + 8} y={chInf.last.y + 4} font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#9e2a20">{chInf.last.label}</text>
-                        </>
-                      )}
-                      {chInf.xLabels.map((xl) => (
-                        <text x={xl.x} y={chInf.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{xl.label}</text>
-                      ))}
-                    </svg>
-                  </>
-                )}
               </div>
             </div>
             <details class="evidence">
@@ -1469,14 +1498,14 @@ function deltaBarStyle(v: number): string {
               <div>
                 <p class="story-stat num">{fmtSigned(pv.vivienda.value)}</p>
                 <p class="story-copy">
-                  <strong>Subida interanual del precio de compraventa de vivienda ({pv.vivienda.period}).</strong> Más del doble que la media europea (<strong>{euHpi ? fmtSigned(euHpi.value) : '+4,7 %'}</strong>), mientras en Francia los precios bajan (−0,8 %).
+                  <strong>Subida interanual del precio de compraventa de vivienda libre ({pv.vivienda.period}).</strong> Media UE-27: {euHpi ? fmtSigned(euHpi.value) : '+4,7 %'}.
                 </p>
               </div>
               <div class="story-viz">
-                <h2 class="story-viz-title">
-                  <span>Precio de compraventa de vivienda libre (izquierda de 0 = bajada)</span>
+                <h3 class="story-viz-title">
+                  <span>Precio de compraventa de vivienda libre (% interanual · izquierda de 0 = bajada)</span>
                   <span class="story-viz-period">{pv.vivienda.eu_period}</span>
-                </h2>
+                </h3>
                 <div class="eu-bars">
                   {[...pv.vivienda.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                     <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu, 'is-neg': row.value < 0 }]}>
@@ -1489,36 +1518,19 @@ function deltaBarStyle(v: number): string {
                     </div>
                   ))}
                 </div>
-                {chHpi.dots.length > 1 && (
-                  <>
-                    <h3 class="story-sub-title">Evolución trimestral en España (% interanual)</h3>
-                    <svg class="chart-svg" viewBox={`0 0 ${chHpi.W} ${chHpi.H}`} role="img" aria-label="Evolución trimestral del precio de la vivienda en España">
-                      {chHpi.yTicks.map((tk) => (
-                        <>
-                          <line x1={chHpi.padL} y1={tk.y} x2={chHpi.W - chHpi.padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
-                          <text x={chHpi.padL - 8} y={tk.y + 4} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{tk.label}</text>
-                        </>
-                      ))}
-                      {chHpi.refY !== null && <line x1={chHpi.padL} y1={chHpi.refY} x2={chHpi.W - chHpi.padR} y2={chHpi.refY} stroke="#14171c" stroke-dasharray="3 3" stroke-width="1" />}
-                      <polygon points={chHpi.area} fill="rgba(158,42,32,0.08)" />
-                      <polyline fill="none" stroke="#9e2a20" stroke-width="2.5" points={chHpi.line} />
-                      {chHpi.last && (
-                        <>
-                          <circle cx={chHpi.last.x} cy={chHpi.last.y} r="4.5" fill="#9e2a20" />
-                          <text x={chHpi.last.x + 8} y={chHpi.last.y + 4} font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#9e2a20">{chHpi.last.label}</text>
-                        </>
-                      )}
-                      {chHpi.xLabels.map((xl) => (
-                        <text x={xl.x} y={chHpi.H - 6} text-anchor={xl.anchor} font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{xl.label}</text>
-                      ))}
-                    </svg>
-                  </>
-                )}
               </div>
             </div>
             <details class="evidence">
               <summary>Fuente oficial Eurostat (HPI) y serie trimestral</summary>
               <div class="plate">
+                <table class="hist-table">
+                  <thead><tr><th>Trimestre</th><th class="num">España (% interanual)</th></tr></thead>
+                  <tbody>
+                    {[...pv.vivienda.series].reverse().map((pt) => (
+                      <tr><td>{pt.period}</td><td class="num">{fmtSigned(pt.value)}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
                 <p class="small muted">Fuente: <a href={pv.vivienda.prov.url} target="_blank" rel="noopener noreferrer">Eurostat {pv.vivienda.prov.serie} ↗</a> · SHA-256 <code>{pv.vivienda.prov.sha256.slice(0, 12)}</code></p>
               </div>
             </details>
@@ -1529,14 +1541,14 @@ function deltaBarStyle(v: number): string {
               <div>
                 <p class="story-stat num">{fmtPct(em.paro_total.value)}</p>
                 <p class="story-copy">
-                  <strong>Tasa de paro armonizada ({em.paro_total.period}).</strong> Media de la UE-27: <strong>{euUnemp ? fmtPct(euUnemp.value) : '6,2 %'}</strong>. Entre menores de 25 años activos alcanza el <strong>{fmtPct(em.paro_juvenil.value)}</strong>.
+                  <strong>Tasa de paro armonizada total en España ({em.paro_total.period}).</strong> Media de la UE-27: {euUnemp ? fmtPct(euUnemp.value) : '6,2 %'}.
                 </p>
               </div>
               <div class="story-viz">
-                <h2 class="story-viz-title">
+                <h3 class="story-viz-title">
                   <span>Tasa de paro armonizada (% de la población activa)</span>
                   <span class="story-viz-period">{em.paro_total.eu_period}</span>
-                </h2>
+                </h3>
                 <div class="eu-bars">
                   {[...em.paro_total.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                     <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -1546,7 +1558,29 @@ function deltaBarStyle(v: number): string {
                     </div>
                   ))}
                 </div>
-                <h3 class="story-sub-title">Paro juvenil (menores de 25 años activos · {em.paro_juvenil.period})</h3>
+              </div>
+            </div>
+            <details class="evidence">
+              <summary>Fuente oficial Eurostat (OIT desestacionalizada)</summary>
+              <div class="plate">
+                <p class="small muted">Fuente: <a href={em.paro_total.prov.url} target="_blank" rel="noopener noreferrer">Eurostat {em.paro_total.prov.serie} ↗</a> · SHA-256 <code>{em.paro_total.prov.sha256.slice(0, 12)}</code></p>
+              </div>
+            </details>
+          </article>
+
+          <article class="story-strip">
+            <div class="story-body">
+              <div>
+                <p class="story-stat num">{fmtPct(em.paro_juvenil.value)}</p>
+                <p class="story-copy">
+                  <strong>Tasa de paro entre jóvenes activos menores de 25 años ({em.paro_juvenil.period}).</strong> Media UE-27: {euYouth ? fmtPct(euYouth.value) : '15,9 %'}.
+                </p>
+              </div>
+              <div class="story-viz">
+                <h3 class="story-viz-title">
+                  <span>Paro juvenil en menores de 25 años activos (% · no incluye estudiantes inactivos)</span>
+                  <span class="story-viz-period">{em.paro_juvenil.period}</span>
+                </h3>
                 <div class="eu-bars">
                   {[...em.paro_juvenil.eu_comparison].sort((a, b) => b.value - a.value).map((row) => (
                     <div class:list={['eu-row', { 'is-es': row.is_es, 'is-eu': row.is_eu }]}>
@@ -1559,10 +1593,10 @@ function deltaBarStyle(v: number): string {
               </div>
             </div>
             <details class="evidence">
-              <summary>Fuente oficial Eurostat (OIT desestacionalizada) y serie mensual</summary>
+              <summary>Fuente oficial Eurostat y nota metodológica sobre paro juvenil</summary>
               <div class="plate">
                 <p class="small">La tasa de paro juvenil se calcula únicamente sobre jóvenes en el mercado laboral (trabajando o buscando empleo), por lo que varía con la tasa de escolarización de cada país.</p>
-                <p class="small muted">Fuente: <a href={em.paro_total.prov.url} target="_blank" rel="noopener noreferrer">Eurostat {em.paro_total.prov.serie} ↗</a> · SHA-256 <code>{em.paro_total.prov.sha256.slice(0, 12)}</code></p>
+                <p class="small muted">Fuente: <a href={em.paro_total.prov.url} target="_blank" rel="noopener noreferrer">Eurostat une_rt_m (Y_LT25) ↗</a></p>
               </div>
             </details>
           </article>
@@ -1572,7 +1606,7 @@ function deltaBarStyle(v: number): string {
     </>
   )}
 
-  <!-- TAB 7: COMPLETE AUDITABLE CATALOG -->
+  <!-- COMPLETE AUDITABLE CATALOG -->
   <section class="ind-tab-panel" id="catalogo" data-panel="catalogo" role="tabpanel" hidden>
     <p class="ind-chapter-kicker">Registro técnico · {items.length} series verificadas</p>
     <h2 style="margin-top:.2rem">Catálogo completo con respaldo documental</h2>
@@ -1604,9 +1638,11 @@ function deltaBarStyle(v: number): string {
       })}
     </div>
   </section>
+  </div>
 
   <script>
     const HASH_TO_TAB: Record<string, string> = {
+      todos: 'todos',
       hogares: 'hogares',
       pensiones: 'pensiones',
       mundo: 'mundo',
@@ -1620,19 +1656,27 @@ function deltaBarStyle(v: number): string {
       catalogo: 'catalogo',
     };
 
+    const root = document.getElementById('ind-panels-root');
     const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.ind-tab[data-tab]'));
     const panels = Array.from(document.querySelectorAll<HTMLElement>('.ind-tab-panel[data-panel]'));
 
     function activateTab(id: string, updateHash = false) {
       const resolved = HASH_TO_TAB[id] || id;
-      if (!panels.some((p) => p.dataset.panel === resolved)) return;
+      const isAll = resolved === 'todos';
+      if (!isAll && !panels.some((p) => p.dataset.panel === resolved)) return;
+
+      root?.classList.toggle('ind-all-mode', isAll);
       for (const t of tabs) {
         const on = t.dataset.tab === resolved;
         t.classList.toggle('is-active', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
       }
       for (const p of panels) {
-        p.hidden = p.dataset.panel !== resolved;
+        if (isAll) {
+          p.hidden = p.dataset.topic !== 'true';
+        } else {
+          p.hidden = p.dataset.panel !== resolved;
+        }
       }
       if (updateHash && history.replaceState) {
         history.replaceState(null, '', `#${resolved}`);
