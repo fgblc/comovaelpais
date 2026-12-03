@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-4c7a6c427b2f
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdes04?lang=EN&hhcomp=TOTAL&rskpovth=TOTAL&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2018&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdes04?lang=EN&hhcomp=TOTAL&rskpovth=TOTAL&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2018&format=JSON
+host: ec.europa.eu
+title: Eurostat ilc_mdes04 (incapacidad para afrontar gastos imprevistos, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:52Z'
+sha256: 4c7a6c427b2f78dc2e9291f85832a8f83b3127589b21801f3a2e8a84f66d88e0
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 4c7a6c427b2f78dc2e9291f85832a8f83b3127589b21801f3a2e8a84f66d88e0
+bytes: 4150
+raw_file: raw

@@ -1,0 +1,17 @@
+schema_version: 1
+id: ocde-93c7e7ee32a5
+url: https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO/ESP+USA+CHN+GBR+JPN+EA17.GDPV_ANNPCT+GDPVD_CAP+CPI_YTYPCT+CPIH_YTYPCT+UNR+GGFLQ+YPGTQ+NLGQ+SRATIO.A?startPeriod=2019&endPeriod=2025&format=jsondata
+final_url: https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO/ESP+USA+CHN+GBR+JPN+EA17.GDPV_ANNPCT+GDPVD_CAP+CPI_YTYPCT+CPIH_YTYPCT+UNR+GGFLQ+YPGTQ+NLGQ+SRATIO.A?startPeriod=2019&endPeriod=2025&format=jsondata
+host: sdmx.oecd.org
+title: OCDE Economic Outlook (ES, Eurozona, EE. UU., China, Reino Unido y Japón)
+publisher: OCDE
+tier: primary
+fetched_at: '2026-12-03T15:16:02Z'
+sha256: 93c7e7ee32a5da2c717d61822ba6d9cd2720760f421b6a8d1b9e932aec842300
+content_file: text
+content_type: application/vnd.sdmx.data+json
+source_id: ocde
+parser_version: raw_json:v1
+text_sha256: 93c7e7ee32a5da2c717d61822ba6d9cd2720760f421b6a8d1b9e932aec842300
+bytes: 25700
+raw_file: raw

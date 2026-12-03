@@ -1,0 +1,36 @@
+id: trabajadores-pobres-2025-20261020
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: trabajadores-pobres
+periodo: '2025'
+valor: 11.2
+release_date: '2026-10-20'
+vintage: '2026-10-20'
+revision: false
+created_at: '2026-12-03T15:10:52Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_iw01?lang=EN&age=Y18-64&sex=T&wstatus=EMP&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+  title: Eurostat ilc_iw01 (tasa de riesgo de pobreza en el trabajo, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:52Z'
+  release_date: '2026-10-20'
+  sha256: 4bc0e2c11d99049aff18f3b40d252e6922bb75f2b83afcd6ca527c1400a78a6d
+  snapshot: corpus/objects/4bc0e2c11d99049aff18f3b40d252e6922bb75f2b83afcd6ca527c1400a78a6d/4bc0e2c11d99049aff18f3b40d252e6922bb75f2b83afcd6ca527c1400a78a6d.meta.yaml
+highlight:
+  quote: '"32":11.2'
+  locator: JSON value['32'] (geo=ES, periodo=2025, updated=2026-10-20T11:00:00+0200)
+  evidence_role: mide
+  start_char: 385
+  end_char: 394
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:52Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 32 -> 11.2 (% ocupados) para periodo 2025 en instantánea
+    inmutable 4bc0e2c11d99.
+caveats: Combina situación laboral individual (ocupado más de la mitad del año) con
+  renta disponible del conjunto del hogar.

@@ -1,0 +1,25 @@
+id: comparativa-global-ocde
+schema_version: 1
+kind: indicator
+status: verified
+nombre: 'Comparativa global armonizada (OCDE: España vs. EE. UU., China, Reino Unido
+  y Japón)'
+unidad: USD PPA per cápita
+definicion: Series macroeconómicas armonizadas del Economic Outlook de la OCDE (PIB
+  per cápita en PPA, crecimiento real del PIB, inflación, tasa de paro, gasto público,
+  déficit, deuda bruta y ahorro de hogares) para comparar España y la Eurozona frente
+  a EE. UU., China, Reino Unido y Japón.
+fuente_id: ocde
+serie: OECD.ECO.MAD,DSD_EO@DF_EO (GDPVD_CAP, GDPV_ANNPCT, CPI/CPIH, UNR, YPGTQ, NLGQ,
+  GGFLQ, SRATIO)
+frecuencia: anual
+chapter: global
+vintage_policy: Cada edición del Economic Outlook de la OCDE se archiva como nueva
+  observación inmutable.
+territory_ids:
+- ES
+- XX
+created_at: '2026-12-03T15:16:02Z'
+caveats: La definición de deuda bruta OCDE (GGFLQ, pasivos financieros a valor de
+  mercado) difiere unos puntos del criterio Maastricht de Eurostat; el valor ancla
+  corresponde al PIB per cápita real de España en USD PPA (2025).

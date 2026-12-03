@@ -1,0 +1,20 @@
+id: sobreesfuerzo-alquiler
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Inquilinos con sobreesfuerzo en vivienda (>40 % de su renta)
+unidad: '% inquilinos mercado'
+definicion: Porcentaje de personas que viven de alquiler a precio de mercado cuyo
+  gasto total en vivienda (renta y suministros) supera el 40 % de su renta disponible.
+  Eurostat ilc_lvho07c.
+fuente_id: eurostat
+serie: ilc_lvho07c (RENT_MKT)
+frecuencia: anual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: Se centra exclusivamente en inquilinos a precio de mercado (RENT_MKT), evitando
+  el efecto dilutivo de los propietarios sin hipoteca en la media total.

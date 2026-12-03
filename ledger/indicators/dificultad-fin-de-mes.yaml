@@ -1,0 +1,20 @@
+id: dificultad-fin-de-mes
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Hogares con dificultad para llegar a fin de mes
+unidad: '% hogares'
+definicion: Porcentaje de población en hogares que declaran llegar a fin de mes con
+  «mucha dificultad» (GRT) o «dificultad» (DIF). Eurostat ilc_mdes09 (EU-SILC).
+fuente_id: eurostat
+serie: ilc_mdes09 (TOTAL, GRT y DIF)
+frecuencia: anual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: El valor principal corresponde a «mucha dificultad» (GRT); en la vista se
+  suma también «dificultad» (DIF) para mostrar el total de hogares con problemas para
+  llegar a fin de mes.

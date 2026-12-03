@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-6fc950f4edb4
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_mw_cur?lang=EN&currency=EUR&geo=ES&geo=DE&geo=FR&geo=PT&sinceTimePeriod=2018&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_mw_cur?lang=EN&currency=EUR&geo=ES&geo=DE&geo=FR&geo=PT&sinceTimePeriod=2018&format=JSON
+host: ec.europa.eu
+title: Eurostat earn_mw_cur (salario mínimo mensual en 12 pagas, EUR)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:26Z'
+sha256: 6fc950f4edb47120488edcdf440a42f81f87907452810891ae4478fa2737d0ef
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 6fc950f4edb47120488edcdf440a42f81f87907452810891ae4478fa2737d0ef
+bytes: 3747
+raw_file: raw

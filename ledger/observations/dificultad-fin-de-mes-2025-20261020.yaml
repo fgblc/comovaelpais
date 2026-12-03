@@ -1,0 +1,37 @@
+id: dificultad-fin-de-mes-2025-20261020
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: dificultad-fin-de-mes
+periodo: '2025'
+valor: 8.5
+release_date: '2026-10-20'
+vintage: '2026-10-20'
+revision: false
+created_at: '2026-12-03T15:10:52Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdes09?lang=EN&hhcomp=TOTAL&rskpovth=TOTAL&lev_diff=GRT&lev_diff=DIF&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2018&format=JSON
+  title: Eurostat ilc_mdes09 (dificultad para llegar a fin de mes, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:52Z'
+  release_date: '2026-10-20'
+  sha256: db32da5f7a1beeee8563b1b8bce906228578769f8f65dc9d2e2a9f2eef012319
+  snapshot: corpus/objects/db32da5f7a1beeee8563b1b8bce906228578769f8f65dc9d2e2a9f2eef012319/db32da5f7a1beeee8563b1b8bce906228578769f8f65dc9d2e2a9f2eef012319.meta.yaml
+highlight:
+  quote: '"23":8.5'
+  locator: JSON value['23'] (geo=ES, periodo=2025, updated=2026-10-20T23:00:00+0200)
+  evidence_role: mide
+  start_char: 742
+  end_char: 750
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:52Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 23 -> 8.5 (% hogares) para periodo 2025 en instantánea
+    inmutable db32da5f7a1b.
+caveats: El valor principal corresponde a «mucha dificultad» (GRT); en la vista se
+  suma también «dificultad» (DIF) para mostrar el total de hogares con problemas para
+  llegar a fin de mes.

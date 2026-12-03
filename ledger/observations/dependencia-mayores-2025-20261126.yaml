@@ -1,0 +1,37 @@
+id: dependencia-mayores-2025-20261126
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: dependencia-mayores
+periodo: '2025'
+valor: 31.2
+release_date: '2026-11-26'
+vintage: '2026-11-26'
+revision: false
+created_at: '2026-12-03T15:10:52Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjanind?lang=EN&indic_de=OLDDEP1&indic_de=PC_Y65_MAX&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+  title: Eurostat demo_pjanind (tasa de dependencia de mayores y % población 65+,
+    ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:52Z'
+  release_date: '2026-11-26'
+  sha256: 638570d78b30bae56371f51dd0a9f9742751a19c85aaddf825db713772d5243e
+  snapshot: corpus/objects/638570d78b30bae56371f51dd0a9f9742751a19c85aaddf825db713772d5243e/638570d78b30bae56371f51dd0a9f9742751a19c85aaddf825db713772d5243e.meta.yaml
+highlight:
+  quote: '"32":31.2'
+  locator: JSON value['32'] (geo=ES, periodo=2025, updated=2026-11-26T11:00:00+0100)
+  evidence_role: mide
+  start_char: 368
+  end_char: 377
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:52Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 32 -> 31.2 (mayores por 100 activos potenciales)
+    para periodo 2025 en instantánea inmutable 638570d78b30.
+caveats: Indicador demográfico (población 65+ / población 15–64); la sostenibilidad
+  efectiva depende además de la tasa de empleo y productividad.

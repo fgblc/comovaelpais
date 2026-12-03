@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-a254e09f2943
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/spr_exp_pens?lang=EN&spdepb=TOTAL&spdepm=TOTAL&unit=PC_GDP&unit=MIO_EUR&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/spr_exp_pens?lang=EN&spdepb=TOTAL&spdepm=TOTAL&unit=PC_GDP&unit=MIO_EUR&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+host: ec.europa.eu
+title: Eurostat spr_exp_pens (gasto total en pensiones, % PIB y MIO_EUR, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:52Z'
+sha256: a254e09f2943e321b277d305c4cb635d628f58d6ea681f357411782fc079b6c6
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: a254e09f2943e321b277d305c4cb635d628f58d6ea681f357411782fc079b6c6
+bytes: 5985
+raw_file: raw

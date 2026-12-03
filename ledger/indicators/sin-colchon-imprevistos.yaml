@@ -1,0 +1,19 @@
+id: sin-colchon-imprevistos
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Hogares sin capacidad para afrontar gastos imprevistos
+unidad: '% población'
+definicion: Porcentaje de personas que viven en hogares incapaces de afrontar un gasto
+  financiero imprevisto con recursos propios. Eurostat ilc_mdes04 (EU-SILC).
+fuente_id: eurostat
+serie: ilc_mdes04 (TOTAL)
+frecuencia: anual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: El umbral de gasto imprevisto se define en cada país en función del umbral
+  nacional de riesgo de pobreza mensual (EU-SILC).

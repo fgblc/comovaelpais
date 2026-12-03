@@ -1,0 +1,20 @@
+id: trabajadores-pobres
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Pobreza laboral («trabajadores pobres»)
+unidad: '% ocupados'
+definicion: Porcentaje de personas de 18 a 64 años con empleo cuya renta disponible
+  equivalente del hogar queda por debajo del umbral de riesgo de pobreza (60 % de
+  la mediana). Eurostat ilc_iw01.
+fuente_id: eurostat
+serie: ilc_iw01 (18-64 años, EMP)
+frecuencia: anual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: Combina situación laboral individual (ocupado más de la mitad del año) con
+  renta disponible del conjunto del hogar.

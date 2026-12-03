@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-041437d6abf1
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?lang=EN&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&sex=T&unit=PC&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_peps01n?lang=EN&age=TOTAL&age=Y_LT18&age=Y18-64&age=Y_GE65&sex=T&unit=PC&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+host: ec.europa.eu
+title: Eurostat ilc_peps01n (tasa AROPE total y por edad, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:52Z'
+sha256: 041437d6abf1c16ab28b4f8b58be56fd7d91b76e2a0f80f1804d958245c32529
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 041437d6abf1c16ab28b4f8b58be56fd7d91b76e2a0f80f1804d958245c32529
+bytes: 6675
+raw_file: raw

@@ -1,0 +1,21 @@
+id: gasto-pensiones-total
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Gasto total en pensiones (% del PIB y millones €)
+unidad: '% del PIB'
+definicion: Gasto total en pensiones (jubilación, viudedad, invalidez y anticipadas)
+  en porcentaje del PIB y en millones de euros según metodología armonizada europea
+  ESSPROS. Eurostat spr_exp_pens.
+fuente_id: eurostat
+serie: 'spr_exp_pens (TOTAL: jubilación, viudedad e incapacidad, PC_GDP y MIO_EUR)'
+frecuencia: anual
+chapter: pensiones
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: Incluye todas las pensiones públicas y de protección social (jubilación,
+  supervivencia e invalidez) en metodología ESSPROS; las entregas se consolidan con
+  ~1 año de desfase.

@@ -1,0 +1,37 @@
+id: renta-disponible-pps-2025-20261116
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: renta-disponible-pps
+periodo: '2025'
+valor: 27857.0
+release_date: '2026-11-16'
+vintage: '2026-11-16'
+revision: false
+created_at: '2026-12-03T15:10:26Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tec00113?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+  title: Eurostat tec00113 (renta disponible ajustada de hogares por habitante en
+    PPS)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:26Z'
+  release_date: '2026-11-16'
+  sha256: b091c69e1f6c70a37c53e72abc748ecd5d7df585783c078c0b88d06a223cf20e
+  snapshot: corpus/objects/b091c69e1f6c70a37c53e72abc748ecd5d7df585783c078c0b88d06a223cf20e/b091c69e1f6c70a37c53e72abc748ecd5d7df585783c078c0b88d06a223cf20e.meta.yaml
+highlight:
+  quote: '"32":27857'
+  locator: JSON value['32'] (geo=ES, periodo=2025, updated=2026-11-16T23:00:00+0100)
+  evidence_role: mide
+  start_char: 404
+  end_char: 414
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:26Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 32 -> 27857.0 (PPS por habitante) para periodo 2025
+    en instantánea inmutable b091c69e1f6c.
+caveats: Valor por habitante en paridad de poder adquisitivo (PPS); refleja el poder
+  de compra medio de los hogares frente a Europa, pero no su distribución interna.

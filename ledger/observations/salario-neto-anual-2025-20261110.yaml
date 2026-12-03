@@ -1,0 +1,36 @@
+id: salario-neto-anual-2025-20261110
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: salario-neto-anual
+periodo: '2025'
+valor: 27040.72
+release_date: '2026-11-10'
+vintage: '2026-11-10'
+revision: false
+created_at: '2026-12-03T15:10:26Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_net?lang=EN&currency=EUR&ecase=P1_NCH_AW100&estruct=NET&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+  title: Eurostat earn_nt_net (salario neto anual trabajador medio, EUR, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:26Z'
+  release_date: '2026-11-10'
+  sha256: 3e264a0e1169c52eb697266160cced63c9b296b3b6c103bf32c9a8dfc0eaf34d
+  snapshot: corpus/objects/3e264a0e1169c52eb697266160cced63c9b296b3b6c103bf32c9a8dfc0eaf34d/3e264a0e1169c52eb697266160cced63c9b296b3b6c103bf32c9a8dfc0eaf34d.meta.yaml
+highlight:
+  quote: '"32":27040.72'
+  locator: JSON value['32'] (geo=ES, periodo=2025, updated=2026-11-10T11:00:00+0100)
+  evidence_role: mide
+  start_char: 420
+  end_char: 433
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:26Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 32 -> 27040.72 (EUR netos/año) para periodo 2025
+    en instantánea inmutable 3e264a0e1169.
+caveats: Expresado en euros nominales anuales para el perfil tipo de trabajador soltero
+  sin hijos con el 100 % del salario medio; no ajusta por diferencias locales de precios.

@@ -1,0 +1,18 @@
+schema_version: 1
+id: eurostat-e01d8cd284ae
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07c?lang=EN&tenure=RENT_MKT&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2018&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_lvho07c?lang=EN&tenure=RENT_MKT&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2018&format=JSON
+host: ec.europa.eu
+title: Eurostat ilc_lvho07c (tasa de sobrecarga de vivienda en alquiler de mercado,
+  ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:52Z'
+sha256: e01d8cd284ae15eafcb7095bef64589f39d7656d086f1d8fef4dd8740cf8e1c2
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: e01d8cd284ae15eafcb7095bef64589f39d7656d086f1d8fef4dd8740cf8e1c2
+bytes: 4018
+raw_file: raw

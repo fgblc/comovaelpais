@@ -1,0 +1,20 @@
+id: renta-disponible-pps
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Renta disponible por habitante en poder adquisitivo (PPS)
+unidad: PPS por habitante
+definicion: Renta bruta disponible ajustada de los hogares por habitante expresada
+  en Estándares de Poder Adquisitivo (PPS), eliminando diferencias de precios entre
+  países europeos. Eurostat tec00113.
+fuente_id: eurostat
+serie: tec00113 (renta disponible ajustada de hogares, PPS)
+frecuencia: anual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:26Z'
+caveats: Valor por habitante en paridad de poder adquisitivo (PPS); refleja el poder
+  de compra medio de los hogares frente a Europa, pero no su distribución interna.

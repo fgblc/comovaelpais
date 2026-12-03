@@ -47,6 +47,9 @@ actors:
   - { id: eurlex, name: "EUR-Lex", type: publisher, jurisdiction: ue, territory_id: EU, parent: null }
   - { id: doce, name: "Diario Oficial de la Unión Europea", type: publisher, jurisdiction: ue, territory_id: EU, parent: null }
 
+  # --- Organismos internacionales (comparativas globales) ---
+  - { id: ocde, name: "OCDE", type: statistical_office, jurisdiction: internacional, territory_id: XX, parent: null }
+
   # --- Partidos: atribución política, separada de la ejecución institucional ---
   - { id: pp, name: "Partido Popular", short: "PP", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }
   - { id: psoe, name: "Partido Socialista Obrero Español", short: "PSOE", type: political_party, jurisdiction: estatal, territory_id: ES, parent: null }

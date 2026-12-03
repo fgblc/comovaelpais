@@ -1,0 +1,36 @@
+id: tasa-sustitucion-pensiones-2025-20261020
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: tasa-sustitucion-pensiones
+periodo: '2025'
+valor: 0.81
+release_date: '2026-10-20'
+vintage: '2026-10-20'
+revision: false
+created_at: '2026-12-03T15:10:52Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pnp3?lang=EN&sex=T&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+  title: Eurostat ilc_pnp3 (tasa agregada de sustitución de pensiones, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:52Z'
+  release_date: '2026-10-20'
+  sha256: fa3f3f28a560f192c8821a05b3f2db1839be9fc5928da07a6009736234eec091
+  snapshot: corpus/objects/fa3f3f28a560f192c8821a05b3f2db1839be9fc5928da07a6009736234eec091/fa3f3f28a560f192c8821a05b3f2db1839be9fc5928da07a6009736234eec091.meta.yaml
+highlight:
+  quote: '"32":0.81'
+  locator: JSON value['32'] (geo=ES, periodo=2025, updated=2026-10-20T23:00:00+0200)
+  evidence_role: mide
+  start_char: 400
+  end_char: 409
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:52Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 32 -> 0.81 (ratio (pensión / salario)) para periodo
+    2025 en instantánea inmutable fa3f3f28a560.
+caveats: Compara importes brutos medianos entre dos cohortes distintas (65–74 frente
+  a 50–59 años); un 0,81 equivale al 81 %.

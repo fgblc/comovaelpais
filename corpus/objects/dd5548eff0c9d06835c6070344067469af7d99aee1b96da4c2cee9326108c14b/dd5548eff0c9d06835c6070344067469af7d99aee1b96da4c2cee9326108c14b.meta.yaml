@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-dd5548eff0c9
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/proj_23ndbi?lang=EN&indic_de=OLDDEP1&projection=BSL&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2025&untilTimePeriod=2050&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/proj_23ndbi?lang=EN&indic_de=OLDDEP1&projection=BSL&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2025&untilTimePeriod=2050&format=JSON
+host: ec.europa.eu
+title: Eurostat proj_23ndbi (proyección EUROPOP2023 de tasa de dependencia 2025-2050)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:52Z'
+sha256: dd5548eff0c9d06835c6070344067469af7d99aee1b96da4c2cee9326108c14b
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: dd5548eff0c9d06835c6070344067469af7d99aee1b96da4c2cee9326108c14b
+bytes: 5031
+raw_file: raw

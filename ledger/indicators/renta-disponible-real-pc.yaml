@@ -1,0 +1,20 @@
+id: renta-disponible-real-pc
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Renta disponible real por habitante (índice 2008 = 100)
+unidad: índice (2008 = 100)
+definicion: Evolución de la renta bruta disponible real de los hogares por habitante
+  descontando la inflación (base 2008 = 100). Mide si el poder de compra disponible
+  por persona crece o se estanca. Eurostat tepsr_wc310.
+fuente_id: eurostat
+serie: tepsr_wc310 (B6G_R_HAB_2008)
+frecuencia: anual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:26Z'
+caveats: Índice en términos reales (deflactado por precios de consumo) con base 2008
+  = 100; incluye transferencias sociales en especie.

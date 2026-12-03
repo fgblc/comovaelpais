@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-b834079aaffa
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nasa_10_ki?lang=EN&na_item=SRG_S14_S15&sector=S14_S15&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nasa_10_ki?lang=EN&na_item=SRG_S14_S15&sector=S14_S15&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+host: ec.europa.eu
+title: Eurostat nasa_10_ki (tasa de ahorro bruto de los hogares, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:52Z'
+sha256: b834079aaffa5e23eb4d311f7c16177e7a5105f9bd8f9046d9c863ef6045a048
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: b834079aaffa5e23eb4d311f7c16177e7a5105f9bd8f9046d9c863ef6045a048
+bytes: 4522
+raw_file: raw

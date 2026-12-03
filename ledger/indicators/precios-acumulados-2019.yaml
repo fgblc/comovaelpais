@@ -1,0 +1,20 @@
+id: precios-acumulados-2019
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Subida acumulada de precios básicos desde 2019 (IPCA)
+unidad: índice (2015 = 100)
+definicion: Nivel del Índice de Precios de Consumo Armonizado (base 2015 = 100) para
+  cesta general, alimentos, alquileres efectivos y electricidad/gas, permitiendo calcular
+  la subida acumulada real desde 2019. Eurostat prc_hicp_midx.
+fuente_id: eurostat
+serie: 'prc_hicp_midx (I15: CP00, CP01 alimentos, CP041 alquileres, CP045 energía)'
+frecuencia: mensual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: El valor principal archivado corresponde al índice de alimentos (CP01, base
+  2015=100); en la vista se reescala a 2019 = 100 para ver el encarecimiento acumulado.

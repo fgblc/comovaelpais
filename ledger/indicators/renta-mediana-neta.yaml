@@ -1,0 +1,21 @@
+id: renta-mediana-neta
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Renta neta mediana equivalente (EUR y PPS)
+unidad: EUR anuales
+definicion: Renta neta anual disponible equivalente de la persona situada exactamente
+  en la mitad de la distribución (mediana, no distorsionada por las rentas más altas).
+  Eurostat ilc_di03 (EU-SILC).
+fuente_id: eurostat
+serie: ilc_di03 (MED_EI, EUR y PPS)
+frecuencia: anual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:26Z'
+caveats: Renta disponible equivalente por unidad de consumo (escala OCDE modificada)
+  procedente de EU-SILC; el año de encuesta refleja principalmente los ingresos del
+  año natural anterior.
