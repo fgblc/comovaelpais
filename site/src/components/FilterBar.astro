@@ -11,7 +11,7 @@ const { categories = [], placeholder = 'Filtrar por texto…' } = Astro.props;
     <button class="filter-btn" type="button" data-cat={c} aria-pressed="false">{c}</button>
   ))}
 </div>
-<p class="small muted" id="filtro-estado" aria-live="polite"></p>
+<p class="small muted num" id="filtro-estado" aria-live="polite" style="margin:.6rem 0 .25rem"></p>
 
 <script>
   const input = document.getElementById('filtro-texto') as HTMLInputElement | null;
@@ -19,24 +19,67 @@ const { categories = [], placeholder = 'Filtrar por texto…' } = Astro.props;
   const status = document.getElementById('filtro-estado');
   const items = Array.from(document.querySelectorAll<HTMLElement>('.filter-item'));
 
+  const PAGE_SIZE = 30;
+  let limit = PAGE_SIZE;
+
+  const moreWrap = document.createElement('div');
+  moreWrap.style.marginTop = '1.25rem';
+  const moreBtn = document.createElement('button');
+  moreBtn.type = 'button';
+  moreBtn.className = 'sb-more-btn';
+  moreWrap.appendChild(moreBtn);
+  const lastItem = items[items.length - 1];
+  if (lastItem && lastItem.parentElement) {
+    lastItem.parentElement.after(moreWrap);
+  }
+
   function apply() {
     const q = (input?.value ?? '').trim().toLowerCase();
     const active = chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.cat);
-    let shown = 0;
+    const matched: HTMLElement[] = [];
     for (const el of items) {
       const text = el.dataset.text ?? '';
       const cat = el.dataset.categoria ?? '';
       const ok = (!q || text.includes(q)) && (active.length === 0 || active.includes(cat));
-      el.classList.toggle('hidden', !ok);
-      if (ok) shown++;
+      if (ok) matched.push(el);
+      else el.classList.add('hidden');
     }
-    if (status) status.textContent = `${shown} de ${items.length} elementos`;
+
+    const showCap = q || active.length > 0 ? matched.length : limit;
+    matched.forEach((el, idx) => {
+      el.classList.toggle('hidden', idx >= showCap);
+    });
+
+    const shown = Math.min(matched.length, showCap);
+    if (status) {
+      status.textContent =
+        matched.length === items.length
+          ? `Mostrando ${shown} de ${items.length} registros`
+          : `${matched.length} de ${items.length} registros coinciden`;
+    }
+
+    const remaining = matched.length - shown;
+    if (remaining > 0) {
+      moreWrap.classList.remove('hidden');
+      moreBtn.textContent = `Mostrar ${Math.min(PAGE_SIZE, remaining)} más (${remaining} restantes) ↓`;
+    } else {
+      moreWrap.classList.add('hidden');
+    }
   }
 
-  input?.addEventListener('input', apply);
+  moreBtn.addEventListener('click', () => {
+    limit += PAGE_SIZE;
+    apply();
+  });
+
+  input?.addEventListener('input', () => {
+    limit = PAGE_SIZE;
+    apply();
+  });
   for (const chip of chips) {
     chip.addEventListener('click', () => {
       chip.setAttribute('aria-pressed', chip.getAttribute('aria-pressed') === 'true' ? 'false' : 'true');
+      limit = PAGE_SIZE;
       apply();
     });
   }
