@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-3e264a0e1169
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_net?lang=EN&currency=EUR&ecase=P1_NCH_AW100&estruct=NET&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_net?lang=EN&currency=EUR&ecase=P1_NCH_AW100&estruct=NET&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+host: ec.europa.eu
+title: Eurostat earn_nt_net (salario neto anual trabajador medio, EUR, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:26Z'
+sha256: 3e264a0e1169c52eb697266160cced63c9b296b3b6c103bf32c9a8dfc0eaf34d
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 3e264a0e1169c52eb697266160cced63c9b296b3b6c103bf32c9a8dfc0eaf34d
+bytes: 4636
+raw_file: raw

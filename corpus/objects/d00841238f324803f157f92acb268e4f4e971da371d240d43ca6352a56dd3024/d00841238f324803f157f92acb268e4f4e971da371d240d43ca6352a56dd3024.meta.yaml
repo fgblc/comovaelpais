@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-d00841238f32
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_taxwedge?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_nt_taxwedge?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+host: ec.europa.eu
+title: Eurostat earn_nt_taxwedge (cuña fiscal sobre el trabajo, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:26Z'
+sha256: d00841238f324803f157f92acb268e4f4e971da371d240d43ca6352a56dd3024
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: d00841238f324803f157f92acb268e4f4e971da371d240d43ca6352a56dd3024
+bytes: 3580
+raw_file: raw

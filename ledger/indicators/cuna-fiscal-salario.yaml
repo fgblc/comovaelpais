@@ -1,0 +1,20 @@
+id: cuna-fiscal-salario
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Cuña fiscal sobre el salario (% coste laboral)
+unidad: '% coste laboral'
+definicion: Porcentaje del coste laboral total que se destina a IRPF y cotizaciones
+  sociales (de empresa y trabajador) para el perfil de salario medio en Eurostat.
+  Eurostat earn_nt_taxwedge.
+fuente_id: eurostat
+serie: earn_nt_taxwedge (cuña fiscal sobre el trabajo)
+frecuencia: anual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:26Z'
+caveats: Mide impuestos sobre la renta más cotizaciones sociales netas de prestaciones
+  familiares como porcentaje del coste laboral total.

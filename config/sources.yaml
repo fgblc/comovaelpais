@@ -358,6 +358,19 @@ sources:
     official_hosts: ["ecb.europa.eu", "www.ecb.europa.eu"]
     publisher_actor_id: bce
 
+  - <<: *api
+    id: ocde
+    name: "OCDE · Economic Outlook (SDMX)"
+    scope: international
+    url: "https://sdmx.oecd.org/"
+    official_hosts: ["sdmx.oecd.org", "data-explorer.oecd.org", "oecd.org", "www.oecd.org"]
+    publisher_actor_id: ocde
+    discovery: { method: api, endpoint: "https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO/ESP+USA+CHN+GBR+JPN+EA17.GDPV_ANNPCT+GDPVD_CAP+CPI_YTYPCT+CPIH_YTYPCT+UNR+GGFLQ+YPGTQ+NLGQ+SRATIO.A?startPeriod=2019&endPeriod=2025&format=jsondata", parser: oecd_sdmx:v1, pagination: por_serie, auth: none, cost: free }
+    document: { url_allowlist: ["sdmx.oecd.org/"], content_types: [application/json] }
+    status: verified
+    verified_at: 2026-12-03
+    notas: "Perspectivas Económicas de la OCDE (Economic Outlook): series macroeconómicas armonizadas para comparar España y Eurozona con EE. UU., China, Reino Unido y Japón."
+
   # --- Comunidades Autónomas y ciudades autónomas ---
   - <<: *gazette
     id: boja

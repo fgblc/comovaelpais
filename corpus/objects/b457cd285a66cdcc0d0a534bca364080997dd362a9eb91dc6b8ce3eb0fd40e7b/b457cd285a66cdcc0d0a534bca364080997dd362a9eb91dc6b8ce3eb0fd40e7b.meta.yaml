@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-b457cd285a66
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tepsr_wc310?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tepsr_wc310?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+host: ec.europa.eu
+title: Eurostat tepsr_wc310 (renta disponible real de hogares per cápita, 2008=100)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:26Z'
+sha256: b457cd285a66cdcc0d0a534bca364080997dd362a9eb91dc6b8ce3eb0fd40e7b
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: b457cd285a66cdcc0d0a534bca364080997dd362a9eb91dc6b8ce3eb0fd40e7b
+bytes: 6281
+raw_file: raw

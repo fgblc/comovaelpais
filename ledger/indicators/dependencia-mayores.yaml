@@ -1,0 +1,19 @@
+id: dependencia-mayores
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Tasa de dependencia de mayores (65+ por cada 100 en edad de trabajar)
+unidad: mayores por 100 activos potenciales
+definicion: Número de personas de 65 años o más por cada 100 personas en edad de trabajar
+  (15 a 64 años), junto al porcentaje de población de 65 o más años. Eurostat demo_pjanind.
+fuente_id: eurostat
+serie: demo_pjanind (OLDDEP1 y PC_Y65_MAX)
+frecuencia: anual
+chapter: pensiones
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: Indicador demográfico (población 65+ / población 15–64); la sostenibilidad
+  efectiva depende además de la tasa de empleo y productividad.

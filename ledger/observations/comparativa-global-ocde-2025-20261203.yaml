@@ -1,0 +1,36 @@
+id: comparativa-global-ocde-2025-20261203
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: comparativa-global-ocde
+periodo: '2025'
+valor: 49348.4
+release_date: '2026-12-03'
+vintage: '2026-12-03'
+revision: false
+created_at: '2026-12-03T15:16:02Z'
+source:
+  url: https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO/ESP+USA+CHN+GBR+JPN+EA17.GDPV_ANNPCT+GDPVD_CAP+CPI_YTYPCT+CPIH_YTYPCT+UNR+GGFLQ+YPGTQ+NLGQ+SRATIO.A?startPeriod=2019&endPeriod=2025&format=jsondata
+  title: OCDE Economic Outlook (ES, Eurozona, EE. UU., China, Reino Unido y Japón)
+  publisher: OCDE
+  tier: primary
+  fetched_at: '2026-12-03T15:16:02Z'
+  release_date: '2026-12-03'
+  sha256: 93c7e7ee32a5da2c717d61822ba6d9cd2720760f421b6a8d1b9e932aec842300
+  snapshot: corpus/objects/93c7e7ee32a5da2c717d61822ba6d9cd2720760f421b6a8d1b9e932aec842300/93c7e7ee32a5da2c717d61822ba6d9cd2720760f421b6a8d1b9e932aec842300.meta.yaml
+highlight:
+  quote: '"6":[49348.4271514826]'
+  locator: SDMX series['4:7:0'].observations['6'] (ESP, GDPVD_CAP, 2025)
+  evidence_role: mide
+  start_char: 14315
+  end_char: 14337
+verification:
+  method: comprobación directa de JSON SDMX-JSON OCDE Economic Outlook
+  checked_at: '2026-12-03T15:16:02Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificada serie 4:7:0 t=6 (2025) -> 49348.4 USD PPA en instantánea 93c7e7ee32a5.
+caveats: Las cifras de 2025 del Economic Outlook combinan datos cerrados y estimaciones
+  armonizadas OCDE para permitir comparación homogénea entre España, Eurozona, EE.
+  UU., China, Reino Unido y Japón.

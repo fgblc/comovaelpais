@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-2e84981d652b
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/yth_demo_030?lang=EN&sex=T&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/yth_demo_030?lang=EN&sex=T&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+host: ec.europa.eu
+title: Eurostat yth_demo_030 (edad media de emancipación juvenil, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:52Z'
+sha256: 2e84981d652b0463ee4b697326db0bb24a3de1d52b2f32d67d1b3e6b749036fd
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 2e84981d652b0463ee4b697326db0bb24a3de1d52b2f32d67d1b3e6b749036fd
+bytes: 3837
+raw_file: raw

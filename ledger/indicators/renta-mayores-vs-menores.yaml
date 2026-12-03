@@ -1,0 +1,20 @@
+id: renta-mayores-vs-menores
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Renta mediana de mayores de 65 frente a menores de 65
+unidad: ratio (65+ / <65)
+definicion: Cociente entre la renta neta disponible equivalente mediana de las personas
+  de 65 años o más y la de las personas menores de 65 años. Un valor superior a 1
+  indica mayor renta mediana en 65+. Eurostat ilc_pnp2.
+fuente_id: eurostat
+serie: ilc_pnp2 (renta disponible mediana 65+ / 0-64)
+frecuencia: anual
+chapter: pensiones
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: Basado en renta disponible equivalente del hogar (EU-SILC); no imputa alquiler
+  por vivienda en propiedad.

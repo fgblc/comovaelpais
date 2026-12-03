@@ -5,6 +5,7 @@ schema_version: 1
 territories:
   - { id: ES, name: "España", type: state, parent: null }
   - { id: EU, name: "Unión Europea", type: union, parent: null }
+  - { id: XX, name: "Internacional", type: international, parent: null }
 
   - { id: ES-AN, name: "Andalucía", type: autonomous_community, parent: ES }
   - { id: ES-AR, name: "Aragón", type: autonomous_community, parent: ES }

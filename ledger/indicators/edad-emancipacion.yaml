@@ -1,0 +1,19 @@
+id: edad-emancipacion
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Edad media de emancipación juvenil
+unidad: años
+definicion: Edad media estimada a la que los jóvenes abandonan el hogar de sus padres
+  en cada país europeo. Eurostat yth_demo_030.
+fuente_id: eurostat
+serie: yth_demo_030 (edad media al salir del hogar familiar)
+frecuencia: anual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: Estimación armonizada a partir de la Encuesta Europea de Fuerza de Trabajo
+  (EU-LFS).

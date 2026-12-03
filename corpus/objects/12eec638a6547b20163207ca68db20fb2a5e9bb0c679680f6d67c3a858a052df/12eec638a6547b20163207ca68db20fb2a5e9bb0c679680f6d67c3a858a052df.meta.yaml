@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-12eec638a654
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_midx?lang=EN&unit=I15&coicop=CP00&coicop=CP01&coicop=CP041&coicop=CP045&geo=ES&geo=EU27_2020&sinceTimePeriod=2019-01&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_midx?lang=EN&unit=I15&coicop=CP00&coicop=CP01&coicop=CP041&coicop=CP045&geo=ES&geo=EU27_2020&sinceTimePeriod=2019-01&format=JSON
+host: ec.europa.eu
+title: Eurostat prc_hicp_midx (índice de nivel de precios IPCA 2015=100, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:52Z'
+sha256: 12eec638a6547b20163207ca68db20fb2a5e9bb0c679680f6d67c3a858a052df
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 12eec638a6547b20163207ca68db20fb2a5e9bb0c679680f6d67c3a858a052df
+bytes: 15418
+raw_file: raw

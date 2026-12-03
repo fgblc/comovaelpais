@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-db32da5f7a1b
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdes09?lang=EN&hhcomp=TOTAL&rskpovth=TOTAL&lev_diff=GRT&lev_diff=DIF&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2018&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdes09?lang=EN&hhcomp=TOTAL&rskpovth=TOTAL&lev_diff=GRT&lev_diff=DIF&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2018&format=JSON
+host: ec.europa.eu
+title: Eurostat ilc_mdes09 (dificultad para llegar a fin de mes, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:52Z'
+sha256: db32da5f7a1beeee8563b1b8bce906228578769f8f65dc9d2e2a9f2eef012319
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: db32da5f7a1beeee8563b1b8bce906228578769f8f65dc9d2e2a9f2eef012319
+bytes: 4880
+raw_file: raw

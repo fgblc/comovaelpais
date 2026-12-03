@@ -1,0 +1,36 @@
+id: salario-minimo-smi-2026-s2-20260731
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: salario-minimo-smi
+periodo: 2026-S2
+valor: 1425.0
+release_date: '2026-07-31'
+vintage: '2026-07-31'
+revision: false
+created_at: '2026-12-03T15:10:26Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/earn_mw_cur?lang=EN&currency=EUR&geo=ES&geo=DE&geo=FR&geo=PT&sinceTimePeriod=2018&format=JSON
+  title: Eurostat earn_mw_cur (salario mínimo mensual en 12 pagas, EUR)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:26Z'
+  release_date: '2026-07-31'
+  sha256: 6fc950f4edb47120488edcdf440a42f81f87907452810891ae4478fa2737d0ef
+  snapshot: corpus/objects/6fc950f4edb47120488edcdf440a42f81f87907452810891ae4478fa2737d0ef/6fc950f4edb47120488edcdf440a42f81f87907452810891ae4478fa2737d0ef.meta.yaml
+highlight:
+  quote: '"35":1425'
+  locator: JSON value['35'] (geo=ES, periodo=2026-S2, updated=2026-07-31T11:00:00+0200)
+  evidence_role: mide
+  start_char: 485
+  end_char: 494
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:26Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 35 -> 1425.0 (EUR brutos/mes) para periodo 2026-S2
+    en instantánea inmutable 6fc950f4edb4.
+caveats: Eurostat convierte el SMI español (14 pagas) a 12 pagas mensuales brutas
+  para homogeneizarlo con Alemania o Francia; Italia carece de SMI legal único.

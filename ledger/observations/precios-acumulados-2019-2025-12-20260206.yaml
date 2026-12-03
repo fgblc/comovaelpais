@@ -1,0 +1,36 @@
+id: precios-acumulados-2019-2025-12-20260206
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: precios-acumulados-2019
+periodo: 2025-12
+valor: 147.15
+release_date: '2026-02-06'
+vintage: '2026-02-06'
+revision: false
+created_at: '2026-12-03T15:10:52Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hicp_midx?lang=EN&unit=I15&coicop=CP00&coicop=CP01&coicop=CP041&coicop=CP045&geo=ES&geo=EU27_2020&sinceTimePeriod=2019-01&format=JSON
+  title: Eurostat prc_hicp_midx (índice de nivel de precios IPCA 2015=100, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:52Z'
+  release_date: '2026-02-06'
+  sha256: 12eec638a6547b20163207ca68db20fb2a5e9bb0c679680f6d67c3a858a052df
+  snapshot: corpus/objects/12eec638a6547b20163207ca68db20fb2a5e9bb0c679680f6d67c3a858a052df/12eec638a6547b20163207ca68db20fb2a5e9bb0c679680f6d67c3a858a052df.meta.yaml
+highlight:
+  quote: '"335":147.15'
+  locator: JSON value['335'] (geo=ES, periodo=2025-12, updated=2026-02-06T23:00:00+0100)
+  evidence_role: mide
+  start_char: 3301
+  end_char: 3313
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:52Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 335 -> 147.15 (índice (2015 = 100)) para periodo
+    2025-12 en instantánea inmutable 12eec638a654.
+caveats: El valor principal archivado corresponde al índice de alimentos (CP01, base
+  2015=100); en la vista se reescala a 2019 = 100 para ver el encarecimiento acumulado.

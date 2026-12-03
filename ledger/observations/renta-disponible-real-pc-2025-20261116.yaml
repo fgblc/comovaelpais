@@ -1,0 +1,36 @@
+id: renta-disponible-real-pc-2025-20261116
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: renta-disponible-real-pc
+periodo: '2025'
+valor: 105.2
+release_date: '2026-11-16'
+vintage: '2026-11-16'
+revision: false
+created_at: '2026-12-03T15:10:26Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tepsr_wc310?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+  title: Eurostat tepsr_wc310 (renta disponible real de hogares per cápita, 2008=100)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:26Z'
+  release_date: '2026-11-16'
+  sha256: b457cd285a66cdcc0d0a534bca364080997dd362a9eb91dc6b8ce3eb0fd40e7b
+  snapshot: corpus/objects/b457cd285a66cdcc0d0a534bca364080997dd362a9eb91dc6b8ce3eb0fd40e7b/b457cd285a66cdcc0d0a534bca364080997dd362a9eb91dc6b8ce3eb0fd40e7b.meta.yaml
+highlight:
+  quote: '"32":105.2'
+  locator: JSON value['32'] (geo=ES, periodo=2025, updated=2026-11-16T23:00:00+0100)
+  evidence_role: mide
+  start_char: 425
+  end_char: 435
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:26Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 32 -> 105.2 (índice (2008 = 100)) para periodo 2025
+    en instantánea inmutable b457cd285a66.
+caveats: Índice en términos reales (deflactado por precios de consumo) con base 2008
+  = 100; incluye transferencias sociales en especie.

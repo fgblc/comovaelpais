@@ -1,0 +1,20 @@
+id: ahorro-hogares
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Tasa de ahorro bruto de los hogares (% renta disponible)
+unidad: '% renta disponible'
+definicion: Porcentaje de la renta disponible bruta que los hogares no destinan a
+  consumo final, reflejando el margen agregado de ahorro de las familias. Eurostat
+  nasa_10_ki.
+fuente_id: eurostat
+serie: nasa_10_ki (SRG_S14_S15)
+frecuencia: anual
+chapter: hogares
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: Dato agregado de Contabilidad Nacional (incluye ISFLSH); no distingue entre
+  hogares con alta capacidad de ahorro y hogares que no ahorran.

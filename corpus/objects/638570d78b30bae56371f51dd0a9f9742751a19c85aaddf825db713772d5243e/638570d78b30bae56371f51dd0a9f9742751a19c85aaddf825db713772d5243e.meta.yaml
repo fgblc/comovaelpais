@@ -1,0 +1,18 @@
+schema_version: 1
+id: eurostat-638570d78b30
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjanind?lang=EN&indic_de=OLDDEP1&indic_de=PC_Y65_MAX&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/demo_pjanind?lang=EN&indic_de=OLDDEP1&indic_de=PC_Y65_MAX&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+host: ec.europa.eu
+title: Eurostat demo_pjanind (tasa de dependencia de mayores y % población 65+, ES
+  y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:52Z'
+sha256: 638570d78b30bae56371f51dd0a9f9742751a19c85aaddf825db713772d5243e
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 638570d78b30bae56371f51dd0a9f9742751a19c85aaddf825db713772d5243e
+bytes: 4858
+raw_file: raw

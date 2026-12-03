@@ -1,0 +1,36 @@
+id: sin-colchon-imprevistos-2025-20261020
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: sin-colchon-imprevistos
+periodo: '2025'
+valor: 36.4
+release_date: '2026-10-20'
+vintage: '2026-10-20'
+revision: false
+created_at: '2026-12-03T15:10:52Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_mdes04?lang=EN&hhcomp=TOTAL&rskpovth=TOTAL&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2018&format=JSON
+  title: Eurostat ilc_mdes04 (incapacidad para afrontar gastos imprevistos, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:52Z'
+  release_date: '2026-10-20'
+  sha256: 4c7a6c427b2f78dc2e9291f85832a8f83b3127589b21801f3a2e8a84f66d88e0
+  snapshot: corpus/objects/4c7a6c427b2f78dc2e9291f85832a8f83b3127589b21801f3a2e8a84f66d88e0/4c7a6c427b2f78dc2e9291f85832a8f83b3127589b21801f3a2e8a84f66d88e0.meta.yaml
+highlight:
+  quote: '"23":36.4'
+  locator: JSON value['23'] (geo=ES, periodo=2025, updated=2026-10-20T23:00:00+0200)
+  evidence_role: mide
+  start_char: 304
+  end_char: 313
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:52Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 23 -> 36.4 (% población) para periodo 2025 en instantánea
+    inmutable 4c7a6c427b2f.
+caveats: El umbral de gasto imprevisto se define en cada país en función del umbral
+  nacional de riesgo de pobreza mensual (EU-SILC).

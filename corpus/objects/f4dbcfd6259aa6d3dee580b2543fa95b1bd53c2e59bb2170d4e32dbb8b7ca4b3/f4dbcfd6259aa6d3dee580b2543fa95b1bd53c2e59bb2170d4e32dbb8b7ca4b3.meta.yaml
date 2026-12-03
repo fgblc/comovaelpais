@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-f4dbcfd6259a
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?lang=EN&age=TOTAL&sex=T&statinfo=MED_EI&unit=EUR&unit=PPS&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?lang=EN&age=TOTAL&sex=T&statinfo=MED_EI&unit=EUR&unit=PPS&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+host: ec.europa.eu
+title: Eurostat ilc_di03 (renta neta mediana equivalente, EUR y PPS, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T15:10:26Z'
+sha256: f4dbcfd6259aa6d3dee580b2543fa95b1bd53c2e59bb2170d4e32dbb8b7ca4b3
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: f4dbcfd6259aa6d3dee580b2543fa95b1bd53c2e59bb2170d4e32dbb8b7ca4b3
+bytes: 5366
+raw_file: raw

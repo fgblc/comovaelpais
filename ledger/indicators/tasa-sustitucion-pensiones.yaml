@@ -1,0 +1,20 @@
+id: tasa-sustitucion-pensiones
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Tasa agregada de sustitución de las pensiones
+unidad: ratio (pensión / salario)
+definicion: Relación entre la pensión individual bruta mediana de las personas de
+  65 a 74 años y los ingresos laborales brutos medianos de las personas de 50 a 59
+  años. Eurostat ilc_pnp3.
+fuente_id: eurostat
+serie: ilc_pnp3 (pensión mediana 65-74 / salario mediano 50-59)
+frecuencia: anual
+chapter: pensiones
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: Compara importes brutos medianos entre dos cohortes distintas (65–74 frente
+  a 50–59 años); un 0,81 equivale al 81 %.

@@ -1,0 +1,21 @@
+id: proyeccion-dependencia-2050
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Proyección oficial de dependencia de mayores (2025–2050)
+unidad: mayores por 100 activos potenciales
+definicion: Proyección demográfica oficial de Eurostat (escenario base EUROPOP2023)
+  de personas de 65 años o más por cada 100 personas de 15 a 64 años entre 2025 y
+  2050. Eurostat proj_23ndbi.
+fuente_id: eurostat
+serie: proj_23ndbi (OLDDEP1, escenario base EUROPOP2023)
+frecuencia: anual
+chapter: pensiones
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T15:10:52Z'
+caveats: Proyección demográfica basada en hipótesis de fecundidad, esperanza de vida
+  y migración neta (EUROPOP2023); no es una certeza sino el escenario central oficial
+  de la UE.

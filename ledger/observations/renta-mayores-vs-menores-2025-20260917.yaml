@@ -1,0 +1,36 @@
+id: renta-mayores-vs-menores-2025-20260917
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: renta-mayores-vs-menores
+periodo: '2025'
+valor: 1.06
+release_date: '2026-09-17'
+vintage: '2026-09-17'
+revision: false
+created_at: '2026-12-03T15:10:52Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_pnp2?lang=EN&sex=T&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+  title: Eurostat ilc_pnp2 (ratio de renta mediana 65+ frente a <65, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:52Z'
+  release_date: '2026-09-17'
+  sha256: e3b4e257b08b79cfc2b0e80a75a9083137fc93fddc762b05a9176cdcf4553cd5
+  snapshot: corpus/objects/e3b4e257b08b79cfc2b0e80a75a9083137fc93fddc762b05a9176cdcf4553cd5/e3b4e257b08b79cfc2b0e80a75a9083137fc93fddc762b05a9176cdcf4553cd5.meta.yaml
+highlight:
+  quote: '"32":1.06'
+  locator: JSON value['32'] (geo=ES, periodo=2025, updated=2026-09-17T23:00:00+0200)
+  evidence_role: mide
+  start_char: 380
+  end_char: 389
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:52Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 32 -> 1.06 (ratio (65+ / <65)) para periodo 2025
+    en instantánea inmutable e3b4e257b08b.
+caveats: Basado en renta disponible equivalente del hogar (EU-SILC); no imputa alquiler
+  por vivienda en propiedad.

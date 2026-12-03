@@ -1,0 +1,37 @@
+id: renta-mediana-neta-2025-20261020
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: renta-mediana-neta
+periodo: '2025'
+valor: 20367.0
+release_date: '2026-10-20'
+vintage: '2026-10-20'
+revision: false
+created_at: '2026-12-03T15:10:26Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/ilc_di03?lang=EN&age=TOTAL&sex=T&statinfo=MED_EI&unit=EUR&unit=PPS&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2015&format=JSON
+  title: Eurostat ilc_di03 (renta neta mediana equivalente, EUR y PPS, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T15:10:26Z'
+  release_date: '2026-10-20'
+  sha256: f4dbcfd6259aa6d3dee580b2543fa95b1bd53c2e59bb2170d4e32dbb8b7ca4b3
+  snapshot: corpus/objects/f4dbcfd6259aa6d3dee580b2543fa95b1bd53c2e59bb2170d4e32dbb8b7ca4b3/f4dbcfd6259aa6d3dee580b2543fa95b1bd53c2e59bb2170d4e32dbb8b7ca4b3.meta.yaml
+highlight:
+  quote: '"32":20367'
+  locator: JSON value['32'] (geo=ES, periodo=2025, updated=2026-10-20T11:00:00+0200)
+  evidence_role: mide
+  start_char: 377
+  end_char: 387
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T15:10:26Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 32 -> 20367.0 (EUR anuales) para periodo 2025 en
+    instantánea inmutable f4dbcfd6259a.
+caveats: Renta disponible equivalente por unidad de consumo (escala OCDE modificada)
+  procedente de EU-SILC; el año de encuesta refleja principalmente los ingresos del
+  año natural anterior.
