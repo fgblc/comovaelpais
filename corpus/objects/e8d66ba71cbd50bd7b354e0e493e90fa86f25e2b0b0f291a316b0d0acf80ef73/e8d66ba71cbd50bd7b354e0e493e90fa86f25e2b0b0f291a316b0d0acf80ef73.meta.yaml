@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-e8d66ba71cbd
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&purchase=TOTAL&unit=RCH_A&sinceTimePeriod=2021-Q1&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&purchase=TOTAL&unit=RCH_A&sinceTimePeriod=2021-Q1&format=JSON
+host: ec.europa.eu
+title: Eurostat prc_hpi_q (índice de precios de vivienda interanual, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:16:59Z'
+sha256: e8d66ba71cbd50bd7b354e0e493e90fa86f25e2b0b0f291a316b0d0acf80ef73
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: e8d66ba71cbd50bd7b354e0e493e90fa86f25e2b0b0f291a316b0d0acf80ef73
+bytes: 5234
+raw_file: raw

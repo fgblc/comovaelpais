@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 
-interface Props { title: string; description?: string; hideTitle?: boolean }
-const { title, description = 'Marcador documental basado en fuentes oficiales de España y la UE.', hideTitle = false } = Astro.props;
+interface Props { title: string; description?: string; hideTitle?: boolean; wide?: boolean }
+const { title, description = 'Marcador documental basado en fuentes oficiales de España y la UE.', hideTitle = false, wide = false } = Astro.props;
 const primary = [
   ['/', 'Inicio'],
   ['/compromisos/', 'Compromisos'],
@@ -140,7 +140,7 @@ const PREVIEW_GATE_HASH = 'a32b3e45c4d361df0b13b90a2d892e5e5c00a548a07a8cb7c6259
     </header>
 
     <div class="shell">
-      <main id="contenido-principal" class:list={['column', { 'column-wide': isHome }]}>
+      <main id="contenido-principal" class:list={['column', { 'column-wide': isHome || wide }]}>
         {!isHome && <nav class="crumbs" aria-label="Ruta de navegación"><a href="/">Inicio</a> / <span>{title}</span></nav>}
         {!hideTitle && <h1>{title}</h1>}
         <slot />

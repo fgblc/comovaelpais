@@ -1,0 +1,37 @@
+id: pib-componentes-peso-2025-20261202
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: pib-componentes-peso
+periodo: '2025'
+valor: 55.2
+release_date: '2026-12-02'
+vintage: '2026-12-02'
+revision: false
+created_at: '2026-12-03T14:16:59Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=ES&unit=PC_GDP&na_item=P31_S14_S15&na_item=P3_S13&na_item=P51G&na_item=P6&na_item=P7&sinceTimePeriod=2021&format=JSON
+  title: Eurostat nama_10_gdp (componentes del gasto, PC_GDP, España)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T14:16:59Z'
+  release_date: '2026-12-02'
+  sha256: d685ee3da94beb682d624c9f4c7765dba0dd07d83e28e5bbea619c52bfe0c656
+  snapshot: corpus/objects/d685ee3da94beb682d624c9f4c7765dba0dd07d83e28e5bbea619c52bfe0c656/d685ee3da94beb682d624c9f4c7765dba0dd07d83e28e5bbea619c52bfe0c656.meta.yaml
+highlight:
+  quote: '"9":55.2'
+  locator: JSON value['9'] (geo=ES, periodo=2025, updated=2026-12-02T23:00:00+0100)
+  evidence_role: mide
+  start_char: 240
+  end_char: 248
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T14:16:59Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 9 -> 55.2 (% del PIB) para periodo 2025 en instantánea
+    inmutable d685ee3da94b.
+caveats: El valor principal refleja el consumo de hogares (% del PIB); la suma de
+  demanda interna más saldo exterior (exportaciones menos importaciones) más variación
+  de existencias equivale al 100 % del PIB.

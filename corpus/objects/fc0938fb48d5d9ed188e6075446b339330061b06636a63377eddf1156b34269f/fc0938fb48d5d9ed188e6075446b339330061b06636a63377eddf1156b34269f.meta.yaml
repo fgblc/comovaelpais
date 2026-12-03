@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-fc0938fb48d5
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=PC_GDP&sector=S13&na_item=TE&na_item=TR&na_item=B9&sinceTimePeriod=2019&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=PC_GDP&sector=S13&na_item=TE&na_item=TR&na_item=B9&sinceTimePeriod=2019&format=JSON
+host: ec.europa.eu
+title: Eurostat gov_10a_main (gasto, ingresos y déficit público, % PIB)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:16:59Z'
+sha256: fc0938fb48d5d9ed188e6075446b339330061b06636a63377eddf1156b34269f
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: fc0938fb48d5d9ed188e6075446b339330061b06636a63377eddf1156b34269f
+bytes: 4416
+raw_file: raw

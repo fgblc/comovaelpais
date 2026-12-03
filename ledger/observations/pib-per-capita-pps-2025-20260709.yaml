@@ -1,0 +1,36 @@
+id: pib-per-capita-pps-2025-20260709
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: pib-per-capita-pps
+periodo: '2025'
+valor: 92.0
+release_date: '2026-07-09'
+vintage: '2026-07-09'
+revision: false
+created_at: '2026-12-03T14:16:59Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/tec00114?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&sinceTimePeriod=2019&format=JSON
+  title: Eurostat tec00114 (PIB per cápita en PPS, UE-27 = 100)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T14:16:59Z'
+  release_date: '2026-07-09'
+  sha256: 1052e19af6502e25b62ec0efda9650796c342acbd34d9938ab9cbc70986d9229
+  snapshot: corpus/objects/1052e19af6502e25b62ec0efda9650796c342acbd34d9938ab9cbc70986d9229/1052e19af6502e25b62ec0efda9650796c342acbd34d9938ab9cbc70986d9229.meta.yaml
+highlight:
+  quote: '"20":92'
+  locator: JSON value['20'] (geo=ES, periodo=2025, updated=2026-07-09T23:00:00+0200)
+  evidence_role: mide
+  start_char: 238
+  end_char: 245
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T14:16:59Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 20 -> 92.0 (índice (UE-27 = 100)) para periodo 2025
+    en instantánea inmutable 1052e19af650.
+caveats: Un valor de 92 significa un PIB per cápita ajustado por precios un 8 % inferior
+  a la media de la UE-27; no mide distribución interna de la renta.

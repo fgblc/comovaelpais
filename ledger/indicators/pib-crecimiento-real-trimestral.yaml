@@ -1,0 +1,20 @@
+id: pib-crecimiento-real-trimestral
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Crecimiento real del PIB (interanual trimestral)
+unidad: '% interanual'
+definicion: Variación interanual del Producto Interior Bruto en volumen encadenado
+  (descontando la inflación), desestacionalizado y ajustado de calendario. Eurostat
+  namq_10_gdp.
+fuente_id: eurostat
+serie: namq_10_gdp (B1GQ, CLV_PCH_SM, SCA)
+frecuencia: trimestral
+chapter: crecimiento
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: Variación real en volumen encadenado frente al mismo trimestre del año anterior;
+  las cifras más recientes pueden ser provisionales o revisarse en entregas posteriores.

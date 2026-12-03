@@ -1,0 +1,20 @@
+id: paro-armonizado
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Tasa de paro armonizada (% población activa)
+unidad: '% población activa'
+definicion: Porcentaje de población activa en desempleo con metodología armonizada
+  de la OIT, ajustada de estacionalidad, para el total y menores de 25 años. Eurostat
+  une_rt_m.
+fuente_id: eurostat
+serie: une_rt_m (SA, TOTAL y Y_LT25, PC_ACT)
+frecuencia: mensual
+chapter: empleo
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: Serie mensual armonizada y desestacionalizada; puede diferir ligeramente
+  de la EPA trimestral bruta del INE.

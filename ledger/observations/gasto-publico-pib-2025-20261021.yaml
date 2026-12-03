@@ -1,0 +1,36 @@
+id: gasto-publico-pib-2025-20261021
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: gasto-publico-pib
+periodo: '2025'
+valor: 45.3
+release_date: '2026-10-21'
+vintage: '2026-10-21'
+revision: false
+created_at: '2026-12-03T14:16:59Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_main?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=PC_GDP&sector=S13&na_item=TE&na_item=TR&na_item=B9&sinceTimePeriod=2019&format=JSON
+  title: Eurostat gov_10a_main (gasto, ingresos y déficit público, % PIB)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T14:16:59Z'
+  release_date: '2026-10-21'
+  sha256: fc0938fb48d5d9ed188e6075446b339330061b06636a63377eddf1156b34269f
+  snapshot: corpus/objects/fc0938fb48d5d9ed188e6075446b339330061b06636a63377eddf1156b34269f/fc0938fb48d5d9ed188e6075446b339330061b06636a63377eddf1156b34269f.meta.yaml
+highlight:
+  quote: '"62":45.3'
+  locator: JSON value['62'] (geo=ES, periodo=2025, updated=2026-10-21T11:00:00+0200)
+  evidence_role: mide
+  start_char: 695
+  end_char: 704
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T14:16:59Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 62 -> 45.3 (% del PIB) para periodo 2025 en instantánea
+    inmutable fc0938fb48d5.
+caveats: Incluye Administración Central, Comunidades Autónomas, Corporaciones Locales
+  y Seguridad Social (sector S13, criterio SEC 2010).

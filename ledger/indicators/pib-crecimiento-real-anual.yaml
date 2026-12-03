@@ -1,0 +1,19 @@
+id: pib-crecimiento-real-anual
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Crecimiento real del PIB (anual)
+unidad: '% anual'
+definicion: Tasa de crecimiento anual del PIB en volumen encadenado respecto al año
+  anterior (descontando precios). Eurostat nama_10_gdp.
+fuente_id: eurostat
+serie: nama_10_gdp (B1GQ, CLV_PCH_PRE)
+frecuencia: anual
+chapter: crecimiento
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: Serie anual en volumen encadenado; refleja el avance real de la actividad
+  económica frente al año previo.

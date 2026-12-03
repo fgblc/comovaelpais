@@ -1,0 +1,20 @@
+id: pib-per-capita-pps
+schema_version: 1
+kind: indicator
+status: verified
+nombre: PIB per cápita en poder adquisitivo (UE-27 = 100)
+unidad: índice (UE-27 = 100)
+definicion: PIB por habitante expresado en Estándares de Poder Adquisitivo (PPS),
+  donde 100 es la media de la Unión Europea. Elimina diferencias de población y coste
+  de vida para comparar países en igualdad de condiciones. Eurostat tec00114.
+fuente_id: eurostat
+serie: tec00114 (PPS, EU27_2020 = 100)
+frecuencia: anual
+chapter: crecimiento
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: Un valor de 92 significa un PIB per cápita ajustado por precios un 8 % inferior
+  a la media de la UE-27; no mide distribución interna de la renta.

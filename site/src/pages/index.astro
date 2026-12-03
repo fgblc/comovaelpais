@@ -145,29 +145,90 @@ const topicRows = explainer.temas
 
 const maxTopicCount = Math.max(1, ...topicRows.map((r) => r.count));
 
-// Verified macro indicators (paired with latest observation)
-const macroRows = indicators.map((ind) => {
-  const obs = observations
-    .filter((o) => o.indicator_id === ind.id)
-    .sort((a, b) => String(b.periodo ?? '').localeCompare(String(a.periodo ?? '')))[0];
-  let displayVal = '—';
-  if (obs && typeof obs.valor === 'number') {
-    if (ind.unidad === 'millones de EUR' && obs.valor >= 1_000_000) {
-      displayVal = `${formatEsNumber(obs.valor / 1_000_000)} B€`;
-    } else {
-      displayVal = formatEsNumber(obs.valor);
-    }
-  }
-  return {
-    id: ind.id ?? '',
-    name: ind.nombre ?? ind.id ?? '',
-    source: `${obs?.source?.publisher ?? ind.source?.publisher ?? 'Oficial'}${obs?.periodo ? ` · ${obs.periodo}` : ''}`,
-    value: displayVal,
-    rawDetail: obs && typeof obs.valor === 'number' ? `${formatEsNumber(obs.valor)} ${ind.unidad ?? ''}`.trim() : '',
+// Verified macro atlas (Eurostat harmonized ES + EU-27 comparisons)
+interface MacroAtlasLite {
+  crecimiento?: {
+    pib_nominal?: { value_meur?: number; period?: string };
+    pib_real_trimestral?: { value?: number; period?: string; eu_comparison?: { is_eu?: boolean; value: number }[] };
+    pib_per_capita_pps?: { value?: number; period?: string };
   };
-});
+  cuentas_publicas?: {
+    resumen?: { gasto_pib?: number; deficit_pib?: number; period?: string };
+    deuda?: { value?: number; period?: string; eu_comparison?: { is_eu?: boolean; value: number }[] };
+  };
+  precios_vivienda?: {
+    inflacion?: { value?: number; period?: string };
+    vivienda?: { value?: number; period?: string; eu_comparison?: { is_eu?: boolean; value: number }[] };
+  };
+  empleo?: {
+    paro_total?: { value?: number; period?: string; eu_comparison?: { is_eu?: boolean; value: number }[] };
+  };
+}
+const atlas = readData<MacroAtlasLite | null>('macro_atlas', null);
 
-const leadMacro = macroRows[0];
+function fmtSigned(v?: number | null, suffix = ' %'): string {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  const sign = v > 0 ? '+' : v < 0 ? '−' : '';
+  return `${sign}${formatEsNumber(Math.abs(v))}${suffix}`;
+}
+
+const gdpQ = atlas?.crecimiento?.pib_real_trimestral;
+const gdpQEu = gdpQ?.eu_comparison?.find((r) => r.is_eu);
+const gdpPps = atlas?.crecimiento?.pib_per_capita_pps;
+const debt = atlas?.cuentas_publicas?.deuda;
+const debtEu = debt?.eu_comparison?.find((r) => r.is_eu);
+const govRes = atlas?.cuentas_publicas?.resumen;
+const inf = atlas?.precios_vivienda?.inflacion;
+const hpi = atlas?.precios_vivienda?.vivienda;
+const hpiEu = hpi?.eu_comparison?.find((r) => r.is_eu);
+const unemp = atlas?.empleo?.paro_total;
+const unempEu = unemp?.eu_comparison?.find((r) => r.is_eu);
+
+const homeMacroRows = [
+  {
+    name: 'PIB real (interanual)',
+    src: `Eurostat · ${gdpQ?.period ?? ''}${gdpQEu ? ` · UE-27: ${fmtSigned(gdpQEu.value)}` : ''}`,
+    val: fmtSigned(gdpQ?.value),
+    href: '/indicadores/#crecimiento',
+  },
+  {
+    name: 'PIB per cápita (PPS)',
+    src: `Eurostat · ${gdpPps?.period ?? ''} · Media UE-27 = 100`,
+    val: gdpPps?.value !== undefined ? formatEsNumber(gdpPps.value) : '—',
+    href: '/indicadores/#crecimiento',
+  },
+  {
+    name: 'Deuda pública (% PIB)',
+    src: `Eurostat · ${debt?.period ?? ''}${debtEu ? ` · UE-27: ${formatEsNumber(debtEu.value)} %` : ''}`,
+    val: debt?.value !== undefined ? `${formatEsNumber(debt.value)} %` : '—',
+    href: '/indicadores/#cuentas-publicas',
+  },
+  {
+    name: 'Gasto / Déficit público',
+    src: `Eurostat · ${govRes?.period ?? ''} · Déficit: ${fmtSigned(govRes?.deficit_pib)}`,
+    val: govRes?.gasto_pib !== undefined ? `${formatEsNumber(govRes.gasto_pib)} %` : '—',
+    href: '/indicadores/#cuentas-publicas',
+  },
+  {
+    name: 'Inflación armonizada (IPCA)',
+    src: `Eurostat · ${inf?.period ?? ''} · Interanual`,
+    val: inf?.value !== undefined ? `${formatEsNumber(inf.value)} %` : '—',
+    href: '/indicadores/#precios-vivienda',
+  },
+  {
+    name: 'Precio vivienda (HPI)',
+    src: `Eurostat · ${hpi?.period ?? ''}${hpiEu ? ` · UE-27: ${fmtSigned(hpiEu.value)}` : ''}`,
+    val: fmtSigned(hpi?.value),
+    href: '/indicadores/#precios-vivienda',
+  },
+  {
+    name: 'Tasa de paro armonizada',
+    src: `Eurostat · ${unemp?.period ?? ''}${unempEu ? ` · UE-27: ${formatEsNumber(unempEu.value)} %` : ''}`,
+    val: unemp?.value !== undefined ? `${formatEsNumber(unemp.value)} %` : '—',
+    href: '/indicadores/#empleo',
+  },
+];
+
 const boeEntries = t.entradas.filter((e) => e.tipo === 'actuacion');
 const latestBoeDate = boeEntries[0] ? formatDateShort(boeEntries[0].fecha) : 'Sin actos';
 const corteCorto = t.corte ? formatDateShort(t.corte) : 'Sin corte';
@@ -213,10 +274,10 @@ const scoreboardData = {
         <div class="sc-val num">{boeEntries.length} BOE · {votes.length} votos</div>
         <div class="sc-sub">Último acto: {latestBoeDate}</div>
       </a>
-      <a class="sc-cell" href="#marcador-economico">
-        <div class="sc-lbl">{leadMacro ? 'PIB España' : 'Datos oficiales'}</div>
-        <div class="sc-val num">{leadMacro ? leadMacro.value : `${indicators.length}`}</div>
-        <div class="sc-sub">{leadMacro ? leadMacro.source : 'Series Eurostat / INE'}</div>
+      <a class="sc-cell" href="/indicadores/">
+        <div class="sc-lbl">PIB real España</div>
+        <div class="sc-val num">{fmtSigned(gdpQ?.value)}</div>
+        <div class="sc-sub">{gdpQ?.period ?? '2026-Q3'}{gdpQEu ? ` · UE-27: ${fmtSigned(gdpQEu.value)}` : ''}</div>
       </a>
     </div>
   </section>
@@ -358,40 +419,19 @@ const scoreboardData = {
     </div>
 
     <aside id="marcador-economico">
-      <p class="sec-eyebrow">Marcador económico · Datos oficiales</p>
+      <p class="sec-eyebrow">Marcador económico · España vs. UE-27</p>
       <div class="macro-card">
-        {macroRows.map((m) => (
-          <div class="macro-row">
+        {homeMacroRows.map((m) => (
+          <a class="macro-row" href={m.href} style="text-decoration:none;color:inherit">
             <div>
               <div class="mr-name">{m.name}</div>
-              <div class="mr-src">{m.source}{m.rawDetail ? ` · ${m.rawDetail}` : ''}</div>
+              <div class="mr-src">{m.src}</div>
             </div>
-            <div class="mr-val num">{m.value}</div>
-          </div>
+            <div class="mr-val num">{m.val}</div>
+          </a>
         ))}
-        <div class="macro-row">
-          <div>
-            <div class="mr-name">IPC interanual</div>
-            <div class="mr-src">INE · Serie oficial</div>
-          </div>
-          <div class="mr-pending">Próxima carga</div>
-        </div>
-        <div class="macro-row">
-          <div>
-            <div class="mr-name">Tasa de paro (EPA)</div>
-            <div class="mr-src">INE · Trimestral</div>
-          </div>
-          <div class="mr-pending">Próxima carga</div>
-        </div>
-        <div class="macro-row">
-          <div>
-            <div class="mr-name">Índice de precios de vivienda</div>
-            <div class="mr-src">INE · IPV</div>
-          </div>
-          <div class="mr-pending">Próxima carga</div>
-        </div>
         <div class="macro-foot">
-          <a class="dive-link" href="/indicadores/">Ver series oficiales e histórico →</a>
+          <a class="dive-link" href="/indicadores/">Explorar desglose y comparativa europea →</a>
         </div>
       </div>
 

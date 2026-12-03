@@ -1,0 +1,21 @@
+id: pib-componentes-peso
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Composición del PIB de España (% sobre el PIB)
+unidad: '% del PIB'
+definicion: 'Peso porcentual de cada componente de la demanda en el PIB de España:
+  consumo de hogares, gasto público, inversión (FBCF), exportaciones e importaciones.
+  Eurostat nama_10_gdp.'
+fuente_id: eurostat
+serie: 'nama_10_gdp (PC_GDP: P31_S14_S15, P3_S13, P51G, P6, P7)'
+frecuencia: anual
+chapter: crecimiento
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: El valor principal refleja el consumo de hogares (% del PIB); la suma de
+  demanda interna más saldo exterior (exportaciones menos importaciones) más variación
+  de existencias equivale al 100 % del PIB.

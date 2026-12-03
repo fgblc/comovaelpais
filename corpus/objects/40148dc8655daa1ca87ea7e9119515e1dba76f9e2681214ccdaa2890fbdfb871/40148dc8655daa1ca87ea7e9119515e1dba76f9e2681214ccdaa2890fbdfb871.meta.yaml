@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-40148dc8655d
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=CLV_PCH_SM&s_adj=SCA&na_item=B1GQ&sinceTimePeriod=2022-Q1&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/namq_10_gdp?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=CLV_PCH_SM&s_adj=SCA&na_item=B1GQ&sinceTimePeriod=2022-Q1&format=JSON
+host: ec.europa.eu
+title: Eurostat namq_10_gdp (B1GQ, CLV_PCH_SM, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:16:59Z'
+sha256: 40148dc8655daa1ca87ea7e9119515e1dba76f9e2681214ccdaa2890fbdfb871
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 40148dc8655daa1ca87ea7e9119515e1dba76f9e2681214ccdaa2890fbdfb871
+bytes: 5239
+raw_file: raw

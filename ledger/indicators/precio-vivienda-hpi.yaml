@@ -1,0 +1,20 @@
+id: precio-vivienda-hpi
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Precio de la vivienda (HPI, % interanual)
+unidad: '% interanual'
+definicion: Variación interanual del Índice de Precios de la Vivienda (vivienda nueva
+  y de segunda mano adquirida por hogares) en metodología armonizada europea. Eurostat
+  prc_hpi_q.
+fuente_id: eurostat
+serie: prc_hpi_q (TOTAL, RCH_A)
+frecuencia: trimestral
+chapter: precios-vivienda
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: Mide precios de compraventa de vivienda libre (nueva y usada); no incluye
+  precios de alquiler.

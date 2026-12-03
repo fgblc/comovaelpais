@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-3ce2a0acff69
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?lang=EN&geo=ES&geo=EU27_2020&unit=PC_GDP&sector=S13&na_item=TE&cofog99=GF01&cofog99=GF02&cofog99=GF03&cofog99=GF04&cofog99=GF07&cofog99=GF09&cofog99=GF10&sinceTimePeriod=2021&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10a_exp?lang=EN&geo=ES&geo=EU27_2020&unit=PC_GDP&sector=S13&na_item=TE&cofog99=GF01&cofog99=GF02&cofog99=GF03&cofog99=GF04&cofog99=GF07&cofog99=GF09&cofog99=GF10&sinceTimePeriod=2021&format=JSON
+host: ec.europa.eu
+title: Eurostat gov_10a_exp (gasto público por función COFOG, España y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:16:59Z'
+sha256: 3ce2a0acff699169c67cca4060c6d2f0bb367e0746f76d4dbd62b808a4c59adb
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: 3ce2a0acff699169c67cca4060c6d2f0bb367e0746f76d4dbd62b808a4c59adb
+bytes: 3902
+raw_file: raw

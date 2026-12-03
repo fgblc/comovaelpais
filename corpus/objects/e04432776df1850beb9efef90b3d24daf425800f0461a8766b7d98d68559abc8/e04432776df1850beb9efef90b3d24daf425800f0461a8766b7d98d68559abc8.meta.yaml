@@ -1,0 +1,17 @@
+schema_version: 1
+id: eurostat-e04432776df1
+url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=PC_GDP&sector=S13&na_item=GD&sinceTimePeriod=2019&format=JSON
+final_url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/gov_10dd_edpt1?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=PC_GDP&sector=S13&na_item=GD&sinceTimePeriod=2019&format=JSON
+host: ec.europa.eu
+title: Eurostat gov_10dd_edpt1 (deuda pública Maastricht, % PIB, ES y UE-27)
+publisher: Eurostat
+tier: primary
+fetched_at: '2026-12-03T14:16:59Z'
+sha256: e04432776df1850beb9efef90b3d24daf425800f0461a8766b7d98d68559abc8
+content_file: text
+content_type: application/json
+source_id: eurostat
+parser_version: raw_json:v1
+text_sha256: e04432776df1850beb9efef90b3d24daf425800f0461a8766b7d98d68559abc8
+bytes: 3480
+raw_file: raw

@@ -1,0 +1,36 @@
+id: pib-crecimiento-real-anual-2025-20261202
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: pib-crecimiento-real-anual
+periodo: '2025'
+valor: 2.6
+release_date: '2026-12-02'
+vintage: '2026-12-02'
+revision: false
+created_at: '2026-12-03T14:16:59Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/nama_10_gdp?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&unit=CLV_PCH_PRE&na_item=B1GQ&sinceTimePeriod=2019&format=JSON
+  title: Eurostat nama_10_gdp (B1GQ, CLV_PCH_PRE, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T14:16:59Z'
+  release_date: '2026-12-02'
+  sha256: e53bb3f7604cbf39629d8dc66a6e74c7afc531be96cfc954de2d50173585a959
+  snapshot: corpus/objects/e53bb3f7604cbf39629d8dc66a6e74c7afc531be96cfc954de2d50173585a959/e53bb3f7604cbf39629d8dc66a6e74c7afc531be96cfc954de2d50173585a959.meta.yaml
+highlight:
+  quote: '"20":2.6'
+  locator: JSON value['20'] (geo=ES, periodo=2025, updated=2026-12-02T23:00:00+0100)
+  evidence_role: mide
+  start_char: 322
+  end_char: 330
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T14:16:59Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 20 -> 2.6 (% anual) para periodo 2025 en instantánea
+    inmutable e53bb3f7604c.
+caveats: Serie anual en volumen encadenado; refleja el avance real de la actividad
+  económica frente al año previo.

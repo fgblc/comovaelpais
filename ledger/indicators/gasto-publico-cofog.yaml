@@ -1,0 +1,22 @@
+id: gasto-publico-cofog
+schema_version: 1
+kind: indicator
+status: verified
+nombre: En qué se gasta el dinero público (COFOG, % del PIB)
+unidad: '% del PIB'
+definicion: 'Desglose funcional del gasto de las Administraciones Públicas en % del
+  PIB: protección social y pensiones (GF10), sanidad (GF07), educación (GF09), servicios
+  generales y deuda (GF01), asuntos económicos (GF04), seguridad (GF03) y defensa
+  (GF02). Eurostat gov_10a_exp.'
+fuente_id: eurostat
+serie: gov_10a_exp (S13, TE, PC_GDP, funciones COFOG)
+frecuencia: anual
+chapter: cuentas-publicas
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: El valor principal corresponde a Protección Social (GF10, que incluye pensiones
+  y prestaciones); la vista muestra todas las grandes partidas comparadas con la media
+  de la UE-27.

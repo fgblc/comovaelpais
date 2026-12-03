@@ -1,0 +1,36 @@
+id: precio-vivienda-hpi-2026-q2-20261001
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: precio-vivienda-hpi
+periodo: 2026-Q2
+valor: 12.1
+release_date: '2026-10-01'
+vintage: '2026-10-01'
+revision: false
+created_at: '2026-12-03T14:16:59Z'
+source:
+  url: https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/prc_hpi_q?lang=EN&geo=ES&geo=EU27_2020&geo=DE&geo=FR&geo=IT&geo=PT&purchase=TOTAL&unit=RCH_A&sinceTimePeriod=2021-Q1&format=JSON
+  title: Eurostat prc_hpi_q (índice de precios de vivienda interanual, ES y UE-27)
+  publisher: Eurostat
+  tier: primary
+  fetched_at: '2026-12-03T14:16:59Z'
+  release_date: '2026-10-01'
+  sha256: e8d66ba71cbd50bd7b354e0e493e90fa86f25e2b0b0f291a316b0d0acf80ef73
+  snapshot: corpus/objects/e8d66ba71cbd50bd7b354e0e493e90fa86f25e2b0b0f291a316b0d0acf80ef73/e8d66ba71cbd50bd7b354e0e493e90fa86f25e2b0b0f291a316b0d0acf80ef73.meta.yaml
+highlight:
+  quote: '"65":12.1'
+  locator: JSON value['65'] (geo=ES, periodo=2026-Q2, updated=2026-10-01T11:00:00+0200)
+  evidence_role: mide
+  start_char: 550
+  end_char: 559
+verification:
+  method: comprobación directa de JSON-stat Eurostat y coordenadas de dimensión
+  checked_at: '2026-12-03T14:16:59Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificado índice plano 65 -> 12.1 (% interanual) para periodo 2026-Q2 en
+    instantánea inmutable e8d66ba71cbd.
+caveats: Mide precios de compraventa de vivienda libre (nueva y usada); no incluye
+  precios de alquiler.

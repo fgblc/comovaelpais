@@ -27,6 +27,10 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.index import index_freshness
+try:
+    from scripts.macro_atlas import build_macro_atlas
+except ImportError:
+    build_macro_atlas = None
 from scripts.timeline import build_snapshot_payload, generate_timeline
 
 OUT = ROOT / "site" / "src" / "data"
@@ -263,6 +267,12 @@ def build_all(root: Path = ROOT) -> dict:
         (out_dir / "proofs.json").write_text(proofs_manifest.read_text(encoding="utf-8"), encoding="utf-8")
 
     generate_timeline(root)
+
+    if build_macro_atlas is not None:
+        macro_atlas = build_macro_atlas(root, buckets["indicators"], buckets["observations"])
+        (out_dir / "macro_atlas.json").write_text(
+            json.dumps(macro_atlas, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
 
     (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"

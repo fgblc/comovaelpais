@@ -1,0 +1,20 @@
+id: inflacion-ipca-interanual
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Inflación armonizada (IPCA, % interanual)
+unidad: '% interanual'
+definicion: Variación interanual del Índice de Precios de Consumo Armonizado (IPCA/HICP),
+  diseñado para comparar la evolución de los precios al consumo entre países de la
+  UE. Eurostat ei_cphi_m.
+fuente_id: eurostat
+serie: 'ei_cphi_m (RT12: TOTAL, alimentos, vivienda/energía, transporte)'
+frecuencia: mensual
+chapter: precios-vivienda
+vintage_policy: Cada entrega oficial de Eurostat se archiva como nueva observación
+  sin reescribir observaciones anteriores.
+territory_ids:
+- ES
+created_at: '2026-12-03T14:16:59Z'
+caveats: El IPCA sigue metodología europea armonizada; puede diferir ligeramente en
+  décimas del IPC nacional del INE por ponderaciones de la cesta.
