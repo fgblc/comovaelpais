@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-97502eb58106
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1996-7025
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1996-7025
+host: www.boe.es
+title: Acuerdo de 25 de marzo de 1996, de la Junta Electoral Central, por el que se
+  ordena la publicación del resumen de los resultados de las elecciones para el Congreso
+  de los Diputados y el Senado, convocadas por Real Decreto 1/1996, de 8 de enero,
+  y celebradas el 3 de marzo de 1996, conforme a las actas de escrutinio general remitidas
+  por las distintas Juntas Electorales Provinciales y las Juntas Electorales de Ceuta
+  y Melilla.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: 97502eb58106327e4569ddb871cb588341a43ef708704faf4a218f27fbb3e446
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 43cece7e28c770226d3e07fa73611e153f192caaad56fff7b81159ce86667e3d
+bytes: 122385
+raw_file: raw

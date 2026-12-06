@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20181021151844">
+  <metadatos>
+    <identificador>BOE-A-1993-18739</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="1310">Junta Electoral Central</departamento>
+    <rango codigo="1020">Acuerdo</rango>
+    <fecha_disposicion>19930713</fecha_disposicion>
+    <numero_oficial>534/1993</numero_oficial>
+    <titulo>Acuerdo de 13 de julio de 1993, de la Junta Electoral Central, por el que se ordena la publicación del resumen de los resultados de las elecciones para el Congreso de los Diputados y el Senado convocadas por Real Decreto 534/1993, de 12 de abril, y celebradas el 6 de junio de 1993, según los datos que figuran en las actas de escrutinio general remitidas por cada una de las Juntas Electorales Provinciales.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>19930716</fecha_publicacion>
+    <diario_numero>169</diario_numero>
+    <seccion>3</seccion>
+    <subseccion/>
+    <pagina_inicial>21822</pagina_inicial>
+    <pagina_final>21843</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/1993/07/16/pdfs/A21822-21843.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan/>
+    <url_pdf_euskera/>
+    <url_pdf_gallego/>
+    <url_pdf_valenciano/>
+    <estatus_legislativo/>
+    <fecha_vigencia/>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+  </metadatos>
+  <analisis>
+    <materias/>
+    <notas/>
+    <referencias>
+      <anteriores/>
+      <posteriores/>
+    </referencias>
+    <alertas/>
+  </analisis>
+  <texto/>
+</documento>

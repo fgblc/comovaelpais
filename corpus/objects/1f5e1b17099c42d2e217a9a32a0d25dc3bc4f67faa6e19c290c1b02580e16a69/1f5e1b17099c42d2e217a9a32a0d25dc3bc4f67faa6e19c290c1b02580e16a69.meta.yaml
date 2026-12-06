@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-1f5e1b17099c
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-8358
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-8358
+host: www.boe.es
+title: Acuerdos de 25 de marzo y de 22 de abril de 2004, de la Junta Electoral Central,
+  por los que se ordena la publicación del resumen de los resultados de las elecciones
+  al Congreso de los Diputados y al Senado convocadas por Real Decreto 100/2004, de
+  19 de enero, y celebradas el 14 de marzo de 2004, conforme a las actas de escrutinio
+  general y de proclamación de electos remitidas por las distintas Juntas Electorales
+  Provinciales y por las Juntas Electorales de Ceuta y de Melilla.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: 1f5e1b17099c42d2e217a9a32a0d25dc3bc4f67faa6e19c290c1b02580e16a69
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 4f629f8a15fd42e983846b4c1e81795dcfa421a09b21e7e01eb002f12c1628e9
+bytes: 508328
+raw_file: raw

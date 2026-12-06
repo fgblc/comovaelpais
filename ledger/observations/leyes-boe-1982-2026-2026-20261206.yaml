@@ -1,0 +1,37 @@
+id: leyes-boe-1982-2026-2026-20261206
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: leyes-boe-1982-2026
+periodo: 1982–2026
+valor: 1238
+release_date: '2026-12-06'
+vintage: '2026-12-06'
+revision: false
+created_at: '2026-12-06T20:03:56Z'
+source:
+  url: https://www.boe.es/datosabiertos/api/legislacion-consolidada?limit=-1&query=%7B%22query%22%3A%20%7B%22query_string%22%3A%20%7B%22query%22%3A%20%22ambito%40codigo%3A1%20AND%20%28rango%40codigo%3A1290%20OR%20rango%40codigo%3A1300%20OR%20rango%40codigo%3A1310%20OR%20rango%40codigo%3A1320%29%20AND%20fecha_publicacion%3A%5B19821201%20TO%2020261231%5D%22%7D%7D%7D
+  title: BOE Datos Abiertos · Catálogo completo de legislación estatal consolidada
+    (1982–2026)
+  publisher: Boletín Oficial del Estado
+  tier: primary
+  fetched_at: '2026-12-06T20:03:56Z'
+  release_date: '2026-12-06'
+  sha256: 747f9489170035d7f070acbbb25a21f368fd9181bf29decc540749a6762e0e3b
+  snapshot: corpus/objects/747f9489170035d7f070acbbb25a21f368fd9181bf29decc540749a6762e0e3b/747f9489170035d7f070acbbb25a21f368fd9181bf29decc540749a6762e0e3b.meta.yaml
+highlight:
+  quote: '"identificador": "BOE-A-2011-1638"'
+  locator: JSON data[0].identificador (1238 normas estatales con rango de ley 1982–2026)
+  evidence_role: mide
+  start_char: 160
+  end_char: 194
+verification:
+  method: comprobación directa del JSON oficial BOE Datos Abiertos (legislacion-consolidada)
+  checked_at: '2026-12-06T20:03:56Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificadas 1238 normas estatales consolidadas con rango de ley (1982–2026)
+    en instantánea inmutable 747f94891700.
+caveats: Recuento total de normas estatales con rango de ley presentes en BOE Datos
+  Abiertos (legislación consolidada) entre 1982-12-01 y 2026-12-31.

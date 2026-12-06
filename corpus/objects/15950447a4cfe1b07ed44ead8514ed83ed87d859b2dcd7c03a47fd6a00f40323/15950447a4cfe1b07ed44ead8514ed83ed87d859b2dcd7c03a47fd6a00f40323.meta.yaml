@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-15950447a4cf
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-18907
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-18907
+host: www.boe.es
+title: Resolución de 30 de agosto de 2023, de la Presidencia de la Junta Electoral
+  Central, por la que se publica el resumen de los resultados de las elecciones al
+  Congreso de los Diputados y al Senado convocadas por Real Decreto 400/2023, de 29
+  de mayo, y celebradas el 23 de julio de 2023, conforme a las actas de escrutinio
+  general y de proclamación de electos remitidas por las correspondientes Juntas Electorales
+  Provinciales y por las Juntas Electorales de Ceuta y de Melilla.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: 15950447a4cfe1b07ed44ead8514ed83ed87d859b2dcd7c03a47fd6a00f40323
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 5b3652a5af9bfe2a774e38d0ad0d2bcaa464f40804a3ad1fa99d378d09285633
+bytes: 271706
+raw_file: raw

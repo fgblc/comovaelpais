@@ -191,6 +191,65 @@ def _stats(pts: list[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
+def _era_for_pubdate(ymd: str) -> str:
+    if ymd < "19960505":
+        return "gonzalez"
+    if ymd < "20040417":
+        return "aznar"
+    if ymd < "20111221":
+        return "zapatero"
+    if ymd < "20180602":
+        return "rajoy"
+    return "sanchez"
+
+
+def _load_bulk_laws(root: Path, observations: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
+    obs_list = [o for o in observations if o.get("indicator_id") == "leyes-boe-1982-2026"]
+    if not obs_list:
+        return [], None
+    obs_list.sort(key=lambda x: (str(x.get("release_date", "")), str(x.get("id", ""))))
+    obs = obs_list[-1]
+    src = obs.get("source") or {}
+    sha = src.get("sha256")
+    if not sha:
+        return [], None
+    p = root / "corpus" / "objects" / sha / "text"
+    if not p.is_file():
+        return [], None
+    raw = json.loads(p.read_text(encoding="utf-8"))
+    items = raw.get("data") or []
+    laws_out: list[dict[str, Any]] = []
+    for x in items:
+        bid = x.get("identificador")
+        fp = str(x.get("fecha_publicacion") or "")
+        if not bid or len(fp) != 8:
+            continue
+        rango_obj = x.get("rango") or {}
+        rcod = str(rango_obj.get("codigo") or "") if isinstance(rango_obj, dict) else ""
+        rtxt = str(rango_obj.get("texto") or "") if isinstance(rango_obj, dict) else str(rango_obj)
+        vig_agot = str(x.get("vigencia_agotada") or "N").upper() == "S"
+        laws_out.append({
+            "id": bid,
+            "date": f"{fp[:4]}-{fp[4:6]}-{fp[6:8]}",
+            "year": int(fp[:4]),
+            "era": _era_for_pubdate(fp),
+            "rank_code": rcod,
+            "rank": rtxt,
+            "title": " ".join(str(x.get("titulo") or "").split()),
+            "vigente": not vig_agot,
+            "url": x.get("url_html_consolidada") or f"https://www.boe.es/buscar/act.php?id={bid}",
+        })
+    laws_out.sort(key=lambda r: (r["date"], r["id"]), reverse=True)
+    meta = {
+        "total": len(laws_out),
+        "url": src.get("url", ""),
+        "release_date": obs.get("release_date", ""),
+        "sha256": sha,
+        "caveats": obs.get("caveats", ""),
+    }
+    return laws_out, meta
+
+
 def build_history_atlas(
     root: Path,
     indicators: list[dict[str, Any]],
@@ -209,12 +268,27 @@ def build_history_atlas(
         return None
 
     oecd = _parse_oecd_history(json.loads(snap_path.read_text(encoding="utf-8")))
+    all_laws, laws_source = _load_bulk_laws(root, observations)
+    laws_by_era: dict[str, list[dict[str, Any]]] = {}
+    for lw in all_laws:
+        laws_by_era.setdefault(lw["era"], []).append(lw)
 
     manifest_path = root / "config" / "history_boe_manifest.yaml"
     boe_docs: list[dict[str, Any]] = []
     if manifest_path.is_file():
         boe_docs = (yaml.safe_load(manifest_path.read_text(encoding="utf-8")) or {}).get("documents") or []
     boe_by_id = {d["boe_id"]: d for d in boe_docs if isinstance(d, dict) and d.get("boe_id")}
+    jec_by_era: dict[str, list[dict[str, Any]]] = {}
+    for d in boe_docs:
+        if isinstance(d, dict) and d.get("kind") == "jec_election":
+            jec_by_era.setdefault(d.get("era", ""), []).append({
+                "boe_id": d["boe_id"],
+                "election_year": d.get("election_year", ""),
+                "date": d.get("fecha_publicacion", ""),
+                "title": d.get("title", ""),
+                "url": d.get("url", ""),
+                "sha256": d.get("sha256", ""),
+            })
 
     eras_out = []
     for meta in ERAS_META:
@@ -249,6 +323,14 @@ def build_history_atlas(
                 "sha256": doc["sha256"],
             })
 
+        era_all_laws = laws_by_era.get(meta["id"], [])
+        c_lo = sum(1 for x in era_all_laws if x["rank_code"] == "1290")
+        c_ley = sum(1 for x in era_all_laws if x["rank_code"] == "1300")
+        c_rdleg = sum(1 for x in era_all_laws if x["rank_code"] == "1310")
+        c_rdl = sum(1 for x in era_all_laws if x["rank_code"] == "1320")
+        c_tot = len(era_all_laws)
+        span_yrs = max(1, (2026 if meta["id"] == "sanchez" else y1) - y0)
+
         eras_out.append({
             "id": meta["id"],
             "president": meta["president"],
@@ -261,7 +343,17 @@ def build_history_atlas(
             "legislatures": meta["legislatures"],
             "agenda": meta["agenda"],
             "votes": decrees,
+            "elections": jec_by_era.get(meta["id"], []),
             "laws": laws,
+            "law_counts": {
+                "total": c_tot,
+                "ley_organica": c_lo,
+                "ley": c_ley,
+                "rd_legislativo": c_rdleg,
+                "rd_ley": c_rdl,
+                "rdl_pct": round((c_rdl / c_tot) * 100.0, 1) if c_tot else 0.0,
+                "per_year": round(c_tot / span_yrs, 1),
+            },
             "economy": {
                 "paro": _stats(_slice_series(oecd.get("UNR", {}), y0, y1)),
                 "pib_real": _stats(_slice_series(oecd.get("GDPV_ANNPCT", {}), y0, y1)),
@@ -287,6 +379,8 @@ def build_history_atlas(
         "span": "1982–2025",
         "eras": eras_out,
         "timeline": timeline,
+        "all_laws": all_laws,
+        "laws_source": laws_source,
         "oecd_source": {
             "publisher": src.get("publisher", "OCDE"),
             "title": src.get("title", ""),

@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-2ae4fc530ef1
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-20864
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-20864
+host: www.boe.es
+title: Resumen de los resultados de las elecciones para el Congreso de los Diputados
+  celebradas el día 22 de junio de 1986, según los datos que figuran en las actas
+  de escrutinio general remitidas por cada una de las Juntas Electorales Provinciales.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: 2ae4fc530ef10c563eb8a9e7ac0fd77de491133e1a43cd7c1c506e94bdd53b39
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 1a8def0296ca704315ccd764b97f6c3bdfda533388fd7ae336850dc22ffabff8
+bytes: 1743
+raw_file: raw

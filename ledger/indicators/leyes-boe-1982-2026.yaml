@@ -1,0 +1,23 @@
+id: leyes-boe-1982-2026
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Legislación estatal consolidada publicada en el BOE (1982–2026)
+unidad: normas con rango de ley
+definicion: 'Catálogo completo de normas estatales con rango de ley mantenidas en
+  la base de legislación consolidada del BOE desde el 1 de diciembre de 1982 hasta
+  la fecha: Leyes Orgánicas (1290), Leyes (1300), Reales Decretos Legislativos (1310)
+  y Reales Decretos-ley (1320).'
+fuente_id: boe
+serie: BOE Datos Abiertos legislacion-consolidada (ambito=1, rangos 1290/1300/1310/1320)
+frecuencia: continua
+chapter: historia
+vintage_policy: Cada descarga del catálogo consolidado se archiva como instantánea
+  inmutable.
+territory_ids:
+- ES
+created_at: '2026-12-06T20:03:56Z'
+caveats: Incluye todas las normas estatales con rango de ley incorporadas a la base
+  de legislación consolidada del BOE (vigentes y derogadas consolidadas); no incluye
+  leyes autonómicas ni normas menores sin consolidación (p. ej. créditos extraordinarios
+  puntuales).

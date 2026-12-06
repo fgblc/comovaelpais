@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-aeb544bfc424
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-6851
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-6851
+host: www.boe.es
+title: Acuerdo de 7 de abril de 2008, de la Junta Electoral Central, por el que se
+  ordena la publicación del resumen de los resultados de las elecciones al Congreso
+  de los Diputados y al Senado convocadas por Real Decreto 33/2008, de 14 de enero,
+  y celebradas el 9 de marzo de 2008, conforme a las actas de escrutinio general y
+  de proclamación de electos remitidas por las distintas Juntas Electorales Provinciales
+  y por las Juntas Electorales de Ceuta y de Melilla.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: aeb544bfc4247b90be832da0f2292a0f318aea97a2675d5391a9b81e01af2c9c
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 8ff03a8b2eb8deaae67978a798b8f78c828372e0c41f33b3921a1624d48241d7
+bytes: 22135
+raw_file: raw

@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-02629b73291e
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2019-17344
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2019-17344
+host: www.boe.es
+title: Resolución de 29 de noviembre de 2019, de la Presidencia de la Junta Electoral
+  Central, por la que se publica el resumen de los resultados de las elecciones al
+  Congreso de los Diputados y al Senado convocadas por Real Decreto 551/2019, de 24
+  de septiembre, y celebradas el 10 de noviembre de 2019, conforme a las actas de
+  escrutinio general y de proclamación de electos remitidas por las correspondientes
+  Juntas Electorales Provinciales y por las Juntas Electorales de Ceuta y de Melilla.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: 02629b73291eb8ae777b69d91054719415738adc5b89a4776853d2b4256c2d0a
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 54788e639081494bdbb0fbb5bfe2fd82dd82845fea38a22f6c781283842cf4e4
+bytes: 18216
+raw_file: raw
