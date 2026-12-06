@@ -1,0 +1,17 @@
+schema_version: 1
+id: moncloa-4934dfd8398f
+url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/VI%20Legislatura.aspx
+final_url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/VI%20Legislatura.aspx
+host: www.lamoncloa.gob.es
+title: La Moncloa · Gobiernos de la VI Legislatura (1996–2000)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: 4934dfd8398fdc8865d80651ecc1c16b4336696812abca92fba65ab1b073d3ea
+content_file: text
+content_type: text/html
+source_id: moncloa
+parser_version: html_main:v1
+text_sha256: 5ea82f90c357ea4f37779c9f3ebdd6fe4f36f12b94b112143673d400d2f14569
+bytes: 82577
+raw_file: raw

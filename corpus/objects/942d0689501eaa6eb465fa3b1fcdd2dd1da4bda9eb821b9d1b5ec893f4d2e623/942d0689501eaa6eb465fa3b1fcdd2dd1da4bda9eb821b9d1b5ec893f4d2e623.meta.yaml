@@ -1,0 +1,17 @@
+schema_version: 1
+id: moncloa-942d0689501e
+url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/V%20Legislatura.aspx
+final_url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/V%20Legislatura.aspx
+host: www.lamoncloa.gob.es
+title: La Moncloa · Gobiernos de la V Legislatura (1993–1996)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: 942d0689501eaa6eb465fa3b1fcdd2dd1da4bda9eb821b9d1b5ec893f4d2e623
+content_file: text
+content_type: text/html
+source_id: moncloa
+parser_version: html_main:v1
+text_sha256: 575e33a653fce58d632f163bac7f805a349ad0657acaf9187ab07e4f57fc6ae9
+bytes: 87573
+raw_file: raw

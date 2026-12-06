@@ -244,13 +244,18 @@ sources:
     official_hosts: ["senado.es", "www.senado.es"]
     publisher_actor_id: senado
 
-  - <<: *rss
+  - <<: *oficial
     id: moncloa
-    name: "La Moncloa"
+    name: "La Moncloa · Presidencia del Gobierno"
     scope: national
     url: "https://www.lamoncloa.gob.es/"
     official_hosts: ["lamoncloa.gob.es", "www.lamoncloa.gob.es"]
     publisher_actor_id: moncloa
+    discovery: { method: html_index, endpoint: "https://www.lamoncloa.gob.es/Paginas/cumpliendo/index.aspx", parser: html_index:v1, pagination: none, auth: none, cost: free }
+    document: { url_allowlist: ["lamoncloa.gob.es/"], content_types: [text/html, text/csv, application/pdf] }
+    status: verified
+    verified_at: 2026-12-06
+    notas: "Portal oficial de Presidencia del Gobierno: serie histórica de Gobiernos por legislaturas (II–XV) y datos abiertos del informe Cumpliendo (autoevaluación oficial de compromisos del Ejecutivo)."
 
   # --- España: datos económicos y regulatorios ---
   - <<: *api

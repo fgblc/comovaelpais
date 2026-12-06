@@ -1,0 +1,17 @@
+schema_version: 1
+id: moncloa-049363265c32
+url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/xiv_legislatura.aspx
+final_url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/xiv_legislatura.aspx
+host: www.lamoncloa.gob.es
+title: La Moncloa · Gobiernos de la XIV Legislatura (2020–2023)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: 049363265c3263be7879d57cccc64bdc63a4d245c6744ee2edc4ccd2d2f4fae5
+content_file: text
+content_type: text/html
+source_id: moncloa
+parser_version: html_main:v1
+text_sha256: ecf7bfc489583886b6b60959123bf901c9689192229095aefad8224c3f3741fc
+bytes: 124698
+raw_file: raw

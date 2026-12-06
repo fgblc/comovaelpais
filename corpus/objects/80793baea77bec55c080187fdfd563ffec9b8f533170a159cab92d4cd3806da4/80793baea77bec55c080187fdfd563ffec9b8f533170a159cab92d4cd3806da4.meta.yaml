@@ -1,0 +1,17 @@
+schema_version: 1
+id: moncloa-80793baea77b
+url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/xi-legislatura.aspx
+final_url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/xi-legislatura.aspx
+host: www.lamoncloa.gob.es
+title: La Moncloa · Gobiernos de la XI Legislatura (2015–2016)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: 80793baea77bec55c080187fdfd563ffec9b8f533170a159cab92d4cd3806da4
+content_file: text
+content_type: text/html
+source_id: moncloa
+parser_version: html_main:v1
+text_sha256: 54b14814a229b903ae20c375fc2db3708930f466a2a5e1ea893fe0612f9da3a8
+bytes: 61216
+raw_file: raw

@@ -1,0 +1,24 @@
+id: compromisos-cumpliendo-moncloa
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Compromisos oficiales del Gobierno registrados en el informe Cumpliendo (XIV
+  y XV Legislaturas)
+unidad: compromisos registrados
+definicion: Registro oficial de compromisos adquiridos por el Gobierno de España (discurso
+  de investidura, acuerdo de coalición y comparecencias ministeriales) publicado en
+  formato abierto CSV por Presidencia del Gobierno en los informes semestrales Cumpliendo
+  (XIV Legislatura dic-2022 y XV Legislatura jul-2026).
+fuente_id: moncloa
+serie: La Moncloa · Datos abiertos Cumpliendo (XIV dic-2022 + XV jul-2026)
+frecuencia: semestral
+chapter: historia
+vintage_policy: Cada edición del CSV oficial de Cumpliendo se archiva como instantánea
+  inmutable.
+territory_ids:
+- ES
+created_at: '2026-12-06T22:23:03Z'
+caveats: 'Autoevaluación oficial de Presidencia del Gobierno: los textos de compromisos
+  y los estados de cumplimiento reflejan la clasificación del propio Ejecutivo, no
+  una auditoría independiente. No existe registro abierto equivalente de Presidencia
+  del Gobierno para legislaturas anteriores a 2020.'

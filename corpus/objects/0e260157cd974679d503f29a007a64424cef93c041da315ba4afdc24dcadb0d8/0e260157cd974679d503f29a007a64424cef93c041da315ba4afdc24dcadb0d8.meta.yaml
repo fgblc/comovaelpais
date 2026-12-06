@@ -1,0 +1,17 @@
+schema_version: 1
+id: moncloa-0e260157cd97
+url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/xii-legislatura.aspx
+final_url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/xii-legislatura.aspx
+host: www.lamoncloa.gob.es
+title: La Moncloa · Gobiernos de la XII Legislatura (2016–2019)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: 0e260157cd974679d503f29a007a64424cef93c041da315ba4afdc24dcadb0d8
+content_file: text
+content_type: text/html
+source_id: moncloa
+parser_version: html_main:v1
+text_sha256: c6b569c87abb4927f3e74194c972fd8a64c2f3a0dd614cbb7b13b0e175c51597
+bytes: 123354
+raw_file: raw
