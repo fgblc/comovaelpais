@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-bce16ce83721
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-19391
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-19391
+host: www.boe.es
+title: Acuerdo de 7 de diciembre de 2011, de la Junta Electoral Central, por el que
+  se publica el resumen de los resultados de las elecciones al Congreso de los Diputados
+  y al Senado convocadas por Real Decreto 1329/2011, de 26 de septiembre, y celebradas
+  el 20 de noviembre de 2011, conforme a las actas de escrutinio general y de proclamación
+  de electos remitidas por las correspondientes Juntas Electorales Provinciales y
+  por las Juntas Electorales de Ceuta y de Melilla.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: bce16ce8372112421310f929083eb998746571c0785998ed846756df6eedfc0b
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: d90f2b067c273ffe5f2abb9465e2672772b6ba08e3a94f161b7fc5dc1c11f674
+bytes: 971377
+raw_file: raw

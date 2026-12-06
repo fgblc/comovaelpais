@@ -1,0 +1,21 @@
+schema_version: 1
+id: boe-c05d68f79cc5
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1993-18739
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1993-18739
+host: www.boe.es
+title: Acuerdo de 13 de julio de 1993, de la Junta Electoral Central, por el que se
+  ordena la publicación del resumen de los resultados de las elecciones para el Congreso
+  de los Diputados y el Senado convocadas por Real Decreto 534/1993, de 12 de abril,
+  y celebradas el 6 de junio de 1993, según los datos que figuran en las actas de
+  escrutinio general remitidas por cada una de las Juntas Electorales Provinciales.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: c05d68f79cc5fe2c967bae351cee29587190aaceb65d5ef6e4b3557517a2b2a1
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 71a728ccd253bcf8d92455e83c1923d3759bab48d7172ca2e55f1d3758125556
+bytes: 1929
+raw_file: raw

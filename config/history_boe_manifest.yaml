@@ -380,3 +380,219 @@ documents:
   xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-12203
   sha256: 67fe7801cb27152fd821411ad607d4cbfc41397a7b02f8ff5ddbfa94814a8cff
   snapshot: corpus/objects/67fe7801cb27152fd821411ad607d4cbfc41397a7b02f8ff5ddbfa94814a8cff/67fe7801cb27152fd821411ad607d4cbfc41397a7b02f8ff5ddbfa94814a8cff.meta.yaml
+- boe_id: BOE-A-1986-20864
+  kind: jec_election
+  era: gonzalez
+  election_year: '1986'
+  title: Resumen de los resultados de las elecciones para el Congreso de los Diputados
+    celebradas el día 22 de junio de 1986, según los datos que figuran en las actas
+    de escrutinio general remitidas por cada una de las Juntas Electorales Provinciales.
+  rango: Resolución
+  fecha_disposicion: '1986-06-22'
+  fecha_publicacion: '1986-08-02'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1986-20864
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-20864
+  sha256: 2ae4fc530ef10c563eb8a9e7ac0fd77de491133e1a43cd7c1c506e94bdd53b39
+  snapshot: corpus/objects/2ae4fc530ef10c563eb8a9e7ac0fd77de491133e1a43cd7c1c506e94bdd53b39/2ae4fc530ef10c563eb8a9e7ac0fd77de491133e1a43cd7c1c506e94bdd53b39.meta.yaml
+- boe_id: BOE-A-1989-29011
+  kind: jec_election
+  era: gonzalez
+  election_year: '1989'
+  title: Resumen de los resultados de las Elecciones para el Congreso de los Diputados
+    convocadas por Real Decreto 1047/1989, de 1 de septiembre, y celebradas el 29
+    de octubre de 1989, según los datos que figuran en las actas de escrutinio general
+    remitidas por cada una de las Juntas Electorales Provinciales.
+  rango: Resolución
+  fecha_disposicion: '1989-09-01'
+  fecha_publicacion: '1989-12-08'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1989-29011
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1989-29011
+  sha256: 042d985d6b5ff0a86f5301f1af94e02c041d1a3d8eb07272bf60d0d11e803c3d
+  snapshot: corpus/objects/042d985d6b5ff0a86f5301f1af94e02c041d1a3d8eb07272bf60d0d11e803c3d/042d985d6b5ff0a86f5301f1af94e02c041d1a3d8eb07272bf60d0d11e803c3d.meta.yaml
+- boe_id: BOE-A-1993-18739
+  kind: jec_election
+  era: gonzalez
+  election_year: '1993'
+  title: Acuerdo de 13 de julio de 1993, de la Junta Electoral Central, por el que
+    se ordena la publicación del resumen de los resultados de las elecciones para
+    el Congreso de los Diputados y el Senado convocadas por Real Decreto 534/1993,
+    de 12 de abril, y celebradas el 6 de junio de 1993, según los datos que figuran
+    en las actas de escrutinio general remitidas por cada una de las Juntas Electorales
+    Provinciales.
+  rango: Acuerdo
+  fecha_disposicion: '1993-07-13'
+  fecha_publicacion: '1993-07-16'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1993-18739
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1993-18739
+  sha256: c05d68f79cc5fe2c967bae351cee29587190aaceb65d5ef6e4b3557517a2b2a1
+  snapshot: corpus/objects/c05d68f79cc5fe2c967bae351cee29587190aaceb65d5ef6e4b3557517a2b2a1/c05d68f79cc5fe2c967bae351cee29587190aaceb65d5ef6e4b3557517a2b2a1.meta.yaml
+- boe_id: BOE-A-1996-7025
+  kind: jec_election
+  era: aznar
+  election_year: '1996'
+  title: Acuerdo de 25 de marzo de 1996, de la Junta Electoral Central, por el que
+    se ordena la publicación del resumen de los resultados de las elecciones para
+    el Congreso de los Diputados y el Senado, convocadas por Real Decreto 1/1996,
+    de 8 de enero, y celebradas el 3 de marzo de 1996, conforme a las actas de escrutinio
+    general remitidas por las distintas Juntas Electorales Provinciales y las Juntas
+    Electorales de Ceuta y Melilla.
+  rango: Acuerdo
+  fecha_disposicion: '1996-03-25'
+  fecha_publicacion: '1996-03-27'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1996-7025
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1996-7025
+  sha256: 97502eb58106327e4569ddb871cb588341a43ef708704faf4a218f27fbb3e446
+  snapshot: corpus/objects/97502eb58106327e4569ddb871cb588341a43ef708704faf4a218f27fbb3e446/97502eb58106327e4569ddb871cb588341a43ef708704faf4a218f27fbb3e446.meta.yaml
+- boe_id: BOE-A-2000-6480
+  kind: jec_election
+  era: aznar
+  election_year: '2000'
+  title: Acuerdo de 29 de marzo de 2000, de la Junta Electoral Central, por el que
+    se ordena la publicación del resumen de los resultados de las elecciones al Congreso
+    de los Diputados y al Senado convocadas por Real Decreto 64/2000, de 17 de enero,
+    y celebradas el 12 de marzo de 2000, conforme a las actas de escrutinio general
+    y de proclamación de electos remitidas por las distintas Juntas Electorales Provinciales
+    y por las Juntas Electorales de Ceuta y de Melilla.
+  rango: Acuerdo
+  fecha_disposicion: '2000-03-29'
+  fecha_publicacion: '2000-04-04'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2000-6480
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2000-6480
+  sha256: cb16eda1564d129ac1c7636b347bc7caf5d309d2cfa5b513c0cac7cc9cdfd22b
+  snapshot: corpus/objects/cb16eda1564d129ac1c7636b347bc7caf5d309d2cfa5b513c0cac7cc9cdfd22b/cb16eda1564d129ac1c7636b347bc7caf5d309d2cfa5b513c0cac7cc9cdfd22b.meta.yaml
+- boe_id: BOE-A-2004-8358
+  kind: jec_election
+  era: zapatero
+  election_year: '2004'
+  title: Acuerdos de 25 de marzo y de 22 de abril de 2004, de la Junta Electoral Central,
+    por los que se ordena la publicación del resumen de los resultados de las elecciones
+    al Congreso de los Diputados y al Senado convocadas por Real Decreto 100/2004,
+    de 19 de enero, y celebradas el 14 de marzo de 2004, conforme a las actas de escrutinio
+    general y de proclamación de electos remitidas por las distintas Juntas Electorales
+    Provinciales y por las Juntas Electorales de Ceuta y de Melilla.
+  rango: Acuerdo
+  fecha_disposicion: '2004-04-22'
+  fecha_publicacion: '2004-05-05'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2004-8358
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-8358
+  sha256: 1f5e1b17099c42d2e217a9a32a0d25dc3bc4f67faa6e19c290c1b02580e16a69
+  snapshot: corpus/objects/1f5e1b17099c42d2e217a9a32a0d25dc3bc4f67faa6e19c290c1b02580e16a69/1f5e1b17099c42d2e217a9a32a0d25dc3bc4f67faa6e19c290c1b02580e16a69.meta.yaml
+- boe_id: BOE-A-2008-6851
+  kind: jec_election
+  era: zapatero
+  election_year: '2008'
+  title: Acuerdo de 7 de abril de 2008, de la Junta Electoral Central, por el que
+    se ordena la publicación del resumen de los resultados de las elecciones al Congreso
+    de los Diputados y al Senado convocadas por Real Decreto 33/2008, de 14 de enero,
+    y celebradas el 9 de marzo de 2008, conforme a las actas de escrutinio general
+    y de proclamación de electos remitidas por las distintas Juntas Electorales Provinciales
+    y por las Juntas Electorales de Ceuta y de Melilla.
+  rango: Acuerdo
+  fecha_disposicion: '2008-04-07'
+  fecha_publicacion: '2008-04-17'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2008-6851
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-6851
+  sha256: aeb544bfc4247b90be832da0f2292a0f318aea97a2675d5391a9b81e01af2c9c
+  snapshot: corpus/objects/aeb544bfc4247b90be832da0f2292a0f318aea97a2675d5391a9b81e01af2c9c/aeb544bfc4247b90be832da0f2292a0f318aea97a2675d5391a9b81e01af2c9c.meta.yaml
+- boe_id: BOE-A-2011-19391
+  kind: jec_election
+  era: rajoy
+  election_year: '2011'
+  title: Acuerdo de 7 de diciembre de 2011, de la Junta Electoral Central, por el
+    que se publica el resumen de los resultados de las elecciones al Congreso de los
+    Diputados y al Senado convocadas por Real Decreto 1329/2011, de 26 de septiembre,
+    y celebradas el 20 de noviembre de 2011, conforme a las actas de escrutinio general
+    y de proclamación de electos remitidas por las correspondientes Juntas Electorales
+    Provinciales y por las Juntas Electorales de Ceuta y de Melilla.
+  rango: Acuerdo
+  fecha_disposicion: '2011-12-07'
+  fecha_publicacion: '2011-12-10'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19391
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-19391
+  sha256: bce16ce8372112421310f929083eb998746571c0785998ed846756df6eedfc0b
+  snapshot: corpus/objects/bce16ce8372112421310f929083eb998746571c0785998ed846756df6eedfc0b/bce16ce8372112421310f929083eb998746571c0785998ed846756df6eedfc0b.meta.yaml
+- boe_id: BOE-A-2016-867
+  kind: jec_election
+  era: rajoy
+  election_year: '2015'
+  title: Resolución de 26 de enero de 2016, de la Presidencia de la Junta Electoral
+    Central, por la que se publica el resumen de los resultados de las elecciones
+    al Congreso de los Diputados y al Senado convocadas por Real Decreto 977/2015,
+    de 26 de octubre, y celebradas el 20 de diciembre de 2015, conforme a las actas
+    de escrutinio general y de proclamación de electos remitidas por las correspondientes
+    Juntas Electorales Provinciales y por las Juntas Electorales de Ceuta y de Melilla.
+  rango: Resolución
+  fecha_disposicion: '2016-01-26'
+  fecha_publicacion: '2016-01-29'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2016-867
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2016-867
+  sha256: aa983182898f3b0e787175c1b1ed69641107a45186fa4fdef8e8b65dcfa41d23
+  snapshot: corpus/objects/aa983182898f3b0e787175c1b1ed69641107a45186fa4fdef8e8b65dcfa41d23/aa983182898f3b0e787175c1b1ed69641107a45186fa4fdef8e8b65dcfa41d23.meta.yaml
+- boe_id: BOE-A-2016-7133
+  kind: jec_election
+  era: rajoy
+  election_year: '2016'
+  title: Acuerdo de 20 de julio de 2016, de la Junta Electoral Central, por el que
+    se publica el resumen de los resultados de las elecciones al Congreso de los Diputados
+    y al Senado convocadas por Real Decreto 184/2016, de 3 de mayo, y celebradas el
+    26 de junio de 2016, conforme a las actas de escrutinio general y de proclamación
+    de electos remitidas por las correspondientes Juntas Electorales Provinciales
+    y por las Juntas Electorales de Ceuta y de Melilla.
+  rango: Acuerdo
+  fecha_disposicion: '2016-07-20'
+  fecha_publicacion: '2016-07-22'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2016-7133
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2016-7133
+  sha256: 8144b5ea5809d83ff4db3425883885ae33759e46ba6fc2c42d1c140e07108ea2
+  snapshot: corpus/objects/8144b5ea5809d83ff4db3425883885ae33759e46ba6fc2c42d1c140e07108ea2/8144b5ea5809d83ff4db3425883885ae33759e46ba6fc2c42d1c140e07108ea2.meta.yaml
+- boe_id: BOE-A-2019-8070
+  kind: jec_election
+  era: sanchez
+  election_year: 2019-A
+  title: Resolución de 24 de mayo de 2019, de la Presidencia de la Junta Electoral
+    Central, por la que se publica el resumen de los resultados de las elecciones
+    al Congreso de los Diputados y al Senado convocadas por Real Decreto 129/2019,
+    de 4 de marzo, y celebradas el 28 de abril de 2019, conforme a las actas de escrutinio
+    general y de proclamación de electos remitidas por las correspondientes Juntas
+    Electorales Provinciales y por las Juntas Electorales de Ceuta y de Melilla.
+  rango: Resolución
+  fecha_disposicion: '2019-05-24'
+  fecha_publicacion: '2019-05-30'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2019-8070
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2019-8070
+  sha256: 1d18c553904bf14356d932db6ab8e0816f3b9aa1f86e2a976492645405262812
+  snapshot: corpus/objects/1d18c553904bf14356d932db6ab8e0816f3b9aa1f86e2a976492645405262812/1d18c553904bf14356d932db6ab8e0816f3b9aa1f86e2a976492645405262812.meta.yaml
+- boe_id: BOE-A-2019-17344
+  kind: jec_election
+  era: sanchez
+  election_year: 2019-N
+  title: Resolución de 29 de noviembre de 2019, de la Presidencia de la Junta Electoral
+    Central, por la que se publica el resumen de los resultados de las elecciones
+    al Congreso de los Diputados y al Senado convocadas por Real Decreto 551/2019,
+    de 24 de septiembre, y celebradas el 10 de noviembre de 2019, conforme a las actas
+    de escrutinio general y de proclamación de electos remitidas por las correspondientes
+    Juntas Electorales Provinciales y por las Juntas Electorales de Ceuta y de Melilla.
+  rango: Resolución
+  fecha_disposicion: '2019-11-29'
+  fecha_publicacion: '2019-12-02'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2019-17344
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2019-17344
+  sha256: 02629b73291eb8ae777b69d91054719415738adc5b89a4776853d2b4256c2d0a
+  snapshot: corpus/objects/02629b73291eb8ae777b69d91054719415738adc5b89a4776853d2b4256c2d0a/02629b73291eb8ae777b69d91054719415738adc5b89a4776853d2b4256c2d0a.meta.yaml
+- boe_id: BOE-A-2023-18907
+  kind: jec_election
+  era: sanchez
+  election_year: '2023'
+  title: Resolución de 30 de agosto de 2023, de la Presidencia de la Junta Electoral
+    Central, por la que se publica el resumen de los resultados de las elecciones
+    al Congreso de los Diputados y al Senado convocadas por Real Decreto 400/2023,
+    de 29 de mayo, y celebradas el 23 de julio de 2023, conforme a las actas de escrutinio
+    general y de proclamación de electos remitidas por las correspondientes Juntas
+    Electorales Provinciales y por las Juntas Electorales de Ceuta y de Melilla.
+  rango: Resolución
+  fecha_disposicion: '2023-08-30'
+  fecha_publicacion: '2023-09-01'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2023-18907
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-18907
+  sha256: 15950447a4cfe1b07ed44ead8514ed83ed87d859b2dcd7c03a47fd6a00f40323
+  snapshot: corpus/objects/15950447a4cfe1b07ed44ead8514ed83ed87d859b2dcd7c03a47fd6a00f40323/15950447a4cfe1b07ed44ead8514ed83ed87d859b2dcd7c03a47fd6a00f40323.meta.yaml

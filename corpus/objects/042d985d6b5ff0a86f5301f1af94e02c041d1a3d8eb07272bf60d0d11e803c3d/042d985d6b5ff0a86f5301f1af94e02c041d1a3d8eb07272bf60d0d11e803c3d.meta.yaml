@@ -1,0 +1,20 @@
+schema_version: 1
+id: boe-042d985d6b5f
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1989-29011
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1989-29011
+host: www.boe.es
+title: Resumen de los resultados de las Elecciones para el Congreso de los Diputados
+  convocadas por Real Decreto 1047/1989, de 1 de septiembre, y celebradas el 29 de
+  octubre de 1989, según los datos que figuran en las actas de escrutinio general
+  remitidas por cada una de las Juntas Electorales Provinciales.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: 042d985d6b5ff0a86f5301f1af94e02c041d1a3d8eb07272bf60d0d11e803c3d
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: c75ba357508adc92ae401a06fadcaa6a16b7aaa88b094c4c1ddc9bc4da23e870
+bytes: 1801
+raw_file: raw

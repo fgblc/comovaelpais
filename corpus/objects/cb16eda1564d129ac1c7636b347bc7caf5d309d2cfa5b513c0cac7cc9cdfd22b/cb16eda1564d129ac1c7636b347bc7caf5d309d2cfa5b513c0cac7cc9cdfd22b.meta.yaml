@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-cb16eda1564d
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2000-6480
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2000-6480
+host: www.boe.es
+title: Acuerdo de 29 de marzo de 2000, de la Junta Electoral Central, por el que se
+  ordena la publicación del resumen de los resultados de las elecciones al Congreso
+  de los Diputados y al Senado convocadas por Real Decreto 64/2000, de 17 de enero,
+  y celebradas el 12 de marzo de 2000, conforme a las actas de escrutinio general
+  y de proclamación de electos remitidas por las distintas Juntas Electorales Provinciales
+  y por las Juntas Electorales de Ceuta y de Melilla.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: cb16eda1564d129ac1c7636b347bc7caf5d309d2cfa5b513c0cac7cc9cdfd22b
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 78a72163f00f97e0930e55ede18be1d255d34c1259f3081c27385c18dca500fd
+bytes: 9690
+raw_file: raw

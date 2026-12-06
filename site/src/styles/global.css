@@ -482,12 +482,47 @@ details.evidence[open] > .plate{animation:plate-in .18s ease-out both}
 .era-card .evidence{margin-top:1.1rem;padding-top:.7rem;border-top:1px solid var(--rule)}
 .era-card .evidence summary{font-family:var(--sans);font-size:.8rem;color:var(--muted);letter-spacing:0;text-transform:none}
 
+/* Legislative mix stacked bars & searchable 1,238-law BOE explorer */
+.leg-mix-list{display:flex;flex-direction:column;gap:.75rem}
+.leg-mix-row{display:grid;grid-template-columns:8.4rem minmax(0,1fr) 8.2rem;gap:.75rem;align-items:center}
+.leg-mix-lbl{font-family:var(--sans);font-size:.88rem;font-weight:600;color:var(--ink);white-space:nowrap}
+.leg-mix-track{display:flex;height:14px;background:var(--paper-tint);border-radius:2px;overflow:hidden;gap:1px}
+.leg-mix-val{font-family:var(--mono);font-size:.8rem;text-align:right;color:var(--ink-2);white-space:nowrap}
+.leg-mix-val strong{color:var(--crimson);font-weight:700}
+
+.era-jec-row{margin-top:.65rem;padding-top:.55rem;border-top:1px dashed var(--rule);font-family:var(--sans);font-size:.78rem;color:var(--muted)}
+.era-jec-links{display:flex;flex-wrap:wrap;gap:.35rem .65rem;margin-top:.25rem}
+.era-law-jump{margin-top:.65rem;padding:.35rem .65rem;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.77rem;font-weight:600;cursor:pointer;border-radius:3px}
+.era-law-jump:hover{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+
+.law-explorer{margin-top:2.25rem;background:var(--plate);border:1px solid var(--rule);border-top:2px solid var(--ink);padding:1.45rem 1.6rem}
+.law-explorer-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.law-explorer-head h2{margin:0;padding:0;border:0;font-family:var(--read);font-size:1.45rem;font-weight:600}
+.law-controls{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(2,minmax(160px,1fr));gap:.65rem;margin-bottom:1rem}
+.law-controls input,.law-controls select{width:100%;min-height:40px;padding:.45rem .7rem;border:1px solid var(--rule-strong);background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.88rem;border-radius:3px}
+.law-count-bar{font-family:var(--mono);font-size:.76rem;color:var(--muted);margin-bottom:.75rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap}
+.law-results{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.law-res-item{display:grid;grid-template-columns:5.6rem 7.8rem minmax(0,1fr) auto;gap:.55rem .85rem;align-items:baseline;padding:.65rem 0;border-bottom:1px solid var(--rule);font-family:var(--sans);font-size:.85rem}
+.law-res-date{font-family:var(--mono);font-size:.76rem;color:var(--muted);white-space:nowrap}
+.law-res-rank{font-family:var(--mono);font-size:.7rem;font-weight:600;padding:.15rem .45rem;border-radius:3px;background:var(--paper-tint);color:var(--ink-2);text-align:center;white-space:nowrap}
+.law-res-rank.is-rdl{background:#f2e4e2;color:var(--crimson)}
+.law-res-rank.is-lo{background:#e5edf5;color:#1d4268}
+.law-res-title{color:var(--ink);line-height:1.4}
+.law-res-era{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-left:.45rem}
+.law-more-btn{margin-top:1rem;padding:.5rem 1rem;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:.84rem;font-weight:600;cursor:pointer;border-radius:3px}
+.law-more-btn:hover{background:var(--ink);color:var(--paper)}
+
 @media(max-width:1020px){
   .era-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem 1.5rem}
+  .law-controls{grid-template-columns:1fr}
 }
 @media(max-width:640px){
   .era-cols{grid-template-columns:1fr;gap:1.1rem}
-  .era-card,.hist-chart-card{padding:1.1rem 1rem}
+  .era-card,.hist-chart-card,.law-explorer{padding:1.1rem 1rem}
+  .leg-mix-row{grid-template-columns:6.4rem minmax(0,1fr) 6.6rem;gap:.45rem}
+  .leg-mix-lbl{font-size:.78rem}
+  .leg-mix-val{font-size:.72rem}
+  .law-res-item{grid-template-columns:1fr;gap:.25rem}
   .hist-metric-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
   .hist-metric-tabs::-webkit-scrollbar{display:none}
   .hist-metric-btn{white-space:nowrap;flex:0 0 auto}

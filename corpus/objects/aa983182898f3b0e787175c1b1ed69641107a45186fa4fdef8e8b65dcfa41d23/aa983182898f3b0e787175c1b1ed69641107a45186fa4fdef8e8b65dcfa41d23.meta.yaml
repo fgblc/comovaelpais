@@ -1,0 +1,22 @@
+schema_version: 1
+id: boe-aa983182898f
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2016-867
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2016-867
+host: www.boe.es
+title: Resolución de 26 de enero de 2016, de la Presidencia de la Junta Electoral
+  Central, por la que se publica el resumen de los resultados de las elecciones al
+  Congreso de los Diputados y al Senado convocadas por Real Decreto 977/2015, de 26
+  de octubre, y celebradas el 20 de diciembre de 2015, conforme a las actas de escrutinio
+  general y de proclamación de electos remitidas por las correspondientes Juntas Electorales
+  Provinciales y por las Juntas Electorales de Ceuta y de Melilla.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T20:03:56Z'
+sha256: aa983182898f3b0e787175c1b1ed69641107a45186fa4fdef8e8b65dcfa41d23
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 3dc5cdcd8848cd4acc69a53d6ee4b77316d1c451a52886654f0a903a717d2504
+bytes: 772366
+raw_file: raw

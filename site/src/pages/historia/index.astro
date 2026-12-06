@@ -26,6 +26,14 @@ interface VoteDoc {
   url: string;
   sha256: string;
 }
+interface ElectionDoc {
+  boe_id: string;
+  election_year: string;
+  date: string;
+  title: string;
+  url: string;
+  sha256: string;
+}
 interface LawDoc {
   boe_id: string;
   label: string;
@@ -34,6 +42,17 @@ interface LawDoc {
   title: string;
   url: string;
   sha256: string;
+}
+interface BulkLaw {
+  id: string;
+  date: string;
+  year: number;
+  era: string;
+  rank_code: string;
+  rank: string;
+  title: string;
+  vigente: boolean;
+  url: string;
 }
 interface Era {
   id: string;
@@ -47,7 +66,17 @@ interface Era {
   legislatures: string;
   agenda: string[];
   votes: VoteDoc[];
+  elections?: ElectionDoc[];
   laws: LawDoc[];
+  law_counts?: {
+    total: number;
+    ley_organica: number;
+    ley: number;
+    rd_legislativo: number;
+    rd_ley: number;
+    rdl_pct: number;
+    per_year: number;
+  };
   economy: {
     paro: StatBlock;
     pib_real: StatBlock;
@@ -68,6 +97,14 @@ interface HistoryAtlas {
     deficit: YearPoint[];
     gasto: YearPoint[];
   };
+  all_laws?: BulkLaw[];
+  laws_source?: {
+    total: number;
+    url: string;
+    release_date: string;
+    sha256: string;
+    caveats: string;
+  } | null;
   oecd_source: {
     publisher: string;
     title: string;
@@ -139,7 +176,6 @@ function buildTimelineChart(points: YearPoint[], signed = false, zeroLine = fals
   const zeroY = zeroLine && 0 >= lo && 0 <= hi ? yFor(0) : null;
   const first = dots[0];
   const last = dots[dots.length - 1];
-  const peak = dots.reduce((a, b) => (b.value > a.value ? b : a), dots[0]);
   return {
     line,
     dots,
@@ -147,7 +183,6 @@ function buildTimelineChart(points: YearPoint[], signed = false, zeroLine = fals
     zeroY,
     first: { ...first, label: fmt(first.value) },
     last: { ...last, label: fmt(last.value) },
-    peak: { ...peak, label: `${fmt(peak.value)} (${peak.year})` },
   };
 }
 
@@ -177,22 +212,29 @@ const bands = (hist?.eras ?? []).map((e) => {
 });
 
 const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
+const allLaws = hist?.all_laws ?? [];
+const totalLaws = allLaws.length;
+const firstEraRdl = hist?.eras[0]?.law_counts?.rdl_pct ?? 5.7;
+const lastEraRdl = hist?.eras[hist.eras.length - 1]?.law_counts?.rdl_pct ?? 53.7;
+const compactLawsJson = JSON.stringify(
+  allLaws.map((l) => [l.id, l.date, l.era, l.rank_code, l.rank, l.title, l.vigente ? 1 : 0, l.url])
+).replace(/</g, '\\u003c');
 ---
-<BaseLayout title="Historia (1982–2026)" description="Serie histórica oficial de España desde el primer gobierno de Felipe González (1982) hasta hoy: agenda, mayorías, leyes en el BOE y evolución económica en paralelo." hideTitle={true} wide={true}>
+<BaseLayout title="Historia (1982–2026)" description="Serie histórica oficial de España desde el primer gobierno de Felipe González (1982) hasta hoy: agenda, mayorías, todas las leyes estatales del BOE y evolución económica en paralelo." hideTitle={true} wide={true}>
   <section class="ind-intro" style="border-bottom:0;padding-bottom:1.1rem">
     <p class="sb-kicker" style="margin-bottom:.6rem">
       <span class="sb-kicker-dot sb-kicker-dot-live" aria-hidden="true"></span>
-      Serie histórica oficial · BOE + OCDE (1982–2026)
+      Serie histórica oficial · BOE ({totalLaws ? `${fmtDec(totalLaws, 0)} leyes` : '1982–2026'}) + OCDE
     </p>
     <h1>44 años en paralelo: agenda, mayorías, leyes y economía.</h1>
     <p class="lead">
-      El mismo ejercicio de evidencia aplicado desde el primer gobierno de <strong>Felipe González (1982)</strong> hasta hoy: qué ejes impulsó cada presidente, con qué mayorías gobernó, qué leyes publicó en el BOE y cómo evolucionó la economía española en esos mismos años.
+      Desde el primer gobierno de <strong>Felipe González (1982)</strong> hasta hoy: qué ejes impulsó cada presidente, con qué mayorías y resultados electorales gobernó, las <strong>{fmtDec(totalLaws, 0)} leyes estatales consolidadas</strong> publicadas en el BOE y cómo evolucionó la economía en los mismos años.
     </p>
   </section>
 
   {hist && (
     <>
-      <!-- 44-YEAR CONTINUOUS MACRO CHART WITH PRESIDENCY BANDS -->
+      <!-- 1. 44-YEAR CONTINUOUS MACRO CHART WITH PRESIDENCY BANDS -->
       <section class="hist-chart-card" aria-label="Evolución económica 1982–2025 por presidente">
         <div class="hist-chart-top">
           <div class="hist-metric-tabs" role="tablist" aria-label="Variable macroeconómica 1982–2025">
@@ -254,17 +296,74 @@ const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
         </div>
       </section>
 
-      <!-- ERA FILTER TABS -->
+      <!-- 2. LEGISLATIVE MIX STRIP: HOW GOVERNMENTS LEGISLATE (RDL vs LEYES, BOE 1982-2026) -->
+      {totalLaws > 0 && (
+        <article class="story-strip" style="margin-bottom:2rem">
+          <div class="story-body">
+            <div>
+              <p class="story-stat num" style="white-space:nowrap">{fmtDec(firstEraRdl)} → {fmtDec(lastEraRdl)}&nbsp;%</p>
+              <p class="story-copy">
+                <strong>Peso del Real Decreto-ley en la legislación estatal consolidada ({fmtDec(totalLaws, 0)} normas desde 1982).</strong> Sube en cada presidencia respecto a las leyes ordinarias y orgánicas.
+              </p>
+            </div>
+            <div class="story-viz">
+              <h2 class="story-viz-title">
+                <span>Cómo legisla cada gobierno: leyes parlamentarias vs. Reales Decretos-ley (BOE)</span>
+                <span class="story-viz-period">1982–2026 · {fmtDec(totalLaws, 0)} normas</span>
+              </h2>
+              <div class="chart-legend" style="margin-bottom:.7rem">
+                <span><i class="rl-swatch" style="background:#1d4268"></i>Ley Orgánica</span>
+                <span><i class="rl-swatch" style="background:#5c616a"></i>Ley / RD Legislativo</span>
+                <span><i class="rl-swatch" style="background:#9e2a20"></i>Real Decreto-ley</span>
+              </div>
+              <div class="leg-mix-list">
+                {hist.eras.map((e) => {
+                  const lc = e.law_counts;
+                  if (!lc || !lc.total) return null;
+                  const pLo = (lc.ley_organica / lc.total) * 100;
+                  const pLey = ((lc.ley + lc.rd_legislativo) / lc.total) * 100;
+                  const pRdl = (lc.rd_ley / lc.total) * 100;
+                  return (
+                    <div class="leg-mix-row">
+                      <span class="leg-mix-lbl">{e.president.split(' ').pop()} <span class="muted">({lc.total})</span></span>
+                      <div class="leg-mix-track" title={`${e.president}: ${lc.ley_organica} LO, ${lc.ley} Leyes, ${lc.rd_legislativo} RD Leg., ${lc.rd_ley} RDL`}>
+                        <div style={`width:${pLo.toFixed(1)}%;background:#1d4268`}></div>
+                        <div style={`width:${pLey.toFixed(1)}%;background:#5c616a`}></div>
+                        <div style={`width:${pRdl.toFixed(1)}%;background:#9e2a20`}></div>
+                      </div>
+                      <span class="leg-mix-val"><strong>{fmtPct(lc.rdl_pct)}</strong> RDL</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+          {hist.laws_source && (
+            <details class="evidence">
+              <summary>Fuente oficial BOE Datos Abiertos ({fmtDec(totalLaws, 0)} normas consolidadas · SHA-256 {hist.laws_source.sha256.slice(0, 10)})</summary>
+              <div class="plate">
+                <p class="small">{hist.laws_source.caveats}</p>
+                <p class="small muted">Fuente: <a href={hist.laws_source.url} target="_blank" rel="noopener noreferrer">BOE Datos Abiertos · legislacion-consolidada ↗</a> · Consulta {hist.laws_source.release_date}</p>
+              </div>
+            </details>
+          )}
+        </article>
+      )}
+
+      <!-- 3. ERA FILTER TABS -->
       <div class="ind-tabs" role="tablist" aria-label="Filtrar por presidencia">
-        <button class="ind-tab is-active" type="button" role="tab" aria-selected="true" data-era-tab="all">Todas (1982–2026)</button>
+        <button class="ind-tab is-active" type="button" role="tab" aria-selected="true" data-era-tab="all">Todas</button>
         {hist.eras.map((e) => (
           <button class="ind-tab" type="button" role="tab" aria-selected="false" data-era-tab={e.id}>
-            {e.president.split(' ').pop()} ({e.period_label})
+            {e.president.split(' ').pop()} ({e.period_label.replace(/(\d{4})–\d{2}(\d{2})/, '$1–$2')})
           </button>
         ))}
+        {totalLaws > 0 && (
+          <a class="ind-tab" href="#buscador-leyes" style="text-decoration:none">Buscador BOE ({fmtDec(totalLaws, 0)}) ↓</a>
+        )}
       </div>
 
-      <!-- 4-TRACK PARALLEL DOSSIERS PER PRESIDENCY -->
+      <!-- 4. 4-TRACK PARALLEL DOSSIERS PER PRESIDENCY -->
       <div class="era-stack">
         {hist.eras.map((e) => (
           <article class="era-card" id={e.id} data-era-card={e.id} style={`border-left-color:${e.party_color}`}>
@@ -274,7 +373,7 @@ const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
                 <span class="era-years">{e.period_label}</span>
                 <span class="era-party-tag" style={`background:${e.party_color}`}>{e.party}</span>
               </div>
-              <span class="era-legs">{e.legislatures}</span>
+              <span class="era-legs">{e.legislatures}{e.law_counts ? ` · ${e.law_counts.total} normas BOE` : ''}</span>
             </header>
 
             <div class="era-cols">
@@ -288,9 +387,9 @@ const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
                 </ul>
               </div>
 
-              <!-- COL 2: VOTACIONES / INVESTIDURA -->
+              <!-- COL 2: VOTACIONES / INVESTIDURA + JEC ELECTIONS -->
               <div>
-                <h3 class="era-col-h">2 · Investiduras y mayorías</h3>
+                <h3 class="era-col-h">2 · Investiduras y elecciones</h3>
                 <ul class="era-list">
                   {e.votes.map((v) => (
                     <li>
@@ -300,9 +399,19 @@ const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
                     </li>
                   ))}
                 </ul>
+                {e.elections && e.elections.length > 0 && (
+                  <div class="era-jec-row">
+                    <span>Resultados oficiales JEC (BOE):</span>
+                    <div class="era-jec-links">
+                      {e.elections.map((el) => (
+                        <a class="era-boe-link" href={el.url} target="_blank" rel="noopener noreferrer">{el.election_year} ({el.boe_id}) ↗</a>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
 
-              <!-- COL 3: LEYES CLAVE (BOE) -->
+              <!-- COL 3: LEYES CLAVE + TOTAL BOE -->
               <div>
                 <h3 class="era-col-h">3 · Leyes clave (BOE)</h3>
                 <ul class="era-list">
@@ -314,6 +423,11 @@ const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
                     </li>
                   ))}
                 </ul>
+                {e.law_counts && e.law_counts.total > 0 && (
+                  <button class="era-law-jump" type="button" data-filter-laws-era={e.id}>
+                    Ver las {e.law_counts.total} leyes ({e.law_counts.rd_ley} RDL) ↓
+                  </button>
+                )}
               </div>
 
               <!-- COL 4: ECONOMÍA DEL MANDATO (OCDE) -->
@@ -347,7 +461,7 @@ const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
             </div>
 
             <details class="evidence">
-              <summary>Ver respaldo documental BOE ({e.votes.length + e.laws.length} instantáneas) y salvedades OCDE</summary>
+              <summary>Ver respaldo documental BOE ({e.votes.length + e.laws.length + (e.elections?.length ?? 0)} instantáneas) y salvedades OCDE</summary>
               <div class="plate">
                 <p class="small"><strong>Reales Decretos de nombramiento archivados:</strong></p>
                 <ul class="era-list" style="margin-bottom:.75rem">
@@ -355,18 +469,80 @@ const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
                     <li class="small">{v.title} · <a href={v.url} target="_blank" rel="noopener noreferrer">{v.boe_id} ↗</a> · SHA-256 <code>{v.sha256.slice(0, 12)}</code></li>
                   ))}
                 </ul>
-                <p class="small"><strong>Leyes publicadas en el BOE archivadas:</strong></p>
+                {e.elections && e.elections.length > 0 && (
+                  <>
+                    <p class="small"><strong>Acuerdos de resultados electorales JEC archivados:</strong></p>
+                    <ul class="era-list" style="margin-bottom:.75rem">
+                      {e.elections.map((el) => (
+                        <li class="small">{el.title} · <a href={el.url} target="_blank" rel="noopener noreferrer">{el.boe_id} ↗</a> · SHA-256 <code>{el.sha256.slice(0, 12)}</code></li>
+                      ))}
+                    </ul>
+                  </>
+                )}
+                <p class="small"><strong>Leyes clave publicadas en el BOE archivadas:</strong></p>
                 <ul class="era-list" style="margin-bottom:.75rem">
                   {e.laws.map((l) => (
                     <li class="small">{l.title} · <a href={l.url} target="_blank" rel="noopener noreferrer">{l.boe_id} ↗</a> · SHA-256 <code>{l.sha256.slice(0, 12)}</code></li>
                   ))}
                 </ul>
-                <p class="small muted">Datos económicos: OCDE Economic Outlook ({e.start_year}–{e.end_year}, SHA-256 <code>{hist.oecd_source.sha256.slice(0, 12)}</code>). {hist.oecd_source.caveats}</p>
+                <p class="small muted">Datos económicos: OCDE Economic Outlook ({e.start_year}–{e.end_year}, SHA-256 <code>{hist.oecd_source.sha256.slice(0, 12)}</code>).</p>
               </div>
             </details>
           </article>
         ))}
       </div>
+
+      <!-- 5. SEARCHABLE FULL BOE LAWS ARCHIVE (ALL 1,238 NATIONAL LAWS 1982-2026) -->
+      {totalLaws > 0 && (
+        <section class="law-explorer" id="buscador-leyes" aria-label="Buscador completo de leyes estatales BOE 1982–2026">
+          <div class="law-explorer-head">
+            <div>
+              <p class="ind-chapter-kicker" style="margin-bottom:.25rem">Archivo legislativo completo · BOE Datos Abiertos</p>
+              <h2>Buscador de las {fmtDec(totalLaws, 0)} leyes estatales (1982–2026)</h2>
+            </div>
+            <span class="story-viz-period">Leyes Orgánicas · Leyes · RDL · RD Legislativos</span>
+          </div>
+
+          <div class="law-controls">
+            <input id="law-q" type="search" placeholder="Buscar por tema o título (ej. vivienda, pensiones, impuesto, laboral, educación)..." aria-label="Buscar leyes por palabra clave" />
+            <select id="law-era" aria-label="Filtrar leyes por presidencia">
+              <option value="all">Todas las presidencias (1982–2026)</option>
+              {hist.eras.map((e) => (
+                <option value={e.id}>{e.president} ({e.period_label})</option>
+              ))}
+            </select>
+            <select id="law-rank" aria-label="Filtrar leyes por rango normativo">
+              <option value="all">Todos los rangos con fuerza de ley</option>
+              <option value="1290">Ley Orgánica</option>
+              <option value="1300">Ley</option>
+              <option value="1320">Real Decreto-ley</option>
+              <option value="1310">Real Decreto Legislativo</option>
+            </select>
+          </div>
+
+          <div class="law-count-bar">
+            <span id="law-count">Mostrando {Math.min(25, totalLaws)} de {fmtDec(totalLaws, 0)} normas estatales consolidadas</span>
+            {hist.laws_source && (
+              <span>Instantánea BOE SHA-256 <code>{hist.laws_source.sha256.slice(0, 12)}</code></span>
+            )}
+          </div>
+
+          <ul class="law-results" id="law-results">
+            {allLaws.slice(0, 25).map((l) => (
+              <li class="law-res-item">
+                <span class="law-res-date">{l.date}</span>
+                <span class:list={['law-res-rank', { 'is-rdl': l.rank_code === '1320', 'is-lo': l.rank_code === '1290' }]}>{l.rank}</span>
+                <span class="law-res-title">{l.title}{!l.vigente && <span class="law-res-era">[derogada]</span>}</span>
+                <a class="era-boe-link" href={l.url} target="_blank" rel="noopener noreferrer">{l.id} ↗</a>
+              </li>
+            ))}
+          </ul>
+
+          <button class="law-more-btn" id="law-more" type="button">Mostrar más resultados</button>
+
+          <script type="application/json" id="history-laws-data" set:html={compactLawsJson}></script>
+        </section>
+      )}
     </>
   )}
 
@@ -400,6 +576,104 @@ const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
         for (const c of eraCards) {
           c.hidden = id !== 'all' && c.dataset.eraCard !== id;
         }
+      });
+    }
+
+    // Searchable 1,238-law BOE Explorer
+    const dataEl = document.getElementById('history-laws-data');
+    if (dataEl && dataEl.textContent) {
+      type CompactLaw = [string, string, string, string, string, string, number, string];
+      const ERA_NAMES: Record<string, string> = {
+        gonzalez: 'González',
+        aznar: 'Aznar',
+        zapatero: 'Zapatero',
+        rajoy: 'Rajoy',
+        sanchez: 'Sánchez',
+      };
+      const all: CompactLaw[] = JSON.parse(dataEl.textContent);
+      const qEl = document.getElementById('law-q') as HTMLInputElement | null;
+      const eraEl = document.getElementById('law-era') as HTMLSelectElement | null;
+      const rankEl = document.getElementById('law-rank') as HTMLSelectElement | null;
+      const listEl = document.getElementById('law-results');
+      const countEl = document.getElementById('law-count');
+      const moreBtn = document.getElementById('law-more') as HTMLButtonElement | null;
+
+      let limit = 25;
+      let filtered: CompactLaw[] = all;
+
+      const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+      function render() {
+        if (!listEl || !countEl || !moreBtn) return;
+        const slice = filtered.slice(0, limit);
+        listEl.innerHTML = '';
+        const frag = document.createDocumentFragment();
+        for (const [id, date, era, rcode, rtxt, title, vig, url] of slice) {
+          const li = document.createElement('li');
+          li.className = 'law-res-item';
+
+          const sDate = document.createElement('span');
+          sDate.className = 'law-res-date';
+          sDate.textContent = date;
+
+          const sRank = document.createElement('span');
+          sRank.className = 'law-res-rank' + (rcode === '1320' ? ' is-rdl' : rcode === '1290' ? ' is-lo' : '');
+          sRank.textContent = rtxt;
+
+          const sTitle = document.createElement('span');
+          sTitle.className = 'law-res-title';
+          sTitle.textContent = title;
+          const sEra = document.createElement('span');
+          sEra.className = 'law-res-era';
+          sEra.textContent = `· ${ERA_NAMES[era] || era}${vig ? '' : ' · derogada'}`;
+          sTitle.appendChild(sEra);
+
+          const a = document.createElement('a');
+          a.className = 'era-boe-link';
+          a.href = url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.textContent = `${id} ↗`;
+
+          li.append(sDate, sRank, sTitle, a);
+          frag.appendChild(li);
+        }
+        listEl.appendChild(frag);
+        countEl.textContent = `Mostrando ${slice.length} de ${filtered.length.toLocaleString('es-ES')} normas estatales`;
+        moreBtn.hidden = slice.length >= filtered.length;
+      }
+
+      function applyFilter() {
+        const q = norm((qEl?.value || '').trim());
+        const era = eraEl?.value || 'all';
+        const rank = rankEl?.value || 'all';
+        filtered = all.filter((row) => {
+          if (era !== 'all' && row[2] !== era) return false;
+          if (rank !== 'all' && row[3] !== rank) return false;
+          if (q && !norm(row[5]).includes(q) && !norm(row[0]).includes(q)) return false;
+          return true;
+        });
+        limit = 25;
+        render();
+      }
+
+      qEl?.addEventListener('input', applyFilter);
+      eraEl?.addEventListener('change', applyFilter);
+      rankEl?.addEventListener('change', applyFilter);
+      moreBtn?.addEventListener('click', () => {
+        limit += 40;
+        render();
+      });
+
+      document.querySelectorAll<HTMLButtonElement>('[data-filter-laws-era]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const targetEra = btn.dataset.filterLawsEra || 'all';
+          if (eraEl) eraEl.value = targetEra;
+          if (qEl) qEl.value = '';
+          if (rankEl) rankEl.value = 'all';
+          applyFilter();
+          document.getElementById('buscador-leyes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
       });
     }
   </script>
