@@ -9,6 +9,18 @@ domains:
     type: ALIAS
   - domain: www.comovaelpais.com
     type: ALIAS
+ingress:
+  rules:
+    - match:
+        path:
+          prefix: /api
+      component:
+        name: api
+    - match:
+        path:
+          prefix: /
+      component:
+        name: web
 static_sites:
   - name: web
     git:
@@ -25,3 +37,30 @@ static_sites:
     output_dir: site/dist
     index_document: index.html
     error_document: 404.html
+services:
+  - name: api
+    git:
+      repo_clone_url: https://github.com/fgblc/comovaelpais.git
+      branch: main
+    source_dir: /
+    environment_slug: node-js
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    instance_count: 1
+    http_port: 8080
+    build_command: >-
+      (python3 -c "import yaml, jsonschema" 2>/dev/null || python3 -m pip install --user -r requirements.txt) &&
+      python3 scripts/index.py &&
+      python3 scripts/build-data.py
+    run_command: node api/server.mjs
+    health_check:
+      http_path: /api/health
+    envs:
+      - key: LLM_BASE_URL
+        scope: RUN_TIME
+        value: https://opencode.ai/zen/go/v1
+      - key: LLM_MODEL
+        scope: RUN_TIME
+        value: deepseek-v4.1-flash
+      - key: OPENCODE_API_KEY
+        scope: RUN_TIME
+        type: SECRET

@@ -1,0 +1,355 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readData } from '../../lib/data';
+
+interface PartyMeta {
+  id: string;
+  name: string;
+  group: string;
+  color: string;
+}
+interface TopicMetric {
+  label: string;
+  value: string;
+  period: string;
+  source: string;
+}
+interface TopicPromise {
+  id: string;
+  party: string;
+  text: string;
+  quote: string;
+  url: string;
+}
+interface TopicVote {
+  id: string;
+  fecha: string;
+  sesion: number;
+  cat: string;
+  titulo: string;
+  resultado: string;
+  si: number;
+  no: number;
+  abst: number;
+  pdf_url: string;
+  fuente_url: string;
+  grupos: Record<string, string>;
+}
+interface TopicLaw {
+  id: string;
+  date: string;
+  era: string;
+  rank: string;
+  rank_code: string;
+  title: string;
+  vigente: boolean;
+  url: string;
+}
+interface TopicCompare {
+  id: string;
+  titulo: string;
+  descripcion: string;
+  counts: {
+    promises_29n: number;
+    promises_cumpliendo: number;
+    votes_xv: number;
+    laws_boe: number;
+    laws_rdl: number;
+  };
+  promises_by_party: Record<string, number>;
+  party_vote_stats: Record<string, { group: string; votes: number; si: number; no: number; abst: number; pct_si: number; pct_no: number }>;
+  promises_sample: TopicPromise[];
+  cumpliendo_sample: { leg: string; text: string; status: string; origin: string }[];
+  votes_sample: TopicVote[];
+  laws_sample: TopicLaw[];
+  metrics: TopicMetric[];
+}
+interface CompareAtlas {
+  parties: PartyMeta[];
+  totals: {
+    promises_29n: number;
+    promises_cumpliendo: number;
+    votes_xv: number;
+    laws_boe: number;
+  };
+  topics: TopicCompare[];
+}
+
+const ca = readData<CompareAtlas | null>('compare_atlas', null);
+const parties = ca?.parties ?? [];
+const topics = ca?.topics ?? [];
+const partyById: Record<string, PartyMeta> = Object.fromEntries(parties.map((p) => [p.id, p]));
+
+const shortTopic: Record<string, string> = {
+  vivienda: 'Vivienda',
+  pensiones: 'Pensiones',
+  empleo: 'Empleo',
+  impuestos: 'Impuestos',
+  sanidad: 'Sanidad',
+  educacion: 'Educación',
+  energia: 'Energía',
+  inmigracion: 'Inmigración',
+  justicia: 'Justicia',
+  infraestructuras: 'Transporte',
+};
+
+const eraLabel: Record<string, string> = {
+  gonzalez: 'González',
+  aznar: 'Aznar',
+  zapatero: 'Zapatero',
+  rajoy: 'Rajoy',
+  sanchez: 'Sánchez',
+};
+
+function fmtInt(n: number): string {
+  return new Intl.NumberFormat('es-ES').format(n);
+}
+---
+<BaseLayout title="Comparar: promesas vs votos y leyes" description="Compara en paralelo por tema y por partido qué prometen los programas del 29N, qué votaron realmente en el Congreso, qué leyes aprobó el BOE y qué dicen los datos oficiales." hideTitle={true} wide={true}>
+  <section class="ind-intro" style="border-bottom:0;padding-bottom:1.1rem">
+    <p class="sb-kicker" style="margin-bottom:.6rem">
+      <span class="sb-kicker-dot sb-kicker-dot-live" aria-hidden="true"></span>
+      Cruce documental · {ca ? `${fmtInt(ca.totals.promises_29n)} promesas 29N · ${fmtInt(ca.totals.votes_xv)} votaciones XV · ${fmtInt(ca.totals.laws_boe)} leyes BOE` : ''}
+    </p>
+    <h1>Promesas frente a votos y leyes.</h1>
+    <p class="lead">
+      Elige un tema —y opcionalmente un partido— para ver en paralelo <strong>qué prometen</strong>, <strong>qué votaron realmente en el Congreso</strong>, <strong>qué leyes se aprobaron en el BOE</strong> y <strong>qué muestran los datos oficiales</strong>.
+    </p>
+  </section>
+
+  {ca && (
+    <>
+      <!-- 1. TOPIC TABS (10 CITIZEN TOPICS) -->
+      <div class="ind-tabs" role="tablist" aria-label="Elegir tema a comparar" style="margin-bottom:.65rem">
+        {topics.map((t, idx) => (
+          <button
+            class:list={['ind-tab', { 'is-active': idx === 0 }]}
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-cmp-topic={t.id}
+          >
+            {shortTopic[t.id] ?? t.titulo}
+          </button>
+        ))}
+      </div>
+
+      <!-- 2. PARTY FILTER BAR -->
+      <div class="cmp-party-bar" role="group" aria-label="Filtrar comparativa por partido">
+        <span class="cmp-party-lbl">Filtrar partido:</span>
+        <button class="cmp-party-btn is-active" type="button" data-cmp-party="all">Todos</button>
+        {parties.map((p) => (
+          <button class="cmp-party-btn" type="button" data-cmp-party={p.id}>
+            <span class="vot-dot" style={`background:${p.color}`}></span>{p.name}
+          </button>
+        ))}
+      </div>
+
+      <!-- 3. PER-TOPIC 4-PILLAR BOARDS -->
+      {topics.map((t, idx) => (
+        <section class="cmp-board" id={t.id} data-cmp-pane={t.id} hidden={idx !== 0}>
+          <!-- Header & Official Data Strip -->
+          <div class="cmp-hero-strip">
+            <div>
+              <h2 class="cmp-topic-h">{t.titulo}</h2>
+              <p class="cmp-topic-desc">{t.descripcion}</p>
+              <div class="cmp-counts-row">
+                <span class="promise-chip"><strong>{t.counts.promises_29n}</strong> promesas 29N</span>
+                <span class="promise-chip"><strong>{t.counts.votes_xv}</strong> votaciones XV</span>
+                <span class="promise-chip"><strong>{t.counts.laws_boe}</strong> leyes BOE ({t.counts.laws_rdl} RDL)</span>
+                <span class="promise-chip"><strong>{t.counts.promises_cumpliendo}</strong> Cumpliendo</span>
+                <button
+                  class="cmp-ask-btn"
+                  type="button"
+                  data-ask-prompt={`Compara en ${t.titulo.toLowerCase()} qué prometen los partidos, qué han votado en el Congreso y qué leyes y datos oficiales hay en el archivo.`}
+                >
+                  ✦ Preguntar al archivo sobre {shortTopic[t.id] ?? t.titulo}
+                </button>
+              </div>
+            </div>
+
+            {t.metrics.length > 0 && (
+              <div class="cmp-metrics-box">
+                <span class="cmp-box-kicker">Qué dicen los datos oficiales</span>
+                <div class="cmp-metrics-grid">
+                  {t.metrics.map((m) => (
+                    <div class="cmp-metric-item">
+                      <span class="cmp-metric-val num">{m.value}</span>
+                      <span class="cmp-metric-lbl">{m.label}</span>
+                      <span class="cmp-metric-meta">{m.source} · {m.period}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <!-- Party-by-Party Topic Matrix: Promises vs. Congress Votes on THIS Topic -->
+          <div class="cmp-matrix-card">
+            <div class="cmp-matrix-head">
+              <h3>Promesas 29N vs. voto real en el Congreso sobre {t.titulo.toLowerCase()}</h3>
+              <span class="story-viz-period">{t.counts.votes_xv} votaciones nominales XV Leg.</span>
+            </div>
+            <div class="cmp-party-grid">
+              {parties.map((p) => {
+                const pCount = t.promises_by_party[p.id] ?? 0;
+                const vs = t.party_vote_stats[p.id] ?? { group: p.group, votes: 0, si: 0, no: 0, abst: 0, pct_si: 0, pct_no: 0 };
+                const siW = vs.votes ? ((vs.si / vs.votes) * 100).toFixed(1) : '0';
+                const abW = vs.votes ? ((vs.abst / vs.votes) * 100).toFixed(1) : '0';
+                const noW = vs.votes ? ((vs.no / vs.votes) * 100).toFixed(1) : '0';
+                return (
+                  <div class="cmp-pcell" data-cmp-pcell={p.id}>
+                    <div class="cmp-pcell-top">
+                      <span><span class="vot-dot" style={`background:${p.color}`}></span><strong>{p.name}</strong></span>
+                      <span class="cmp-pcell-prom">{pCount} promesas</span>
+                    </div>
+                    <div class="cmp-vbar" title={`${p.name} en ${t.titulo}: ${vs.si} Sí, ${vs.abst} Abst., ${vs.no} No`}>
+                      <div style={`width:${siW}%;background:#267347`}></div>
+                      <div style={`width:${abW}%;background:#c9a23f`}></div>
+                      <div style={`width:${noW}%;background:#a83329`}></div>
+                    </div>
+                    <div class="cmp-pcell-meta">
+                      <span>{vs.si} Sí</span>
+                      <span>{vs.no} No</span>
+                      <span>{vs.abst} Abst.</span>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <!-- 3 PARALLEL COLUMNS: PROMISES | CONGRESS VOTES | BOE LAWS -->
+          <div class="cmp-cols-3">
+            <!-- COL 1: PROMISES -->
+            <div class="cmp-col">
+              <header class="cmp-col-head">
+                <span class="cmp-col-num">1 · Promesas (29N)</span>
+                <a class="era-boe-link" href={`/explicador/${t.id === 'impuestos' ? 'impuestos-economia' : t.id === 'energia' ? 'energia-campo' : t.id === 'justicia' ? 'justicia-seguridad' : t.id === 'pensiones' ? 'proteccion-social' : t.id}/`}>Ver todas →</a>
+              </header>
+              <ul class="cmp-list">
+                {t.promises_sample.map((pr) => {
+                  const pm = partyById[pr.party];
+                  return (
+                    <li class="cmp-item" data-cmp-item-party={pr.party}>
+                      <div class="cmp-item-top">
+                        <span class="cmp-ptag" style={`background:${pm?.color ?? '#5c616a'}`}>{pm?.name ?? pr.party.toUpperCase()}</span>
+                        {pr.url && <a class="era-boe-link" href={pr.url} target="_blank" rel="noopener noreferrer">Fuente ↗</a>}
+                      </div>
+                      <p class="cmp-item-txt">{pr.text}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <!-- COL 2: CONGRESS VOTES -->
+            <div class="cmp-col">
+              <header class="cmp-col-head">
+                <span class="cmp-col-num">2 · Votos en el Congreso (XV)</span>
+                <a class="era-boe-link" href="/votaciones/">Ver 2168 →</a>
+              </header>
+              <ul class="cmp-list">
+                {t.votes_sample.slice(0, 12).map((v) => {
+                  const ok = v.resultado.toLowerCase().startsWith('aprob');
+                  return (
+                    <li class="cmp-item">
+                      <div class="cmp-item-top">
+                        <span class:list={['vot-res', ok ? 'is-ok' : 'is-no']}>{v.resultado}</span>
+                        <span class="law-res-date">{v.fecha} · {v.si}–{v.no}</span>
+                        {(v.pdf_url || v.fuente_url) && (
+                          <a class="era-boe-link" href={v.pdf_url || v.fuente_url} target="_blank" rel="noopener noreferrer">Congreso ↗</a>
+                        )}
+                      </div>
+                      <p class="cmp-item-txt">{v.titulo}</p>
+                      <div class="vot-pills" style="margin-top:.35rem">
+                        {parties.map((p) => {
+                          const code = v.grupos[p.group] ?? 'NV';
+                          const sym = code === 'S' ? 'Sí' : code === 'N' ? 'No' : code === 'A' ? 'Abst.' : 'NV';
+                          const cls = code === 'S' ? 'is-s' : code === 'N' ? 'is-n' : code === 'A' ? 'is-a' : 'is-nv';
+                          return (
+                            <span class={`vp ${cls}`} data-cmp-vpill={p.id}>{p.name}: {sym}</span>
+                          );
+                        })}
+                      </div>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+
+            <!-- COL 3: ENACTED BOE LAWS -->
+            <div class="cmp-col">
+              <header class="cmp-col-head">
+                <span class="cmp-col-num">3 · Leyes aprobadas (BOE)</span>
+                <a class="era-boe-link" href="/historia/#buscador-leyes">Ver 1238 →</a>
+              </header>
+              <ul class="cmp-list">
+                {t.laws_sample.slice(0, 12).map((lw) => (
+                  <li class="cmp-item">
+                    <div class="cmp-item-top">
+                      <span class:list={['law-res-rank', { 'is-rdl': lw.rank_code === '1320', 'is-lo': lw.rank_code === '1290' }]}>{lw.rank}</span>
+                      <span class="law-res-date">{lw.date} · {eraLabel[lw.era] ?? lw.era}</span>
+                      <a class="era-boe-link" href={lw.url} target="_blank" rel="noopener noreferrer">{lw.id} ↗</a>
+                    </div>
+                    <p class="cmp-item-txt">{lw.title}{!lw.vigente && <span class="law-res-era">[derogada]</span>}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
+      ))}
+    </>
+  )}
+
+  <script>
+    const topicBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cmp-topic]'));
+    const topicPanes = Array.from(document.querySelectorAll<HTMLElement>('[data-cmp-pane]'));
+    const partyBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cmp-party]'));
+
+    function selectTopic(id: string) {
+      for (const b of topicBtns) {
+        const on = b.dataset.cmpTopic === id;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      for (const p of topicPanes) {
+        p.hidden = p.dataset.cmpPane !== id;
+      }
+    }
+
+    for (const btn of topicBtns) {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.cmpTopic || 'vivienda';
+        selectTopic(id);
+        history.replaceState(null, '', `#${id}`);
+      });
+    }
+
+    // Honor hash like /comparar/#pensiones on load
+    const initHash = window.location.hash.replace('#', '');
+    if (initHash && topicBtns.some((b) => b.dataset.cmpTopic === initHash)) {
+      selectTopic(initHash);
+    }
+
+    // Party filter highlights party cards & pills and filters promises column
+    for (const btn of partyBtns) {
+      btn.addEventListener('click', () => {
+        const pid = btn.dataset.cmpParty || 'all';
+        for (const b of partyBtns) b.classList.toggle('is-active', b.dataset.cmpParty === pid);
+
+        document.querySelectorAll<HTMLElement>('[data-cmp-item-party]').forEach((li) => {
+          li.hidden = pid !== 'all' && li.dataset.cmpItemParty !== pid;
+        });
+        document.querySelectorAll<HTMLElement>('[data-cmp-pcell]').forEach((cell) => {
+          cell.classList.toggle('is-dim', pid !== 'all' && cell.dataset.cmpPcell !== pid);
+          cell.classList.toggle('is-focus', pid !== 'all' && cell.dataset.cmpPcell === pid);
+        });
+        document.querySelectorAll<HTMLElement>('[data-cmp-vpill]').forEach((pill) => {
+          pill.classList.toggle('is-dim', pid !== 'all' && pill.dataset.cmpVpill !== pid);
+        });
+      });
+    }
+  </script>
+</BaseLayout>

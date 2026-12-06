@@ -1,0 +1,311 @@
+---
+// Asistente documental global ("Pregunta al archivo").
+// Consulta exclusivamente /api/ask (servidor respaldado por el archivo verificado)
+// y, si /api/ask no está disponible (p. ej. vista previa local sin servidor API),
+// realiza recuperación documental directa sobre /rag_corpus.json.
+---
+<button
+  type="button"
+  class="ask-fab"
+  id="ask-fab"
+  aria-haspopup="dialog"
+  aria-controls="ask-drawer"
+  aria-expanded="false"
+>
+  <span class="ask-fab-star" aria-hidden="true">✦</span>
+  <span>Preguntar al archivo</span>
+</button>
+
+<div class="ask-backdrop" id="ask-backdrop" hidden></div>
+<aside
+  class="ask-drawer"
+  id="ask-drawer"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="ask-drawer-title"
+  hidden
+>
+  <header class="ask-drawer-head">
+    <div>
+      <p class="ask-kicker">Asistente documental · Solo datos de este archivo</p>
+      <h2 id="ask-drawer-title">Pregunta al archivo</h2>
+    </div>
+    <button type="button" class="ask-close" id="ask-close" aria-label="Cerrar asistente">✕</button>
+  </header>
+
+  <div class="ask-drawer-body" id="ask-messages">
+    <div class="ask-welcome">
+      <p>
+        Responde <strong>únicamente</strong> con los documentos verificados de <em>¿Cómo va el país?</em> (promesas 29N, votaciones del Congreso, leyes del BOE, Cumpliendo e indicadores Eurostat/OCDE). Cada dato incluye cita numerada y enlace a su fuente.
+      </p>
+      <div class="ask-suggestions">
+        <button type="button" class="ask-sug" data-ask-sug="¿Qué prometió y qué votó el PP sobre vivienda?">¿Qué prometió y votó el PP sobre vivienda?</button>
+        <button type="button" class="ask-sug" data-ask-sug="¿Cuándo coinciden PSOE y PP en las votaciones del Congreso?">¿Cuándo coinciden PSOE y PP en el Congreso?</button>
+        <button type="button" class="ask-sug" data-ask-sug="¿Cómo evolucionaron el paro y la deuda pública de González a Sánchez?">Paro y deuda de González a Sánchez</button>
+        <button type="button" class="ask-sug" data-ask-sug="¿Qué leyes de pensiones se aprobaron en el BOE y qué dice Eurostat?">Leyes de pensiones y datos Eurostat</button>
+      </div>
+    </div>
+  </div>
+
+  <form class="ask-form" id="ask-form">
+    <input
+      id="ask-input"
+      type="text"
+      maxlength="400"
+      autocomplete="off"
+      placeholder="Escribe tu pregunta sobre promesas, votos, leyes o datos…"
+      aria-label="Pregunta al archivo"
+      required
+    />
+    <button type="submit" id="ask-submit">Consultar</button>
+  </form>
+</aside>
+
+<script>
+  const fab = document.getElementById('ask-fab');
+  const drawer = document.getElementById('ask-drawer');
+  const backdrop = document.getElementById('ask-backdrop');
+  const closeBtn = document.getElementById('ask-close');
+  const form = document.getElementById('ask-form') as HTMLFormElement | null;
+  const input = document.getElementById('ask-input') as HTMLInputElement | null;
+  const submitBtn = document.getElementById('ask-submit') as HTMLButtonElement | null;
+  const msgBox = document.getElementById('ask-messages');
+
+  interface Citation {
+    n: number;
+    kind: string;
+    title: string;
+    meta: string;
+    url: string;
+    site_url?: string;
+  }
+
+  interface RagDoc {
+    id: string;
+    kind: string;
+    title: string;
+    body: string;
+    url: string;
+    site_url?: string;
+    meta: string;
+  }
+
+  let localCorpus: RagDoc[] | null = null;
+
+  function openDrawer(prefill = '') {
+    if (!drawer || !backdrop || !fab) return;
+    drawer.hidden = false;
+    backdrop.hidden = false;
+    fab.setAttribute('aria-expanded', 'true');
+    if (prefill && input) {
+      input.value = prefill;
+      runQuestion(prefill);
+    } else {
+      input?.focus();
+    }
+  }
+
+  function closeDrawer() {
+    if (!drawer || !backdrop || !fab) return;
+    drawer.hidden = true;
+    backdrop.hidden = true;
+    fab.setAttribute('aria-expanded', 'false');
+  }
+
+  fab?.addEventListener('click', () => openDrawer());
+  closeBtn?.addEventListener('click', closeDrawer);
+  backdrop?.addEventListener('click', closeDrawer);
+  document.addEventListener('keydown', (ev) => {
+    if (ev.key === 'Escape' && drawer && !drawer.hidden) closeDrawer();
+  });
+
+  // Allow any button on any page (e.g. /comparar/ or homepage bar) to open & ask
+  document.addEventListener('click', (ev) => {
+    const target = (ev.target as HTMLElement | null)?.closest<HTMLElement>('[data-ask-prompt],[data-ask-sug]');
+    if (!target) return;
+    const q = target.dataset.askPrompt || target.dataset.askSug || '';
+    if (q) openDrawer(q);
+  });
+
+  // Hook optional homepage inline ask form
+  const heroForm = document.getElementById('hero-ask-form') as HTMLFormElement | null;
+  const heroInput = document.getElementById('hero-ask-input') as HTMLInputElement | null;
+  heroForm?.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const q = (heroInput?.value || '').trim();
+    if (q.length >= 3) {
+      openDrawer(q);
+      if (heroInput) heroInput.value = '';
+    }
+  });
+
+  function norm(s: string): string {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9ñ]+/g, ' ').trim();
+  }
+
+  const SOFT = new Set(['promesa', 'promesas', 'prometio', 'prometen', 'voto', 'votos', 'votaron', 'votan', 'ley', 'leyes', 'partido', 'partidos', 'gobierno', 'congreso', 'datos', 'sobre', 'como', 'cual', 'cuales', 'que', 'los', 'las', 'del', 'para', 'con', 'por']);
+
+  async function clientFallback(question: string): Promise<{ answer: string; citations: Citation[] }> {
+    if (!localCorpus) {
+      try {
+        const res = await fetch('/rag_corpus.json');
+        if (res.ok) {
+          const parsed = await res.json();
+          localCorpus = parsed.docs || [];
+        }
+      } catch {
+        localCorpus = [];
+      }
+    }
+    const tokens = Array.from(new Set(norm(question).split(/\s+/).filter((w) => w.length >= 2)));
+    const scored: { d: RagDoc; sc: number }[] = [];
+    for (const d of localCorpus || []) {
+      const hay = norm(`${d.title} ${d.body} ${d.meta}`);
+      let sc = 0;
+      let strong = 0;
+      for (const t of tokens) {
+        const stem = t.length >= 5 ? t.slice(0, -1) : t;
+        if (hay.includes(stem)) {
+          const isSoft = SOFT.has(t);
+          if (!isSoft) strong += 1;
+          sc += isSoft ? 0.25 : 1.2;
+        }
+      }
+      if (sc > 0) {
+        if (strong >= 2) sc *= 1 + 0.5 * (strong - 1);
+        if (d.kind === 'comparativa' || d.kind === 'indicador' || d.kind === 'historia') sc *= 1.2;
+        scored.push({ d, sc });
+      }
+    }
+    scored.sort((a, b) => b.sc - a.sc);
+    const picked: RagDoc[] = [];
+    const kc: Record<string, number> = {};
+    for (const it of scored) {
+      kc[it.d.kind] = (kc[it.d.kind] || 0) + 1;
+      if (kc[it.d.kind] > 3) continue;
+      picked.push(it.d);
+      if (picked.length >= 8) break;
+    }
+    if (!picked.length) {
+      return {
+        answer: 'No constan registros suficientes en el archivo documental de ¿Cómo va el país? para responder a esa pregunta.',
+        citations: [],
+      };
+    }
+    const answer = picked
+      .slice(0, 5)
+      .map((d, i) => `• ${d.title} [${i + 1}]: ${d.body}`)
+      .join('\n\n');
+    const citations: Citation[] = picked.map((d, i) => ({
+      n: i + 1,
+      kind: d.kind,
+      title: d.title,
+      meta: d.meta,
+      url: d.url,
+      site_url: d.site_url,
+    }));
+    return { answer, citations };
+  }
+
+  function renderFormattedText(container: HTMLElement, text: string) {
+    const paragraphs = text.split(/\n{2,}/);
+    for (const para of paragraphs) {
+      const p = document.createElement('p');
+      const lines = para.split('\n');
+      lines.forEach((line, idx) => {
+        if (idx > 0) p.appendChild(document.createElement('br'));
+        // Render bold **...** safely without innerHTML XSS
+        const parts = line.split(/(\*\*[^*]+\*\*)/g);
+        for (const part of parts) {
+          if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+            const st = document.createElement('strong');
+            st.textContent = part.slice(2, -2);
+            p.appendChild(st);
+          } else {
+            p.appendChild(document.createTextNode(part));
+          }
+        }
+      });
+      container.appendChild(p);
+    }
+  }
+
+  async function runQuestion(q: string) {
+    if (!msgBox || !submitBtn) return;
+    const clean = q.trim();
+    if (clean.length < 3) return;
+
+    const uDiv = document.createElement('div');
+    uDiv.className = 'ask-msg ask-msg-user';
+    uDiv.textContent = clean;
+    msgBox.appendChild(uDiv);
+
+    const aDiv = document.createElement('div');
+    aDiv.className = 'ask-msg ask-msg-bot';
+    aDiv.textContent = 'Buscando en los documentos verificados del archivo…';
+    msgBox.appendChild(aDiv);
+    msgBox.scrollTop = msgBox.scrollHeight;
+
+    submitBtn.disabled = true;
+    if (input) input.value = '';
+
+    let payload: { answer: string; citations: Citation[] } | null = null;
+    try {
+      const resp = await fetch('/api/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: clean }),
+      });
+      if (resp.ok) {
+        payload = await resp.json();
+      }
+    } catch {
+      payload = null;
+    }
+
+    if (!payload) {
+      payload = await clientFallback(clean);
+    }
+
+    aDiv.innerHTML = '';
+    renderFormattedText(aDiv, payload.answer || 'Sin respuesta disponible.');
+
+    if (payload.citations && payload.citations.length > 0) {
+      const det = document.createElement('details');
+      det.className = 'ask-cites';
+      const sum = document.createElement('summary');
+      sum.textContent = `Ver ${payload.citations.length} fuentes del archivo citadas`;
+      det.appendChild(sum);
+      const ul = document.createElement('ul');
+      for (const c of payload.citations) {
+        const li = document.createElement('li');
+        const num = document.createElement('strong');
+        num.textContent = `[${c.n}] `;
+        li.appendChild(num);
+        const a = document.createElement('a');
+        a.href = c.url || c.site_url || '/';
+        if (a.href.startsWith('http')) {
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+        }
+        a.textContent = c.title;
+        li.appendChild(a);
+        const meta = document.createElement('span');
+        meta.className = 'ask-cite-meta';
+        meta.textContent = ` · ${c.meta}`;
+        li.appendChild(meta);
+        ul.appendChild(li);
+      }
+      det.appendChild(ul);
+      aDiv.appendChild(det);
+    }
+
+    submitBtn.disabled = false;
+    msgBox.scrollTop = msgBox.scrollHeight;
+  }
+
+  form?.addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    if (input) runQuestion(input.value);
+  });
+</script>

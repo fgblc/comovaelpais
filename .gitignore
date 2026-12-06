@@ -3,6 +3,7 @@ dist/
 .site/
 site/dist/
 site/src/data/
+site/public/rag_corpus.json
 var/
 .DS_Store
 __pycache__/
