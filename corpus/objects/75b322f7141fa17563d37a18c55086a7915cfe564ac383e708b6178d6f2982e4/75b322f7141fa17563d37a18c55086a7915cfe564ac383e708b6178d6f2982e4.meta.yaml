@@ -1,0 +1,17 @@
+schema_version: 1
+id: moncloa-75b322f7141f
+url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/xiiilegislatura.aspx
+final_url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/xiiilegislatura.aspx
+host: www.lamoncloa.gob.es
+title: La Moncloa · Gobiernos de la XIII Legislatura (2019)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: 75b322f7141fa17563d37a18c55086a7915cfe564ac383e708b6178d6f2982e4
+content_file: text
+content_type: text/html
+source_id: moncloa
+parser_version: html_main:v1
+text_sha256: 01754f1148f5e77ada3b146f8f132cb2a6c27c8a494003fdf26f6c128fb4f9dc
+bytes: 60574
+raw_file: raw

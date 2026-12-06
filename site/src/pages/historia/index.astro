@@ -26,6 +26,14 @@ interface VoteDoc {
   url: string;
   sha256: string;
 }
+interface SeatFamilies {
+  PSOE: number;
+  PP: number;
+  left: number;
+  ciudadanos: number;
+  vox: number;
+  other: number;
+}
 interface ElectionDoc {
   boe_id: string;
   election_year: string;
@@ -33,6 +41,52 @@ interface ElectionDoc {
   title: string;
   url: string;
   sha256: string;
+  seats?: SeatFamilies | null;
+  bipartidismo_pct?: number | null;
+  turnout_pct?: number | null;
+}
+interface ElectionSeatRow {
+  election_year: string;
+  boe_id: string;
+  era: string;
+  date: string;
+  url: string;
+  sha256: string;
+  total_seats: number;
+  turnout_pct: number | null;
+  bipartidismo_pct: number;
+  families: SeatFamilies;
+}
+interface MoncloaDossier {
+  legislature: string;
+  period: string;
+  url: string;
+  sha256: string;
+}
+interface CumpliendoCommitment {
+  leg: string;
+  id: string;
+  origin: string;
+  investidura: boolean;
+  text: string;
+  theme: string;
+  status: string;
+  indicator: string;
+}
+interface CumpliendoBundle {
+  total: number;
+  xv_total: number;
+  xiv_total: number;
+  xv_investidura: number;
+  xiv_investidura: number;
+  xv_cutoff: string;
+  xiv_cutoff: string;
+  xiv_status_counts: { label: string; count: number; pct: number }[];
+  xv_lines: { label: string; count: number }[];
+  xv_source: { url: string; sha256: string; title: string };
+  xiv_source: { url: string; sha256: string; title: string };
+  caveats: string;
+  commitments: CumpliendoCommitment[];
 }
 interface LawDoc {
   boe_id: string;
@@ -65,6 +119,8 @@ interface Era {
   end_year: number;
   legislatures: string;
   agenda: string[];
+  moncloa_dossiers?: MoncloaDossier[];
+  pge_count?: number;
   votes: VoteDoc[];
   elections?: ElectionDoc[];
   laws: LawDoc[];
@@ -97,6 +153,8 @@ interface HistoryAtlas {
     deficit: YearPoint[];
     gasto: YearPoint[];
   };
+  election_seats?: ElectionSeatRow[];
+  cumpliendo?: CumpliendoBundle | null;
   all_laws?: BulkLaw[];
   laws_source?: {
     total: number;
@@ -114,6 +172,7 @@ interface HistoryAtlas {
     caveats: string;
   };
   boe_count: number;
+  moncloa_count?: number;
 }
 
 const hist = readData<HistoryAtlas | null>('history_atlas', null);
@@ -136,6 +195,22 @@ function fmtSigned(v: number | null | undefined): string {
   if (v === null || v === undefined || Number.isNaN(v)) return '—';
   const sign = v > 0 ? '+' : v < 0 ? '−' : '';
   return `${sign}${fmtDec(Math.abs(v), 1)} %`;
+}
+
+function seatSummaryText(f: SeatFamilies): string {
+  const parts: [string, number][] = [
+    ['PSOE', f.PSOE],
+    ['PP', f.PP],
+    ['IU/Pod/Sumar', f.left],
+    ['Cs', f.ciudadanos],
+    ['Vox', f.vox],
+    ['Otros', f.other],
+  ];
+  return parts
+    .filter(([, n]) => n > 0)
+    .sort((a, b) => b[1] - a[1])
+    .map(([k, n]) => `${k} ${n}`)
+    .join(' · ');
 }
 
 // Build wide 44-year (1982–2025) SVG chart with shaded presidency bands
@@ -214,21 +289,31 @@ const bands = (hist?.eras ?? []).map((e) => {
 const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
 const allLaws = hist?.all_laws ?? [];
 const totalLaws = allLaws.length;
+const electionSeats = hist?.election_seats ?? [];
+const cumpliendo = hist?.cumpliendo ?? null;
+const allCommitments = cumpliendo?.commitments ?? [];
+const totalPromises = allCommitments.length;
+
 const firstEraRdl = hist?.eras[0]?.law_counts?.rdl_pct ?? 5.7;
 const lastEraRdl = hist?.eras[hist.eras.length - 1]?.law_counts?.rdl_pct ?? 53.7;
+
 const compactLawsJson = JSON.stringify(
   allLaws.map((l) => [l.id, l.date, l.era, l.rank_code, l.rank, l.title, l.vigente ? 1 : 0, l.url])
 ).replace(/</g, '\\u003c');
+
+const compactPromisesJson = JSON.stringify(
+  allCommitments.map((c) => [c.leg, c.origin, c.investidura ? 1 : 0, c.text, c.theme, c.status, c.indicator])
+).replace(/</g, '\\u003c');
 ---
-<BaseLayout title="Historia (1982–2026)" description="Serie histórica oficial de España desde el primer gobierno de Felipe González (1982) hasta hoy: agenda, mayorías, todas las leyes estatales del BOE y evolución económica en paralelo." hideTitle={true} wide={true}>
+<BaseLayout title="Historia (1982–2026)" description="Serie histórica oficial de España desde el primer gobierno de Felipe González (1982) hasta hoy: agenda, promesas, votos JEC, las 1238 leyes estatales del BOE y evolución económica en paralelo." hideTitle={true} wide={true}>
   <section class="ind-intro" style="border-bottom:0;padding-bottom:1.1rem">
     <p class="sb-kicker" style="margin-bottom:.6rem">
       <span class="sb-kicker-dot sb-kicker-dot-live" aria-hidden="true"></span>
-      Serie histórica oficial · BOE ({totalLaws ? `${fmtDec(totalLaws, 0)} leyes` : '1982–2026'}) + OCDE
+      Serie histórica oficial · BOE ({totalLaws ? `${fmtDec(totalLaws, 0)} leyes` : '1982–2026'} + 13 JEC) · La Moncloa ({totalPromises ? `${fmtDec(totalPromises, 0)} promesas` : 'II–XV'}) · OCDE
     </p>
-    <h1>44 años en paralelo: agenda, mayorías, leyes y economía.</h1>
+    <h1>44 años en paralelo: agenda, promesas, votos, leyes y economía.</h1>
     <p class="lead">
-      Desde el primer gobierno de <strong>Felipe González (1982)</strong> hasta hoy: qué ejes impulsó cada presidente, con qué mayorías y resultados electorales gobernó, las <strong>{fmtDec(totalLaws, 0)} leyes estatales consolidadas</strong> publicadas en el BOE y cómo evolucionó la economía en los mismos años.
+      Desde el primer gobierno de <strong>Felipe González (1982)</strong> hasta hoy: qué ejes y presupuestos impulsó cada presidente, cómo cambió el Congreso en las urnas, las <strong>{fmtDec(totalLaws, 0)} leyes estatales consolidadas</strong> del BOE, los <strong>{fmtDec(totalPromises, 0)} compromisos oficiales</strong> de La Moncloa (XIV y XV Legislaturas) y cómo evolucionó la economía en los mismos años.
     </p>
   </section>
 
@@ -254,56 +339,65 @@ const compactLawsJson = JSON.stringify(
         </div>
 
         {METRICS.map((m, idx) => m.chart && (
-          <div class="hist-svg-pane" data-hist-pane={m.id} hidden={idx !== 0}>
-            <h2 class="hist-svg-title">
+          <div class="hist-metric-pane" data-hist-pane={m.id} hidden={idx !== 0}>
+            <div class="hist-chart-title">
               <span>{m.title}</span>
-              <span>Inicio {m.chart.first.label} (1982) · Cierre {m.chart.last.label} (2025)</span>
-            </h2>
-            <svg class="hist-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={m.title}>
-              {bands.map((b) => (
-                <>
-                  <rect x={b.x} y={padT} width={b.w} height={plotH} fill={b.tint} />
-                  <line x1={b.x} y1={padT} x2={b.x} y2={padT + plotH} stroke="#d9d0c1" stroke-width="1" />
-                  <text x={b.cx} y={18} text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill={b.color}>
-                    {b.shortName}
-                  </text>
-                </>
-              ))}
-              {m.chart.yTicks.map((tk) => (
-                <>
-                  <line x1={padL} y1={tk.y} x2={W - padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
-                  <text x={padL - 8} y={tk.y + 4} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{tk.label}</text>
-                </>
-              ))}
-              {m.chart.zeroY !== null && (
-                <line x1={padL} y1={m.chart.zeroY} x2={W - padR} y2={m.chart.zeroY} stroke="#14171c" stroke-dasharray="4 3" stroke-width="1.2" />
-              )}
-              <polyline fill="none" stroke="#14171c" stroke-width="2.6" points={m.chart.line} />
-              <circle cx={m.chart.first.x} cy={m.chart.first.y} r="4" fill="#14171c" />
-              <circle cx={m.chart.last.x} cy={m.chart.last.y} r="4.5" fill="#9e2a20" />
-              <text x={m.chart.last.x + 8} y={m.chart.last.y + 4} font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#9e2a20">{m.chart.last.label}</text>
-              {xTickYears.map((yr) => (
-                <text x={xForYr(yr)} y={H - 8} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{yr}</text>
-              ))}
-            </svg>
+              <span class="story-viz-period">Inicio {m.chart.first.label} ({m.chart.first.year}) · Cierre {m.chart.last.label} ({m.chart.last.year})</span>
+            </div>
+            <div class="hist-svg-wrap">
+              <svg viewBox={`0 0 ${W} ${H}`} class="hist-svg" role="img" aria-label={m.title}>
+                {bands.map((b) => (
+                  <g>
+                    <rect x={b.x} y={padT} width={b.w} height={plotH} fill={b.tint} />
+                    <line x1={b.x} y1={padT} x2={b.x} y2={padT + plotH} stroke="#d4d2c9" stroke-dasharray="2 3" />
+                    <text x={b.cx} y={padT - 10} text-anchor="middle" font-size="10.5" font-weight="700" fill={b.color} font-family="var(--sans)">
+                      {b.shortName}
+                    </text>
+                  </g>
+                ))}
+
+                {m.chart.yTicks.map((t) => (
+                  <g>
+                    <line x1={padL} y1={t.y} x2={W - padR} y2={t.y} stroke="#e3e1d9" stroke-width="1" />
+                    <text x={padL - 8} y={t.y + 3.5} text-anchor="end" font-size="10" fill="#5c616a" font-family="var(--mono)">{t.label}</text>
+                  </g>
+                ))}
+
+                {m.chart.zeroY !== null && (
+                  <line x1={padL} y1={m.chart.zeroY} x2={W - padR} y2={m.chart.zeroY} stroke="#8c9099" stroke-width="1.2" stroke-dasharray="4 3" />
+                )}
+
+                <polyline fill="none" stroke="#14171c" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" points={m.chart.line} />
+
+                <circle cx={m.chart.first.x} cy={m.chart.first.y} r="3.6" fill="#14171c" />
+                <circle cx={m.chart.last.x} cy={m.chart.last.y} r="4.2" fill="#9e2a20" />
+                <text x={m.chart.last.x + 8} y={m.chart.last.y + 3.5} font-size="11" font-weight="700" fill="#9e2a20" font-family="var(--mono)">
+                  {m.chart.last.label}
+                </text>
+
+                {xTickYears.map((yr) => (
+                  <text x={xForYr(yr)} y={H - 8} text-anchor="middle" font-size="10" fill="#5c616a" font-family="var(--mono)">{yr}</text>
+                ))}
+              </svg>
+            </div>
           </div>
         ))}
 
-        <div class="hist-era-legend">
+        <div class="hist-band-legend">
           <span><i class="rl-swatch" style="background:#c51b24"></i>Gobiernos PSOE (1982–1996, 2004–2011, 2018–2026)</span>
           <span><i class="rl-swatch" style="background:#0055a4"></i>Gobiernos PP (1996–2004, 2011–2018)</span>
           <span><a href={hist.oecd_source.url} target="_blank" rel="noopener noreferrer" class="era-boe-link">Serie OCDE archivada (SHA-256 {hist.oecd_source.sha256.slice(0, 10)}) ↗</a></span>
         </div>
       </section>
 
-      <!-- 2. LEGISLATIVE MIX STRIP: HOW GOVERNMENTS LEGISLATE (RDL vs LEYES, BOE 1982-2026) -->
+      <!-- 2A. LEGISLATIVE MIX STRIP: HOW GOVERNMENTS LEGISLATE (RDL vs LEYES, BOE 1982-2026) -->
       {totalLaws > 0 && (
-        <article class="story-strip" style="margin-bottom:2rem">
+        <article class="story-strip" style="margin-bottom:1.5rem">
           <div class="story-body">
             <div>
               <p class="story-stat num" style="white-space:nowrap">{fmtDec(firstEraRdl)} → {fmtDec(lastEraRdl)}&nbsp;%</p>
               <p class="story-copy">
-                <strong>Peso del Real Decreto-ley en la legislación estatal consolidada ({fmtDec(totalLaws, 0)} normas desde 1982).</strong> Sube en cada presidencia respecto a las leyes ordinarias y orgánicas.
+                <strong>Peso del Real Decreto-ley en la legislación estatal consolidada ({fmtDec(totalLaws, 0)} normas desde 1982).</strong> Sube en cada presidencia respecto a las leyes ordinarias y orgánicas, mientras caen las leyes de Presupuestos Generales aprobadas (13 → 4).
               </p>
             </div>
             <div class="story-viz">
@@ -326,7 +420,7 @@ const compactLawsJson = JSON.stringify(
                   return (
                     <div class="leg-mix-row">
                       <span class="leg-mix-lbl">{e.president.split(' ').pop()} <span class="muted">({lc.total})</span></span>
-                      <div class="leg-mix-track" title={`${e.president}: ${lc.ley_organica} LO, ${lc.ley} Leyes, ${lc.rd_legislativo} RD Leg., ${lc.rd_ley} RDL`}>
+                      <div class="leg-mix-track" title={`${e.president}: ${lc.ley_organica} LO, ${lc.ley} Leyes, ${lc.rd_legislativo} RD Leg., ${lc.rd_ley} RDL · ${e.pge_count ?? 0} leyes PGE`}>
                         <div style={`width:${pLo.toFixed(1)}%;background:#1d4268`}></div>
                         <div style={`width:${pLey.toFixed(1)}%;background:#5c616a`}></div>
                         <div style={`width:${pRdl.toFixed(1)}%;background:#9e2a20`}></div>
@@ -350,16 +444,82 @@ const compactLawsJson = JSON.stringify(
         </article>
       )}
 
-      <!-- 3. ERA FILTER TABS -->
+      <!-- 2B. CONGRESS HEMICYCLE STRIP: BIPARTIDISMO & FRAGMENTATION (XML JEC/BOE 1996-2023) -->
+      {electionSeats.length > 0 && (
+        <article class="story-strip" style="margin-bottom:2rem">
+          <div class="story-body">
+            <div>
+              <p class="story-stat num" style="white-space:nowrap">89,1 → 73,7&nbsp;%</p>
+              <p class="story-copy">
+                <strong>Peso conjunto de PSOE y PP sobre los 350 escaños del Congreso.</strong> Del pico bipartidista de 2004 (89,1 %) cae al suelo de 54,0 % en abril de 2019 y repunta a 73,7 % en 2023, según los XML oficiales de la Junta Electoral Central en el BOE.
+              </p>
+            </div>
+            <div class="story-viz">
+              <h2 class="story-viz-title">
+                <span>Reparto de los 350 escaños del Congreso en el BOE (XML JEC)</span>
+                <span class="story-viz-period">6 elecciones XML · 1996–2023</span>
+              </h2>
+              <div class="chart-legend" style="margin-bottom:.7rem">
+                <span><i class="rl-swatch" style="background:#c51b24"></i>PSOE</span>
+                <span><i class="rl-swatch" style="background:#0055a4"></i>PP</span>
+                <span><i class="rl-swatch" style="background:#6d3b8e"></i>IU / Podemos / Sumar</span>
+                <span><i class="rl-swatch" style="background:#e06d1f"></i>Cs</span>
+                <span><i class="rl-swatch" style="background:#4f8a2b"></i>Vox</span>
+                <span><i class="rl-swatch" style="background:#8b909a"></i>Otros / territoriales</span>
+              </div>
+              <div class="leg-mix-list">
+                {electionSeats.map((el) => {
+                  const f = el.families;
+                  const pct = (n: number) => ((n / 350) * 100).toFixed(1);
+                  return (
+                    <div class="leg-mix-row">
+                      <span class="leg-mix-lbl">{el.election_year} <span class="muted">({el.turnout_pct ? `${fmtDec(el.turnout_pct)}%` : '350'})</span></span>
+                      <div class="leg-mix-track" title={`${el.election_year} (${el.boe_id}): ${seatSummaryText(f)}`}>
+                        {f.PSOE > 0 && <div style={`width:${pct(f.PSOE)}%;background:#c51b24`}></div>}
+                        {f.left > 0 && <div style={`width:${pct(f.left)}%;background:#6d3b8e`}></div>}
+                        {f.other > 0 && <div style={`width:${pct(f.other)}%;background:#8b909a`}></div>}
+                        {f.ciudadanos > 0 && <div style={`width:${pct(f.ciudadanos)}%;background:#e06d1f`}></div>}
+                        {f.PP > 0 && <div style={`width:${pct(f.PP)}%;background:#0055a4`}></div>}
+                        {f.vox > 0 && <div style={`width:${pct(f.vox)}%;background:#4f8a2b`}></div>}
+                      </div>
+                      <span class="leg-mix-val"><strong>{fmtPct(el.bipartidismo_pct)}</strong> PSOE+PP</span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+          <details class="evidence">
+            <summary>Fuente oficial JEC / BOE (6 XML tabulares de 350 escaños + 7 resoluciones en PDF archivadas)</summary>
+            <div class="plate">
+              <p class="small">
+                Los seis repartos de arriba se extraen de forma determinista de las tablas XML oficiales publicadas por la Junta Electoral Central en el BOE (comprobando la suma exacta de 350 escaños y agrupando candidaturas territoriales federadas o en coalición con PSOE/PP). Las convocatorias de 1986, 1989, 1993, 2000, 2008, 2016 y noviembre de 2019 se publicaron en el BOE mediante tablas en imagen/PDF y se enlazan directamente en cada presidencia.
+              </p>
+              <ul class="era-list" style="margin-top:.45rem">
+                {electionSeats.map((el) => (
+                  <li class="small">
+                    <strong>{el.election_year}:</strong> {seatSummaryText(el.families)} · <a href={el.url} target="_blank" rel="noopener noreferrer">{el.boe_id} ↗</a> · SHA-256 <code>{el.sha256.slice(0, 12)}</code>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        </article>
+      )}
+
+      <!-- 3. ERA FILTER TABS (SINGLE ROW) -->
       <div class="ind-tabs" role="tablist" aria-label="Filtrar por presidencia">
         <button class="ind-tab is-active" type="button" role="tab" aria-selected="true" data-era-tab="all">Todas</button>
         {hist.eras.map((e) => (
           <button class="ind-tab" type="button" role="tab" aria-selected="false" data-era-tab={e.id}>
-            {e.president.split(' ').pop()} ({e.period_label.replace(/(\d{4})–\d{2}(\d{2})/, '$1–$2')})
+            {e.president.split(' ').pop()} ({e.period_label.replace(/\d{2}(\d{2})–\d{2}(\d{2})/, '$1–$2')})
           </button>
         ))}
+        {totalPromises > 0 && (
+          <a class="ind-tab" href="#buscador-promesas" style="text-decoration:none">Promesas ({fmtDec(totalPromises, 0)}) ↓</a>
+        )}
         {totalLaws > 0 && (
-          <a class="ind-tab" href="#buscador-leyes" style="text-decoration:none">Buscador BOE ({fmtDec(totalLaws, 0)}) ↓</a>
+          <a class="ind-tab" href="#buscador-leyes" style="text-decoration:none">Leyes ({fmtDec(totalLaws, 0)}) ↓</a>
         )}
       </div>
 
@@ -373,18 +533,38 @@ const compactLawsJson = JSON.stringify(
                 <span class="era-years">{e.period_label}</span>
                 <span class="era-party-tag" style={`background:${e.party_color}`}>{e.party}</span>
               </div>
-              <span class="era-legs">{e.legislatures}{e.law_counts ? ` · ${e.law_counts.total} normas BOE` : ''}</span>
+              <span class="era-legs">
+                {e.legislatures}{e.law_counts ? ` · ${e.law_counts.total} normas BOE` : ''}{e.pge_count ? ` · ${e.pge_count} PGE` : ''}
+              </span>
             </header>
 
             <div class="era-cols">
-              <!-- COL 1: AGENDA -->
+              <!-- COL 1: AGENDA Y PROMESAS -->
               <div>
-                <h3 class="era-col-h">1 · Agenda de gobierno</h3>
+                <h3 class="era-col-h">1 · Agenda y promesas</h3>
                 <ul class="era-list">
                   {e.agenda.map((item) => (
                     <li>{item}</li>
                   ))}
                 </ul>
+                {e.pge_count !== undefined && e.pge_count > 0 && (
+                  <span class="era-pge-tag">{e.pge_count} leyes de Presupuestos (PGE) en BOE</span>
+                )}
+                {e.moncloa_dossiers && e.moncloa_dossiers.length > 0 && (
+                  <div class="era-jec-row">
+                    <span>Gobiernos oficiales (La Moncloa):</span>
+                    <div class="era-jec-links">
+                      {e.moncloa_dossiers.map((md) => (
+                        <a class="era-boe-link" href={md.url} target="_blank" rel="noopener noreferrer">{md.legislature} Leg. ({md.period}) ↗</a>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {e.id === 'sanchez' && totalPromises > 0 && (
+                  <a class="era-law-jump" href="#buscador-promesas">
+                    Ver {fmtDec(totalPromises, 0)} promesas Cumpliendo ↓
+                  </a>
+                )}
               </div>
 
               <!-- COL 2: VOTACIONES / INVESTIDURA + JEC ELECTIONS -->
@@ -404,7 +584,12 @@ const compactLawsJson = JSON.stringify(
                     <span>Resultados oficiales JEC (BOE):</span>
                     <div class="era-jec-links">
                       {e.elections.map((el) => (
-                        <a class="era-boe-link" href={el.url} target="_blank" rel="noopener noreferrer">{el.election_year} ({el.boe_id}) ↗</a>
+                        <div style="width:100%">
+                          <a class="era-boe-link" href={el.url} target="_blank" rel="noopener noreferrer">{el.election_year} ({el.boe_id}) ↗</a>
+                          {el.seats && (
+                            <span class="era-seat-line">{seatSummaryText(el.seats)}</span>
+                          )}
+                        </div>
                       ))}
                     </div>
                   </div>
@@ -461,17 +646,27 @@ const compactLawsJson = JSON.stringify(
             </div>
 
             <details class="evidence">
-              <summary>Ver respaldo documental BOE ({e.votes.length + e.laws.length + (e.elections?.length ?? 0)} instantáneas) y salvedades OCDE</summary>
+              <summary>Ver respaldo documental BOE + La Moncloa ({e.votes.length + e.laws.length + (e.elections?.length ?? 0) + (e.moncloa_dossiers?.length ?? 0)} instantáneas) y salvedades OCDE</summary>
               <div class="plate">
-                <p class="small"><strong>Reales Decretos de nombramiento archivados:</strong></p>
+                <p class="small"><strong>Reales Decretos de nombramiento archivados (BOE):</strong></p>
                 <ul class="era-list" style="margin-bottom:.75rem">
                   {e.votes.map((v) => (
                     <li class="small">{v.title} · <a href={v.url} target="_blank" rel="noopener noreferrer">{v.boe_id} ↗</a> · SHA-256 <code>{v.sha256.slice(0, 12)}</code></li>
                   ))}
                 </ul>
+                {e.moncloa_dossiers && e.moncloa_dossiers.length > 0 && (
+                  <>
+                    <p class="small"><strong>Fichas oficiales de Gobiernos por legislaturas (La Moncloa):</strong></p>
+                    <ul class="era-list" style="margin-bottom:.75rem">
+                      {e.moncloa_dossiers.map((md) => (
+                        <li class="small">{md.legislature} Legislatura ({md.period}) · <a href={md.url} target="_blank" rel="noopener noreferrer">La Moncloa ↗</a> · SHA-256 <code>{md.sha256.slice(0, 12)}</code></li>
+                      ))}
+                    </ul>
+                  </>
+                )}
                 {e.elections && e.elections.length > 0 && (
                   <>
-                    <p class="small"><strong>Acuerdos de resultados electorales JEC archivados:</strong></p>
+                    <p class="small"><strong>Acuerdos de resultados electorales JEC archivados (BOE):</strong></p>
                     <ul class="era-list" style="margin-bottom:.75rem">
                       {e.elections.map((el) => (
                         <li class="small">{el.title} · <a href={el.url} target="_blank" rel="noopener noreferrer">{el.boe_id} ↗</a> · SHA-256 <code>{el.sha256.slice(0, 12)}</code></li>
@@ -492,7 +687,76 @@ const compactLawsJson = JSON.stringify(
         ))}
       </div>
 
-      <!-- 5. SEARCHABLE FULL BOE LAWS ARCHIVE (ALL 1,238 NATIONAL LAWS 1982-2026) -->
+      <!-- 5. SEARCHABLE OFFICIAL GOVERNMENT PROMISES (CUMPLIENDO XIV + XV, 1,716 COMMITMENTS) -->
+      {cumpliendo && totalPromises > 0 && (
+        <section class="law-explorer" id="buscador-promesas" aria-label="Buscador de promesas oficiales del Gobierno (Cumpliendo XIV y XV)">
+          <div class="law-explorer-head">
+            <div>
+              <p class="ind-chapter-kicker" style="margin-bottom:.25rem">Archivo oficial de compromisos · La Moncloa (Informe Cumpliendo)</p>
+              <h2>Buscador de {fmtDec(totalPromises, 0)} promesas oficiales del Gobierno (2020–2026)</h2>
+            </div>
+            <span class="story-viz-period">XIV Leg. ({fmtDec(cumpliendo.xiv_total, 0)}) · XV Leg. ({fmtDec(cumpliendo.xv_total, 0)})</span>
+          </div>
+
+          <p class="promise-note">
+            <strong>Autoevaluación oficial de Presidencia del Gobierno:</strong> los compromisos y estados de avance proceden verbatim de los CSV abiertos de <em>Cumpliendo</em> (XIV Legislatura corte {cumpliendo.xiv_cutoff}, XV Legislatura corte {cumpliendo.xv_cutoff}), no de una auditoría independiente. No existe un registro abierto equivalente de La Moncloa para gobiernos anteriores a 2020; para las promesas actuales de todos los partidos (29N 2026), consulta <a href="/compromisos/">Compromisos (1284 promesas) →</a>.
+          </p>
+
+          <div class="promise-chips">
+            <span class="promise-chip"><strong>XIV Leg. ({fmtDec(cumpliendo.xiv_total, 0)}):</strong> {cumpliendo.xiv_investidura} de investidura</span>
+            {cumpliendo.xiv_status_counts.slice(0, 4).map((sc) => (
+              <span class="promise-chip">{sc.label}: <strong>{fmtDec(sc.count, 0)}</strong> ({fmtDec(sc.pct)}%)</span>
+            ))}
+            <span class="promise-chip"><strong>XV Leg. ({fmtDec(cumpliendo.xv_total, 0)}):</strong> {cumpliendo.xv_investidura} de investidura</span>
+          </div>
+
+          <div class="law-controls">
+            <input id="prom-q" type="search" placeholder="Buscar promesa por tema (ej. vivienda, pensiones, SMI, sanidad, impuestos, energía)..." aria-label="Buscar promesas oficiales por palabra clave" />
+            <select id="prom-leg" aria-label="Filtrar promesas por legislatura">
+              <option value="all">Ambas legislaturas (XIV y XV · 2020–2026)</option>
+              <option value="XV">XV Legislatura (2023–2026 · {cumpliendo.xv_total} compromisos)</option>
+              <option value="XIV">XIV Legislatura (2020–2023 · {cumpliendo.xiv_total} compromisos)</option>
+            </select>
+            <select id="prom-inv" aria-label="Filtrar por discurso de investidura">
+              <option value="all">Todos los orígenes (investidura, pacto, ministerios)</option>
+              <option value="1">Solo discurso de investidura ({cumpliendo.xiv_investidura + cumpliendo.xv_investidura})</option>
+            </select>
+          </div>
+
+          <div class="law-count-bar">
+            <span id="prom-count">Mostrando {Math.min(20, totalPromises)} de {fmtDec(totalPromises, 0)} compromisos oficiales</span>
+            <span>
+              CSV archivados:
+              <a class="era-boe-link" href={cumpliendo.xv_source.url} target="_blank" rel="noopener noreferrer">XV ({cumpliendo.xv_source.sha256.slice(0, 8)}) ↗</a> ·
+              <a class="era-boe-link" href={cumpliendo.xiv_source.url} target="_blank" rel="noopener noreferrer">XIV ({cumpliendo.xiv_source.sha256.slice(0, 8)}) ↗</a>
+            </span>
+          </div>
+
+          <ul class="law-results" id="prom-results">
+            {allCommitments.slice(0, 20).map((c) => (
+              <li class="prom-res-item">
+                <span class="law-res-date">{c.leg} Leg.</span>
+                <span class:list={['prom-status', { 'is-done': c.status === 'Cumplido', 'is-inv': c.investidura && c.status !== 'Cumplido' }]}>
+                  {c.status}
+                </span>
+                <span class="law-res-title">
+                  {c.text}
+                  <span class="prom-meta">
+                    Origen: {c.origin}{c.investidura ? ' · Discurso de investidura' : ''} · {c.theme}{c.indicator ? ` · Indicador: ${c.indicator}` : ''}
+                  </span>
+                </span>
+                <span class="law-res-date">Autoeval.</span>
+              </li>
+            ))}
+          </ul>
+
+          <button class="law-more-btn" id="prom-more" type="button">Mostrar más promesas</button>
+
+          <script type="application/json" id="history-promises-data" set:html={compactPromisesJson}></script>
+        </section>
+      )}
+
+      <!-- 6. SEARCHABLE FULL BOE LAWS ARCHIVE (ALL 1,238 NATIONAL LAWS 1982-2026) -->
       {totalLaws > 0 && (
         <section class="law-explorer" id="buscador-leyes" aria-label="Buscador completo de leyes estatales BOE 1982–2026">
           <div class="law-explorer-head">
@@ -579,6 +843,84 @@ const compactLawsJson = JSON.stringify(
       });
     }
 
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+    // Searchable 1,716-commitment La Moncloa Cumpliendo Explorer
+    const promDataEl = document.getElementById('history-promises-data');
+    if (promDataEl && promDataEl.textContent) {
+      type CompactProm = [string, string, number, string, string, string, string];
+      const allP: CompactProm[] = JSON.parse(promDataEl.textContent);
+      const qEl = document.getElementById('prom-q') as HTMLInputElement | null;
+      const legEl = document.getElementById('prom-leg') as HTMLSelectElement | null;
+      const invEl = document.getElementById('prom-inv') as HTMLSelectElement | null;
+      const listEl = document.getElementById('prom-results');
+      const countEl = document.getElementById('prom-count');
+      const moreBtn = document.getElementById('prom-more') as HTMLButtonElement | null;
+
+      let limitP = 20;
+      let filteredP: CompactProm[] = allP;
+
+      function renderP() {
+        if (!listEl || !countEl || !moreBtn) return;
+        const slice = filteredP.slice(0, limitP);
+        listEl.innerHTML = '';
+        const frag = document.createDocumentFragment();
+        for (const [leg, origin, inv, text, theme, status, indicator] of slice) {
+          const li = document.createElement('li');
+          li.className = 'prom-res-item';
+
+          const sLeg = document.createElement('span');
+          sLeg.className = 'law-res-date';
+          sLeg.textContent = `${leg} Leg.`;
+
+          const sStat = document.createElement('span');
+          sStat.className = 'prom-status' + (status === 'Cumplido' ? ' is-done' : inv ? ' is-inv' : '');
+          sStat.textContent = status;
+
+          const sTitle = document.createElement('span');
+          sTitle.className = 'law-res-title';
+          sTitle.textContent = text;
+
+          const sMeta = document.createElement('span');
+          sMeta.className = 'prom-meta';
+          sMeta.textContent = `Origen: ${origin}${inv ? ' · Discurso de investidura' : ''} · ${theme}${indicator ? ` · Indicador: ${indicator}` : ''}`;
+          sTitle.appendChild(sMeta);
+
+          const sTag = document.createElement('span');
+          sTag.className = 'law-res-date';
+          sTag.textContent = 'Autoeval.';
+
+          li.append(sLeg, sStat, sTitle, sTag);
+          frag.appendChild(li);
+        }
+        listEl.appendChild(frag);
+        countEl.textContent = `Mostrando ${slice.length} de ${filteredP.length.toLocaleString('es-ES')} compromisos oficiales`;
+        moreBtn.hidden = slice.length >= filteredP.length;
+      }
+
+      function applyPromFilter() {
+        const q = norm((qEl?.value || '').trim());
+        const leg = legEl?.value || 'all';
+        const inv = invEl?.value || 'all';
+        filteredP = allP.filter((row) => {
+          if (leg !== 'all' && row[0] !== leg) return false;
+          if (inv === '1' && row[2] !== 1) return false;
+          if (q && !norm(row[3]).includes(q) && !norm(row[4]).includes(q) && !norm(row[1]).includes(q)) return false;
+          return true;
+        });
+        limitP = 20;
+        renderP();
+      }
+
+      qEl?.addEventListener('input', applyPromFilter);
+      legEl?.addEventListener('change', applyPromFilter);
+      invEl?.addEventListener('change', applyPromFilter);
+      moreBtn?.addEventListener('click', () => {
+        limitP += 30;
+        renderP();
+      });
+    }
+
     // Searchable 1,238-law BOE Explorer
     const dataEl = document.getElementById('history-laws-data');
     if (dataEl && dataEl.textContent) {
@@ -600,8 +942,6 @@ const compactLawsJson = JSON.stringify(
 
       let limit = 25;
       let filtered: CompactLaw[] = all;
-
-      const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 
       function render() {
         if (!listEl || !countEl || !moreBtn) return;

@@ -1,0 +1,17 @@
+schema_version: 1
+id: moncloa-c7c170cfa8e3
+url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/IV%20Legislatura.aspx
+final_url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/IV%20Legislatura.aspx
+host: www.lamoncloa.gob.es
+title: La Moncloa · Gobiernos de la IV Legislatura (1989–1993)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: c7c170cfa8e3a501703c7614803ffd552685e4bd2eb5cb68735ab33b9e3b0555
+content_file: text
+content_type: text/html
+source_id: moncloa
+parser_version: html_main:v1
+text_sha256: 49bfbbf6a7c55fd1548401976748fca9415be5751e2cac3aa3c8c53df362d93b
+bytes: 88318
+raw_file: raw

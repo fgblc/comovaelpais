@@ -1,0 +1,18 @@
+schema_version: 1
+id: moncloa-dc304171ae3c
+url: https://www.lamoncloa.gob.es/Documents/Dic2022/Descargable_csv_Dic_22.csv
+final_url: https://www.lamoncloa.gob.es/Documents/Dic2022/Descargable_csv_Dic_22.csv
+host: www.lamoncloa.gob.es
+title: Informe Cumpliendo (diciembre 2022) · Compromisos y estado de cumplimiento
+  (XIV Legislatura)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: dc304171ae3cd60e80efffd1e444cec0a5475ea38507227ee273cf53d38975fd
+content_file: text
+content_type: text/csv
+source_id: moncloa
+parser_version: raw_csv:v1
+text_sha256: 858cb41a3e911f7c5a3bf4551ec6c18458d4ea142628a129747dc80ed4da02a1
+bytes: 6066638
+raw_file: raw

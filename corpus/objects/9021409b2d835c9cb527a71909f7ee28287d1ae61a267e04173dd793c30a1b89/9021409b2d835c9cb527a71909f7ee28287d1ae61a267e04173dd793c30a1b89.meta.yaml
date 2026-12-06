@@ -1,0 +1,17 @@
+schema_version: 1
+id: moncloa-9021409b2d83
+url: https://www.lamoncloa.gob.es/Documents/2026/indicadores-cumpliendo-julio.csv
+final_url: https://www.lamoncloa.gob.es/Documents/2026/indicadores-cumpliendo-julio.csv
+host: www.lamoncloa.gob.es
+title: Informe Cumpliendo (julio 2026) · Indicadores asociados a compromisos (XV Legislatura)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: 9021409b2d835c9cb527a71909f7ee28287d1ae61a267e04173dd793c30a1b89
+content_file: text
+content_type: text/csv
+source_id: moncloa
+parser_version: raw_csv:v1
+text_sha256: a2dcf789807c698f7de3df239451e0f5d83a98ae1cdbd53fb541dcade792f613
+bytes: 136663
+raw_file: raw

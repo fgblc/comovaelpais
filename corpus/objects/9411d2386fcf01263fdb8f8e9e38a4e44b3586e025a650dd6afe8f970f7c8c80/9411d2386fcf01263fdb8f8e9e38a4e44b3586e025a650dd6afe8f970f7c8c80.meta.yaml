@@ -1,0 +1,17 @@
+schema_version: 1
+id: moncloa-9411d2386fcf
+url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/II%20Legislatura.aspx
+final_url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/II%20Legislatura.aspx
+host: www.lamoncloa.gob.es
+title: La Moncloa · Gobiernos de la II Legislatura (1982–1986)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: 9411d2386fcf01263fdb8f8e9e38a4e44b3586e025a650dd6afe8f970f7c8c80
+content_file: text
+content_type: text/html
+source_id: moncloa
+parser_version: html_main:v1
+text_sha256: 1dc42fe276f937043c05075f168187fcd21084a5597be67432bacd80c2fea9a1
+bytes: 73733
+raw_file: raw

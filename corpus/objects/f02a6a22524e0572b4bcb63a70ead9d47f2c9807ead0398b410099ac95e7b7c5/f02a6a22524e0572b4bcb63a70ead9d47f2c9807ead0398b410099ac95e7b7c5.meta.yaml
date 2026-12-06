@@ -1,0 +1,17 @@
+schema_version: 1
+id: moncloa-f02a6a22524e
+url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/xv_legislatura.aspx
+final_url: https://www.lamoncloa.gob.es/gobierno/gobiernosporlegislaturas/Paginas/xv_legislatura.aspx
+host: www.lamoncloa.gob.es
+title: La Moncloa · Gobiernos de la XV Legislatura (2023–2026)
+publisher: La Moncloa · Presidencia del Gobierno
+tier: primary
+fetched_at: '2026-12-06T22:18:19Z'
+sha256: f02a6a22524e0572b4bcb63a70ead9d47f2c9807ead0398b410099ac95e7b7c5
+content_file: text
+content_type: text/html
+source_id: moncloa
+parser_version: html_main:v1
+text_sha256: 74a7a843652fc7bd88f27e5e0c1a430b2e32ed9e4e1441697e19f3d4c6d327b2
+bytes: 119800
+raw_file: raw
