@@ -1,0 +1,20 @@
+schema_version: 1
+kind: official_mirror
+origin_publisher: Congreso de los Diputados · Datos Abiertos
+origin_base_url: https://www.congreso.es/es/opendata/votaciones
+mirror_name: CongresoAbierto (MarcoAnarmo/CongresoAbierto)
+mirror_repo: https://github.com/MarcoAnarmo/CongresoAbierto
+mirror_url: https://raw.githubusercontent.com/MarcoAnarmo/CongresoAbierto/main/data/congreso/votaciones-pleno.json
+mirror_license: MIT
+legislature: XV
+generated_at: '2026-10-05T13:47:46.103Z'
+fetched_at: '2026-12-06T22:46:41Z'
+sha256: 4dc674a029eed210e28e676c1007d93f99d654f5508f1e18a6b28a8e39cf9ecf
+bytes: 5167539
+votes_count: 2168
+date_min: '2023-09-19'
+date_max: '2026-09-30'
+caveats: Espejo público verificable (licencia MIT) de los ficheros JSON/XML oficiales
+  de congreso.es/webpublica/opendata/votaciones/, utilizado porque congreso.es bloquea
+  descargas automatizadas tras WAF Akamai. Cada votación conserva su URL oficial en
+  congreso.es.

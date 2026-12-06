@@ -35,6 +35,10 @@ try:
     from scripts.history_atlas import build_history_atlas
 except ImportError:
     build_history_atlas = None
+try:
+    from scripts.votes_atlas import build_votes_atlas
+except ImportError:
+    build_votes_atlas = None
 from scripts.timeline import build_snapshot_payload, generate_timeline
 
 OUT = ROOT / "site" / "src" / "data"
@@ -283,6 +287,13 @@ def build_all(root: Path = ROOT) -> dict:
         if history_atlas is not None:
             (out_dir / "history_atlas.json").write_text(
                 json.dumps(history_atlas, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
+
+    if build_votes_atlas is not None:
+        votes_atlas = build_votes_atlas(root)
+        if votes_atlas is not None:
+            (out_dir / "votes_atlas.json").write_text(
+                json.dumps(votes_atlas, ensure_ascii=False, indent=2), encoding="utf-8"
             )
 
     (out_dir / "summary.json").write_text(

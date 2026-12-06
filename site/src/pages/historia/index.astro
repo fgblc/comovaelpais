@@ -561,9 +561,14 @@ const compactPromisesJson = JSON.stringify(
                   </div>
                 )}
                 {e.id === 'sanchez' && totalPromises > 0 && (
-                  <a class="era-law-jump" href="#buscador-promesas">
-                    Ver {fmtDec(totalPromises, 0)} promesas Cumpliendo ↓
-                  </a>
+                  <div style="display:flex;flex-wrap:wrap;gap:.4rem">
+                    <a class="era-law-jump" href="#buscador-promesas">
+                      Ver {fmtDec(totalPromises, 0)} promesas ↓
+                    </a>
+                    <a class="era-law-jump" href="/votaciones/">
+                      2168 votaciones XV →
+                    </a>
+                  </div>
                 )}
               </div>
 
