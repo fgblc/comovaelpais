@@ -1,0 +1,17 @@
+schema_version: 1
+id: boe-73cc29a16e7d
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2001-23523
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2001-23523
+host: www.boe.es
+title: Ley 18/2001, de 12 de diciembre, General de Estabilidad Presupuestaria.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 73cc29a16e7d28e94d5fd57cbf7df2decedb5ccd17a853cefd9ca35ff297e0d6
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 16bf28ae57295de0527fc53ab12a182cc440f04e6fb5313f3837cb1a01e725c9
+bytes: 66478
+raw_file: raw

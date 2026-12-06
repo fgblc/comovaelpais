@@ -31,6 +31,10 @@ try:
     from scripts.macro_atlas import build_macro_atlas
 except ImportError:
     build_macro_atlas = None
+try:
+    from scripts.history_atlas import build_history_atlas
+except ImportError:
+    build_history_atlas = None
 from scripts.timeline import build_snapshot_payload, generate_timeline
 
 OUT = ROOT / "site" / "src" / "data"
@@ -273,6 +277,13 @@ def build_all(root: Path = ROOT) -> dict:
         (out_dir / "macro_atlas.json").write_text(
             json.dumps(macro_atlas, ensure_ascii=False, indent=2), encoding="utf-8"
         )
+
+    if build_history_atlas is not None:
+        history_atlas = build_history_atlas(root, buckets["indicators"], buckets["observations"])
+        if history_atlas is not None:
+            (out_dir / "history_atlas.json").write_text(
+                json.dumps(history_atlas, ensure_ascii=False, indent=2), encoding="utf-8"
+            )
 
     (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"

@@ -1,0 +1,21 @@
+id: historia-macro-ocde-1982-2025
+schema_version: 1
+kind: indicator
+status: verified
+nombre: Serie macroeconómica histórica de España (OCDE, 1982–2025)
+unidad: '% anual'
+definicion: Series macroeconómicas anuales homogéneas de España entre 1982 y 2025
+  (crecimiento real del PIB, tasa de paro, inflación del consumo privado, gasto público,
+  déficit, deuda bruta OCDE y ahorro de hogares). OCDE Economic Outlook.
+fuente_id: ocde
+serie: OECD.ECO.MAD,DSD_EO@DF_EO (ESP, 1982–2025)
+frecuencia: anual
+chapter: historia
+vintage_policy: Cada edición histórica del Economic Outlook de la OCDE se archiva
+  como nueva observación inmutable.
+territory_ids:
+- ES
+created_at: '2026-12-06T18:26:26Z'
+caveats: Serie anual armonizada OCDE Economic Outlook para permitir comparación continua
+  entre 1982 y 2025 con la misma metodología; la deuda bruta OCDE (GGFLQ) difiere
+  unos puntos del criterio Maastricht.

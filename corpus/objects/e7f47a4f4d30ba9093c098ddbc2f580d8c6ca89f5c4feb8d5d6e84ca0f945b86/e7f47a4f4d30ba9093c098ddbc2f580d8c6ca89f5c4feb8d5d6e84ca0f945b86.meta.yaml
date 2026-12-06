@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-e7f47a4f4d30
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2000-7840
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2000-7840
+host: www.boe.es
+title: Real Decreto 555/2000, de 26 de abril, por el que se nombra Presidente del
+  Gobierno a don José María Aznar López.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: e7f47a4f4d30ba9093c098ddbc2f580d8c6ca89f5c4feb8d5d6e84ca0f945b86
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 5298760686e6852c961590a24b62060dd76f460ff7a752d43919a3fa74025348
+bytes: 2545
+raw_file: raw

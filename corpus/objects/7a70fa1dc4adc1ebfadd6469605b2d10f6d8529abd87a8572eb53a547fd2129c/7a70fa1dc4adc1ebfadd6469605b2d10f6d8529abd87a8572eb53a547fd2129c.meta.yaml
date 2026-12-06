@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-7a70fa1dc4ad
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-6855
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-6855
+host: www.boe.es
+title: Real Decreto 552/2004, de 16 de abril, por el que se nombra Presidente del
+  Gobierno a don José Luis Rodríguez Zapatero.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 7a70fa1dc4adc1ebfadd6469605b2d10f6d8529abd87a8572eb53a547fd2129c
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 81737c3c038b3daffc4173bf594f6ea66a225a69bb46fa5b775dfcd541e2c159
+bytes: 2376
+raw_file: raw

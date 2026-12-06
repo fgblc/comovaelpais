@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-0e9169fd2a2f
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-21760
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-21760
+host: www.boe.es
+title: Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral
+  contra la Violencia de Género.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 0e9169fd2a2fa712c4be0ddefec54d0b3f97fe7fe23218079fcc48e7a89cbc44
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: fb931fb88bd371e220c6470f0fc14a568bbccd9025197a655db737e8a3b135a8
+bytes: 378985
+raw_file: raw

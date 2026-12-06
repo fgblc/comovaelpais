@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-3223a1a7bc21
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2021-21788
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2021-21788
+host: www.boe.es
+title: Real Decreto-ley 32/2021, de 28 de diciembre, de medidas urgentes para la reforma
+  laboral, la garantía de la estabilidad en el empleo y la transformación del mercado
+  de trabajo.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 3223a1a7bc2146efe9d065e348bf1593b77d93aafd5ba01af4c2aebdd64539d3
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 580b682c0e56fb0dc0015c79324d213b408d904bc8a8b7cf50fdd6ca8b5faaf8
+bytes: 262702
+raw_file: raw

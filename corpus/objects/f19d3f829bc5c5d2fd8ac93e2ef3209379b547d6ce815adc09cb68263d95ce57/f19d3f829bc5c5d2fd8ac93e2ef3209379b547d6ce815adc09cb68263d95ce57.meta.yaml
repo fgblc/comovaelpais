@@ -1,0 +1,17 @@
+schema_version: 1
+id: boe-f19d3f829bc5
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-10499
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-10499
+host: www.boe.es
+title: Ley 14/1986, de 25 de abril, General de Sanidad
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: f19d3f829bc5c5d2fd8ac93e2ef3209379b547d6ce815adc09cb68263d95ce57
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 8313b403b43c45630cfebb47d3a5d916e0ef67ac22707a90d7a1e244d364f159
+bytes: 450690
+raw_file: raw

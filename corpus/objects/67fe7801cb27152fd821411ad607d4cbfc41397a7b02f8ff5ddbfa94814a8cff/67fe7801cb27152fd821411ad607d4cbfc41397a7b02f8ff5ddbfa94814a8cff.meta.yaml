@@ -1,0 +1,17 @@
+schema_version: 1
+id: boe-67fe7801cb27
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-12203
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-12203
+host: www.boe.es
+title: Ley 12/2023, de 24 de mayo, por el derecho a la vivienda.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 67fe7801cb27152fd821411ad607d4cbfc41397a7b02f8ff5ddbfa94814a8cff
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 65490e4bc66a01442dfc6a077597dadbf386d8af67b7ee89001f664196ea592b
+bytes: 322102
+raw_file: raw

@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-ec1e694601dc
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1982-31635
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1982-31635
+host: www.boe.es
+title: Real Decreto 3285/1982, de 1 de diciembre, por el que se nombra Presidente
+  del Gobierno a don Felipe González Márquez.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: ec1e694601dc01be1943e315976a345e60084cbeacc68a70f45781cbc25b385a
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: bc62e7ac06c0d4ff946e2c1c9c84cc0a7fe0c4c726715e63e815daf6a81df4dc
+bytes: 1654
+raw_file: raw

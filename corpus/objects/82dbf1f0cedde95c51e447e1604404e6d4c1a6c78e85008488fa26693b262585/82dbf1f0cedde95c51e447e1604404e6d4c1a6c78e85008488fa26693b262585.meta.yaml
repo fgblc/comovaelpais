@@ -1,0 +1,17 @@
+schema_version: 1
+id: boe-82dbf1f0cedd
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1990-24172
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1990-24172
+host: www.boe.es
+title: Ley Orgánica 1/1990, de 3 de octubre, de Ordenación General del Sistema Educativo.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 82dbf1f0cedde95c51e447e1604404e6d4c1a6c78e85008488fa26693b262585
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 5b235331039c1ddf1b0e666c84bf6ed66b45cadb2754605ebdec5d7cbe13b640
+bytes: 215818
+raw_file: raw

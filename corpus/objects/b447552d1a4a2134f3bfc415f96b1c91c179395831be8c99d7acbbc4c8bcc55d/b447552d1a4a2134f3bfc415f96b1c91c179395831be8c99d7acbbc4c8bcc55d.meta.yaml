@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-b447552d1a4a
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-15210
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-15210
+host: www.boe.es
+title: Reforma del artículo 135 de la Constitución Española, de 27 de septiembre de
+  2011.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: b447552d1a4a2134f3bfc415f96b1c91c179395831be8c99d7acbbc4c8bcc55d
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 5fe7476953d178dbd59b7daa4b38a121054b9337d4b9a8fbeddda174d07eb043
+bytes: 42084
+raw_file: raw

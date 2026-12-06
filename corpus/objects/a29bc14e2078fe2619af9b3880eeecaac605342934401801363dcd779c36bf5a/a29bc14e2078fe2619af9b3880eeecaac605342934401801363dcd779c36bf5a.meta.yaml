@@ -1,0 +1,17 @@
+schema_version: 1
+id: ocde-a29bc14e2078
+url: https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO/ESP.GDPV_ANNPCT+GDPVD_CAP+PCP_YTYPCT+CPIH_YTYPCT+UNR+GGFLQ+YPGTQ+NLGQ+SRATIO.A?startPeriod=1982&endPeriod=2025&format=jsondata
+final_url: https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO/ESP.GDPV_ANNPCT+GDPVD_CAP+PCP_YTYPCT+CPIH_YTYPCT+UNR+GGFLQ+YPGTQ+NLGQ+SRATIO.A?startPeriod=1982&endPeriod=2025&format=jsondata
+host: sdmx.oecd.org
+title: OCDE Economic Outlook · Serie histórica de España (1982–2025)
+publisher: OCDE
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: a29bc14e2078fe2619af9b3880eeecaac605342934401801363dcd779c36bf5a
+content_file: text
+content_type: application/vnd.sdmx.data+json
+source_id: ocde
+parser_version: raw_json:v1
+text_sha256: a29bc14e2078fe2619af9b3880eeecaac605342934401801363dcd779c36bf5a
+bytes: 23912
+raw_file: raw

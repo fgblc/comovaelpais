@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-01cfb37bb832
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2006-21990
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2006-21990
+host: www.boe.es
+title: Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y Atención
+  a las personas en situación de dependencia.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 01cfb37bb83279fb6aca1cd9e1bdbbc9d79582d6cafbb62aa7066361b22999fb
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 9bb3efaffb555e297a0cb780330afaa2163bca2a2703740c81f658f4ec563530
+bytes: 184834
+raw_file: raw

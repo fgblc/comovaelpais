@@ -1,0 +1,17 @@
+schema_version: 1
+id: boe-431c268a5cf5
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1998-8788
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1998-8788
+host: www.boe.es
+title: Ley 6/1998, de 13 de abril, sobre régimen del suelo y valoraciones.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 431c268a5cf5caa3011527a1b335584a9460d7e3312c3a9143daa437b0a10fd8
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: a49a9332b29270bd4d560e4590e944f5a8e2880142cfb2af4d899c254a9ea5a7
+bytes: 71403
+raw_file: raw

@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-44706775f0e4
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-6967
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-6967
+host: www.boe.es
+title: Real Decreto-ley 2/2023, de 16 de marzo, de medidas urgentes para la ampliación
+  de derechos de los pensionistas, la reducción de la brecha de género y el establecimiento
+  de un nuevo marco de sostenibilidad del sistema público de pensiones.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 44706775f0e474eedab09443f40210bf84063bf9e45019af0246afd72209b09f
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 2c9ac19cfae1a653ce86f84ce91786d0a25f33f0fcc30fbc31b6fc1789461049
+bytes: 250515
+raw_file: raw

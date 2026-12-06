@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-46e51180949f
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-9110
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-9110
+host: www.boe.es
+title: Ley 3/2012, de 6 de julio, de medidas urgentes para la reforma del mercado
+  laboral.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 46e51180949ffcb5ea5421ebd19b2903d37d7582e15ee33e3866fbe37c3132e5
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 73e0ff1f5364972a6a2ca1196e697dbc8da0ce98b2f89c9ee8eecbfdd2bd26db
+bytes: 426325
+raw_file: raw

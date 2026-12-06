@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-1e575e8c5c9a
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-6470
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-6470
+host: www.boe.es
+title: Real Decreto 431/2008, de 11 de abril, por el que se nombra Presidente del
+  Gobierno a don José Luis Rodríguez Zapatero.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 1e575e8c5c9a60c31d506ceeb346a07e5e8a740acf63238f73e531397411867f
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 11a9a330dca6fa63fc2f6b45f3d73d7ee88492aa293d4608766901017e82e308
+bytes: 2298
+raw_file: raw

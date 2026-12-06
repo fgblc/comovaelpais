@@ -1,0 +1,431 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<documento fecha_actualizacion="20251218222601">
+  <metadatos>
+    <identificador>BOE-A-2005-11364</identificador>
+    <origen_legislativo codigo="1">Estatal</origen_legislativo>
+    <departamento codigo="7723">Jefatura del Estado</departamento>
+    <rango codigo="1300">Ley</rango>
+    <fecha_disposicion>20050701</fecha_disposicion>
+    <numero_oficial>13/2005</numero_oficial>
+    <titulo>Ley 13/2005, de 1 de julio, por la que se modifica el Código Civil en materia de derecho a contraer matrimonio.</titulo>
+    <diario codigo="BOE">Boletín Oficial del Estado</diario>
+    <fecha_publicacion>20050702</fecha_publicacion>
+    <diario_numero>157</diario_numero>
+    <seccion>1</seccion>
+    <subseccion/>
+    <pagina_inicial>23632</pagina_inicial>
+    <pagina_final>23634</pagina_final>
+    <suplemento_pagina_inicial/>
+    <suplemento_pagina_final/>
+    <url_pdf>https://www.boe.es/boe/dias/2005/07/02/pdfs/A23632-23634.pdf</url_pdf>
+    <url_epub/>
+    <url_pdf_catalan>/boe_catalan/dias/2005/07/16/pdfs/A01889-01892.pdf</url_pdf_catalan>
+    <url_pdf_euskera/>
+    <url_pdf_gallego>/boe_gallego/dias/2005/07/16/pdfs/A01043-01045.pdf</url_pdf_gallego>
+    <url_pdf_valenciano>/boe_valenciano/dias/2005/09/01/pdfs/A00322-00324.pdf</url_pdf_valenciano>
+    <estatus_legislativo>L</estatus_legislativo>
+    <fecha_vigencia>20050703</fecha_vigencia>
+    <estatus_derogacion>N</estatus_derogacion>
+    <fecha_derogacion/>
+    <judicialmente_anulada>N</judicialmente_anulada>
+    <fecha_anulacion/>
+    <vigencia_agotada>N</vigencia_agotada>
+    <estado_consolidacion codigo="0"/>
+    <letra_imagen>A</letra_imagen>
+    <suplemento_letra_imagen/>
+    <url_eli>https://www.boe.es/eli/es/l/2005/07/01/13</url_eli>
+  </metadatos>
+  <metadata-eli>
+    <rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:eli="http://data.europa.eu/eli/ontology#">
+      <eli:LegalResource rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13">
+        <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+        <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/l"/>
+        <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2005-11364</eli:id_local>
+        <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-07-01</eli:date_document>
+        <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">13</eli:number>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/97"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/880"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/2456"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3690"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4900"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4925"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5426"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5955"/>
+        <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6802"/>
+        <eli:has_member>
+          <eli:LegalResource rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof">
+            <eli:jurisdiction rdf:resource="http://www.elidata.es/mdr/authority/jurisdiction/1/es"/>
+            <eli:type_document rdf:resource="http://www.elidata.es/mdr/authority/resource-type/1/l"/>
+            <eli:id_local rdf:datatype="http://www.w3.org/2001/XMLSchema#string">BOE-A-2005-11364</eli:id_local>
+            <eli:date_document rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-07-01</eli:date_document>
+            <eli:number rdf:datatype="http://www.w3.org/2001/XMLSchema#string">13</eli:number>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/97"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/880"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/2456"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/3690"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4900"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/4925"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5426"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/5955"/>
+            <eli:is_about rdf:resource="https://www.boe.es/legislacion/eli/materias/6802"/>
+            <eli:version rdf:resource="http://www.elidata.es/mdr/authority/version/dof"/>
+            <eli:is_member_of rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13"/>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof/spa">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/spa"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Ley 13/2005, de 1 de julio, por la que se modifica el Código Civil en materia de derecho a contraer matrimonio.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-07-02</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof/spa/html">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/text/html"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof/spa/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof/spa/xml">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/xml"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13/dof/spa"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof/cat">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/cat"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">LLEI 13/2005, d'1 de juliol, per la qual es modifica el Codi civil en matèria de dret a contreure matrimoni.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-07-16</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof/cat/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13/dof/cat"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof/glg">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/glg"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">LEI 13/2005, do 1 de xullo, pola que se modifica o Código civil en materia de dereito a contraer matrimonio.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-07-16</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof/glg/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13/dof/glg"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+            <eli:is_realized_by>
+              <eli:LegalExpression rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof/vci">
+                <eli:language rdf:resource="http://www.elidata.es/mdr/authority/language/vci"/>
+                <eli:title rdf:datatype="http://www.w3.org/2001/XMLSchema#string">LLEI 13/2005, d'1 de juliol, per la qual es modifica el Codi Civil en matèria de dret a contraure matrimoni.</eli:title>
+                <eli:publisher_agent rdf:resource="https://www.boe.es"/>
+                <eli:date_publication rdf:datatype="http://www.w3.org/2001/XMLSchema#date">2005-09-01</eli:date_publication>
+                <eli:realizes rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13/dof"/>
+                <eli:is_embodied_by>
+                  <eli:Format rdf:about="https://www.boe.es/eli/es/l/2005/07/01/13/dof/vci/pdf">
+                    <eli:format rdf:resource="http://www.iana.org/assignments/media-types/application/pdf"/>
+                    <eli:embodies rdf:resource="https://www.boe.es/eli/es/l/2005/07/01/13/dof/vci"/>
+                  </eli:Format>
+                </eli:is_embodied_by>
+              </eli:LegalExpression>
+            </eli:is_realized_by>
+          </eli:LegalResource>
+        </eli:has_member>
+      </eli:LegalResource>
+    </rdf:RDF>
+  </metadata-eli>
+  <analisis>
+    <materias>
+      <materia codigo="97" orden="">Adopción</materia>
+      <materia codigo="880" orden="">Código Civil</materia>
+      <materia codigo="2456" orden="">Derechos civiles</materia>
+      <materia codigo="3690" orden="">Filiación</materia>
+      <materia codigo="4900" orden="">Matrimonio</materia>
+      <materia codigo="4925" orden="">Menores</materia>
+      <materia codigo="5426" orden="">Patria potestad</materia>
+      <materia codigo="5955" orden="">Registro Civil</materia>
+      <materia codigo="6802" orden="">Sucesiones</materia>
+    </materias>
+    <notas/>
+    <referencias>
+      <anteriores>
+        <anterior referencia="BOE-A-1957-7537" orden="2015">
+          <palabra codigo="270">MODIFICA</palabra>
+          <texto>el art. 46, 48 y 53 Ley del Registro Civil, de 8 de junio de 1957 (Gazeta)</texto>
+        </anterior>
+        <anterior referencia="BOE-A-1889-4763" orden="2015">
+          <palabra codigo="270">MODIFICA</palabra>
+          <texto>los arts. 44, 66, 67, 154, 160, 164, 175, 178, 637, 1323, 1344, 1348, 1351, 1361, 1365, 1404 y 1458 del Código Civil de 24 de julio de 1889 (Gazeta)</texto>
+        </anterior>
+      </anteriores>
+      <posteriores>
+        <posterior referencia="BOE-A-2005-13609" orden="">
+          <palabra codigo="402">SE INTERPRETA</palabra>
+          <texto>los aspectos relativos al derecho internacional privado: por Resolución de 29 de julio de 2005</texto>
+        </posterior>
+        <posterior referencia="BOE-A-2006-3764" orden="">
+          <palabra codigo="440">SE DICTA DE CONFORMIDAD</palabra>
+          <texto>, sobre modelos de asientos y certificaciones del Registro Civil y del Libro de Familia: Orden JUS/568/2006, de 8 de febrero</texto>
+        </posterior>
+        <posterior referencia="BOE-A-2012-14602" orden="">
+          <palabra codigo="470">SE DECLARA</palabra>
+          <texto>Recurso 6864/2005, la desestimación, por Sentencia 198/2012, de 6 de noviembre</texto>
+        </posterior>
+      </posteriores>
+    </referencias>
+    <alertas>
+      <alerta codigo="110" orden="">Derecho Civil</alerta>
+    </alertas>
+  </analisis>
+  <texto>
+    <p class="RBC_RED_CENTRO">
+JUAN CARLOS I
+REY DE ESPAÑA
+</p>
+    <p class="ATEXTO_BLANCO_4">
+A todos los que la presente vieren y entendieren.
+</p>
+    <p class="ATEXTO_NORMAL">
+Sabed: Que las Cortes Generales han aprobado y Yo vengo en sancionar la siguiente ley.
+</p>
+    <p class="RBC_RED_CENTRO">
+I
+</p>
+    <p class="ATEXTO_BLANCO_4">
+La relación y convivencia de pareja, basada en el afecto, es expresión genuina de la naturaleza humana y constituye cauce destacado para el desarrollo de la personalidad, que nuestra Constitución establece como uno de los fundamentos del orden político y la paz social. En consonancia con ello, una manifestación señalada de esta relación, como es el matrimonio, viene a ser recogida por la Constitución, en su artículo 32, y considerada, en términos de nuestra jurisprudencia constitucional, como una institución jurídica de relevancia social que permite realizar la vida en común de la pareja.
+</p>
+    <p class="ATEXTO_NORMAL">
+Esta garantía constitucional del matrimonio tiene como consecuencia que el legislador no podrá desconocer la institución, ni dejar de regularla de conformidad con los valores superiores del ordenamiento jurídico, y con su carácter de derecho de la persona con base en la Constitución. Será la ley que desarrolle este derecho, dentro del margen de opciones abierto por la Constitución, la que, en cada momento histórico y de acuerdo con sus valores dominantes, determinará la capacidad exigida para contraer matrimonio, así como su contenido y régimen jurídico.
+La regulación del matrimonio en el derecho civil contemporáneo ha reflejado los modelos y valores dominantes en las sociedades europeas y occidentales. Su origen radica en el Código Civil francés de 1804, del que innegablemente trae causa el español de 1889. En este contexto, el matrimonio se ha configurado como una institución, pero también como una relación jurídica que tan sólo ha podido establecerse entre personas de distinto sexo; de hecho, en tal diferencia de sexo se ha encontrado tradicionalmente uno de los fundamentos del reconocimiento de la institución por el derecho del Estado y por el derecho canónico. Por ello, los códigos de los dos últimos siglos, reflejando la mentalidad dominante, no precisaban prohibir, ni siquiera referirse, al matrimonio entre personas del mismo sexo, pues la relación entre ellas en forma alguna se consideraba que pudiera dar lugar a una relación jurídica matrimonial.
+Pero tampoco en forma alguna cabe al legislador ignorar lo evidente: que la sociedad evoluciona en el modo de conformar y reconocer los diversos modelos de convivencia, y que, por ello, el legislador puede, incluso debe, actuar en consecuencia, y evitar toda quiebra entre el Derecho y los valores de la sociedad cuyas relaciones ha de regular. En este sentido, no cabe duda de que la realidad social española de nuestro tiempo deviene mucho más rica, plural y dinámica que la sociedad en que surge el Código Civil de 1889. La convivencia como pareja entre personas del mismo sexo basada en la afectividad ha sido objeto de reconocimiento y aceptación social creciente, y ha superado arraigados prejuicios y estigmatizaciones. Se admite hoy sin dificultad que esta convivencia en pareja es un medio a través del cual se desarrolla la personalidad de un amplio número de personas, convivencia mediante la cual se prestan entre sí apoyo emocional y económico, sin más trascendencia que la que tiene lugar en una estricta relación privada, dada su, hasta ahora, falta de reconocimiento formal por el Derecho.
+Esta percepción no sólo se produce en la sociedad española, sino también en ámbitos más amplios, como se refleja en la Resolución del Parlamento Europeo, de 8 de febrero de 1994, en la que expresamente se pide a la Comisión Europea que presente una propuesta de recomendación a los efectos de poner fin a la prohibición de contraer matrimonio a las parejas del mismo sexo, y garantizarles los plenos derechos y beneficios del matrimonio.
+</p>
+    <p class="RBC_RED_CENTRO">
+II
+</p>
+    <p class="ATEXTO_BLANCO_4">
+La Historia evidencia una larga trayectoria de discriminación basada en la orientación sexual, discriminación que el legislador ha decidido remover. El establecimiento de un marco de realización personal que permita que aquellos que libremente adoptan una opción sexual y afectiva por personas de su mismo sexo puedan desarrollar su personalidad y sus derechos en condiciones de igualdad se ha convertido en exigencia de los ciudadanos de nuestro tiempo, una exigencia a la que esta ley trata de dar respuesta.
+</p>
+    <p class="ATEXTO_NORMAL">
+Ciertamente, la Constitución, al encomendar al legislador la configuración normativa del matrimonio, no excluye en forma alguna una regulación que delimite las relaciones de pareja de una forma diferente a la que haya existido hasta el momento, regulación que dé cabida a las nuevas formas de relación afectiva. Pero, además, la opción reflejada en esta ley tiene unos fundamentos constitucionales que deben ser tenidos en cuenta por el legislador. Así, la promoción de la igualdad efectiva de los ciudadanos en el libre desarrollo de su personalidad (artículos 9.2 y 10.1 de la Constitución), la preservación de la libertad en lo que a las formas de convivencia se refiere (artículo 1.1 de la Constitución) y la instauración de un marco de igualdad real en el disfrute de los derechos sin discriminación alguna por razón de sexo, opinión o cualquier otra condición personal o social (artículo 14 de la Constitución) son valores consagrados constitucionalmente cuya plasmación debe reflejarse en la regulación de las normas que delimitan el estatus del ciudadano, en una sociedad libre, pluralista y abierta.
+Desde esta perspectiva amplia, la regulación del matrimonio que ahora se instaura trata de dar satisfacción a una realidad palpable, cuyos cambios ha asumido la sociedad española con la contribución de los colectivos que han venido defendiendo la plena equiparación en derechos para todos con independencia de su orientación sexual, realidad que requiere un marco que determine los derechos y obligaciones de todos cuantos formalizan sus relaciones de pareja.
+En el contexto señalado, la ley permite que el matrimonio sea celebrado entre personas del mismo o distinto sexo, con plenitud e igualdad de derechos y obligaciones cualquiera que sea su composición. En consecuencia, los efectos del matrimonio, que se mantienen en su integridad respetando la configuración objetiva de la institución, serán únicos en todos los ámbitos con independencia del sexo de los contrayentes; entre otros, tanto los referidos a derechos y prestaciones sociales como la posibilidad de ser parte en procedimientos de adopción.
+Asimismo, se ha procedido a una imprescindible adaptación terminológica de los distintos artículos del Código Civil que se refieren o traen causa del matrimonio, así como de una serie de normas del mismo Código que contienen referencias explícitas al sexo de sus integrantes.
+En primer lugar, las referencias al marido y a la mujer se han sustituido por la mención a los cónyuges o a los consortes. En virtud de la nueva redacción del artículo 44 del Código Civil, la acepción jurídica de cónyuge o de consorte será la de persona casada con otra, con independencia de que ambas sean del mismo o de distinto sexo.
+Subsiste no obstante la referencia al binomio formado por el marido y la mujer en los artículos 116, 117 y 118 del Código, dado que los supuestos de hecho a que se refieren estos artículos sólo pueden producirse en el caso de matrimonios heterosexuales.
+Por otra parte, y como resultado de la disposición adicional primera de la presente ley, todas las referencias al matrimonio que se contienen en nuestro ordenamiento jurídico han de entenderse aplicables tanto al matrimonio de dos personas del mismo sexo como al integrado por dos personas de distinto sexo.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Artículo único. Modificación del Código Civil en materia de derecho a contraer matrimonio.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+El Código Civil se modifica en los siguientes tér-minos:
+Uno. Se añade un segundo párrafo al artículo 44, con la siguiente redacción:
+</p>
+    <p class="RBM_METIDO_NORMAL">
+«El matrimonio tendrá los mismos requisitos y efectos cuando ambos contrayentes sean del mismo o de diferente sexo.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Dos. El artículo 66 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 66.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+Los cónyuges son iguales en derechos y deberes.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Tres. El artículo 67 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 67.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+Los cónyuges deben respetarse y ayudarse mutuamente y actuar en interés de la familia.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Cuatro. El primer párrafo del artículo 154 queda redactado en los siguientes términos: 
+</p>
+    <p class="RBM_METIDO_NORMAL">
+«Los hijos no emancipados están bajo la potestad de sus progenitores.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Cinco. El primer párrafo del artículo 160 queda redactado en los siguientes términos: 
+</p>
+    <p class="RBM_METIDO_NORMAL">
+«Los progenitores, aunque no ejerzan la patria potestad, tienen el derecho de relacionarse con sus hijos menores, excepto con los adoptados por otro o conforme a lo dispuesto en resolución judicial.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Seis. El párrafo 2.º del artículo 164 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_NORMAL">
+«2.º Los adquiridos por sucesión en que uno o ambos de los que ejerzan la patria potestad hubieran sido justamente desheredados o no hubieran podido heredar por causa de indignidad, que serán administrados por la persona designada por el causante y, en su defecto y sucesivamente, por el otro progenitor o por un administrador judicial especialmente nombrado.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Siete. El apartado 4 del artículo 175 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_NORMAL">
+«4. Nadie puede ser adoptado por más de una persona, salvo que la adopción se realice conjunta o sucesivamente por ambos cónyuges. El matrimonio celebrado con posterioridad a la adopción permite al cónyuge la adopción de los hijos de su consorte. En caso de muerte del adoptante, o cuando el adoptante sufra la exclusión prevista en el artículo 179, es posible una nueva adopción del adoptado.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Ocho.  El apartado 2 del artículo 178 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_NORMAL">
+«2. Por excepción subsistirán los vínculos jurídicos con la familia del progenitor que, según el caso, corresponda: 
+1.º Cuando el adoptado sea hijo del cónyuge del adoptante, aunque el consorte hubiere fallecido.
+2.º Cuando sólo uno de los progenitores haya sido legalmente determinado, siempre que tal efecto hubiere sido solicitado por el adoptante, el adoptado mayor de doce años y el progenitor cuyo vínculo haya de persistir.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Nueve. El párrafo segundo del artículo 637 queda redactado en los siguientes términos: 
+</p>
+    <p class="RBM_METIDO_NORMAL">
+«Se exceptúan de esta disposición las donaciones hechas conjuntamente a ambos cónyuges, entre los cuales tendrá lugar aquel derecho, si el donante no hubiese dispuesto lo contrario.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Diez. El artículo 1.323 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 1.323.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+Los cónyuges podrán transmitirse por cualquier título bienes y derechos y celebrar entre sí toda clase de contratos.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Once. El artículo 1.344 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 1.344.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+Mediante la sociedad de gananciales se hacen comunes para los cónyuges las ganancias o beneficios obtenidos indistintamente por cualquiera de ellos, que les serán atribuidos por mitad al disolverse aquella.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Doce. El artículo 1.348 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 1.348.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+Siempre que pertenezca privativamente a uno de los cónyuges una cantidad o crédito pagadero en cierto número de años, no serán gananciales las sumas que se cobren en los plazos vencidos durante el matrimonio, sino que se estimarán capital de uno u otro cónyuge, según a quien pertenezca el crédito.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Trece. El artículo 1.351 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 1.351.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+Las ganancias obtenidas por cualquiera de los cónyuges en el juego o las procedentes de otras causas que eximan de la restitución pertenecerán a la sociedad de gananciales.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Catorce. El artículo 1.361 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 1.361.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+Se presumen gananciales los bienes existentes en el matrimonio mientras no se pruebe que pertenecen privativamente a uno de los dos cónyuges.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Quince. El párrafo 2.º del artículo 1.365 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_NORMAL">
+«2.º En el ejercicio ordinario de la profesión, arte u oficio o en la administración ordinaria de los propios bienes. Si uno de los cónyuges fuera comerciante, se estará a lo dispuesto en el Código de Comercio.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Dieciséis. El artículo 1.404 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 1.404.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+Hechas las deducciones en el caudal inventariado que prefijan los artículos anteriores, el remanente constituirá el haber de la sociedad de gananciales, que se dividirá por mitad entre los cónyuges o sus respectivos herederos.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Diecisiete. El artículo 1.458 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 1.458.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+Los cónyuges podrán venderse bienes recíprocamente.»
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional primera. Aplicación en el ordenamiento.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Las disposiciones legales y reglamentarias que contengan alguna referencia al matrimonio se entenderán aplicables con independencia del sexo de sus integrantes.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición adicional segunda. Modificación de la Ley de 8 de junio de 1957, sobre el Registro Civil.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Uno.  El artículo 46 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 46.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+La adopción, las modificaciones judiciales de capacidad, las declaraciones de concurso, ausencia o fallecimiento, los hechos relativos a la nacionalidad o vecindad y, en general, los demás inscribibles para los que no se establece especialmente que la inscripción se haga en otra Sección del Registro, se inscribirán al margen de la correspondiente inscripción de nacimiento.
+Cuantos hechos afectan a la patria potestad, salvo la muerte de los progenitores, se inscribirán al margen de la inscripción de nacimiento de los hijos.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Dos. El artículo 48 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 48.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+La filiación paterna o materna constará en la inscripción de nacimiento a su margen, por referencia a la inscripción de matrimonio de los padres o por inscripción del reconocimiento.»
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Tres. El artículo 53 queda redactado en los siguientes términos:
+</p>
+    <p class="RBM_METIDO_FRANCESA">
+«Artículo 53.
+</p>
+    <p class="RBM_METIDO_NORMAL">
+Las personas son designadas por su nombre y apellidos, correspondientes a ambos progenitores, que la Ley ampara frente a todos.»
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición final primera. Título competencial.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Esta ley se dicta al amparo de la competencia exclusiva del Estado en materia de legislación civil reconocida por el artículo 149.1.8.ª de la Constitución española sin perjuicio de la conservación, modificación y desarrollo por las Comunidades Autónomas de los derechos civiles, forales o especiales, allí donde existan y de las normas aprobadas por éstas en desarrollo de sus competencias en Derecho Civil.
+</p>
+    <p class="RBF_SFRANySIG_ARTICULO">
+Disposición final segunda. Entrada en vigor.
+</p>
+    <p class="ATEXTO_NORMAL">
+La presente ley entrará en vigor el día siguiente al de su publicación en el «Boletín Oficial del Estado».
+</p>
+    <p class="ATEXTO_BLANCO_6">
+Por tanto,
+</p>
+    <p class="ATEXTO_NORMAL">
+Mando a todos los españoles, particulares y autoridades, que guarden y hagan guardar esta ley.
+</p>
+    <p class="ATEXTO_BLANCO_4">
+Valencia, 1 de julio de 2005.
+</p>
+    <p class="RVD_FIRMA">
+JUAN CARLOS R.
+</p>
+    <p class="FIRMA_MINISTRO">
+El Presidente del Gobierno,
+JOSÉ LUIS RODRÍGUEZ ZAPATERO</p>
+  </texto>
+</documento>
