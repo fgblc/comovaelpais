@@ -1,0 +1,463 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readData } from '../../lib/data';
+
+interface PartyProfile {
+  group: string;
+  color: string;
+  votes: number;
+  pct_si: number;
+  pct_no: number;
+  pct_abst: number;
+  pct_win: number;
+  cohesion_pct: number;
+}
+interface KeyPair {
+  a: string;
+  b: string;
+  label: string;
+  pct: number;
+}
+interface VoteRec {
+  id: string;
+  fecha: string;
+  sesion: number;
+  cat: string;
+  tipo: string;
+  titulo: string;
+  resultado: string;
+  si: number;
+  no: number;
+  abst: number;
+  nv: number;
+  fuente_url: string;
+  pdf_url: string;
+  grupos: Record<string, [string, number, number, number]>;
+}
+interface VotesAtlas {
+  legislature: string;
+  date_min: string;
+  date_max: string;
+  total_votes: number;
+  approved: number;
+  rejected: number;
+  audited_exact: number;
+  categories: Record<string, number>;
+  groups: string[];
+  group_colors: Record<string, string>;
+  profiles: PartyProfile[];
+  alignment: Record<string, Record<string, number>>;
+  key_pairs: KeyPair[];
+  source: {
+    origin_publisher: string;
+    origin_url: string;
+    mirror_name: string;
+    mirror_repo: string;
+    mirror_license: string;
+    generated_at: string;
+    sha256: string;
+    caveats: string;
+  };
+  votes: VoteRec[];
+}
+
+const va = readData<VotesAtlas | null>('votes_atlas', null);
+
+function fmtDec(v: number, digits = 1): string {
+  return new Intl.NumberFormat('es-ES', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(v);
+}
+
+function heatBg(pct: number): string {
+  if (pct >= 80) return 'rgba(29, 66, 104, 0.28)';
+  if (pct >= 65) return 'rgba(29, 66, 104, 0.18)';
+  if (pct >= 50) return 'rgba(29, 66, 104, 0.10)';
+  if (pct >= 35) return 'rgba(29, 66, 104, 0.04)';
+  return 'transparent';
+}
+
+const shortGroup: Record<string, string> = {
+  PSOE: 'PSOE',
+  SUMAR: 'Sumar',
+  ERC: 'ERC',
+  'EH Bildu': 'Bildu',
+  PNV: 'PNV',
+  Junts: 'Junts',
+  Mixto: 'Mixto',
+  PP: 'PP',
+  VOX: 'Vox',
+};
+
+const groups = va?.groups ?? [];
+const votes = va?.votes ?? [];
+const psoePpPct = va?.alignment?.PSOE?.PP ?? 0;
+
+// Compact JSON payload for instant client-side filtering across all 2,168 votes
+const compactVotesJson = JSON.stringify(
+  votes.map((v) => [
+    v.id,
+    v.fecha,
+    v.sesion,
+    v.cat,
+    v.tipo,
+    v.titulo,
+    v.resultado,
+    v.si,
+    v.no,
+    v.abst,
+    v.fuente_url,
+    v.pdf_url,
+    groups.map((g) => v.grupos[g] ?? ['NV', 0, 0, 0]),
+  ])
+).replace(/</g, '\\u003c');
+---
+<BaseLayout title="Votaciones del Congreso" description="Las 2168 votaciones nominales del Pleno del Congreso de los Diputados (XV Legislatura) grupo por grupo: matriz de coincidencia, disciplina de voto y buscador completo." hideTitle={true} wide={true}>
+  <section class="ind-intro" style="border-bottom:0;padding-bottom:1.1rem">
+    <p class="sb-kicker" style="margin-bottom:.6rem">
+      <span class="sb-kicker-dot sb-kicker-dot-live" aria-hidden="true"></span>
+      Congreso de los Diputados · {va?.legislature ?? 'XV'} Legislatura ({va?.date_min?.slice(0, 4) ?? '2023'}–{va?.date_max?.slice(0, 4) ?? '2026'}) · {va ? fmtDec(va.total_votes, 0) : '0'} votaciones nominales
+    </p>
+    <h1>Cómo vota cada partido en el Congreso.</h1>
+    <p class="lead">
+      Todas las votaciones nominales del Pleno del Congreso en la <strong>{va?.legislature ?? 'XV'} Legislatura</strong> ({va?.date_min} a {va?.date_max}): cuántas veces coincide cada grupo con el resto, su disciplina interna y qué votó exactamente cada partido en cada ley, Real Decreto-ley o moción.
+    </p>
+  </section>
+
+  {va && (
+    <>
+      <p class="promise-note">
+        <strong>Trazabilidad de origen:</strong> datos nominales oficiales de <a href={va.source.origin_url} target="_blank" rel="noopener noreferrer">Congreso de los Diputados · Datos Abiertos ↗</a> archivados mediante el espejo público con licencia {va.source.mirror_license} <a href={va.source.mirror_repo} target="_blank" rel="noopener noreferrer">{va.source.mirror_name} ↗</a> (SHA-256 <code>{va.source.sha256.slice(0, 12)}</code>; suma de votos por grupo auditada exacta en <strong>{fmtDec(va.audited_exact, 0)} de {fmtDec(va.total_votes, 0)}</strong> votaciones). Cada votación conserva su enlace directo al JSON y PDF oficial en <code>congreso.es</code>.
+      </p>
+
+      <!-- 1. STORY STRIP: PARTY PAIR COINCIDENCE ACROSS ALL 2,168 VOTES -->
+      <article class="story-strip" style="margin-bottom:2rem">
+        <div class="story-body">
+          <div>
+            <p class="story-stat num" style="white-space:nowrap">{fmtDec(psoePpPct)}&nbsp;%</p>
+            <p class="story-copy">
+              <strong>Coincidencia de voto entre PSOE y PP en las {fmtDec(va.total_votes, 0)} votaciones del Pleno.</strong> El bloque de coalición (PSOE–Sumar) coincide el {fmtDec(va.alignment.PSOE.SUMAR)} % de las veces y el de oposición (PP–Vox) el {fmtDec(va.alignment.PP.VOX)} %.
+            </p>
+          </div>
+          <div class="story-viz">
+            <h2 class="story-viz-title">
+              <span>Con qué frecuencia votan exactamente lo mismo dos grupos parlamentarios</span>
+              <span class="story-viz-period">{fmtDec(va.total_votes, 0)} votaciones · XV Leg.</span>
+            </h2>
+            <div class="leg-mix-list">
+              {va.key_pairs.map((kp) => (
+                <div class="leg-mix-row" style="grid-template-columns:13.2rem minmax(0,1fr) 4.4rem">
+                  <span class="leg-mix-lbl">{kp.label}</span>
+                  <div class="leg-mix-track">
+                    <div style={`width:${kp.pct.toFixed(1)}%;background:${kp.a === 'PP' && kp.b === 'VOX' ? '#0055a4' : kp.a === 'PSOE' && kp.b === 'PP' ? '#5c616a' : '#1d4268'}`}></div>
+                  </div>
+                  <span class="leg-mix-val"><strong>{fmtDec(kp.pct)} %</strong></span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <details class="evidence">
+          <summary>Metodología de coincidencia y auditoría del archivo ({fmtDec(va.total_votes, 0)} votaciones · {va.approved} aprobadas · {va.rejected} rechazadas)</summary>
+          <div class="plate">
+            <p class="small">
+              Para cada votación y cada grupo parlamentario se calcula su postura mayoritaria (<strong>Sí</strong>, <strong>No</strong> o <strong>Abstención</strong>). Dos grupos coinciden cuando ambos emiten voto y su postura mayoritaria es idéntica. La matriz refleja exclusivamente resultados observados en el Pleno sin ponderación editorial.
+            </p>
+            <p class="small muted">{va.source.caveats}</p>
+          </div>
+        </details>
+      </article>
+
+      <!-- 2. 9x9 ALIGNMENT MATRIX + PER-PARTY PROFILE TABLE -->
+      <section class="vot-grid-2" aria-label="Matriz de coincidencia y perfil de voto por grupo">
+        <div class="vot-card">
+          <p class="ind-chapter-kicker" style="margin-bottom:.2rem">Matriz de bloques · % de voto idéntico</p>
+          <h2>Coincidencia 9 × 9 entre grupos</h2>
+          <p class="small muted" style="margin:0">Porcentaje de votaciones en que dos grupos adoptan la misma postura mayoritaria.</p>
+          <div class="vot-matrix-wrap">
+            <table class="vot-matrix">
+              <thead>
+                <tr>
+                  <th class="row-h">Grupo</th>
+                  {groups.map((g) => (
+                    <th>{shortGroup[g] ?? g}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {groups.map((g1) => (
+                  <tr>
+                    <th class="row-h">
+                      <span class="vot-dot" style={`background:${va.group_colors[g1]}`}></span>{shortGroup[g1] ?? g1}
+                    </th>
+                    {groups.map((g2) => {
+                      const val = va.alignment[g1]?.[g2] ?? 0;
+                      const isDiag = g1 === g2;
+                      return (
+                        <td class:list={[{ 'is-diag': isDiag }]} style={!isDiag ? `background:${heatBg(val)}` : undefined} title={`${g1} y ${g2}: ${fmtDec(val)} %`}>
+                          {isDiag ? '—' : fmtDec(val, 0)}
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="vot-card">
+          <p class="ind-chapter-kicker" style="margin-bottom:.2rem">Comportamiento parlamentario · XV Legislatura</p>
+          <h2>Perfil y disciplina de cada grupo</h2>
+          <p class="small muted" style="margin:0">Sentido mayoritario, % en el lado ganador y disciplina interna de voto.</p>
+          <div class="vot-matrix-wrap">
+            <table class="vot-prof-table">
+              <thead>
+                <tr>
+                  <th>Grupo</th>
+                  <th>Sí</th>
+                  <th>No</th>
+                  <th>Abst.</th>
+                  <th>Gana</th>
+                  <th>Disciplina</th>
+                </tr>
+              </thead>
+              <tbody>
+                {va.profiles.map((p) => (
+                  <tr>
+                    <td><span class="vot-dot" style={`background:${p.color}`}></span>{shortGroup[p.group] ?? p.group}</td>
+                    <td>{fmtDec(p.pct_si)}%</td>
+                    <td>{fmtDec(p.pct_no)}%</td>
+                    <td>{fmtDec(p.pct_abst)}%</td>
+                    <td><strong>{fmtDec(p.pct_win)}%</strong></td>
+                    <td>{fmtDec(p.cohesion_pct)}%</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FULL SEARCHABLE 2,168-VOTE EXPLORER -->
+      <section class="law-explorer" id="buscador-votaciones" aria-label="Buscador de las 2168 votaciones nominales del Congreso">
+        <div class="law-explorer-head">
+          <div>
+            <p class="ind-chapter-kicker" style="margin-bottom:.25rem">Archivo nominal completo · XV Legislatura</p>
+            <h2>Buscador de las {fmtDec(va.total_votes, 0)} votaciones del Pleno</h2>
+          </div>
+          <span class="story-viz-period">{va.categories.rdl ?? 0} RDL · {va.categories.ley ?? 0} Leyes · {va.categories.pnl ?? 0} PNL/Mociones</span>
+        </div>
+
+        <div class="vot-controls">
+          <input id="vot-q" type="search" placeholder="Buscar votación (ej. vivienda, pensiones, DANA, amnistía, impuesto, SMI)..." aria-label="Buscar votaciones por palabra clave" />
+          <select id="vot-cat" aria-label="Filtrar por tipo de votación">
+            <option value="all">Todos los tipos ({fmtDec(va.total_votes, 0)})</option>
+            <option value="rdl">Reales Decretos-ley ({va.categories.rdl ?? 0})</option>
+            <option value="ley">Leyes y Proyectos ({va.categories.ley ?? 0})</option>
+            <option value="pnl">PNL y Mociones ({va.categories.pnl ?? 0})</option>
+            <option value="otros">Otros asuntos ({va.categories.otros ?? 0})</option>
+          </select>
+          <select id="vot-res" aria-label="Filtrar por resultado">
+            <option value="all">Todos los resultados</option>
+            <option value="aprob">Aprobadas ({va.approved})</option>
+            <option value="rechaz">Rechazadas ({va.rejected})</option>
+          </select>
+          <select id="vot-stance" aria-label="Filtrar por alineamiento entre partidos">
+            <option value="all">Cualquier postura de partidos</option>
+            <option value="psoe_pp_same">PSOE y PP votaron igual</option>
+            <option value="psoe_lost">PSOE votó Sí y perdió</option>
+            <option value="junts_no">Junts votó No</option>
+            <option value="pp_vox_split">PP y Vox votaron distinto</option>
+            <option value="psoe_sumar_split">PSOE y Sumar votaron distinto</option>
+          </select>
+        </div>
+
+        <div class="law-count-bar">
+          <span id="vot-count">Mostrando {Math.min(20, votes.length)} de {fmtDec(va.total_votes, 0)} votaciones nominales</span>
+          <span>Espejo MIT SHA-256 <code>{va.source.sha256.slice(0, 12)}</code></span>
+        </div>
+
+        <div id="vot-results">
+          {votes.slice(0, 20).map((v) => {
+            const ok = v.resultado.toLowerCase().startsWith('aprob');
+            return (
+              <article class="vot-item">
+                <div class="vot-item-top">
+                  <span>{v.fecha} · Sesión {v.sesion}</span>
+                  <span class:list={['vot-res', ok ? 'is-ok' : 'is-no']}>{v.resultado}</span>
+                  <span><strong>{v.si}</strong> Sí · <strong>{v.no}</strong> No · {v.abst} Abst.</span>
+                  {v.pdf_url && <a class="era-boe-link" href={v.pdf_url} target="_blank" rel="noopener noreferrer">PDF Congreso ↗</a>}
+                  {v.fuente_url && <a class="era-boe-link" href={v.fuente_url} target="_blank" rel="noopener noreferrer">JSON oficial ↗</a>}
+                </div>
+                <p class="vot-item-title">{v.titulo}</p>
+                <p class="vot-item-tipo">{v.tipo}</p>
+                <div class="vot-pills">
+                  {groups.map((g) => {
+                    const st = v.grupos[g] ?? ['NV', 0, 0, 0];
+                    const code = st[0];
+                    const sym = code === 'S' ? 'Sí' : code === 'N' ? 'No' : code === 'A' ? 'Abst.' : 'NV';
+                    const cls = code === 'S' ? 'is-s' : code === 'N' ? 'is-n' : code === 'A' ? 'is-a' : 'is-nv';
+                    return (
+                      <span class={`vp ${cls}`} title={`${g}: ${st[1]} Sí, ${st[2]} No, ${st[3]} Abst.`}>
+                        {shortGroup[g] ?? g}: {sym}
+                      </span>
+                    );
+                  })}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <button class="law-more-btn" id="vot-more" type="button">Mostrar más votaciones</button>
+
+        <script type="application/json" id="congress-votes-data" set:html={compactVotesJson}></script>
+      </section>
+    </>
+  )}
+
+  <script>
+    const dataEl = document.getElementById('congress-votes-data');
+    if (dataEl && dataEl.textContent) {
+      type GroupTally = [string, number, number, number];
+      type CompactVote = [string, string, number, string, string, string, string, number, number, number, string, string, GroupTally[]];
+      const GROUPS = ['PSOE', 'Sumar', 'ERC', 'Bildu', 'PNV', 'Junts', 'Mixto', 'PP', 'Vox'];
+      const IDX_PSOE = 0;
+      const IDX_SUMAR = 1;
+      const IDX_JUNTS = 5;
+      const IDX_PP = 7;
+      const IDX_VOX = 8;
+
+      const all: CompactVote[] = JSON.parse(dataEl.textContent);
+      const qEl = document.getElementById('vot-q') as HTMLInputElement | null;
+      const catEl = document.getElementById('vot-cat') as HTMLSelectElement | null;
+      const resEl = document.getElementById('vot-res') as HTMLSelectElement | null;
+      const stanceEl = document.getElementById('vot-stance') as HTMLSelectElement | null;
+      const listEl = document.getElementById('vot-results');
+      const countEl = document.getElementById('vot-count');
+      const moreBtn = document.getElementById('vot-more') as HTMLButtonElement | null;
+
+      let limit = 20;
+      let filtered: CompactVote[] = all;
+      const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+      function render() {
+        if (!listEl || !countEl || !moreBtn) return;
+        const slice = filtered.slice(0, limit);
+        listEl.innerHTML = '';
+        const frag = document.createDocumentFragment();
+        for (const row of slice) {
+          const [, fecha, sesion, , tipo, titulo, resultado, si, no, abst, fuenteUrl, pdfUrl, gArr] = row;
+          const ok = resultado.toLowerCase().startsWith('aprob');
+
+          const art = document.createElement('article');
+          art.className = 'vot-item';
+
+          const top = document.createElement('div');
+          top.className = 'vot-item-top';
+
+          const sDate = document.createElement('span');
+          sDate.textContent = `${fecha} · Sesión ${sesion}`;
+
+          const sRes = document.createElement('span');
+          sRes.className = 'vot-res ' + (ok ? 'is-ok' : 'is-no');
+          sRes.textContent = resultado;
+
+          const sTot = document.createElement('span');
+          sTot.innerHTML = `<strong>${si}</strong> Sí · <strong>${no}</strong> No · ${abst} Abst.`;
+
+          top.append(sDate, sRes, sTot);
+
+          if (pdfUrl) {
+            const aPdf = document.createElement('a');
+            aPdf.className = 'era-boe-link';
+            aPdf.href = pdfUrl;
+            aPdf.target = '_blank';
+            aPdf.rel = 'noopener noreferrer';
+            aPdf.textContent = 'PDF Congreso ↗';
+            top.appendChild(aPdf);
+          }
+          if (fuenteUrl) {
+            const aJson = document.createElement('a');
+            aJson.className = 'era-boe-link';
+            aJson.href = fuenteUrl;
+            aJson.target = '_blank';
+            aJson.rel = 'noopener noreferrer';
+            aJson.textContent = 'JSON oficial ↗';
+            top.appendChild(aJson);
+          }
+
+          const pTitle = document.createElement('p');
+          pTitle.className = 'vot-item-title';
+          pTitle.textContent = titulo;
+
+          const pTipo = document.createElement('p');
+          pTipo.className = 'vot-item-tipo';
+          pTipo.textContent = tipo;
+
+          const pills = document.createElement('div');
+          pills.className = 'vot-pills';
+          for (let i = 0; i < GROUPS.length; i++) {
+            const st = gArr[i] || ['NV', 0, 0, 0];
+            const code = st[0];
+            const sym = code === 'S' ? 'Sí' : code === 'N' ? 'No' : code === 'A' ? 'Abst.' : 'NV';
+            const cls = code === 'S' ? 'is-s' : code === 'N' ? 'is-n' : code === 'A' ? 'is-a' : 'is-nv';
+            const sp = document.createElement('span');
+            sp.className = `vp ${cls}`;
+            sp.title = `${GROUPS[i]}: ${st[1]} Sí, ${st[2]} No, ${st[3]} Abst.`;
+            sp.textContent = `${GROUPS[i]}: ${sym}`;
+            pills.appendChild(sp);
+          }
+
+          art.append(top, pTitle, pTipo, pills);
+          frag.appendChild(art);
+        }
+        listEl.appendChild(frag);
+        countEl.textContent = `Mostrando ${slice.length} de ${filtered.length.toLocaleString('es-ES')} votaciones nominales`;
+        moreBtn.hidden = slice.length >= filtered.length;
+      }
+
+      function applyFilter() {
+        const q = norm((qEl?.value || '').trim());
+        const cat = catEl?.value || 'all';
+        const res = resEl?.value || 'all';
+        const stance = stanceEl?.value || 'all';
+        filtered = all.filter((row) => {
+          if (cat !== 'all' && row[3] !== cat) return false;
+          const rLow = row[6].toLowerCase();
+          if (res === 'aprob' && !rLow.startsWith('aprob')) return false;
+          if (res === 'rechaz' && !rLow.startsWith('rechaz')) return false;
+
+          const g = row[12];
+          const psoe = g[IDX_PSOE]?.[0] || 'NV';
+          const sumar = g[IDX_SUMAR]?.[0] || 'NV';
+          const junts = g[IDX_JUNTS]?.[0] || 'NV';
+          const pp = g[IDX_PP]?.[0] || 'NV';
+          const vox = g[IDX_VOX]?.[0] || 'NV';
+
+          if (stance === 'psoe_pp_same' && !(psoe !== 'NV' && psoe === pp)) return false;
+          if (stance === 'psoe_lost' && !(psoe === 'S' && rLow.startsWith('rechaz'))) return false;
+          if (stance === 'junts_no' && junts !== 'N') return false;
+          if (stance === 'pp_vox_split' && !(pp !== 'NV' && vox !== 'NV' && pp !== vox)) return false;
+          if (stance === 'psoe_sumar_split' && !(psoe !== 'NV' && sumar !== 'NV' && psoe !== sumar)) return false;
+
+          if (q && !norm(row[5]).includes(q) && !norm(row[4]).includes(q)) return false;
+          return true;
+        });
+        limit = 20;
+        render();
+      }
+
+      qEl?.addEventListener('input', applyFilter);
+      catEl?.addEventListener('change', applyFilter);
+      resEl?.addEventListener('change', applyFilter);
+      stanceEl?.addEventListener('change', applyFilter);
+      moreBtn?.addEventListener('click', () => {
+        limit += 30;
+        render();
+      });
+    }
+  </script>
+</BaseLayout>
