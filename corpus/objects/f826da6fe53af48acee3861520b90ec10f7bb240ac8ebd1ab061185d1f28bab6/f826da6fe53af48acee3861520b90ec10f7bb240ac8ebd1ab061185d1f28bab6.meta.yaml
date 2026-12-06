@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-f826da6fe53a
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1993-18045
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1993-18045
+host: www.boe.es
+title: Real Decreto 1106/1993, de 9 de julio, por el que se nombra Presidente del
+  Gobierno a don Felipe González Márquez.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: f826da6fe53af48acee3861520b90ec10f7bb240ac8ebd1ab061185d1f28bab6
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 9a6b1cfddc7d94a98cf5d7f75dd9cdb08bc6d5b26202020e966eee48e099777d
+bytes: 1650
+raw_file: raw

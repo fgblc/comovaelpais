@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-7e8c5cdf4f14
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1989-28901
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1989-28901
+host: www.boe.es
+title: Real Decreto 1452/1989, de 5 de diciembre, por el que se nombra Presidente
+  del Gobierno a don Felipe González Márquez.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 7e8c5cdf4f14894ddf6e091f239ff98242b4873dece193ee5af74e8ec7006d32
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: d8f7fb1dadfd9b69fe3d068dca125e014c06a66363193af021bc0a4316e7c6f6
+bytes: 1654
+raw_file: raw

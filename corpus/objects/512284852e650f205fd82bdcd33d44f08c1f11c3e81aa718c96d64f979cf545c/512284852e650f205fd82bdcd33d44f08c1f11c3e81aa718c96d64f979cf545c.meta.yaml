@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-512284852e65
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2016-9962
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2016-9962
+host: www.boe.es
+title: Real Decreto 414/2016, de 30 de octubre, por el que se nombra Presidente del
+  Gobierno a don Mariano Rajoy Brey.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 512284852e650f205fd82bdcd33d44f08c1f11c3e81aa718c96d64f979cf545c
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 80da8c9d9aea4c23b76d40313f4d9c0b3b502d2cf21ef943be37f2c8f0995ad8
+bytes: 2716
+raw_file: raw

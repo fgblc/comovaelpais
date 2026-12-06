@@ -1,0 +1,17 @@
+schema_version: 1
+id: boe-861f355bff11
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1998-29216
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1998-29216
+host: www.boe.es
+title: Ley 46/1998, de 17 de diciembre, sobre introducción del euro.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 861f355bff118e00fa92be8d7f10e3e12b68e2074507a43994179646d9993c38
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 2fe034328820ece2f88f499a5908d2d35923718448b2cde8277e1de56662b9a4
+bytes: 115030
+raw_file: raw

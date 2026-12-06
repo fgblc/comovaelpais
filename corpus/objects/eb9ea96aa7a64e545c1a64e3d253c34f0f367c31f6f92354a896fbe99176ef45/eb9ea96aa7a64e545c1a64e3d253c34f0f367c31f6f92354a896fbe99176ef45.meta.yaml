@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-eb9ea96aa7a6
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1996-9942
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1996-9942
+host: www.boe.es
+title: Real Decreto 757/1996, de 4 de mayo, por el que se nombra Presidente del Gobierno
+  a don José María Aznar López.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: eb9ea96aa7a64e545c1a64e3d253c34f0f367c31f6f92354a896fbe99176ef45
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 2ac7e2b44c9d46c8988213c2e154ca70d5fadea7b94bdef8980ebbbc066220b4
+bytes: 2396
+raw_file: raw

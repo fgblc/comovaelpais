@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-e38bedcf1702
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-5730
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-5730
+host: www.boe.es
+title: Ley Orgánica 2/2012, de 27 de abril, de Estabilidad Presupuestaria y Sostenibilidad
+  Financiera.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: e38bedcf170212c28463719b87c27dc0af7646003a6a80a2c6d2ed1da666e678
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: c4ff8bb46f9e13aa58f66ee15bfd16edf665b1628bff343f10ae802f16a9e48b
+bytes: 194773
+raw_file: raw

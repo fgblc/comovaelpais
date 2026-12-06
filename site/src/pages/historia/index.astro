@@ -1,0 +1,406 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { readData } from '../../lib/data';
+
+interface YearPoint {
+  year: number;
+  value: number;
+}
+interface StatBlock {
+  start: number | null;
+  start_year?: number;
+  end: number | null;
+  end_year?: number;
+  avg: number | null;
+  min: number | null;
+  max: number | null;
+  delta: number | null;
+  series: YearPoint[];
+}
+interface VoteDoc {
+  boe_id: string;
+  leg: string;
+  formula: string;
+  date: string;
+  title: string;
+  url: string;
+  sha256: string;
+}
+interface LawDoc {
+  boe_id: string;
+  label: string;
+  date: string;
+  year: string;
+  title: string;
+  url: string;
+  sha256: string;
+}
+interface Era {
+  id: string;
+  president: string;
+  party: string;
+  party_color: string;
+  band_tint: string;
+  period_label: string;
+  start_year: number;
+  end_year: number;
+  legislatures: string;
+  agenda: string[];
+  votes: VoteDoc[];
+  laws: LawDoc[];
+  economy: {
+    paro: StatBlock;
+    pib_real: StatBlock;
+    deuda: StatBlock;
+    inflacion: StatBlock;
+    deficit: StatBlock;
+    gasto: StatBlock;
+  };
+}
+interface HistoryAtlas {
+  span: string;
+  eras: Era[];
+  timeline: {
+    paro: YearPoint[];
+    pib_real: YearPoint[];
+    deuda: YearPoint[];
+    inflacion: YearPoint[];
+    deficit: YearPoint[];
+    gasto: YearPoint[];
+  };
+  oecd_source: {
+    publisher: string;
+    title: string;
+    url: string;
+    release_date: string;
+    sha256: string;
+    caveats: string;
+  };
+  boe_count: number;
+}
+
+const hist = readData<HistoryAtlas | null>('history_atlas', null);
+
+function fmtDec(v: number | null | undefined, digits = 1): string {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  return new Intl.NumberFormat('es-ES', {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(v);
+}
+
+function fmtPct(v: number | null | undefined): string {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  const sign = v < 0 ? '−' : '';
+  return `${sign}${fmtDec(Math.abs(v), 1)} %`;
+}
+
+function fmtSigned(v: number | null | undefined): string {
+  if (v === null || v === undefined || Number.isNaN(v)) return '—';
+  const sign = v > 0 ? '+' : v < 0 ? '−' : '';
+  return `${sign}${fmtDec(Math.abs(v), 1)} %`;
+}
+
+// Build wide 44-year (1982–2025) SVG chart with shaded presidency bands
+const W = 940;
+const H = 250;
+const padL = 52;
+const padR = 64;
+const padT = 32;
+const padB = 30;
+const plotW = W - padL - padR;
+const plotH = H - padT - padB;
+const minYr = 1982;
+const maxYr = 2025;
+const xForYr = (yr: number) => Number((padL + ((yr - minYr) / (maxYr - minYr)) * plotW).toFixed(1));
+
+function buildTimelineChart(points: YearPoint[], signed = false, zeroLine = false) {
+  if (!points.length) return null;
+  const vals = points.map((p) => p.value);
+  if (zeroLine) vals.push(0);
+  let lo = Math.min(...vals);
+  let hi = Math.max(...vals);
+  const pad = Math.max(1, (hi - lo) * 0.12);
+  lo = Math.floor((lo - pad) / 2) * 2;
+  hi = Math.ceil((hi + pad) / 2) * 2;
+  if (hi <= lo) hi = lo + 2;
+  const span = hi - lo;
+  const yFor = (v: number) => Number((padT + ((hi - v) / span) * plotH).toFixed(1));
+
+  const dots = points.map((p) => ({ x: xForYr(p.year), y: yFor(p.value), year: p.year, value: p.value }));
+  const line = dots.map((d) => `${d.x},${d.y}`).join(' ');
+  const mid = Number(((lo + hi) / 2).toFixed(1));
+  const fmt = (v: number) => (signed ? fmtSigned(v) : fmtPct(v));
+  const yTicks = [
+    { y: yFor(hi), label: fmt(hi) },
+    { y: yFor(mid), label: fmt(mid) },
+    { y: yFor(lo), label: fmt(lo) },
+  ];
+  const zeroY = zeroLine && 0 >= lo && 0 <= hi ? yFor(0) : null;
+  const first = dots[0];
+  const last = dots[dots.length - 1];
+  const peak = dots.reduce((a, b) => (b.value > a.value ? b : a), dots[0]);
+  return {
+    line,
+    dots,
+    yTicks,
+    zeroY,
+    first: { ...first, label: fmt(first.value) },
+    last: { ...last, label: fmt(last.value) },
+    peak: { ...peak, label: `${fmt(peak.value)} (${peak.year})` },
+  };
+}
+
+const METRICS = hist ? [
+  { id: 'paro', tab: 'Paro (%)', title: 'Tasa de paro en España por gobierno (1982–2025 · % población activa)', chart: buildTimelineChart(hist.timeline.paro, false, false) },
+  { id: 'deuda', tab: 'Deuda (% PIB)', title: 'Deuda pública bruta OCDE por gobierno (1982–2025 · % del PIB)', chart: buildTimelineChart(hist.timeline.deuda, false, false) },
+  { id: 'pib_real', tab: 'PIB real (%)', title: 'Crecimiento anual real del PIB por gobierno (1982–2025 · % anual)', chart: buildTimelineChart(hist.timeline.pib_real, true, true) },
+  { id: 'inflacion', tab: 'Inflación (%)', title: 'Inflación anual del consumo privado por gobierno (1982–2025 · %)', chart: buildTimelineChart(hist.timeline.inflacion, false, true) },
+  { id: 'deficit', tab: 'Déficit (% PIB)', title: 'Saldo fiscal público por gobierno (1982–2025 · % del PIB, negativo = déficit)', chart: buildTimelineChart(hist.timeline.deficit, true, true) },
+  { id: 'gasto', tab: 'Gasto (% PIB)', title: 'Gasto público total por gobierno (1982–2025 · % del PIB)', chart: buildTimelineChart(hist.timeline.gasto, false, false) },
+] : [];
+
+const bands = (hist?.eras ?? []).map((e) => {
+  const x0 = xForYr(e.start_year);
+  const x1 = xForYr(e.end_year);
+  const shortName = e.president.split(' ').pop() ?? e.president;
+  return {
+    id: e.id,
+    shortName,
+    period: e.period_label,
+    x: x0,
+    w: Math.max(10, x1 - x0),
+    cx: Number(((x0 + x1) / 2).toFixed(1)),
+    tint: e.band_tint,
+    color: e.party_color,
+  };
+});
+
+const xTickYears = [1982, 1990, 1996, 2004, 2011, 2018, 2025];
+---
+<BaseLayout title="Historia (1982–2026)" description="Serie histórica oficial de España desde el primer gobierno de Felipe González (1982) hasta hoy: agenda, mayorías, leyes en el BOE y evolución económica en paralelo." hideTitle={true} wide={true}>
+  <section class="ind-intro" style="border-bottom:0;padding-bottom:1.1rem">
+    <p class="sb-kicker" style="margin-bottom:.6rem">
+      <span class="sb-kicker-dot sb-kicker-dot-live" aria-hidden="true"></span>
+      Serie histórica oficial · BOE + OCDE (1982–2026)
+    </p>
+    <h1>44 años en paralelo: agenda, mayorías, leyes y economía.</h1>
+    <p class="lead">
+      El mismo ejercicio de evidencia aplicado desde el primer gobierno de <strong>Felipe González (1982)</strong> hasta hoy: qué ejes impulsó cada presidente, con qué mayorías gobernó, qué leyes publicó en el BOE y cómo evolucionó la economía española en esos mismos años.
+    </p>
+  </section>
+
+  {hist && (
+    <>
+      <!-- 44-YEAR CONTINUOUS MACRO CHART WITH PRESIDENCY BANDS -->
+      <section class="hist-chart-card" aria-label="Evolución económica 1982–2025 por presidente">
+        <div class="hist-chart-top">
+          <div class="hist-metric-tabs" role="tablist" aria-label="Variable macroeconómica 1982–2025">
+            {METRICS.map((m, idx) => (
+              <button
+                class:list={['hist-metric-btn', { 'is-active': idx === 0 }]}
+                type="button"
+                role="tab"
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                data-hist-metric={m.id}
+              >
+                {m.tab}
+              </button>
+            ))}
+          </div>
+          <span class="story-viz-period">Fuente: OCDE Economic Outlook · 1982–2025</span>
+        </div>
+
+        {METRICS.map((m, idx) => m.chart && (
+          <div class="hist-svg-pane" data-hist-pane={m.id} hidden={idx !== 0}>
+            <h2 class="hist-svg-title">
+              <span>{m.title}</span>
+              <span>Inicio {m.chart.first.label} (1982) · Cierre {m.chart.last.label} (2025)</span>
+            </h2>
+            <svg class="hist-svg" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={m.title}>
+              {bands.map((b) => (
+                <>
+                  <rect x={b.x} y={padT} width={b.w} height={plotH} fill={b.tint} />
+                  <line x1={b.x} y1={padT} x2={b.x} y2={padT + plotH} stroke="#d9d0c1" stroke-width="1" />
+                  <text x={b.cx} y={18} text-anchor="middle" font-family="Inter, sans-serif" font-size="11" font-weight="600" fill={b.color}>
+                    {b.shortName}
+                  </text>
+                </>
+              ))}
+              {m.chart.yTicks.map((tk) => (
+                <>
+                  <line x1={padL} y1={tk.y} x2={W - padR} y2={tk.y} stroke="#e4ddd0" stroke-width="1" />
+                  <text x={padL - 8} y={tk.y + 4} text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{tk.label}</text>
+                </>
+              ))}
+              {m.chart.zeroY !== null && (
+                <line x1={padL} y1={m.chart.zeroY} x2={W - padR} y2={m.chart.zeroY} stroke="#14171c" stroke-dasharray="4 3" stroke-width="1.2" />
+              )}
+              <polyline fill="none" stroke="#14171c" stroke-width="2.6" points={m.chart.line} />
+              <circle cx={m.chart.first.x} cy={m.chart.first.y} r="4" fill="#14171c" />
+              <circle cx={m.chart.last.x} cy={m.chart.last.y} r="4.5" fill="#9e2a20" />
+              <text x={m.chart.last.x + 8} y={m.chart.last.y + 4} font-family="IBM Plex Mono, monospace" font-size="11.5" font-weight="700" fill="#9e2a20">{m.chart.last.label}</text>
+              {xTickYears.map((yr) => (
+                <text x={xForYr(yr)} y={H - 8} text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="#6d7076">{yr}</text>
+              ))}
+            </svg>
+          </div>
+        ))}
+
+        <div class="hist-era-legend">
+          <span><i class="rl-swatch" style="background:#c51b24"></i>Gobiernos PSOE (1982–1996, 2004–2011, 2018–2026)</span>
+          <span><i class="rl-swatch" style="background:#0055a4"></i>Gobiernos PP (1996–2004, 2011–2018)</span>
+          <span><a href={hist.oecd_source.url} target="_blank" rel="noopener noreferrer" class="era-boe-link">Serie OCDE archivada (SHA-256 {hist.oecd_source.sha256.slice(0, 10)}) ↗</a></span>
+        </div>
+      </section>
+
+      <!-- ERA FILTER TABS -->
+      <div class="ind-tabs" role="tablist" aria-label="Filtrar por presidencia">
+        <button class="ind-tab is-active" type="button" role="tab" aria-selected="true" data-era-tab="all">Todas (1982–2026)</button>
+        {hist.eras.map((e) => (
+          <button class="ind-tab" type="button" role="tab" aria-selected="false" data-era-tab={e.id}>
+            {e.president.split(' ').pop()} ({e.period_label})
+          </button>
+        ))}
+      </div>
+
+      <!-- 4-TRACK PARALLEL DOSSIERS PER PRESIDENCY -->
+      <div class="era-stack">
+        {hist.eras.map((e) => (
+          <article class="era-card" id={e.id} data-era-card={e.id} style={`border-left-color:${e.party_color}`}>
+            <header class="era-head">
+              <div class="era-title-row">
+                <h2 class="era-pres">{e.president}</h2>
+                <span class="era-years">{e.period_label}</span>
+                <span class="era-party-tag" style={`background:${e.party_color}`}>{e.party}</span>
+              </div>
+              <span class="era-legs">{e.legislatures}</span>
+            </header>
+
+            <div class="era-cols">
+              <!-- COL 1: AGENDA -->
+              <div>
+                <h3 class="era-col-h">1 · Agenda de gobierno</h3>
+                <ul class="era-list">
+                  {e.agenda.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <!-- COL 2: VOTACIONES / INVESTIDURA -->
+              <div>
+                <h3 class="era-col-h">2 · Investiduras y mayorías</h3>
+                <ul class="era-list">
+                  {e.votes.map((v) => (
+                    <li>
+                      <span class="era-vote-leg">{v.leg}</span>
+                      <span class="era-vote-form">{v.formula}</span>
+                      <a class="era-boe-link" href={v.url} target="_blank" rel="noopener noreferrer">{v.boe_id} ({v.date}) ↗</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <!-- COL 3: LEYES CLAVE (BOE) -->
+              <div>
+                <h3 class="era-col-h">3 · Leyes clave (BOE)</h3>
+                <ul class="era-list">
+                  {e.laws.map((l) => (
+                    <li>
+                      <span class="era-law-yr">{l.year}</span>
+                      <span class="era-law-name">{l.label}</span><br />
+                      <a class="era-boe-link" href={l.url} target="_blank" rel="noopener noreferrer">{l.boe_id} ↗</a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <!-- COL 4: ECONOMÍA DEL MANDATO (OCDE) -->
+              <div>
+                <h3 class="era-col-h">4 · Economía ({e.start_year} → {e.end_year})</h3>
+                <table class="era-econ-table">
+                  <tbody>
+                    <tr>
+                      <td>Paro</td>
+                      <td class="num">{fmtPct(e.economy.paro.start)} → {fmtPct(e.economy.paro.end)}</td>
+                    </tr>
+                    <tr>
+                      <td>PIB real (media)</td>
+                      <td class="num">{fmtSigned(e.economy.pib_real.avg)}/año</td>
+                    </tr>
+                    <tr>
+                      <td>Deuda OCDE</td>
+                      <td class="num">{fmtPct(e.economy.deuda.start)} → {fmtPct(e.economy.deuda.end)}</td>
+                    </tr>
+                    <tr>
+                      <td>Inflación</td>
+                      <td class="num">{fmtPct(e.economy.inflacion.start)} → {fmtPct(e.economy.inflacion.end)}</td>
+                    </tr>
+                    <tr>
+                      <td>Déficit (media)</td>
+                      <td class="num">{fmtSigned(e.economy.deficit.avg)} PIB</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <details class="evidence">
+              <summary>Ver respaldo documental BOE ({e.votes.length + e.laws.length} instantáneas) y salvedades OCDE</summary>
+              <div class="plate">
+                <p class="small"><strong>Reales Decretos de nombramiento archivados:</strong></p>
+                <ul class="era-list" style="margin-bottom:.75rem">
+                  {e.votes.map((v) => (
+                    <li class="small">{v.title} · <a href={v.url} target="_blank" rel="noopener noreferrer">{v.boe_id} ↗</a> · SHA-256 <code>{v.sha256.slice(0, 12)}</code></li>
+                  ))}
+                </ul>
+                <p class="small"><strong>Leyes publicadas en el BOE archivadas:</strong></p>
+                <ul class="era-list" style="margin-bottom:.75rem">
+                  {e.laws.map((l) => (
+                    <li class="small">{l.title} · <a href={l.url} target="_blank" rel="noopener noreferrer">{l.boe_id} ↗</a> · SHA-256 <code>{l.sha256.slice(0, 12)}</code></li>
+                  ))}
+                </ul>
+                <p class="small muted">Datos económicos: OCDE Economic Outlook ({e.start_year}–{e.end_year}, SHA-256 <code>{hist.oecd_source.sha256.slice(0, 12)}</code>). {hist.oecd_source.caveats}</p>
+              </div>
+            </details>
+          </article>
+        ))}
+      </div>
+    </>
+  )}
+
+  <script>
+    const metricBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hist-metric]'));
+    const metricPanes = Array.from(document.querySelectorAll<HTMLElement>('[data-hist-pane]'));
+    for (const btn of metricBtns) {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.histMetric;
+        for (const b of metricBtns) {
+          const on = b.dataset.histMetric === id;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+        for (const p of metricPanes) {
+          p.hidden = p.dataset.histPane !== id;
+        }
+      });
+    }
+
+    const eraBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-era-tab]'));
+    const eraCards = Array.from(document.querySelectorAll<HTMLElement>('[data-era-card]'));
+    for (const btn of eraBtns) {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.eraTab;
+        for (const b of eraBtns) {
+          const on = b.dataset.eraTab === id;
+          b.classList.toggle('is-active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        }
+        for (const c of eraCards) {
+          c.hidden = id !== 'all' && c.dataset.eraCard !== id;
+        }
+      });
+    }
+  </script>
+</BaseLayout>

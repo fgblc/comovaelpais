@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-322cb15a722e
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2020-231
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2020-231
+host: www.boe.es
+title: Real Decreto 1/2020, de 7 de enero, por el que se nombra Presidente del Gobierno
+  a don Pedro Sánchez Pérez-Castejón.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 322cb15a722eafde8cbfb460c7e4e40ee5a824b7307502c9882e455a51f1c603
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 1e9e81469cb24465456cc19e6921d0d1527ba3dc5c2b80851912f0b83f605f29
+bytes: 2724
+raw_file: raw

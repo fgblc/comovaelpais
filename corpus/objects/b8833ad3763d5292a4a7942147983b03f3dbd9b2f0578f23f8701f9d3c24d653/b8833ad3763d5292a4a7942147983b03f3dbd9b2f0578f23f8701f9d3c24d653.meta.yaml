@@ -1,0 +1,17 @@
+schema_version: 1
+id: boe-b8833ad3763d
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1985-12978
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1985-12978
+host: www.boe.es
+title: Ley Orgánica 8/1985, de 3 de julio, reguladora del Derecho a la Educación.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: b8833ad3763d5292a4a7942147983b03f3dbd9b2f0578f23f8701f9d3c24d653
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 8601b93ef7569254d64cb1852b63e96ce596571ebc41cde2d3c85518a5ef22ed
+bytes: 138293
+raw_file: raw

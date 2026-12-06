@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-4a6d5b75123d
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-19914
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-19914
+host: www.boe.es
+title: Real Decreto 1514/1986, de 23 de julio, por el que se nombra Presidente del
+  Gobierno a don Felipe González Márquez.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 4a6d5b75123dc9db559f9bb5c3b0aeb85bc8db7d4590773f27060efedcff9d4b
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: d97dae883ec60e07537de3def1a6c105db85069ffacdeaee651ad1c65ee12219
+bytes: 1651
+raw_file: raw

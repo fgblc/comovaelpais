@@ -1,0 +1,19 @@
+schema_version: 1
+id: boe-df6b8c3e288f
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-1
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-1
+host: www.boe.es
+title: Instrumento de Ratificación del Tratado hecho en Lisboa y Madrid el día 12
+  de junio de 1985, relativo a la adhesión del Reino de España y de la República Portuguesa
+  a la Comunidad Económica Europea y a la Comunidad Europea de la Energía Atómica.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: df6b8c3e288f3fdfed3d775b1246d084211facc30c1dd6d700f2eac50f963a19
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 51c003ebc5da0aab8bcf057785c66be4d6713e6e8bd6eba0e90f94d174f937c5
+bytes: 15766
+raw_file: raw

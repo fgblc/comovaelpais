@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-d17d85112474
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-19861
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-19861
+host: www.boe.es
+title: Real Decreto 1822/2011, de 20 de diciembre, por el que se nombra Presidente
+  del Gobierno a don Mariano Rajoy Brey.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: d17d85112474627c16c4c8f9b669408d390e2466b9e9fa6702a4d513ba2d416f
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: e9135bc1193c541023af970a995a530d01ddb73414273c371edff1bc03551292
+bytes: 2366
+raw_file: raw

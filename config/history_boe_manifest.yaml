@@ -1,0 +1,382 @@
+schema_version: 1
+documents:
+- boe_id: BOE-A-1982-31635
+  kind: decree
+  era: gonzalez
+  title: Real Decreto 3285/1982, de 1 de diciembre, por el que se nombra Presidente
+    del Gobierno a don Felipe González Márquez.
+  rango: Real Decreto
+  fecha_disposicion: '1982-12-01'
+  fecha_publicacion: '1982-12-02'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1982-31635
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1982-31635
+  sha256: ec1e694601dc01be1943e315976a345e60084cbeacc68a70f45781cbc25b385a
+  snapshot: corpus/objects/ec1e694601dc01be1943e315976a345e60084cbeacc68a70f45781cbc25b385a/ec1e694601dc01be1943e315976a345e60084cbeacc68a70f45781cbc25b385a.meta.yaml
+- boe_id: BOE-A-1986-19914
+  kind: decree
+  era: gonzalez
+  title: Real Decreto 1514/1986, de 23 de julio, por el que se nombra Presidente del
+    Gobierno a don Felipe González Márquez.
+  rango: Real Decreto
+  fecha_disposicion: '1986-07-23'
+  fecha_publicacion: '1986-07-24'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1986-19914
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-19914
+  sha256: 4a6d5b75123dc9db559f9bb5c3b0aeb85bc8db7d4590773f27060efedcff9d4b
+  snapshot: corpus/objects/4a6d5b75123dc9db559f9bb5c3b0aeb85bc8db7d4590773f27060efedcff9d4b/4a6d5b75123dc9db559f9bb5c3b0aeb85bc8db7d4590773f27060efedcff9d4b.meta.yaml
+- boe_id: BOE-A-1989-28901
+  kind: decree
+  era: gonzalez
+  title: Real Decreto 1452/1989, de 5 de diciembre, por el que se nombra Presidente
+    del Gobierno a don Felipe González Márquez.
+  rango: Real Decreto
+  fecha_disposicion: '1989-12-05'
+  fecha_publicacion: '1989-12-06'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1989-28901
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1989-28901
+  sha256: 7e8c5cdf4f14894ddf6e091f239ff98242b4873dece193ee5af74e8ec7006d32
+  snapshot: corpus/objects/7e8c5cdf4f14894ddf6e091f239ff98242b4873dece193ee5af74e8ec7006d32/7e8c5cdf4f14894ddf6e091f239ff98242b4873dece193ee5af74e8ec7006d32.meta.yaml
+- boe_id: BOE-A-1993-18045
+  kind: decree
+  era: gonzalez
+  title: Real Decreto 1106/1993, de 9 de julio, por el que se nombra Presidente del
+    Gobierno a don Felipe González Márquez.
+  rango: Real Decreto
+  fecha_disposicion: '1993-07-09'
+  fecha_publicacion: '1993-07-10'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1993-18045
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1993-18045
+  sha256: f826da6fe53af48acee3861520b90ec10f7bb240ac8ebd1ab061185d1f28bab6
+  snapshot: corpus/objects/f826da6fe53af48acee3861520b90ec10f7bb240ac8ebd1ab061185d1f28bab6/f826da6fe53af48acee3861520b90ec10f7bb240ac8ebd1ab061185d1f28bab6.meta.yaml
+- boe_id: BOE-A-1996-9942
+  kind: decree
+  era: aznar
+  title: Real Decreto 757/1996, de 4 de mayo, por el que se nombra Presidente del
+    Gobierno a don José María Aznar López.
+  rango: Real Decreto
+  fecha_disposicion: '1996-05-04'
+  fecha_publicacion: '1996-05-05'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1996-9942
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1996-9942
+  sha256: eb9ea96aa7a64e545c1a64e3d253c34f0f367c31f6f92354a896fbe99176ef45
+  snapshot: corpus/objects/eb9ea96aa7a64e545c1a64e3d253c34f0f367c31f6f92354a896fbe99176ef45/eb9ea96aa7a64e545c1a64e3d253c34f0f367c31f6f92354a896fbe99176ef45.meta.yaml
+- boe_id: BOE-A-2000-7840
+  kind: decree
+  era: aznar
+  title: Real Decreto 555/2000, de 26 de abril, por el que se nombra Presidente del
+    Gobierno a don José María Aznar López.
+  rango: Real Decreto
+  fecha_disposicion: '2000-04-26'
+  fecha_publicacion: '2000-04-27'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2000-7840
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2000-7840
+  sha256: e7f47a4f4d30ba9093c098ddbc2f580d8c6ca89f5c4feb8d5d6e84ca0f945b86
+  snapshot: corpus/objects/e7f47a4f4d30ba9093c098ddbc2f580d8c6ca89f5c4feb8d5d6e84ca0f945b86/e7f47a4f4d30ba9093c098ddbc2f580d8c6ca89f5c4feb8d5d6e84ca0f945b86.meta.yaml
+- boe_id: BOE-A-2004-6855
+  kind: decree
+  era: zapatero
+  title: Real Decreto 552/2004, de 16 de abril, por el que se nombra Presidente del
+    Gobierno a don José Luis Rodríguez Zapatero.
+  rango: Real Decreto
+  fecha_disposicion: '2004-04-16'
+  fecha_publicacion: '2004-04-17'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2004-6855
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-6855
+  sha256: 7a70fa1dc4adc1ebfadd6469605b2d10f6d8529abd87a8572eb53a547fd2129c
+  snapshot: corpus/objects/7a70fa1dc4adc1ebfadd6469605b2d10f6d8529abd87a8572eb53a547fd2129c/7a70fa1dc4adc1ebfadd6469605b2d10f6d8529abd87a8572eb53a547fd2129c.meta.yaml
+- boe_id: BOE-A-2008-6470
+  kind: decree
+  era: zapatero
+  title: Real Decreto 431/2008, de 11 de abril, por el que se nombra Presidente del
+    Gobierno a don José Luis Rodríguez Zapatero.
+  rango: Real Decreto
+  fecha_disposicion: '2008-04-11'
+  fecha_publicacion: '2008-04-12'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2008-6470
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2008-6470
+  sha256: 1e575e8c5c9a60c31d506ceeb346a07e5e8a740acf63238f73e531397411867f
+  snapshot: corpus/objects/1e575e8c5c9a60c31d506ceeb346a07e5e8a740acf63238f73e531397411867f/1e575e8c5c9a60c31d506ceeb346a07e5e8a740acf63238f73e531397411867f.meta.yaml
+- boe_id: BOE-A-2011-19861
+  kind: decree
+  era: rajoy
+  title: Real Decreto 1822/2011, de 20 de diciembre, por el que se nombra Presidente
+    del Gobierno a don Mariano Rajoy Brey.
+  rango: Real Decreto
+  fecha_disposicion: '2011-12-20'
+  fecha_publicacion: '2011-12-21'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2011-19861
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-19861
+  sha256: d17d85112474627c16c4c8f9b669408d390e2466b9e9fa6702a4d513ba2d416f
+  snapshot: corpus/objects/d17d85112474627c16c4c8f9b669408d390e2466b9e9fa6702a4d513ba2d416f/d17d85112474627c16c4c8f9b669408d390e2466b9e9fa6702a4d513ba2d416f.meta.yaml
+- boe_id: BOE-A-2016-9962
+  kind: decree
+  era: rajoy
+  title: Real Decreto 414/2016, de 30 de octubre, por el que se nombra Presidente
+    del Gobierno a don Mariano Rajoy Brey.
+  rango: Real Decreto
+  fecha_disposicion: '2016-10-30'
+  fecha_publicacion: '2016-10-31'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2016-9962
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2016-9962
+  sha256: 512284852e650f205fd82bdcd33d44f08c1f11c3e81aa718c96d64f979cf545c
+  snapshot: corpus/objects/512284852e650f205fd82bdcd33d44f08c1f11c3e81aa718c96d64f979cf545c/512284852e650f205fd82bdcd33d44f08c1f11c3e81aa718c96d64f979cf545c.meta.yaml
+- boe_id: BOE-A-2018-7400
+  kind: decree
+  era: sanchez
+  title: Real Decreto 354/2018, de 1 de junio, por el que se nombra Presidente del
+    Gobierno a don Pedro Sánchez Pérez-Castejón.
+  rango: Real Decreto
+  fecha_disposicion: '2018-06-01'
+  fecha_publicacion: '2018-06-02'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2018-7400
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2018-7400
+  sha256: 8b1eb501cd43975673a7567032606ee5f33319889243e1b4e71bff40ea3a93d2
+  snapshot: corpus/objects/8b1eb501cd43975673a7567032606ee5f33319889243e1b4e71bff40ea3a93d2/8b1eb501cd43975673a7567032606ee5f33319889243e1b4e71bff40ea3a93d2.meta.yaml
+- boe_id: BOE-A-2020-231
+  kind: decree
+  era: sanchez
+  title: Real Decreto 1/2020, de 7 de enero, por el que se nombra Presidente del Gobierno
+    a don Pedro Sánchez Pérez-Castejón.
+  rango: Real Decreto
+  fecha_disposicion: '2020-01-07'
+  fecha_publicacion: '2020-01-08'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2020-231
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2020-231
+  sha256: 322cb15a722eafde8cbfb460c7e4e40ee5a824b7307502c9882e455a51f1c603
+  snapshot: corpus/objects/322cb15a722eafde8cbfb460c7e4e40ee5a824b7307502c9882e455a51f1c603/322cb15a722eafde8cbfb460c7e4e40ee5a824b7307502c9882e455a51f1c603.meta.yaml
+- boe_id: BOE-A-2023-23302
+  kind: decree
+  era: sanchez
+  title: Real Decreto 828/2023, de 16 de noviembre, por el que se nombra Presidente
+    del Gobierno a don Pedro Sánchez Pérez-Castejón.
+  rango: Real Decreto
+  fecha_disposicion: '2023-11-16'
+  fecha_publicacion: '2023-11-17'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2023-23302
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-23302
+  sha256: d1dd81d5058d4d2dc171dfd81c2bb814443c40ea6dd7f6eb6d8486d95faa003a
+  snapshot: corpus/objects/d1dd81d5058d4d2dc171dfd81c2bb814443c40ea6dd7f6eb6d8486d95faa003a/d1dd81d5058d4d2dc171dfd81c2bb814443c40ea6dd7f6eb6d8486d95faa003a.meta.yaml
+- boe_id: BOE-A-1985-12978
+  kind: law
+  era: gonzalez
+  title: Ley Orgánica 8/1985, de 3 de julio, reguladora del Derecho a la Educación.
+  rango: Ley Orgánica
+  fecha_disposicion: '1985-07-03'
+  fecha_publicacion: '1985-07-04'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1985-12978
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1985-12978
+  sha256: b8833ad3763d5292a4a7942147983b03f3dbd9b2f0578f23f8701f9d3c24d653
+  snapshot: corpus/objects/b8833ad3763d5292a4a7942147983b03f3dbd9b2f0578f23f8701f9d3c24d653/b8833ad3763d5292a4a7942147983b03f3dbd9b2f0578f23f8701f9d3c24d653.meta.yaml
+- boe_id: BOE-A-1986-1
+  kind: law
+  era: gonzalez
+  title: Instrumento de Ratificación del Tratado hecho en Lisboa y Madrid el día 12
+    de junio de 1985, relativo a la adhesión del Reino de España y de la República
+    Portuguesa a la Comunidad Económica Europea y a la Comunidad Europea de la Energía
+    Atómica.
+  rango: Acuerdo Internacional
+  fecha_disposicion: '1985-06-12'
+  fecha_publicacion: '1986-01-01'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1986-1
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-1
+  sha256: df6b8c3e288f3fdfed3d775b1246d084211facc30c1dd6d700f2eac50f963a19
+  snapshot: corpus/objects/df6b8c3e288f3fdfed3d775b1246d084211facc30c1dd6d700f2eac50f963a19/df6b8c3e288f3fdfed3d775b1246d084211facc30c1dd6d700f2eac50f963a19.meta.yaml
+- boe_id: BOE-A-1986-10499
+  kind: law
+  era: gonzalez
+  title: Ley 14/1986, de 25 de abril, General de Sanidad
+  rango: Ley
+  fecha_disposicion: '1986-04-25'
+  fecha_publicacion: '1986-04-29'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1986-10499
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1986-10499
+  sha256: f19d3f829bc5c5d2fd8ac93e2ef3209379b547d6ce815adc09cb68263d95ce57
+  snapshot: corpus/objects/f19d3f829bc5c5d2fd8ac93e2ef3209379b547d6ce815adc09cb68263d95ce57/f19d3f829bc5c5d2fd8ac93e2ef3209379b547d6ce815adc09cb68263d95ce57.meta.yaml
+- boe_id: BOE-A-1990-24172
+  kind: law
+  era: gonzalez
+  title: Ley Orgánica 1/1990, de 3 de octubre, de Ordenación General del Sistema Educativo.
+  rango: Ley Orgánica
+  fecha_disposicion: '1990-10-03'
+  fecha_publicacion: '1990-10-04'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1990-24172
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1990-24172
+  sha256: 82dbf1f0cedde95c51e447e1604404e6d4c1a6c78e85008488fa26693b262585
+  snapshot: corpus/objects/82dbf1f0cedde95c51e447e1604404e6d4c1a6c78e85008488fa26693b262585/82dbf1f0cedde95c51e447e1604404e6d4c1a6c78e85008488fa26693b262585.meta.yaml
+- boe_id: BOE-A-1997-15810
+  kind: law
+  era: aznar
+  title: Ley 24/1997, de 15 de julio, de Consolidación y Racionalización del Sistema
+    de Seguridad Social.
+  rango: Ley
+  fecha_disposicion: '1997-07-15'
+  fecha_publicacion: '1997-07-16'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1997-15810
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1997-15810
+  sha256: f656829da119ce31d1722b4e5f525b536e0b28145e4467277ba29df8d3057d4d
+  snapshot: corpus/objects/f656829da119ce31d1722b4e5f525b536e0b28145e4467277ba29df8d3057d4d/f656829da119ce31d1722b4e5f525b536e0b28145e4467277ba29df8d3057d4d.meta.yaml
+- boe_id: BOE-A-1998-8788
+  kind: law
+  era: aznar
+  title: Ley 6/1998, de 13 de abril, sobre régimen del suelo y valoraciones.
+  rango: Ley
+  fecha_disposicion: '1998-04-13'
+  fecha_publicacion: '1998-04-14'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1998-8788
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1998-8788
+  sha256: 431c268a5cf5caa3011527a1b335584a9460d7e3312c3a9143daa437b0a10fd8
+  snapshot: corpus/objects/431c268a5cf5caa3011527a1b335584a9460d7e3312c3a9143daa437b0a10fd8/431c268a5cf5caa3011527a1b335584a9460d7e3312c3a9143daa437b0a10fd8.meta.yaml
+- boe_id: BOE-A-1998-29216
+  kind: law
+  era: aznar
+  title: Ley 46/1998, de 17 de diciembre, sobre introducción del euro.
+  rango: Ley
+  fecha_disposicion: '1998-12-17'
+  fecha_publicacion: '1998-12-18'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-1998-29216
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-1998-29216
+  sha256: 861f355bff118e00fa92be8d7f10e3e12b68e2074507a43994179646d9993c38
+  snapshot: corpus/objects/861f355bff118e00fa92be8d7f10e3e12b68e2074507a43994179646d9993c38/861f355bff118e00fa92be8d7f10e3e12b68e2074507a43994179646d9993c38.meta.yaml
+- boe_id: BOE-A-2001-23523
+  kind: law
+  era: aznar
+  title: Ley 18/2001, de 12 de diciembre, General de Estabilidad Presupuestaria.
+  rango: Ley
+  fecha_disposicion: '2001-12-12'
+  fecha_publicacion: '2001-12-13'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2001-23523
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2001-23523
+  sha256: 73cc29a16e7d28e94d5fd57cbf7df2decedb5ccd17a853cefd9ca35ff297e0d6
+  snapshot: corpus/objects/73cc29a16e7d28e94d5fd57cbf7df2decedb5ccd17a853cefd9ca35ff297e0d6/73cc29a16e7d28e94d5fd57cbf7df2decedb5ccd17a853cefd9ca35ff297e0d6.meta.yaml
+- boe_id: BOE-A-2004-21760
+  kind: law
+  era: zapatero
+  title: Ley Orgánica 1/2004, de 28 de diciembre, de Medidas de Protección Integral
+    contra la Violencia de Género.
+  rango: Ley Orgánica
+  fecha_disposicion: '2004-12-28'
+  fecha_publicacion: '2004-12-29'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2004-21760
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2004-21760
+  sha256: 0e9169fd2a2fa712c4be0ddefec54d0b3f97fe7fe23218079fcc48e7a89cbc44
+  snapshot: corpus/objects/0e9169fd2a2fa712c4be0ddefec54d0b3f97fe7fe23218079fcc48e7a89cbc44/0e9169fd2a2fa712c4be0ddefec54d0b3f97fe7fe23218079fcc48e7a89cbc44.meta.yaml
+- boe_id: BOE-A-2005-11364
+  kind: law
+  era: zapatero
+  title: Ley 13/2005, de 1 de julio, por la que se modifica el Código Civil en materia
+    de derecho a contraer matrimonio.
+  rango: Ley
+  fecha_disposicion: '2005-07-01'
+  fecha_publicacion: '2005-07-02'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2005-11364
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2005-11364
+  sha256: 3eb3be8cea6f00efe1901a7b1dde79de8086abdba48deec170ecb490e2ff40af
+  snapshot: corpus/objects/3eb3be8cea6f00efe1901a7b1dde79de8086abdba48deec170ecb490e2ff40af/3eb3be8cea6f00efe1901a7b1dde79de8086abdba48deec170ecb490e2ff40af.meta.yaml
+- boe_id: BOE-A-2006-21990
+  kind: law
+  era: zapatero
+  title: Ley 39/2006, de 14 de diciembre, de Promoción de la Autonomía Personal y
+    Atención a las personas en situación de dependencia.
+  rango: Ley
+  fecha_disposicion: '2006-12-14'
+  fecha_publicacion: '2006-12-15'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2006-21990
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2006-21990
+  sha256: 01cfb37bb83279fb6aca1cd9e1bdbbc9d79582d6cafbb62aa7066361b22999fb
+  snapshot: corpus/objects/01cfb37bb83279fb6aca1cd9e1bdbbc9d79582d6cafbb62aa7066361b22999fb/01cfb37bb83279fb6aca1cd9e1bdbbc9d79582d6cafbb62aa7066361b22999fb.meta.yaml
+- boe_id: BOE-A-2011-15210
+  kind: law
+  era: zapatero
+  title: Reforma del artículo 135 de la Constitución Española, de 27 de septiembre
+    de 2011.
+  rango: Reforma
+  fecha_disposicion: '2011-09-27'
+  fecha_publicacion: '2011-09-27'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2011-15210
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2011-15210
+  sha256: b447552d1a4a2134f3bfc415f96b1c91c179395831be8c99d7acbbc4c8bcc55d
+  snapshot: corpus/objects/b447552d1a4a2134f3bfc415f96b1c91c179395831be8c99d7acbbc4c8bcc55d/b447552d1a4a2134f3bfc415f96b1c91c179395831be8c99d7acbbc4c8bcc55d.meta.yaml
+- boe_id: BOE-A-2012-5730
+  kind: law
+  era: rajoy
+  title: Ley Orgánica 2/2012, de 27 de abril, de Estabilidad Presupuestaria y Sostenibilidad
+    Financiera.
+  rango: Ley Orgánica
+  fecha_disposicion: '2012-04-27'
+  fecha_publicacion: '2012-04-30'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2012-5730
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-5730
+  sha256: e38bedcf170212c28463719b87c27dc0af7646003a6a80a2c6d2ed1da666e678
+  snapshot: corpus/objects/e38bedcf170212c28463719b87c27dc0af7646003a6a80a2c6d2ed1da666e678/e38bedcf170212c28463719b87c27dc0af7646003a6a80a2c6d2ed1da666e678.meta.yaml
+- boe_id: BOE-A-2012-9110
+  kind: law
+  era: rajoy
+  title: Ley 3/2012, de 6 de julio, de medidas urgentes para la reforma del mercado
+    laboral.
+  rango: Ley
+  fecha_disposicion: '2012-07-06'
+  fecha_publicacion: '2012-07-07'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2012-9110
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2012-9110
+  sha256: 46e51180949ffcb5ea5421ebd19b2903d37d7582e15ee33e3866fbe37c3132e5
+  snapshot: corpus/objects/46e51180949ffcb5ea5421ebd19b2903d37d7582e15ee33e3866fbe37c3132e5/46e51180949ffcb5ea5421ebd19b2903d37d7582e15ee33e3866fbe37c3132e5.meta.yaml
+- boe_id: BOE-A-2013-12886
+  kind: law
+  era: rajoy
+  title: Ley Orgánica 8/2013, de 9 de diciembre, para la mejora de la calidad educativa.
+  rango: Ley Orgánica
+  fecha_disposicion: '2013-12-09'
+  fecha_publicacion: '2013-12-10'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2013-12886
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2013-12886
+  sha256: 4c56dd62f49acd84a23d9f035ffbe049f86752a129b3ddac6068bf361a9906b5
+  snapshot: corpus/objects/4c56dd62f49acd84a23d9f035ffbe049f86752a129b3ddac6068bf361a9906b5/4c56dd62f49acd84a23d9f035ffbe049f86752a129b3ddac6068bf361a9906b5.meta.yaml
+- boe_id: BOE-A-2020-5493
+  kind: law
+  era: sanchez
+  title: Real Decreto-ley 20/2020, de 29 de mayo, por el que se establece el ingreso
+    mínimo vital.
+  rango: Real Decreto-ley
+  fecha_disposicion: '2020-05-29'
+  fecha_publicacion: '2020-06-01'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2020-5493
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2020-5493
+  sha256: deb1861a2ab88db8a6c640f6cbf72f78ae9b3624bd670b1306593bac65c3d19e
+  snapshot: corpus/objects/deb1861a2ab88db8a6c640f6cbf72f78ae9b3624bd670b1306593bac65c3d19e/deb1861a2ab88db8a6c640f6cbf72f78ae9b3624bd670b1306593bac65c3d19e.meta.yaml
+- boe_id: BOE-A-2021-21788
+  kind: law
+  era: sanchez
+  title: Real Decreto-ley 32/2021, de 28 de diciembre, de medidas urgentes para la
+    reforma laboral, la garantía de la estabilidad en el empleo y la transformación
+    del mercado de trabajo.
+  rango: Real Decreto-ley
+  fecha_disposicion: '2021-12-28'
+  fecha_publicacion: '2021-12-30'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2021-21788
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2021-21788
+  sha256: 3223a1a7bc2146efe9d065e348bf1593b77d93aafd5ba01af4c2aebdd64539d3
+  snapshot: corpus/objects/3223a1a7bc2146efe9d065e348bf1593b77d93aafd5ba01af4c2aebdd64539d3/3223a1a7bc2146efe9d065e348bf1593b77d93aafd5ba01af4c2aebdd64539d3.meta.yaml
+- boe_id: BOE-A-2023-6967
+  kind: law
+  era: sanchez
+  title: Real Decreto-ley 2/2023, de 16 de marzo, de medidas urgentes para la ampliación
+    de derechos de los pensionistas, la reducción de la brecha de género y el establecimiento
+    de un nuevo marco de sostenibilidad del sistema público de pensiones.
+  rango: Real Decreto-ley
+  fecha_disposicion: '2023-03-16'
+  fecha_publicacion: '2023-03-17'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2023-6967
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-6967
+  sha256: 44706775f0e474eedab09443f40210bf84063bf9e45019af0246afd72209b09f
+  snapshot: corpus/objects/44706775f0e474eedab09443f40210bf84063bf9e45019af0246afd72209b09f/44706775f0e474eedab09443f40210bf84063bf9e45019af0246afd72209b09f.meta.yaml
+- boe_id: BOE-A-2023-12203
+  kind: law
+  era: sanchez
+  title: Ley 12/2023, de 24 de mayo, por el derecho a la vivienda.
+  rango: Ley
+  fecha_disposicion: '2023-05-24'
+  fecha_publicacion: '2023-05-25'
+  url: https://www.boe.es/buscar/doc.php?id=BOE-A-2023-12203
+  xml_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-12203
+  sha256: 67fe7801cb27152fd821411ad607d4cbfc41397a7b02f8ff5ddbfa94814a8cff
+  snapshot: corpus/objects/67fe7801cb27152fd821411ad607d4cbfc41397a7b02f8ff5ddbfa94814a8cff/67fe7801cb27152fd821411ad607d4cbfc41397a7b02f8ff5ddbfa94814a8cff.meta.yaml

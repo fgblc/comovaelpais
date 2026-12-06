@@ -1,0 +1,36 @@
+id: historia-macro-ocde-1982-2025-2025-20261206
+schema_version: 1
+kind: observation
+status: verified
+indicator_id: historia-macro-ocde-1982-2025
+periodo: '2025'
+valor: 2.59
+release_date: '2026-12-06'
+vintage: '2026-12-06'
+revision: false
+created_at: '2026-12-06T18:26:26Z'
+source:
+  url: https://sdmx.oecd.org/public/rest/data/OECD.ECO.MAD,DSD_EO@DF_EO/ESP.GDPV_ANNPCT+GDPVD_CAP+PCP_YTYPCT+CPIH_YTYPCT+UNR+GGFLQ+YPGTQ+NLGQ+SRATIO.A?startPeriod=1982&endPeriod=2025&format=jsondata
+  title: OCDE Economic Outlook · Serie histórica de España (1982–2025)
+  publisher: OCDE
+  tier: primary
+  fetched_at: '2026-12-06T18:26:26Z'
+  release_date: '2026-12-06'
+  sha256: a29bc14e2078fe2619af9b3880eeecaac605342934401801363dcd779c36bf5a
+  snapshot: corpus/objects/a29bc14e2078fe2619af9b3880eeecaac605342934401801363dcd779c36bf5a/a29bc14e2078fe2619af9b3880eeecaac605342934401801363dcd779c36bf5a.meta.yaml
+highlight:
+  quote: '"43":[2.59201899063706]'
+  locator: SDMX series['0:6:0'].observations['43'] (ESP, GDPV_ANNPCT, 2025)
+  evidence_role: mide
+  start_char: 8173
+  end_char: 8196
+verification:
+  method: comprobación directa de JSON SDMX-JSON OCDE Economic Outlook 1982–2025
+  checked_at: '2026-12-06T18:26:26Z'
+  reviewer: verificador-adversarial
+  attempted_refutation: true
+  entailment: supported
+  notes: Verificada serie histórica completa 1982–2025 (44 años) en instantánea inmutable
+    a29bc14e2078.
+caveats: 'Valor ancla: crecimiento real del PIB de España en 2025 (% anual); la instantánea
+  contiene los 44 años completos (1982–2025) de las 7 variables macro.'

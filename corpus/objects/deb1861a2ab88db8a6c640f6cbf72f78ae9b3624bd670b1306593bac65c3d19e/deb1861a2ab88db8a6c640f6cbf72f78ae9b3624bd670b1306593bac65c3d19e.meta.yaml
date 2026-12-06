@@ -1,0 +1,18 @@
+schema_version: 1
+id: boe-deb1861a2ab8
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2020-5493
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2020-5493
+host: www.boe.es
+title: Real Decreto-ley 20/2020, de 29 de mayo, por el que se establece el ingreso
+  mínimo vital.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: deb1861a2ab88db8a6c640f6cbf72f78ae9b3624bd670b1306593bac65c3d19e
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: 7c1955fa44b4d86a93406de948624039242778c1841798d8c6eddc7d994ee9a7
+bytes: 260559
+raw_file: raw

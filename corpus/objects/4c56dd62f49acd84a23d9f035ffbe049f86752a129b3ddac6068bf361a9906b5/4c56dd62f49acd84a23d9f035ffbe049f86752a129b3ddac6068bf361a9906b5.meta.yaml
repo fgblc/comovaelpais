@@ -1,0 +1,17 @@
+schema_version: 1
+id: boe-4c56dd62f49a
+url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2013-12886
+final_url: https://www.boe.es/diario_boe/xml.php?id=BOE-A-2013-12886
+host: www.boe.es
+title: Ley Orgánica 8/2013, de 9 de diciembre, para la mejora de la calidad educativa.
+publisher: Boletín Oficial del Estado
+tier: primary
+fetched_at: '2026-12-06T18:26:26Z'
+sha256: 4c56dd62f49acd84a23d9f035ffbe049f86752a129b3ddac6068bf361a9906b5
+content_file: text
+content_type: application/xml
+source_id: boe
+parser_version: boe_xml:v1
+text_sha256: a9ae9a3c8177d25079d7d738d03b86f68ef3a66c14bcc6865d8a2f1ad8861b81
+bytes: 296133
+raw_file: raw
