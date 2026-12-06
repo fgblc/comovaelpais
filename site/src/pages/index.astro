@@ -165,6 +165,10 @@ interface MacroAtlasLite {
   };
 }
 const atlas = readData<MacroAtlasLite | null>('macro_atlas', null);
+const votesAtlas = readData<{ total_votes?: number } | null>('votes_atlas', null);
+const historyAtlas = readData<{ all_laws?: unknown[] } | null>('history_atlas', null);
+const totalVotesXv = votesAtlas?.total_votes ?? votes.length;
+const totalLawsBoe = historyAtlas?.all_laws?.length ?? 0;
 
 function fmtSigned(v?: number | null, suffix = ' %'): string {
   if (v === null || v === undefined || Number.isNaN(v)) return '—';
@@ -258,6 +262,51 @@ const scoreboardData = {
       Los 13 programas del 29N, las votaciones del Congreso, el BOE y los datos oficiales.<br class="br-desktop" /> Sin ideología ni opiniones: solo hechos con su fuente original.
     </p>
 
+    <div class="hero-ask-box" aria-label="Pregunta al archivo verificado">
+      <form id="hero-ask-form" class="hero-ask-form">
+        <span class="hero-ask-icon" aria-hidden="true">✦</span>
+        <input
+          id="hero-ask-input"
+          type="text"
+          maxlength="400"
+          autocomplete="off"
+          placeholder="Pregunta al archivo: ej. ¿Qué prometió y votó cada partido sobre vivienda o pensiones?"
+          aria-label="Pregunta al archivo documental"
+          required
+        />
+        <button type="submit">Preguntar</button>
+      </form>
+      <div class="hero-ask-chips">
+        <button type="button" class="ask-sug" data-ask-prompt="¿Qué prometió y qué votó el PP sobre vivienda?">PP en vivienda</button>
+        <button type="button" class="ask-sug" data-ask-prompt="¿Cuándo coinciden PSOE y PP en las votaciones del Congreso?">PSOE vs PP en el Congreso</button>
+        <button type="button" class="ask-sug" data-ask-prompt="¿Cómo evolucionaron el paro y la deuda pública de González a Sánchez?">Paro y deuda 1982–2025</button>
+        <button type="button" class="ask-sug" data-ask-prompt="¿Qué leyes de pensiones se aprobaron en el BOE y qué dice Eurostat?">Pensiones (BOE + Eurostat)</button>
+      </div>
+    </div>
+
+    <nav class="hub-grid" aria-label="Accesos principales del archivo">
+      <a class="hub-card is-featured" href="/comparar/">
+        <span class="hub-kicker">Cruce directo · 10 temas</span>
+        <strong>Promesas vs. votos y leyes</strong>
+        <span>Compara por tema y partido qué prometen, qué votaron y qué aprobó el BOE.</span>
+      </a>
+      <a class="hub-card" href="/votaciones/">
+        <span class="hub-kicker">Congreso · XV Legislatura</span>
+        <strong>2168 votaciones por partido</strong>
+        <span>Matriz 9×9 de coincidencia, disciplina interna y buscador nominal.</span>
+      </a>
+      <a class="hub-card" href="/indicadores/">
+        <span class="hub-kicker">Eurostat y OCDE</span>
+        <strong>Economía, bolsillo y pensiones</strong>
+        <span>Paro, vivienda, poder adquisitivo, deuda y gasto frente a la UE-27.</span>
+      </a>
+      <a class="hub-card" href="/historia/">
+        <span class="hub-kicker">Serie 1982–2026</span>
+        <strong>44 años en paralelo</strong>
+        <span>5 presidentes, 1238 leyes del BOE, 1716 promesas y economía OCDE.</span>
+      </a>
+    </nav>
+
     <div class="score-strip" aria-label="Resumen del marcador documental">
       <a class="sc-cell" href="#marcador">
         <div class="sc-lbl">Gobierno</div>
@@ -269,10 +318,10 @@ const scoreboardData = {
         <div class="sc-val num">{commitmentsFmt}</div>
         <div class="sc-sub">{archivedPartiesCount} programas · {parties.length} partidos</div>
       </a>
-      <a class="sc-cell" href="#edicion-diaria">
+      <a class="sc-cell" href="/votaciones/">
         <div class="sc-lbl">Congreso y BOE</div>
-        <div class="sc-val num">{boeEntries.length} BOE · {votes.length} votos</div>
-        <div class="sc-sub">Último acto: {latestBoeDate}</div>
+        <div class="sc-val num">{totalLawsBoe ? `${totalLawsBoe} leyes` : `${boeEntries.length} BOE`} · {totalVotesXv} votos</div>
+        <div class="sc-sub">XV Legislatura y serie BOE 1982–2026</div>
       </a>
       <a class="sc-cell" href="/indicadores/">
         <div class="sc-lbl">PIB real España</div>

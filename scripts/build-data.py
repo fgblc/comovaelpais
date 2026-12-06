@@ -39,6 +39,14 @@ try:
     from scripts.votes_atlas import build_votes_atlas
 except ImportError:
     build_votes_atlas = None
+try:
+    from scripts.compare_atlas import build_compare_atlas
+except ImportError:
+    build_compare_atlas = None
+try:
+    from scripts.rag_index import build_rag_corpus
+except ImportError:
+    build_rag_corpus = None
 from scripts.timeline import build_snapshot_payload, generate_timeline
 
 OUT = ROOT / "site" / "src" / "data"
@@ -276,12 +284,14 @@ def build_all(root: Path = ROOT) -> dict:
 
     generate_timeline(root)
 
+    macro_atlas = None
     if build_macro_atlas is not None:
         macro_atlas = build_macro_atlas(root, buckets["indicators"], buckets["observations"])
         (out_dir / "macro_atlas.json").write_text(
             json.dumps(macro_atlas, ensure_ascii=False, indent=2), encoding="utf-8"
         )
 
+    history_atlas = None
     if build_history_atlas is not None:
         history_atlas = build_history_atlas(root, buckets["indicators"], buckets["observations"])
         if history_atlas is not None:
@@ -289,12 +299,39 @@ def build_all(root: Path = ROOT) -> dict:
                 json.dumps(history_atlas, ensure_ascii=False, indent=2), encoding="utf-8"
             )
 
+    votes_atlas = None
     if build_votes_atlas is not None:
         votes_atlas = build_votes_atlas(root)
         if votes_atlas is not None:
             (out_dir / "votes_atlas.json").write_text(
                 json.dumps(votes_atlas, ensure_ascii=False, indent=2), encoding="utf-8"
             )
+
+    compare_atlas = None
+    if build_compare_atlas is not None:
+        compare_atlas = build_compare_atlas(
+            root, buckets["commitments"], macro_atlas, history_atlas, votes_atlas
+        )
+        (out_dir / "compare_atlas.json").write_text(
+            json.dumps(compare_atlas, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
+    if build_rag_corpus is not None:
+        rag_corpus = build_rag_corpus(
+            root,
+            buckets["commitments"],
+            buckets["indicators"],
+            buckets["observations"],
+            macro_atlas,
+            history_atlas,
+            votes_atlas,
+            compare_atlas,
+        )
+        pub_dir = root / "site" / "public"
+        pub_dir.mkdir(parents=True, exist_ok=True)
+        (pub_dir / "rag_corpus.json").write_text(
+            json.dumps(rag_corpus, ensure_ascii=False), encoding="utf-8"
+        )
 
     (out_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"

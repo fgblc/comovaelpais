@@ -30,7 +30,7 @@ jobs:
           python3 - <<'PY'
           import json, pathlib, sys
           bad = []
-          non_ledger = {'summary.json', 'media.json', 'mission.json', 'explainer.json', 'timeline.json', 'actors.json', 'parties.json', 'proofs.json', 'macro_atlas.json', 'history_atlas.json', 'votes_atlas.json'}
+          non_ledger = {'summary.json', 'media.json', 'mission.json', 'explainer.json', 'timeline.json', 'actors.json', 'parties.json', 'proofs.json', 'macro_atlas.json', 'history_atlas.json', 'votes_atlas.json', 'compare_atlas.json'}
           for p in pathlib.Path('site/src/data').glob('*.json'):
               data = json.loads(p.read_text(encoding='utf-8'))
               if p.name == 'media.json':
