@@ -21,6 +21,12 @@ interface TopicPromise {
   quote: string;
   url: string;
 }
+interface CumpliendoItem {
+  leg: string;
+  text: string;
+  status: string;
+  origin: string;
+}
 interface TopicVote {
   id: string;
   fecha: string;
@@ -39,6 +45,7 @@ interface TopicLaw {
   id: string;
   date: string;
   era: string;
+  legislature?: string;
   rank: string;
   rank_code: string;
   title: string;
@@ -52,16 +59,26 @@ interface TopicCompare {
   counts: {
     promises_29n: number;
     promises_cumpliendo: number;
+    promises_cump_xv?: number;
+    promises_cump_xiv?: number;
     votes_xv: number;
     laws_boe: number;
     laws_rdl: number;
+    laws_xv?: number;
+    laws_xv_rdl?: number;
+    laws_xiv?: number;
+    laws_xiv_rdl?: number;
   };
   promises_by_party: Record<string, number>;
   party_vote_stats: Record<string, { group: string; votes: number; si: number; no: number; abst: number; pct_si: number; pct_no: number }>;
   promises_sample: TopicPromise[];
-  cumpliendo_sample: { leg: string; text: string; status: string; origin: string }[];
+  cumpliendo_sample: CumpliendoItem[];
+  cumpliendo_xv_sample?: CumpliendoItem[];
+  cumpliendo_xiv_sample?: CumpliendoItem[];
   votes_sample: TopicVote[];
   laws_sample: TopicLaw[];
+  laws_xv_sample?: TopicLaw[];
+  laws_xiv_sample?: TopicLaw[];
   metrics: TopicMetric[];
 }
 interface CompareAtlas {
@@ -105,20 +122,33 @@ function fmtInt(n: number): string {
   return new Intl.NumberFormat('es-ES').format(n);
 }
 ---
-<BaseLayout title="Comparar: promesas vs votos y leyes" description="Compara en paralelo por tema y por partido qué prometen los programas del 29N, qué votaron realmente en el Congreso, qué leyes aprobó el BOE y qué dicen los datos oficiales." hideTitle={true} wide={true}>
+<BaseLayout title="Comparar: promesas vs votos y leyes" description="Compara por legislatura (XV, XIV) o en la serie histórica de 44 años (1982–2026) qué prometen los programas, qué votaron en el Congreso, qué leyes aprobó el BOE y qué dicen los datos oficiales." hideTitle={true} wide={true}>
   <section class="ind-intro" style="border-bottom:0;padding-bottom:1.1rem">
     <p class="sb-kicker" style="margin-bottom:.6rem">
       <span class="sb-kicker-dot sb-kicker-dot-live" aria-hidden="true"></span>
-      Cruce documental · {ca ? `${fmtInt(ca.totals.promises_29n)} promesas 29N · ${fmtInt(ca.totals.votes_xv)} votaciones XV · ${fmtInt(ca.totals.laws_boe)} leyes BOE` : ''}
+      Cruce por legislatura y serie 44 años · {ca ? `${fmtInt(ca.totals.promises_29n)} promesas 29N · ${fmtInt(ca.totals.votes_xv)} votaciones XV · ${fmtInt(ca.totals.laws_boe)} leyes BOE` : ''}
     </p>
     <h1>Promesas frente a votos y leyes.</h1>
     <p class="lead">
-      Elige un tema —y opcionalmente un partido— para ver en paralelo <strong>qué prometen</strong>, <strong>qué votaron realmente en el Congreso</strong>, <strong>qué leyes se aprobaron en el BOE</strong> y <strong>qué muestran los datos oficiales</strong>.
+      Elige primero el <strong>horizonte temporal</strong> (por legislatura o serie completa 1982–2026), luego un <strong>tema</strong> y un <strong>partido</strong> para contrastar en paralelo promesas, votaciones del Congreso, leyes aprobadas en el BOE y datos oficiales.
     </p>
   </section>
 
   {ca && (
     <>
+      <!-- 0. LEGISLATURE SCOPE SWITCHER -->
+      <div class="scope-switch" role="tablist" aria-label="Ámbito temporal de comparación">
+        <button class="scope-btn is-active" type="button" role="tab" aria-selected="true" data-cmp-scope="XV">
+          <strong>XV Legislatura</strong> <span>2023–2026 · actual</span>
+        </button>
+        <button class="scope-btn" type="button" role="tab" aria-selected="false" data-cmp-scope="XIV">
+          <strong>XIV Legislatura</strong> <span>2020–2023 · coalición</span>
+        </button>
+        <button class="scope-btn" type="button" role="tab" aria-selected="false" data-cmp-scope="ALL">
+          <strong>Vista 44 años</strong> <span>1982–2026 · II–XV Leg.</span>
+        </button>
+      </div>
+
       <!-- 1. TOPIC TABS (10 CITIZEN TOPICS) -->
       <div class="ind-tabs" role="tablist" aria-label="Elegir tema a comparar" style="margin-bottom:.65rem">
         {topics.map((t, idx) => (
@@ -146,167 +176,264 @@ function fmtInt(n: number): string {
       </div>
 
       <!-- 3. PER-TOPIC 4-PILLAR BOARDS -->
-      {topics.map((t, idx) => (
-        <section class="cmp-board" id={t.id} data-cmp-pane={t.id} hidden={idx !== 0}>
-          <!-- Header & Official Data Strip -->
-          <div class="cmp-hero-strip">
-            <div>
-              <h2 class="cmp-topic-h">{t.titulo}</h2>
-              <p class="cmp-topic-desc">{t.descripcion}</p>
-              <div class="cmp-counts-row">
-                <span class="promise-chip"><strong>{t.counts.promises_29n}</strong> promesas 29N</span>
-                <span class="promise-chip"><strong>{t.counts.votes_xv}</strong> votaciones XV</span>
-                <span class="promise-chip"><strong>{t.counts.laws_boe}</strong> leyes BOE ({t.counts.laws_rdl} RDL)</span>
-                <span class="promise-chip"><strong>{t.counts.promises_cumpliendo}</strong> Cumpliendo</span>
-                <button
-                  class="cmp-ask-btn"
-                  type="button"
-                  data-ask-prompt={`Compara en ${t.titulo.toLowerCase()} qué prometen los partidos, qué han votado en el Congreso y qué leyes y datos oficiales hay en el archivo.`}
-                >
-                  ✦ Preguntar al archivo sobre {shortTopic[t.id] ?? t.titulo}
-                </button>
-              </div>
-            </div>
-
-            {t.metrics.length > 0 && (
-              <div class="cmp-metrics-box">
-                <span class="cmp-box-kicker">Qué dicen los datos oficiales</span>
-                <div class="cmp-metrics-grid">
-                  {t.metrics.map((m) => (
-                    <div class="cmp-metric-item">
-                      <span class="cmp-metric-val num">{m.value}</span>
-                      <span class="cmp-metric-lbl">{m.label}</span>
-                      <span class="cmp-metric-meta">{m.source} · {m.period}</span>
-                    </div>
-                  ))}
+      {topics.map((t, idx) => {
+        const lawsXv = t.laws_xv_sample ?? [];
+        const lawsXiv = t.laws_xiv_sample ?? [];
+        const cumpXv = t.cumpliendo_xv_sample ?? [];
+        const cumpXiv = t.cumpliendo_xiv_sample ?? [];
+        return (
+          <section class="cmp-board" id={t.id} data-cmp-pane={t.id} hidden={idx !== 0}>
+            <!-- Header & Official Data Strip -->
+            <div class="cmp-hero-strip">
+              <div>
+                <h2 class="cmp-topic-h">{t.titulo}</h2>
+                <p class="cmp-topic-desc">{t.descripcion}</p>
+                <div class="cmp-counts-row" data-scope-only="XV">
+                  <span class="promise-chip"><strong>{t.counts.promises_29n}</strong> promesas 29N</span>
+                  <span class="promise-chip"><strong>{t.counts.promises_cump_xv ?? 0}</strong> Cumpliendo XV</span>
+                  <span class="promise-chip"><strong>{t.counts.votes_xv}</strong> votaciones XV</span>
+                  <span class="promise-chip"><strong>{t.counts.laws_xv ?? 0}</strong> leyes BOE XV ({t.counts.laws_xv_rdl ?? 0} RDL)</span>
+                  <button
+                    class="cmp-ask-btn"
+                    type="button"
+                    data-ask-prompt={`En la XV Legislatura (2023-2026) sobre ${t.titulo.toLowerCase()}, compara promesas, votaciones del Congreso, leyes BOE y datos oficiales.`}
+                  >
+                    ✦ Preguntar sobre {shortTopic[t.id] ?? t.titulo}
+                  </button>
+                </div>
+                <div class="cmp-counts-row" data-scope-only="XIV" hidden>
+                  <span class="promise-chip"><strong>{t.counts.promises_cump_xiv ?? 0}</strong> compromisos Cumpliendo XIV (2020–2023)</span>
+                  <span class="promise-chip"><strong>{t.counts.laws_xiv ?? 0}</strong> leyes BOE XIV ({t.counts.laws_xiv_rdl ?? 0} RDL)</span>
+                  <a class="era-boe-link" href="/historia/#leg-XIV">Ver ficha XIV Legislatura →</a>
+                </div>
+                <div class="cmp-counts-row" data-scope-only="ALL" hidden>
+                  <span class="promise-chip"><strong>{t.counts.promises_29n}</strong> promesas 29N</span>
+                  <span class="promise-chip"><strong>{t.counts.promises_cumpliendo}</strong> Cumpliendo XIV+XV</span>
+                  <span class="promise-chip"><strong>{t.counts.votes_xv}</strong> votaciones XV</span>
+                  <span class="promise-chip"><strong>{t.counts.laws_boe}</strong> leyes BOE 1982–2026 ({t.counts.laws_rdl} RDL)</span>
+                  <a class="era-boe-link" href="/historia/">Ver serie 44 años →</a>
                 </div>
               </div>
-            )}
-          </div>
 
-          <!-- Party-by-Party Topic Matrix: Promises vs. Congress Votes on THIS Topic -->
-          <div class="cmp-matrix-card">
-            <div class="cmp-matrix-head">
-              <h3>Promesas 29N vs. voto real en el Congreso sobre {t.titulo.toLowerCase()}</h3>
-              <span class="story-viz-period">{t.counts.votes_xv} votaciones nominales XV Leg.</span>
-            </div>
-            <div class="cmp-party-grid">
-              {parties.map((p) => {
-                const pCount = t.promises_by_party[p.id] ?? 0;
-                const vs = t.party_vote_stats[p.id] ?? { group: p.group, votes: 0, si: 0, no: 0, abst: 0, pct_si: 0, pct_no: 0 };
-                const siW = vs.votes ? ((vs.si / vs.votes) * 100).toFixed(1) : '0';
-                const abW = vs.votes ? ((vs.abst / vs.votes) * 100).toFixed(1) : '0';
-                const noW = vs.votes ? ((vs.no / vs.votes) * 100).toFixed(1) : '0';
-                return (
-                  <div class="cmp-pcell" data-cmp-pcell={p.id}>
-                    <div class="cmp-pcell-top">
-                      <span><span class="vot-dot" style={`background:${p.color}`}></span><strong>{p.name}</strong></span>
-                      <span class="cmp-pcell-prom">{pCount} promesas</span>
-                    </div>
-                    <div class="cmp-vbar" title={`${p.name} en ${t.titulo}: ${vs.si} Sí, ${vs.abst} Abst., ${vs.no} No`}>
-                      <div style={`width:${siW}%;background:#267347`}></div>
-                      <div style={`width:${abW}%;background:#c9a23f`}></div>
-                      <div style={`width:${noW}%;background:#a83329`}></div>
-                    </div>
-                    <div class="cmp-pcell-meta">
-                      <span>{vs.si} Sí</span>
-                      <span>{vs.no} No</span>
-                      <span>{vs.abst} Abst.</span>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          <!-- 3 PARALLEL COLUMNS: PROMISES | CONGRESS VOTES | BOE LAWS -->
-          <div class="cmp-cols-3">
-            <!-- COL 1: PROMISES -->
-            <div class="cmp-col">
-              <header class="cmp-col-head">
-                <span class="cmp-col-num">1 · Promesas (29N)</span>
-                <a class="era-boe-link" href={`/explicador/${t.id === 'impuestos' ? 'impuestos-economia' : t.id === 'energia' ? 'energia-campo' : t.id === 'justicia' ? 'justicia-seguridad' : t.id === 'pensiones' ? 'proteccion-social' : t.id}/`}>Ver todas →</a>
-              </header>
-              <ul class="cmp-list">
-                {t.promises_sample.map((pr) => {
-                  const pm = partyById[pr.party];
-                  return (
-                    <li class="cmp-item" data-cmp-item-party={pr.party}>
-                      <div class="cmp-item-top">
-                        <span class="cmp-ptag" style={`background:${pm?.color ?? '#5c616a'}`}>{pm?.name ?? pr.party.toUpperCase()}</span>
-                        {pr.url && <a class="era-boe-link" href={pr.url} target="_blank" rel="noopener noreferrer">Fuente ↗</a>}
+              {t.metrics.length > 0 && (
+                <div class="cmp-metrics-box">
+                  <span class="cmp-box-kicker">Qué dicen los datos oficiales</span>
+                  <div class="cmp-metrics-grid">
+                    {t.metrics.map((m) => (
+                      <div class="cmp-metric-item">
+                        <span class="cmp-metric-val num">{m.value}</span>
+                        <span class="cmp-metric-lbl">{m.label}</span>
+                        <span class="cmp-metric-meta">{m.source} · {m.period}</span>
                       </div>
-                      <p class="cmp-item-txt">{pr.text}</p>
-                    </li>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+
+            <!-- Party-by-Party Topic Matrix (XV Legislature Congress Votes vs 29N Promises) -->
+            <div class="cmp-matrix-card" data-scope-hide="XIV">
+              <div class="cmp-matrix-head">
+                <h3>Promesas 29N vs. voto real en el Congreso (XV Legislatura) sobre {t.titulo.toLowerCase()}</h3>
+                <span class="story-viz-period">{t.counts.votes_xv} votaciones nominales XV Leg.</span>
+              </div>
+              <div class="cmp-party-grid">
+                {parties.map((p) => {
+                  const pCount = t.promises_by_party[p.id] ?? 0;
+                  const vs = t.party_vote_stats[p.id] ?? { group: p.group, votes: 0, si: 0, no: 0, abst: 0, pct_si: 0, pct_no: 0 };
+                  const siW = vs.votes ? ((vs.si / vs.votes) * 100).toFixed(1) : '0';
+                  const abW = vs.votes ? ((vs.abst / vs.votes) * 100).toFixed(1) : '0';
+                  const noW = vs.votes ? ((vs.no / vs.votes) * 100).toFixed(1) : '0';
+                  return (
+                    <div class="cmp-pcell" data-cmp-pcell={p.id}>
+                      <div class="cmp-pcell-top">
+                        <span><span class="vot-dot" style={`background:${p.color}`}></span><strong>{p.name}</strong></span>
+                        <span class="cmp-pcell-prom">{pCount} promesas</span>
+                      </div>
+                      <div class="cmp-vbar" title={`${p.name} en ${t.titulo}: ${vs.si} Sí, ${vs.abst} Abst., ${vs.no} No`}>
+                        <div style={`width:${siW}%;background:#267347`}></div>
+                        <div style={`width:${abW}%;background:#c9a23f`}></div>
+                        <div style={`width:${noW}%;background:#a83329`}></div>
+                      </div>
+                      <div class="cmp-pcell-meta">
+                        <span>{vs.si} Sí</span>
+                        <span>{vs.no} No</span>
+                        <span>{vs.abst} Abst.</span>
+                      </div>
+                    </div>
                   );
                 })}
-              </ul>
+              </div>
             </div>
 
-            <!-- COL 2: CONGRESS VOTES -->
-            <div class="cmp-col">
-              <header class="cmp-col-head">
-                <span class="cmp-col-num">2 · Votos en el Congreso (XV)</span>
-                <a class="era-boe-link" href="/votaciones/">Ver 2168 →</a>
-              </header>
-              <ul class="cmp-list">
-                {t.votes_sample.slice(0, 12).map((v) => {
-                  const ok = v.resultado.toLowerCase().startsWith('aprob');
-                  return (
+            <!-- 3 PARALLEL COLUMNS: PROMISES | CONGRESS VOTES | BOE LAWS -->
+            <div class="cmp-cols-3">
+              <!-- COL 1: PROMISES -->
+              <div class="cmp-col">
+                <header class="cmp-col-head">
+                  <span class="cmp-col-num" data-scope-only="XV">1 · Promesas (29N + Cumpliendo XV)</span>
+                  <span class="cmp-col-num" data-scope-only="XIV" hidden>1 · Compromisos Gobierno (Cumpliendo XIV)</span>
+                  <span class="cmp-col-num" data-scope-only="ALL" hidden>1 · Promesas archivadas (29N + Cumpliendo)</span>
+                  <a class="era-boe-link" href={`/explicador/${t.id === 'impuestos' ? 'impuestos-economia' : t.id === 'energia' ? 'energia-campo' : t.id === 'justicia' ? 'justicia-seguridad' : t.id === 'pensiones' ? 'proteccion-social' : t.id}/`}>Ver todas →</a>
+                </header>
+
+                <!-- 29N Party Promises (shown in XV and ALL) -->
+                <ul class="cmp-list" data-scope-hide="XIV">
+                  {t.promises_sample.map((pr) => {
+                    const pm = partyById[pr.party];
+                    return (
+                      <li class="cmp-item" data-cmp-item-party={pr.party}>
+                        <div class="cmp-item-top">
+                          <span class="cmp-ptag" style={`background:${pm?.color ?? '#5c616a'}`}>{pm?.name ?? pr.party.toUpperCase()}</span>
+                          {pr.url && <a class="era-boe-link" href={pr.url} target="_blank" rel="noopener noreferrer">Programa 29N ↗</a>}
+                        </div>
+                        <p class="cmp-item-txt">{pr.text}</p>
+                      </li>
+                    );
+                  })}
+                </ul>
+
+                <!-- XIV Cumpliendo Promises (shown in XIV) -->
+                <ul class="cmp-list" data-scope-only="XIV" hidden>
+                  {cumpXiv.length > 0 ? cumpXiv.map((c) => (
                     <li class="cmp-item">
                       <div class="cmp-item-top">
-                        <span class:list={['vot-res', ok ? 'is-ok' : 'is-no']}>{v.resultado}</span>
-                        <span class="law-res-date">{v.fecha} · {v.si}–{v.no}</span>
-                        {(v.pdf_url || v.fuente_url) && (
-                          <a class="era-boe-link" href={v.pdf_url || v.fuente_url} target="_blank" rel="noopener noreferrer">Congreso ↗</a>
-                        )}
+                        <span class:list={['prom-status', { 'is-done': c.status === 'Cumplido' }]}>{c.status}</span>
+                        <span class="law-res-date">Autoeval. Moncloa · {c.origin}</span>
                       </div>
-                      <p class="cmp-item-txt">{v.titulo}</p>
-                      <div class="vot-pills" style="margin-top:.35rem">
-                        {parties.map((p) => {
-                          const code = v.grupos[p.group] ?? 'NV';
-                          const sym = code === 'S' ? 'Sí' : code === 'N' ? 'No' : code === 'A' ? 'Abst.' : 'NV';
-                          const cls = code === 'S' ? 'is-s' : code === 'N' ? 'is-n' : code === 'A' ? 'is-a' : 'is-nv';
-                          return (
-                            <span class={`vp ${cls}`} data-cmp-vpill={p.id}>{p.name}: {sym}</span>
-                          );
-                        })}
-                      </div>
+                      <p class="cmp-item-txt">{c.text}</p>
                     </li>
-                  );
-                })}
-              </ul>
-            </div>
+                  )) : (
+                    <li class="cmp-item"><p class="cmp-item-txt muted">Sin compromisos específicos clasificados en esta muestra de Cumpliendo XIV.</p></li>
+                  )}
+                </ul>
+              </div>
 
-            <!-- COL 3: ENACTED BOE LAWS -->
-            <div class="cmp-col">
-              <header class="cmp-col-head">
-                <span class="cmp-col-num">3 · Leyes aprobadas (BOE)</span>
-                <a class="era-boe-link" href="/historia/#buscador-leyes">Ver 1238 →</a>
-              </header>
-              <ul class="cmp-list">
-                {t.laws_sample.slice(0, 12).map((lw) => (
-                  <li class="cmp-item">
-                    <div class="cmp-item-top">
-                      <span class:list={['law-res-rank', { 'is-rdl': lw.rank_code === '1320', 'is-lo': lw.rank_code === '1290' }]}>{lw.rank}</span>
-                      <span class="law-res-date">{lw.date} · {eraLabel[lw.era] ?? lw.era}</span>
-                      <a class="era-boe-link" href={lw.url} target="_blank" rel="noopener noreferrer">{lw.id} ↗</a>
-                    </div>
-                    <p class="cmp-item-txt">{lw.title}{!lw.vigente && <span class="law-res-era">[derogada]</span>}</p>
-                  </li>
-                ))}
-              </ul>
+              <!-- COL 2: CONGRESS VOTES -->
+              <div class="cmp-col">
+                <header class="cmp-col-head">
+                  <span class="cmp-col-num">2 · Votos en el Congreso (XV)</span>
+                  <a class="era-boe-link" href="/votaciones/">Ver 2168 →</a>
+                </header>
+                <div data-scope-only="XIV" hidden>
+                  <p class="promise-note" style="margin-bottom:0">
+                    Las votaciones nominales del Congreso integradas mediante el espejo MIT <em>CongresoAbierto</em> corresponden a la <strong>XV Legislatura (2023–2026)</strong>. En la XIV Legislatura (2020–2023) puedes contrastar los <strong>{t.counts.promises_cump_xiv ?? 0} compromisos Cumpliendo</strong> directamente frente a las <strong>{t.counts.laws_xiv ?? 0} leyes aprobadas en el BOE</strong>.
+                  </p>
+                </div>
+                <ul class="cmp-list" data-scope-hide="XIV">
+                  {t.votes_sample.slice(0, 12).map((v) => {
+                    const ok = v.resultado.toLowerCase().startsWith('aprob');
+                    return (
+                      <li class="cmp-item">
+                        <div class="cmp-item-top">
+                          <span class:list={['vot-res', ok ? 'is-ok' : 'is-no']}>{v.resultado}</span>
+                          <span class="law-res-date">{v.fecha} · {v.si}–{v.no}</span>
+                          {(v.pdf_url || v.fuente_url) && (
+                            <a class="era-boe-link" href={v.pdf_url || v.fuente_url} target="_blank" rel="noopener noreferrer">Congreso ↗</a>
+                          )}
+                        </div>
+                        <p class="cmp-item-txt">{v.titulo}</p>
+                        <div class="vot-pills" style="margin-top:.35rem">
+                          {parties.map((p) => {
+                            const code = v.grupos[p.group] ?? 'NV';
+                            const sym = code === 'S' ? 'Sí' : code === 'N' ? 'No' : code === 'A' ? 'Abst.' : 'NV';
+                            const cls = code === 'S' ? 'is-s' : code === 'N' ? 'is-n' : code === 'A' ? 'is-a' : 'is-nv';
+                            return (
+                              <span class={`vp ${cls}`} data-cmp-vpill={p.id}>{p.name}: {sym}</span>
+                            );
+                          })}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+
+              <!-- COL 3: ENACTED BOE LAWS (SCOPED TO XV, XIV, OR ALL 44 YEARS) -->
+              <div class="cmp-col">
+                <header class="cmp-col-head">
+                  <span class="cmp-col-num" data-scope-only="XV">3 · Leyes BOE · XV Leg. ({t.counts.laws_xv ?? 0})</span>
+                  <span class="cmp-col-num" data-scope-only="XIV" hidden>3 · Leyes BOE · XIV Leg. ({t.counts.laws_xiv ?? 0})</span>
+                  <span class="cmp-col-num" data-scope-only="ALL" hidden>3 · Leyes BOE · 1982–2026 ({t.counts.laws_boe})</span>
+                  <a class="era-boe-link" href="/historia/#buscador-leyes">Ver 1238 →</a>
+                </header>
+
+                <!-- XV Laws -->
+                <ul class="cmp-list" data-scope-only="XV">
+                  {lawsXv.length > 0 ? lawsXv.map((lw) => (
+                    <li class="cmp-item">
+                      <div class="cmp-item-top">
+                        <span class:list={['law-res-rank', { 'is-rdl': lw.rank_code === '1320', 'is-lo': lw.rank_code === '1290' }]}>{lw.rank}</span>
+                        <span class="law-res-date">{lw.date} · XV Leg.</span>
+                        <a class="era-boe-link" href={lw.url} target="_blank" rel="noopener noreferrer">{lw.id} ↗</a>
+                      </div>
+                      <p class="cmp-item-txt">{lw.title}{!lw.vigente && <span class="law-res-era">[derogada]</span>}</p>
+                    </li>
+                  )) : (
+                    <li class="cmp-item"><p class="cmp-item-txt muted">No constan leyes estatales consolidadas sobre este tema en la XV Legislatura (2023–2026). Cambia a <strong>XIV Legislatura</strong> o <strong>Vista 44 años</strong> arriba para ver leyes anteriores.</p></li>
+                  )}
+                </ul>
+
+                <!-- XIV Laws -->
+                <ul class="cmp-list" data-scope-only="XIV" hidden>
+                  {lawsXiv.length > 0 ? lawsXiv.map((lw) => (
+                    <li class="cmp-item">
+                      <div class="cmp-item-top">
+                        <span class:list={['law-res-rank', { 'is-rdl': lw.rank_code === '1320', 'is-lo': lw.rank_code === '1290' }]}>{lw.rank}</span>
+                        <span class="law-res-date">{lw.date} · XIV Leg.</span>
+                        <a class="era-boe-link" href={lw.url} target="_blank" rel="noopener noreferrer">{lw.id} ↗</a>
+                      </div>
+                      <p class="cmp-item-txt">{lw.title}{!lw.vigente && <span class="law-res-era">[derogada]</span>}</p>
+                    </li>
+                  )) : (
+                    <li class="cmp-item"><p class="cmp-item-txt muted">Sin leyes estatales consolidadas en la XIV Legislatura sobre este tema.</p></li>
+                  )}
+                </ul>
+
+                <!-- ALL 44-Year Laws -->
+                <ul class="cmp-list" data-scope-only="ALL" hidden>
+                  {t.laws_sample.slice(0, 14).map((lw) => (
+                    <li class="cmp-item">
+                      <div class="cmp-item-top">
+                        <span class:list={['law-res-rank', { 'is-rdl': lw.rank_code === '1320', 'is-lo': lw.rank_code === '1290' }]}>{lw.rank}</span>
+                        <span class="law-res-date">{lw.date} · {lw.legislature ? `${lw.legislature} Leg.` : eraLabel[lw.era] ?? lw.era}</span>
+                        <a class="era-boe-link" href={lw.url} target="_blank" rel="noopener noreferrer">{lw.id} ↗</a>
+                      </div>
+                      <p class="cmp-item-txt">{lw.title}{!lw.vigente && <span class="law-res-era">[derogada]</span>}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </div>
-        </section>
-      ))}
+          </section>
+        );
+      })}
     </>
   )}
 
   <script>
+    const scopeBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cmp-scope]'));
     const topicBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cmp-topic]'));
     const topicPanes = Array.from(document.querySelectorAll<HTMLElement>('[data-cmp-pane]'));
     const partyBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-cmp-party]'));
+
+    function selectScope(sc: string) {
+      for (const b of scopeBtns) {
+        const on = b.dataset.cmpScope === sc;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      }
+      document.querySelectorAll<HTMLElement>('[data-scope-only]').forEach((el) => {
+        el.hidden = el.dataset.scopeOnly !== sc;
+      });
+      document.querySelectorAll<HTMLElement>('[data-scope-hide]').forEach((el) => {
+        el.hidden = el.dataset.scopeHide === sc;
+      });
+    }
+
+    for (const btn of scopeBtns) {
+      btn.addEventListener('click', () => selectScope(btn.dataset.cmpScope || 'XV'));
+    }
 
     function selectTopic(id: string) {
       for (const b of topicBtns) {
@@ -327,13 +454,11 @@ function fmtInt(n: number): string {
       });
     }
 
-    // Honor hash like /comparar/#pensiones on load
     const initHash = window.location.hash.replace('#', '');
     if (initHash && topicBtns.some((b) => b.dataset.cmpTopic === initHash)) {
       selectTopic(initHash);
     }
 
-    // Party filter highlights party cards & pills and filters promises column
     for (const btn of partyBtns) {
       btn.addEventListener('click', () => {
         const pid = btn.dataset.cmpParty || 'all';

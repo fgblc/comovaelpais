@@ -90,6 +90,30 @@ def build_rag_corpus(
                 "meta": f"BOE + OCDE + La Moncloa · {era['period_label']}",
             })
 
+        for leg in history_atlas.get("legislatures") or []:
+            lc = leg.get("law_counts") or {}
+            ec = leg.get("economy") or {}
+            paro = ec.get("paro") or {}
+            deuda = ec.get("deuda") or {}
+            pib = ec.get("pib_real") or {}
+            body = (
+                f"{leg['label']} ({leg['period']}): presidente {leg['president']} ({leg['party']}). "
+                f"Fórmula: {leg.get('formula', '')}. "
+                f"Legislación BOE: {lc.get('total', 0)} normas ({lc.get('ley_organica', 0)} LO, {lc.get('ley', 0)} Leyes, "
+                f"{lc.get('rd_ley', 0)} RDL = {lc.get('rdl_pct', 0)}% RDL; {leg.get('pge_count', 0)} PGE). "
+                f"Economía OCDE ({leg['start_year']}–{leg['end_year']}): paro {paro.get('start')}%→{paro.get('end')}%, "
+                f"PIB real medio {pib.get('avg')}%/año, deuda OCDE {deuda.get('start')}%→{deuda.get('end')}%."
+            )
+            docs.append({
+                "id": f"leg:{leg['id']}",
+                "kind": "historia",
+                "title": f"{leg['label']} ({leg['period']}) · {leg['president']}",
+                "body": _trunc(body, 540),
+                "url": (leg.get("moncloa_dossier") or {}).get("url") or "/historia/",
+                "site_url": f"/historia/#leg-{leg['id']}",
+                "meta": f"BOE + OCDE + La Moncloa · {leg['label']}",
+            })
+
         for el in history_atlas.get("election_seats") or []:
             f = el.get("families") or {}
             body = (

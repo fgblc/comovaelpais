@@ -304,22 +304,31 @@ def build_compare_atlas(
             for v in t_votes_sorted[:18]
         ]
 
-        # 3. Enacted BOE consolidated laws matching topic
+        # 3. Enacted BOE consolidated laws matching topic (total 44y + scoped by XV and XIV legislatures)
         t_laws = [lw for lw, nt in norm_laws if _matches_keywords(nt, kws)]
         t_laws_rdl = sum(1 for lw in t_laws if lw.get("rank_code") == "1320")
-        laws_sample = [
-            {
+        t_laws_xv = [lw for lw in t_laws if lw.get("legislature") == "XV"]
+        t_laws_xiv = [lw for lw in t_laws if lw.get("legislature") == "XIV"]
+
+        def _fmt_law(lw: dict[str, Any]) -> dict[str, Any]:
+            return {
                 "id": lw["id"],
                 "date": lw["date"],
                 "era": lw["era"],
+                "legislature": lw.get("legislature", ""),
                 "rank": lw["rank"],
                 "rank_code": lw["rank_code"],
                 "title": lw["title"],
                 "vigente": lw["vigente"],
                 "url": lw["url"],
             }
-            for lw in t_laws[:16]
-        ]
+
+        laws_sample = [_fmt_law(lw) for lw in t_laws[:16]]
+        laws_xv_sample = [_fmt_law(lw) for lw in t_laws_xv[:14]]
+        laws_xiv_sample = [_fmt_law(lw) for lw in t_laws_xiv[:14]]
+
+        t_cump_xv = [c for c in t_cump if c.get("leg") == "XV"]
+        t_cump_xiv = [c for c in t_cump if c.get("leg") == "XIV"]
 
         # 4. Official Eurostat / OCDE metrics
         metrics = _extract_topic_metrics(macro_atlas, tid)
@@ -331,9 +340,15 @@ def build_compare_atlas(
             "counts": {
                 "promises_29n": len(t_proms),
                 "promises_cumpliendo": len(t_cump),
+                "promises_cump_xv": len(t_cump_xv),
+                "promises_cump_xiv": len(t_cump_xiv),
                 "votes_xv": len(t_votes),
                 "laws_boe": len(t_laws),
                 "laws_rdl": t_laws_rdl,
+                "laws_xv": len(t_laws_xv),
+                "laws_xv_rdl": sum(1 for lw in t_laws_xv if lw.get("rank_code") == "1320"),
+                "laws_xiv": len(t_laws_xiv),
+                "laws_xiv_rdl": sum(1 for lw in t_laws_xiv if lw.get("rank_code") == "1320"),
             },
             "promises_by_party": dict(prom_by_party),
             "party_vote_stats": party_vote_stats,
@@ -342,8 +357,18 @@ def build_compare_atlas(
                 {"leg": c["leg"], "text": c["text"], "status": c["status"], "origin": c["origin"]}
                 for c in t_cump[:10]
             ],
+            "cumpliendo_xv_sample": [
+                {"leg": c["leg"], "text": c["text"], "status": c["status"], "origin": c["origin"]}
+                for c in t_cump_xv[:12]
+            ],
+            "cumpliendo_xiv_sample": [
+                {"leg": c["leg"], "text": c["text"], "status": c["status"], "origin": c["origin"]}
+                for c in t_cump_xiv[:14]
+            ],
             "votes_sample": votes_sample,
             "laws_sample": laws_sample,
+            "laws_xv_sample": laws_xv_sample,
+            "laws_xiv_sample": laws_xiv_sample,
             "metrics": metrics,
         })
 
