@@ -157,6 +157,303 @@ ERAS_META: list[dict[str, Any]] = [
     },
 ]
 
+LEGISLATURES_META: list[dict[str, Any]] = [
+    {
+        "id": "II",
+        "label": "II Legislatura",
+        "period": "1982–1986",
+        "start_ymd": "19821201",
+        "end_ymd": "19860723",
+        "start_year": 1982,
+        "end_year": 1986,
+        "era": "gonzalez",
+        "president": "Felipe González",
+        "party": "PSOE",
+        "party_color": "#c51b24",
+        "formula": "Mayoría absoluta PSOE · art. 99 CE",
+        "decree_ids": ["BOE-A-1982-31635"],
+        "election_year": None,
+        "law_ids": ["BOE-A-1985-12978", "BOE-A-1986-1", "BOE-A-1986-10499"],
+        "agenda": [
+            "Adhesión de España a la Comunidad Económica Europea (Tratado de 1985–1986).",
+            "Creación del Sistema Nacional de Salud (Ley General de Sanidad) y reforma educativa (LODE).",
+        ],
+    },
+    {
+        "id": "III",
+        "label": "III Legislatura",
+        "period": "1986–1989",
+        "start_ymd": "19860724",
+        "end_ymd": "19891205",
+        "start_year": 1986,
+        "end_year": 1989,
+        "era": "gonzalez",
+        "president": "Felipe González",
+        "party": "PSOE",
+        "party_color": "#c51b24",
+        "formula": "Mayoría absoluta PSOE · art. 99 CE",
+        "decree_ids": ["BOE-A-1986-19914"],
+        "election_year": "1986",
+        "law_ids": [],
+        "agenda": [
+            "Integración económica en el mercado común europeo y ciclo expansivo de empleo e inversión.",
+            "Desarrollo de infraestructuras y ampliación de la cobertura social.",
+        ],
+    },
+    {
+        "id": "IV",
+        "label": "IV Legislatura",
+        "period": "1989–1993",
+        "start_ymd": "19891206",
+        "end_ymd": "19930709",
+        "start_year": 1989,
+        "end_year": 1993,
+        "era": "gonzalez",
+        "president": "Felipe González",
+        "party": "PSOE",
+        "party_color": "#c51b24",
+        "formula": "Mayoría absoluta PSOE (175 escaños) · art. 99 CE",
+        "decree_ids": ["BOE-A-1989-28901"],
+        "election_year": "1989",
+        "law_ids": ["BOE-A-1990-24172"],
+        "agenda": [
+            "Reforma educativa (LOGSE) y extensión de pensiones no contributivas.",
+            "Inversiones de 1992 (AVE, Sevilla, Barcelona) y crisis recesiva de 1992–1993.",
+        ],
+    },
+    {
+        "id": "V",
+        "label": "V Legislatura",
+        "period": "1993–1996",
+        "start_ymd": "19930710",
+        "end_ymd": "19960504",
+        "start_year": 1993,
+        "end_year": 1996,
+        "era": "gonzalez",
+        "president": "Felipe González",
+        "party": "PSOE",
+        "party_color": "#c51b24",
+        "formula": "Mayoría simple con acuerdos parlamentarios (CiU) · art. 99 CE",
+        "decree_ids": ["BOE-A-1993-18045"],
+        "election_year": "1993",
+        "law_ids": [],
+        "agenda": [
+            "Salida de la recesión de 1993, reforma laboral de 1994 y Pacto de Toledo (1995).",
+            "Aprobación del Código Penal de 1995 y preparación de la convergencia europea.",
+        ],
+    },
+    {
+        "id": "VI",
+        "label": "VI Legislatura",
+        "period": "1996–2000",
+        "start_ymd": "19960505",
+        "end_ymd": "20000426",
+        "start_year": 1996,
+        "end_year": 2000,
+        "era": "aznar",
+        "president": "José María Aznar",
+        "party": "PP",
+        "party_color": "#0055a4",
+        "formula": "Mayoría simple PP con acuerdos (CiU, PNV, CC) · art. 99 CE",
+        "decree_ids": ["BOE-A-1996-9942"],
+        "election_year": "1996",
+        "law_ids": ["BOE-A-1997-15810", "BOE-A-1998-8788", "BOE-A-1998-29216"],
+        "agenda": [
+            "Cumplimiento de los criterios de Maastricht y entrada de España en el euro.",
+            "Liberalización del suelo (Ley 6/1998), consolidación de la Seguridad Social y privatizaciones.",
+        ],
+    },
+    {
+        "id": "VII",
+        "label": "VII Legislatura",
+        "period": "2000–2004",
+        "start_ymd": "20000427",
+        "end_ymd": "20040416",
+        "start_year": 2000,
+        "end_year": 2004,
+        "era": "aznar",
+        "president": "José María Aznar",
+        "party": "PP",
+        "party_color": "#0055a4",
+        "formula": "Mayoría absoluta PP · art. 99 CE",
+        "decree_ids": ["BOE-A-2000-7840"],
+        "election_year": "2000",
+        "law_ids": ["BOE-A-2001-23523"],
+        "agenda": [
+            "Ley General de Estabilidad Presupuestaria (objetivo de déficit cero) y reducción de deuda.",
+            "Puesta en circulación física del euro (2002) y reformas educativa y de extranjería.",
+        ],
+    },
+    {
+        "id": "VIII",
+        "label": "VIII Legislatura",
+        "period": "2004–2008",
+        "start_ymd": "20040417",
+        "end_ymd": "20080411",
+        "start_year": 2004,
+        "end_year": 2008,
+        "era": "zapatero",
+        "president": "José Luis Rodríguez Zapatero",
+        "party": "PSOE",
+        "party_color": "#c51b24",
+        "formula": "Mayoría simple PSOE con apoyos parlamentarios · art. 99 CE",
+        "decree_ids": ["BOE-A-2004-6855"],
+        "election_year": "2004",
+        "law_ids": ["BOE-A-2004-21760", "BOE-A-2005-11364", "BOE-A-2006-21990"],
+        "agenda": [
+            "Ampliación de derechos civiles (violencia de género, matrimonio igualitario, igualdad).",
+            "Creación del Sistema de Dependencia en fase de expansión económica y superávit fiscal.",
+        ],
+    },
+    {
+        "id": "IX",
+        "label": "IX Legislatura",
+        "period": "2008–2011",
+        "start_ymd": "20080412",
+        "end_ymd": "20111220",
+        "start_year": 2008,
+        "end_year": 2011,
+        "era": "zapatero",
+        "president": "José Luis Rodríguez Zapatero",
+        "party": "PSOE",
+        "party_color": "#c51b24",
+        "formula": "Mayoría simple PSOE en segunda votación · art. 99 CE",
+        "decree_ids": ["BOE-A-2008-6470"],
+        "election_year": "2008",
+        "law_ids": ["BOE-A-2011-15210"],
+        "agenda": [
+            "Estallido de la burbuja inmobiliaria y crisis financiera internacional (repunte del paro y déficit).",
+            "Recorte fiscal de 2010, reforma de pensiones de 2011 y reforma del art. 135 de la Constitución.",
+        ],
+    },
+    {
+        "id": "X",
+        "label": "X Legislatura",
+        "period": "2011–2015",
+        "start_ymd": "20111221",
+        "end_ymd": "20151220",
+        "start_year": 2011,
+        "end_year": 2015,
+        "era": "rajoy",
+        "president": "Mariano Rajoy",
+        "party": "PP",
+        "party_color": "#0055a4",
+        "formula": "Mayoría absoluta PP · art. 99 CE",
+        "decree_ids": ["BOE-A-2011-19861"],
+        "election_year": "2011",
+        "law_ids": ["BOE-A-2012-5730", "BOE-A-2012-9110", "BOE-A-2013-12886"],
+        "agenda": [
+            "LO de Estabilidad Presupuestaria, reforma laboral de 2012 y reestructuración bancaria.",
+            "Reforma educativa (LOMCE), ajuste fiscal y cambio de ciclo hacia crecimiento en 2014–2015.",
+        ],
+    },
+    {
+        "id": "XI",
+        "label": "XI Legislatura",
+        "period": "2015–2016",
+        "start_ymd": "20151221",
+        "end_ymd": "20161030",
+        "start_year": 2015,
+        "end_year": 2016,
+        "era": "rajoy",
+        "president": "Mariano Rajoy (en funciones)",
+        "party": "PP",
+        "party_color": "#0055a4",
+        "formula": "Legislatura fallida sin investidura · repetición electoral",
+        "decree_ids": [],
+        "election_year": "2015",
+        "law_ids": [],
+        "agenda": [
+            "Fin del bipartidismo clásico en el Congreso (entrada de Podemos y Ciudadanos) sin mayoría de investidura.",
+            "Gobierno en funciones y disolución automática de las Cortes (art. 99.5 CE).",
+        ],
+    },
+    {
+        "id": "XII",
+        "label": "XII Legislatura",
+        "period": "2016–2019",
+        "start_ymd": "20161031",
+        "end_ymd": "20190428",
+        "start_year": 2016,
+        "end_year": 2019,
+        "era": "rajoy",
+        "president": "Mariano Rajoy (2016–18) → Pedro Sánchez (2018–19)",
+        "party": "PP → PSOE",
+        "party_color": "#5c616a",
+        "formula": "Investidura Rajoy (2016, abstención PSOE) · Moción de censura Sánchez (2018, art. 113 CE)",
+        "decree_ids": ["BOE-A-2016-9962", "BOE-A-2018-7400"],
+        "election_year": "2016",
+        "law_ids": [],
+        "agenda": [
+            "Gobierno en minoría del PP (2016–2018), Presupuestos de 2017 y 2018 y crisis territorial en Cataluña.",
+            "Primera moción de censura aprobada de la democracia (junio 2018) y subida del SMI a 900 €.",
+        ],
+    },
+    {
+        "id": "XIII",
+        "label": "XIII Legislatura",
+        "period": "2019",
+        "start_ymd": "20190429",
+        "end_ymd": "20200107",
+        "start_year": 2019,
+        "end_year": 2019,
+        "era": "sanchez",
+        "president": "Pedro Sánchez (en funciones)",
+        "party": "PSOE",
+        "party_color": "#c51b24",
+        "formula": "Legislatura fallida sin investidura · repetición electoral 10N",
+        "decree_ids": [],
+        "election_year": "2019-A",
+        "law_ids": [],
+        "agenda": [
+            "Suelo histórico del bipartidismo (54,0 % PSOE+PP) y falta de acuerdo de investidura.",
+            "Gobierno en funciones y convocatoria de nuevas elecciones generales en noviembre de 2019.",
+        ],
+    },
+    {
+        "id": "XIV",
+        "label": "XIV Legislatura",
+        "period": "2020–2023",
+        "start_ymd": "20200108",
+        "end_ymd": "20231116",
+        "start_year": 2020,
+        "end_year": 2023,
+        "era": "sanchez",
+        "president": "Pedro Sánchez",
+        "party": "PSOE–UP (Coalición)",
+        "party_color": "#c51b24",
+        "formula": "Primer gobierno de coalición (PSOE–UP) con apoyos parlamentarios · art. 99 CE",
+        "decree_ids": ["BOE-A-2020-231"],
+        "election_year": "2019-N",
+        "law_ids": ["BOE-A-2020-5493", "BOE-A-2021-21788", "BOE-A-2023-6967", "BOE-A-2023-12203"],
+        "agenda": [
+            "Respuesta a la pandemia (ERTE, Ingreso Mínimo Vital) y ejecución de fondos europeos Next Generation.",
+            "Reforma laboral (2021), reforma de pensiones (2023), Ley de Vivienda (2023) y 1513 compromisos Cumpliendo.",
+        ],
+    },
+    {
+        "id": "XV",
+        "label": "XV Legislatura",
+        "period": "2023–2026",
+        "start_ymd": "20231117",
+        "end_ymd": "20261231",
+        "start_year": 2023,
+        "end_year": 2025,
+        "era": "sanchez",
+        "president": "Pedro Sánchez",
+        "party": "PSOE–Sumar (Coalición)",
+        "party_color": "#c51b24",
+        "formula": "Coalición PSOE–Sumar con mayoría parlamentaria · art. 99 CE",
+        "decree_ids": ["BOE-A-2023-23302"],
+        "election_year": "2023",
+        "law_ids": [],
+        "agenda": [
+            "Legislatura con prórrogas presupuestarias y fuerte peso del Real Decreto-ley en el BOE.",
+            "203 compromisos registrados en Cumpliendo (julio 2026) y 2168 votaciones nominales auditadas en el Congreso.",
+        ],
+    },
+]
+
 XML_SEAT_ELECTIONS = {"1996", "2004", "2011", "2015", "2019-A", "2023"}
 
 
@@ -375,6 +672,13 @@ def _era_for_pubdate(ymd: str) -> str:
     return "sanchez"
 
 
+def _legislature_for_pubdate(ymd: str) -> str:
+    for lm in LEGISLATURES_META:
+        if lm["start_ymd"] <= ymd <= lm["end_ymd"]:
+            return lm["id"]
+    return "XV" if ymd >= "20231117" else "II"
+
+
 def _load_bulk_laws(root: Path, observations: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], dict[str, Any] | None]:
     obs_list = [o for o in observations if o.get("indicator_id") == "leyes-boe-1982-2026"]
     if not obs_list:
@@ -405,6 +709,7 @@ def _load_bulk_laws(root: Path, observations: list[dict[str, Any]]) -> tuple[lis
             "date": f"{fp[:4]}-{fp[4:6]}-{fp[6:8]}",
             "year": int(fp[:4]),
             "era": _era_for_pubdate(fp),
+            "legislature": _legislature_for_pubdate(fp),
             "rank_code": rcod,
             "rank": rtxt,
             "title": " ".join(str(x.get("titulo") or "").split()),
@@ -686,6 +991,106 @@ def build_history_atlas(
             },
         })
 
+    # Build per-legislature (II -> XV) parallel dossiers
+    laws_by_leg: dict[str, list[dict[str, Any]]] = {}
+    for lw in all_laws:
+        laws_by_leg.setdefault(lw.get("legislature", ""), []).append(lw)
+
+    jec_by_yr: dict[str, dict[str, Any]] = {}
+    for era_jecs in jec_by_era.values():
+        for el in era_jecs:
+            jec_by_yr[str(el["election_year"])] = el
+
+    moncloa_by_leg: dict[str, dict[str, Any]] = {}
+    for era_mds in moncloa_dossiers_by_era.values():
+        for md in era_mds:
+            moncloa_by_leg[str(md["legislature"])] = md
+
+    all_law_labels: dict[str, str] = {}
+    for meta in ERAS_META:
+        all_law_labels.update(meta.get("law_labels") or {})
+
+    legislatures_out = []
+    for lm in LEGISLATURES_META:
+        lid = lm["id"]
+        y0, y1 = lm["start_year"], lm["end_year"]
+        leg_laws = laws_by_leg.get(lid, [])
+        c_lo = sum(1 for x in leg_laws if x["rank_code"] == "1290")
+        c_ley = sum(1 for x in leg_laws if x["rank_code"] == "1300")
+        c_rdleg = sum(1 for x in leg_laws if x["rank_code"] == "1310")
+        c_rdl = sum(1 for x in leg_laws if x["rank_code"] == "1320")
+        c_tot = len(leg_laws)
+        pge_c = sum(1 for x in leg_laws if "presupuestos generales del estado" in x["title"].lower())
+
+        leg_decrees = []
+        for bid in lm["decree_ids"]:
+            doc = boe_by_id.get(bid)
+            if doc:
+                leg_decrees.append({
+                    "boe_id": bid,
+                    "date": doc["fecha_publicacion"],
+                    "title": doc["title"],
+                    "url": doc["url"],
+                    "sha256": doc["sha256"],
+                })
+
+        leg_landmark = []
+        for bid in lm["law_ids"]:
+            doc = boe_by_id.get(bid)
+            if doc:
+                leg_landmark.append({
+                    "boe_id": bid,
+                    "label": all_law_labels.get(bid, doc["title"][:60]),
+                    "date": doc["fecha_publicacion"],
+                    "year": doc["fecha_publicacion"][:4],
+                    "url": doc["url"],
+                    "sha256": doc["sha256"],
+                })
+
+        cump_n = 0
+        if cumpliendo:
+            if lid == "XIV":
+                cump_n = cumpliendo.get("xiv_total", 0)
+            elif lid == "XV":
+                cump_n = cumpliendo.get("xv_total", 0)
+
+        legislatures_out.append({
+            "id": lid,
+            "label": lm["label"],
+            "period": lm["period"],
+            "start_year": y0,
+            "end_year": y1,
+            "era": lm["era"],
+            "president": lm["president"],
+            "party": lm["party"],
+            "party_color": lm["party_color"],
+            "formula": lm["formula"],
+            "agenda": lm["agenda"],
+            "decrees": leg_decrees,
+            "election": jec_by_yr.get(str(lm["election_year"])) if lm["election_year"] else None,
+            "moncloa_dossier": moncloa_by_leg.get(lid),
+            "laws": leg_landmark,
+            "pge_count": pge_c,
+            "cumpliendo_count": cump_n,
+            "has_votes_xv": lid == "XV",
+            "law_counts": {
+                "total": c_tot,
+                "ley_organica": c_lo,
+                "ley": c_ley,
+                "rd_legislativo": c_rdleg,
+                "rd_ley": c_rdl,
+                "rdl_pct": round((c_rdl / c_tot) * 100.0, 1) if c_tot else 0.0,
+            },
+            "economy": {
+                "paro": _stats(_slice_series(oecd.get("UNR", {}), y0, y1)),
+                "pib_real": _stats(_slice_series(oecd.get("GDPV_ANNPCT", {}), y0, y1)),
+                "deuda": _stats(_slice_series(oecd.get("GGFLQ", {}), y0, y1)),
+                "inflacion": _stats(_slice_series(oecd.get("PCP_YTYPCT", {}), y0, y1)),
+                "deficit": _stats(_slice_series(oecd.get("NLGQ", {}), y0, y1)),
+                "gasto": _stats(_slice_series(oecd.get("YPGTQ", {}), y0, y1)),
+            },
+        })
+
     timeline = {
         "paro": _slice_series(oecd.get("UNR", {}), 1982, 2025),
         "pib_real": _slice_series(oecd.get("GDPV_ANNPCT", {}), 1982, 2025),
@@ -700,6 +1105,7 @@ def build_history_atlas(
         "schema_version": 1,
         "span": "1982–2025",
         "eras": eras_out,
+        "legislatures": legislatures_out,
         "timeline": timeline,
         "election_seats": election_seats,
         "cumpliendo": cumpliendo,
